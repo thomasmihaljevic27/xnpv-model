@@ -4417,3 +4417,13 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - EXPORT: stata_export_findings.py v1.3 (three new columns in findings_data.csv, two new checks); Stata_Codebook.md gains
   Tables 4 and 5; karl_bundle.py v1.0 writes `30_OUTPUT/xNPV_for_Karl.zip`. WORK_QUEUE 0d done. No model change. Session
   log 2026-11-27.
+
+### Change log, 2026-11-29 (the combined thesis draft and the outline of the parts still to write)
+
+- DOCUMENT: `40_DOCS/Thesis Draft.docx` (thesis_doc.js v1.0): the four chunks as Chapters 2 to 6, each from its builder's
+  own content, renumbered by chapter (every rewrite logged); "The Trade on One Scale" moved from Valuing Prospects to its
+  own Chapter 5 and the findings' discussion to Chapter 7, as Thomas set out; the appendices as A to D, the companion's six
+  regressions in full as Appendix E; cover page, abstract, introduction, rest of the discussion and conclusion as
+  placeholders. The chunk builders and the companion gain a hook (player_doc v1.7, pick_doc v1.4, prospect_doc v1.4,
+  findings_doc v5.4, companion_doc v1.1) that leaves each document byte-identical. `40_DOCS/Thesis_Outline.md`: the
+  proposed plan for the parts still to write. WORK_QUEUE 0k. No model change. Session log 2026-11-29.

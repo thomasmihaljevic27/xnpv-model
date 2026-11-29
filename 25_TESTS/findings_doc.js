@@ -35,6 +35,9 @@
 // v5.3 (2026-11-27; Thomas: "Build it", the companion): unchanged text; a hook collects each titled table and
 // figure for companion_doc.js, and the chunk is written only when this file is run.
 //
+// v5.4 (2026-11-29; Thomas: the combined thesis draft): the thesis hook: when thesis_doc.js requires this file, each string is renumbered for its chapter and each heading gets its thesis level and number (global.XNPV_THESIS); the paragraphs are exported as `kids`. Run on its own it writes
+// the same document byte for byte (word/document.xml compared with the committed file).
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/findings_doc.js   (LINT_OUT=<file.md> writes the prose for the linter)
 
 const fs = require("fs");
@@ -47,8 +50,14 @@ const {
 const ROOT = path.resolve(__dirname, "..");
 const N = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "findings_doc", "numbers.json"), "utf8"));
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Findings.docx");   // 2026-11-24: renamed by Thomas
-const VERSION = "findings_doc.js v5.3";
+const VERSION = "findings_doc.js v5.4";
 const TEXT = [];
+// the thesis hook (thesis_doc.js v1.0): when the combined thesis draft requires this file it first sets
+// global.XNPV_THESIS, which renumbers each string for its chapter and sets each heading's level and number. Unset (this
+// file run on its own, or required by companion_doc.js), every string and heading is exactly as before.
+const TH = global.XNPV_THESIS || null;
+const XT = (s) => (TH ? TH.text(s) : s);
+const HL = (lvl, text) => (TH ? TH.heading(lvl, text) : { level: lvl === 1 ? HeadingLevel.HEADING_1 : HeadingLevel.HEADING_2, text });
 
 // ---- formatting (as model_doc.js) ------------------------------------------------------------------------------------
 const FONT = "Calibri";
@@ -68,6 +77,7 @@ const ci = (lo, hi, k = K25) => `[${sg(lo * k)}, ${sg(hi * k)}]`;
 const cc = (t) => `${sg(t[0] * K25)} (${f2(t[1] * K25)})\n[${pv(t[2])}]`;
 
 function runs(text, base = {}) {
+  text = XT(text);
   const out = [];
   const re = /(\*\*[^*]+\*\*|(?<![A-Za-z0-9])\*[^*\s][^*]*\*|_\{[^}]+\}|\^\{[^}]+\})/g;
   let last = 0, m;
@@ -82,8 +92,8 @@ function runs(text, base = {}) {
   return out;
 }
 const P = (text) => { TEXT.push(text); return new Paragraph({ children: runs(text), spacing: { before: 60, after: 120, line: 276 } }); };
-const H1 = (text) => { TEXT.push(`## ${text}`); return new Paragraph({ heading: HeadingLevel.HEADING_1, keepNext: true, children: [new TextRun({ text, font: FONT })], spacing: { before: 280, after: 120 } }); };
-const H2 = (text) => { TEXT.push(`### ${text}`); return new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, children: [new TextRun({ text, font: FONT })], spacing: { before: 200, after: 80 } }); };
+const H1 = (text) => { const h = HL(1, text); TEXT.push(`## ${h.text}`); const p = new Paragraph({ heading: h.level, keepNext: true, children: [new TextRun({ text: h.text, font: FONT })], spacing: { before: 280, after: 120 } }); p.__h1 = text; return p; };
+const H2 = (text) => { const h = HL(2, text); TEXT.push(`### ${h.text}`); return new Paragraph({ heading: h.level, keepNext: true, children: [new TextRun({ text: h.text, font: FONT })], spacing: { before: 200, after: 80 } }); };
 const CAPTION_ = (text) => { TEXT.push(text); return new Paragraph({ spacing: { before: 40, after: 220 }, children: runs(text, { size: 18, color: "52514E" }) }); };
 const TITLE = (text) => new Paragraph({ spacing: { before: 180, after: 60 }, keepNext: true, children: runs(text, { size: 20, bold: true }) });
 const BULLET = (text) => { TEXT.push(`- ${text}`); return new Paragraph({ numbering: { reference: "bullets", level: 0 }, children: runs(text), spacing: { before: 20, after: 60, line: 276 } }); };
@@ -152,7 +162,7 @@ const add = (...xs) => xs.flat().forEach((x) => {
   else if (!(x && x.__cap === "body")) capOn = false;
   if (capOn) COMPANION.push(x);
 });
-add(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "Findings", bold: true, size: 40, font: FONT })] }));
+add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "Findings", bold: true, size: 40, font: FONT })] }), "title"));
 
 // =====================================================================================================================
 // OPENING
@@ -381,7 +391,7 @@ const doc = new Document({
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], size: 18, color: "8A8984", font: FONT })] })] }) },
     children: kids }],
 });
-module.exports = { VERSION, title: "Findings", blocks: COMPANION,
+module.exports = { VERSION, title: "Findings", blocks: COMPANION, kids,
   n: new Set([...TABS, ...Object.keys(APPX)]).size + (typeof FIGS === "undefined" ? 0 : FIGS.length) };
 if (require.main === module) Packer.toBuffer(doc).then((buf) => {
   fs.writeFileSync(OUTFILE, buf);

@@ -217,6 +217,11 @@ the findings scripts, writes `30_OUTPUT/stata/findings_data.csv` (one row a club
 column) and `findings_walkthrough.do`; the guide is `40_DOCS/Stata_Findings_Codebook.md`. It stops if the CSV, read
 back, does not give the model's figures.
 
+The combined thesis draft (2026-11-29): `NODE_PATH=<folder with docx> node 25_TESTS/thesis_doc.js` writes
+`40_DOCS/Thesis Draft.docx` from the four chunk builders and the companion (renumbered by chapter; each rewrite in
+`30_OUTPUT/thesis_doc/rewrites.txt`). An edit made in the draft itself is lost at the next build; the plan for the parts
+still to write is `40_DOCS/Thesis_Outline.md`.
+
 To answer questions about the curve on the spot: `python 25_TESTS/pick_lookup.py --help`. Each finding in
 `Valuing Draft Picks.docx`, with its command and expected value: `40_DOCS/Valuing_Draft_Picks_Reproduction.md`.
 `draft_pick_linkage.py` v1.2 (2026-10-18, commit bc8db88) added sixteen hand-verified WAR spellings; the four finished

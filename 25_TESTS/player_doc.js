@@ -44,6 +44,9 @@
 // v1.6 (2026-11-27; Thomas: "Yes, fix it"): Section 5's goaltender age slope is the model's 2025-26 straight line
 // (0.09 a year, as the companion's Table R1), not the linear term of a test regression with age squared (0.10).
 //
+// v1.7 (2026-11-29; Thomas: the combined thesis draft): the thesis hook: when thesis_doc.js requires this file, each string is renumbered for its chapter and each heading gets its thesis level and number (global.XNPV_THESIS); the paragraphs are exported as `kids`. Run on its own it writes
+// the same document byte for byte (word/document.xml compared with the committed file).
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/player_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -54,7 +57,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "player_doc.js v1.6";
+const VERSION = "player_doc.js v1.7";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -62,6 +65,12 @@ const N2 = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "player_doc",
 if (!String(N2.script).startsWith("player_doc_figures.py v1.")) throw new Error(`player_doc numbers from ${N2.script}`);
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Valuing Players.docx");
 const TEXT = [];
+// the thesis hook (thesis_doc.js v1.0): when the combined thesis draft requires this file it first sets
+// global.XNPV_THESIS, which renumbers each string for its chapter and sets each heading's level and number. Unset (this
+// file run on its own, or required by companion_doc.js), every string and heading is exactly as before.
+const TH = global.XNPV_THESIS || null;
+const XT = (s) => (TH ? TH.text(s) : s);
+const HL = (lvl, text) => (TH ? TH.heading(lvl, text) : { level: lvl === 1 ? HeadingLevel.HEADING_1 : HeadingLevel.HEADING_2, text });
 
 // ---- formatting helpers (as model_doc.js v5.0) ---------------------------------------------------------------------------
 const FONT = "Calibri";
@@ -78,6 +87,7 @@ const cc = (t, d = 3, scale = 1) => (t ? `${z(t.b * scale, d)} (${t.se === null 
 const listAnd = (xs) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")}, and ${xs[xs.length - 1]}`);
 
 function runs(text, base = {}) {
+  text = XT(text);
   const out = [];
   const re = /(\*\*[^*]+\*\*|(?<![A-Za-z0-9])\*[^*\s][^*]*\*|_\{[^}]+\}|\^\{[^}]+\})/g;
   let last = 0, m;
@@ -92,8 +102,8 @@ function runs(text, base = {}) {
   return out;
 }
 const P = (text) => { TEXT.push(text); return new Paragraph({ children: runs(text), spacing: { before: 60, after: 120, line: 276 } }); };
-const H1 = (text) => { TEXT.push(`## ${text}`); return new Paragraph({ heading: HeadingLevel.HEADING_1, keepNext: true, children: [new TextRun({ text, font: FONT })], spacing: { before: 280, after: 120 } }); };
-const H2 = (text) => { TEXT.push(`### ${text}`); return new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, children: [new TextRun({ text, font: FONT })], spacing: { before: 200, after: 80 } }); };
+const H1 = (text) => { const h = HL(1, text); TEXT.push(`## ${h.text}`); const p = new Paragraph({ heading: h.level, keepNext: true, children: [new TextRun({ text: h.text, font: FONT })], spacing: { before: 280, after: 120 } }); p.__h1 = text; return p; };
+const H2 = (text) => { const h = HL(2, text); TEXT.push(`### ${h.text}`); return new Paragraph({ heading: h.level, keepNext: true, children: [new TextRun({ text: h.text, font: FONT })], spacing: { before: 200, after: 80 } }); };
 const CAPTION_ = (text) => { TEXT.push(text); return new Paragraph({ spacing: { before: 40, after: 220 }, children: runs(text, { size: 18, color: "52514E" }) }); };
 const TITLE = (text) => new Paragraph({ spacing: { before: 180, after: 60 }, keepNext: true, children: runs(text, { size: 20, bold: true }) });
 const BULLET = (text) => { TEXT.push(`- ${text}`); return new Paragraph({ numbering: { reference: "bullets", level: 0 }, children: runs(text), spacing: { before: 20, after: 60, line: 276 } }); };
@@ -227,7 +237,7 @@ const add = (...xs) => xs.flat().forEach((x) => {
   else if (!(x && x.__cap === "body")) capOn = false;
   if (capOn) COMPANION.push(x);
 });
-add(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "Valuing Players", bold: true, size: 40, font: FONT })] }));
+add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "Valuing Players", bold: true, size: 40, font: FONT })] }), "title"));
 
 // =====================================================================================================================
 // OPENING (Thomas's edits to v5.0's first two paragraphs, the second sentence of the first changed for this document)
@@ -601,7 +611,7 @@ const doc = new Document({
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], size: 18, color: "8A8984", font: FONT })] })] }) },
     children: kids }],
 });
-module.exports = { VERSION, title: "Valuing Players", blocks: COMPANION,
+module.exports = { VERSION, title: "Valuing Players", blocks: COMPANION, kids,
   n: new Set([...TABS, ...Object.keys(APPX)]).size + (typeof FIGS === "undefined" ? 0 : FIGS.length) };
 if (require.main === module) Packer.toBuffer(doc).then((buf) => {
   fs.writeFileSync(OUTFILE, buf);

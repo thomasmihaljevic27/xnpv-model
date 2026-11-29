@@ -62,6 +62,13 @@ Order (Thomas, 2026-11-24): the items that need Thomas first, then 0g, then the 
    alone) is worse one to five ahead (1.3586, p = 0.024). Nothing changed; the model and its locks stand.
    Not tested further; the model, the price line, the pick curve and the prospect model stand as they are.
 
+0k. Do: the parts of the paper still to write: cover page, abstract, introduction, the full-length discussion, conclusion,
+   references (Thomas, 2026-11-29). Built that day: `40_DOCS/Thesis Draft.docx` (`25_TESTS/thesis_doc.js` v1.0), the four
+   chunks as Chapters 2 to 6 with those parts as placeholders, and `40_DOCS/Thesis_Outline.md`, the proposed plan.
+   Decide (Thomas), before any of it is written: which file he edits from now on (the chunks or the draft), the spine
+   (five take-aways), where the literature goes, the title; bring the program's thesis requirements and the cover-page
+   blanks. Each is in the outline's "Decide first". Every citation from the research brief is checked against its source
+   before it goes in.
 1. Done 2026-11-18: the writeup revised on Thomas's 35 comments, then on his second round of 14 (`40_DOCS/Trade Back-test
    Findings.docx`, findings_doc.js v2.3; the second round's notes are in the ", revised" file, the first round's in the file
    without it). Earlier: (`40_DOCS/Trade Back-test, What We Found and How, revised.docx`;

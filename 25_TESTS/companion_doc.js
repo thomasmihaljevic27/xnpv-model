@@ -11,6 +11,9 @@
 //   - The regressions in full (Tables R1 to R6) read OUTPUT_DIR/companion/numbers.json (companion_figures.py v1.0, which
 //     guards each against the figure the model uses) and model_doc/numbers.json (the star value on each draft).
 //
+// v1.1 (2026-11-29; Thomas: the combined thesis draft): the thesis hook: when thesis_doc.js requires this file, its "Regressions in full" are collected (RSECT) and renumbered for Appendix E; the document is written only when this file is run. Run on its own it writes
+// the same document byte for byte (word/document.xml compared with the committed file).
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/companion_doc.js   (DOC_OUT=<file> to write elsewhere)
 
 const fs = require("fs");
@@ -20,7 +23,7 @@ const {
   BorderStyle, ShadingType, Footer, PageNumber,
 } = require("docx");
 
-const VERSION = "companion_doc.js v1.0";
+const VERSION = "companion_doc.js v1.1";
 const ROOT = path.resolve(__dirname, "..");
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "companion", "numbers.json"), "utf8"));
 if (!String(C.script).startsWith("companion_figures.py v1.")) throw new Error(`companion numbers from ${C.script}`);
@@ -39,6 +42,12 @@ const CHUNKS = ["player_doc", "pick_doc", "prospect_doc", "findings_doc"].map((b
 // ---- formatting, as the chunks ---------------------------------------------------------------------------------------------
 const FONT = "Calibri";
 const TEXT = [];
+// the thesis hook (thesis_doc.js v1.0): when the combined thesis draft requires this file it first sets
+// global.XNPV_THESIS, which renumbers each string for the chunk whose regressions are being added (chapter(i)). Unset
+// (this file run on its own), every string is exactly as before. RSECT collects each chunk's "Regressions in full".
+const TH = global.XNPV_THESIS || null;
+const XT = (s) => (TH ? TH.text(s) : s);
+const RSECT = [];
 const fx = (x, d) => Number(x).toFixed(d);
 const f2 = (x) => fx(x, 2), f3 = (x) => fx(x, 3);
 const comma = (x) => Number(x).toLocaleString("en-US");
@@ -48,7 +57,7 @@ const cc = (t, d = 3, scale = 1) => `${z(t.b * scale, d)} (${fx(t.se * scale, d)
 function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
   return s * (1 - t * Math.exp(-x * x) * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))))); }
 const p2 = (b, se) => 2 * (1 - 0.5 * (1 + erf(Math.abs(b / se) / Math.SQRT2)));
-const run = (text, base = {}) => new TextRun({ text, font: FONT, ...base });
+const run = (text, base = {}) => new TextRun({ text: XT(text), font: FONT, ...base });
 const P = (text) => { TEXT.push(text); return new Paragraph({ children: [run(text)], spacing: { before: 60, after: 120, line: 276 } }); };
 const H1 = (text) => { TEXT.push(text); return new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, keepNext: true, children: [run(text)] }); };
 const H2 = (text) => { TEXT.push(text); return new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, children: [run(text)] }); };
@@ -76,7 +85,7 @@ const CAP25M = MD.heavy.cap["2025"] / 1e6;
 const K25 = 100 / CAP25M;                     // $M at the 2025-26 cap -> percent of it
 
 const kids = [];
-const add = (...xs) => xs.flat().forEach((x) => kids.push(x));
+const add = (...xs) => xs.flat().forEach((x) => { kids.push(x); if (RSECT.length && RSECT[RSECT.length - 1].open) RSECT[RSECT.length - 1].blocks.push(x); });
 add(new Paragraph({ spacing: { after: 40 }, children: [run("Figures and Regression Results", { bold: true, size: 40 })] }));
 add(P("This document collects the tables and figures of Valuing Players, Valuing Draft Picks, Valuing Prospects, and Findings, each under the number it carries in its own document, so that they can be read beside the text. After each document's tables and figures come the regressions that the document reports only in its text, each with its full output: coefficients, standard errors, p-values, the number of observations, and a measure of fit. These are numbered R1 to R6."));
 add(P("Values are in percent of the 2025-26 salary cap of $95.5 million unless a table states otherwise. In the regression tables, each cell gives the coefficient, its standard error in parentheses, and its two-sided p-value in square brackets."));
@@ -85,10 +94,12 @@ let R = 0;
 const RT = (title) => TITLE(`Table R${++R}. ${title}`);
 const section = (i, full = true) => {
   const m = CHUNKS[i];
+  if (RSECT.length) RSECT[RSECT.length - 1].open = false;
+  if (TH) TH.chapter(i);
   add(H1(m.title));
   if (!full) add(P(`Every regression in ${m.title} is shown in full in its own tables.`));
   add(H2("Tables and figures"), m.blocks);
-  if (full) add(H2("Regressions in full"));
+  if (full) { add(H2("Regressions in full")); RSECT.push({ title: m.title, blocks: [], open: true }); }
 };
 
 // ---- Valuing Players: the three goaltender regressions ------------------------------------------------------------------
@@ -152,6 +163,7 @@ add(TABLE(["", "Realized NPV, WAR", "Realized NPV, Game Value"], [
   [3600, 2400, 2400], [1, 2]));
 add(CAPTION("Least squares through zero of each club's realized NPV on its trade-day xNPV, for trades from July 1, 2017 to March 28, 2022. The slope is the one in Table 2. Standard errors clustered by trade, because one club's net value in a trade is the other club's loss. A trade among three clubs gives three club sides."));
 if (R !== 6) throw new Error(`${R} regression tables, the introduction says six`);
+RSECT.forEach((x) => { x.open = false; });
 
 const doc = new Document({
   creator: "Thomas Mihaljevic", title: "Figures and Regression Results",
@@ -163,7 +175,8 @@ const doc = new Document({
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], size: 18, color: "8A8984", font: FONT })] })] }) },
     children: kids }],
 });
-Packer.toBuffer(doc).then((buf) => {
+module.exports = { VERSION, RSECT };
+if (require.main === module) Packer.toBuffer(doc).then((buf) => {
   fs.writeFileSync(OUTFILE, buf);
   console.log(`${VERSION} wrote ${OUTFILE} (${(buf.length / 1024).toFixed(0)} KB)`);
   const chkDir = path.join(ROOT, "30_OUTPUT", "doc_check");
