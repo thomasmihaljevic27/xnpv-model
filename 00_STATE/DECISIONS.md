@@ -4427,3 +4427,8 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   placeholders. The chunk builders and the companion gain a hook (player_doc v1.7, pick_doc v1.4, prospect_doc v1.4,
   findings_doc v5.4, companion_doc v1.1) that leaves each document byte-identical. `40_DOCS/Thesis_Outline.md`: the
   proposed plan for the parts still to write. WORK_QUEUE 0k. No model change. Session log 2026-11-29.
+
+### Change log, 2026-12-04 (clubs' different values of a win, parked)
+
+- NOTE: Thomas raised that the model gives every club the same value of a win (contenders, rebuilders, owners after
+  playoff revenue); parked until Karl's feedback is in. No model, state-file or outline change. Session log 2026-12-04.
