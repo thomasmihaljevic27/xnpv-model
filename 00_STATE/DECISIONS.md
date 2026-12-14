@@ -4432,6 +4432,7 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 
 - NOTE: Thomas raised that the model gives every club the same value of a win (contenders, rebuilders, owners after
   playoff revenue); parked until Karl's feedback is in. No model, state-file or outline change. Session log 2026-12-04.
+
 ### Change log, 2026-12-14 (the Stata pack for Karl's notes on "Valuing Players")
 
 - EXPORT: `25_TESTS/stata_karl_comments.py` v1.0 with its template writes `40_DOCS/Stata_Karl_Comments.md` and
