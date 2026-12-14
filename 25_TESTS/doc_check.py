@@ -1,7 +1,10 @@
-"""doc_check.py v1.0 (2026-11-25): list each banned pattern in a reader-facing document.
+"""doc_check.py v1.1 (2026-12-14): list each banned pattern in a reader-facing document.
+
+v1.1: the section-pointer hint follows writing-style v2.1 (a roadmap and section openings are required, N1;
+only a deferred explanation is wrong). No rule added or removed.
 
 Why it exists. The writing-style skill's hard bans (no first person, no "against" between two figures,
-no script names or run dates, no forward references to sections, the project's retired terms) were
+no script names or run dates, no deferred explanations, the project's retired terms) were
 broken dozens of times in "Valuing Players, Draft Picks, and Prospects" v5.0 although each was a written
 rule. A rule a reviewer has to remember gets missed; a rule a script prints on every build does not.
 Thomas: "Yes, merge and add it" (2026-11-25).
@@ -29,7 +32,7 @@ import re
 import sys
 import zipfile
 
-SCRIPT_VERSION = "doc_check v1.0"
+SCRIPT_VERSION = "doc_check v1.1"
 
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 
@@ -59,7 +62,7 @@ RULES = [
      rf"|\.(?:py|js)\b[^.]{{0,40}}?(?:{MONTHS}) \d{{1,2}}, 20\d\d\b|\b20\d\d-\d\d-\d\d\b",
      "No run or audit dates in the text."),
     ("section_ref", "LOOK", r"\b[Ss]ections? \d+(?:\.\d+)?\b",
-     "A section pointer: no forward references; a backward one only when the reader needs to go back."),
+     "A section pointer: fine in the roadmap and in a section's opening (N1); never to defer an explanation the reader needs here."),
     ("defined_by_negation", "LOOK", r"(?i)\bhas no \w+ and no \b|\bis not an? \w+(?:,| but)",
      "Define a term by what it is, not by what it is not."),
     # A colon followed by a subject and, before the next stop, a finite verb: two sentences joined.

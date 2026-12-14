@@ -719,6 +719,12 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   and added as one bullet beside the main-player table. Thomas: "I thought we agreed to switch to just yes or no on the
   trade types" (2026-11-18). When the variant is his idea and he likes it, ask in the same reply whether it becomes the
   main specification, and say what changes in the findings if it does.
+- **Don't close a turn on a side question when the main problem is in front of you.** After the Stata pack was built and
+  Karl's papers were compared with "Valuing Players", the wrap-up asked whether to write in the first person. Thomas:
+  "it's kinda insane that after all that you choose to ask about impersonal writing. the issue is right in front of you"
+  (2026-12-14). The problem was structural, and part of its cause was our own writing-style skill, which banned the
+  roadmaps and section openings Karl asks for. End a turn on the decision that matters most to what was just found, and
+  when a rule we wrote causes the problem, say that first.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
@@ -732,7 +738,8 @@ In chat with Thomas: plain English, high hockey fluency, a technical term named 
 explained plainly with why it matters, numbered steps with the reasoning behind them.
 
 In reader-facing documents (anything in `40_DOCS/` written for Karl or the thesis): the writing-style
-skill, version 2.0 (2026-11-25; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Those
+skill, version 2.1 (2026-12-14; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Its seven
+non-negotiable rules (N1 to N7, taken from Karl's own papers) come before every other rule in it. Those
 documents are written for an economics committee: impersonal (no first person), with the standard
 econometric terms (dummy variable, interaction term, regression, out-of-sample RMSE), each defined once
 at first use, and plain sentence structure. Plain English there governs the sentences, not the

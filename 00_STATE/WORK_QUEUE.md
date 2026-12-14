@@ -69,6 +69,13 @@ Order (Thomas, 2026-11-24): the items that need Thomas first, then 0g, then the 
    (five take-aways), where the literature goes, the title; bring the program's thesis requirements and the cover-page
    blanks. Each is in the outline's "Decide first". Every citation from the research brief is checked against its source
    before it goes in.
+0l. Do, together, after Thomas's meeting with Karl on 2026-12-15 (Thomas, 2026-12-14: "work together through each section
+   and identify, using that rule, where the document falls short. I will then draft fixed versions of the passages and we
+   can fine tune them together"): go through "Valuing Players" section by section against the non-negotiable rules N1 to
+   N7 of the writing-style skill v2.1 (`40_DOCS/writing-style/SKILL.md`, built 2026-12-14 from Karl's papers and his 45
+   comments on v1.5), list each shortfall with its rule; Thomas drafts the fixed passages; then fine-tune them together.
+   Karl's commented copy: `C:\Users\thoma\Downloads\Valuing Players.docx` (v1.5). The Stata pack for his number
+   questions: `40_DOCS/Stata_Karl_Comments.md`, `30_OUTPUT/stata_karl_comments/` (session 2026-12-14).
 1. Done 2026-11-18: the writeup revised on Thomas's 35 comments, then on his second round of 14 (`40_DOCS/Trade Back-test
    Findings.docx`, findings_doc.js v2.3; the second round's notes are in the ", revised" file, the first round's in the file
    without it). Earlier: (`40_DOCS/Trade Back-test, What We Found and How, revised.docx`;

@@ -5,19 +5,151 @@ description: "Thomas's writing style for formal academic and technical text: the
 
 # Writing Style
 
-Version 2.0 (2026-11-25): the revamp Thomas wrote, merged with the parts of version 1 it had dropped
-(the personification ban, the project vocabulary, two worked rewrites, the mechanical check, and "write
-what you say"). The version-controlled copy is `40_DOCS/writing-style/SKILL.md` in the xNPV repository.
+Version 2.1 (2026-12-14): the seven non-negotiable rules below, taken from how the supervisor writes his own
+published empirical papers; the ban on signposting in 2.3 is replaced by them. Version 2.0 (2026-11-25): the
+revamp Thomas wrote, merged with the parts of version 1 it had dropped (the personification ban, the
+project vocabulary, two worked rewrites, the mechanical check, and "write what you say"). The
+version-controlled copy is `40_DOCS/writing-style/SKILL.md` in the xNPV repository.
 
 This skill governs all formal academic and technical writing. It operates on a strict priority
 hierarchy. When rules conflict, the higher item wins:
 
 1. **Facts and code.** Never trade empirical accuracy for style.
-2. **Structure.** Tell a logical story; every paragraph must earn its place.
-3. **Academic register and voice.** Write for a Master's economics committee in impersonal, formal prose.
-4. **Full-sentence flow and clarity.** Every sentence must be grammatically complete, unambiguous, and
+2. **The non-negotiable rules.** Every section meets all seven. No other rule in this skill overrides them,
+   and no length target, house habit, or earlier instruction excuses a section from them.
+3. **Structure.** Tell a logical story; every paragraph must earn its place.
+4. **Academic register and voice.** Write for a Master's economics committee in impersonal, formal prose.
+5. **Full-sentence flow and clarity.** Every sentence must be grammatically complete, unambiguous, and
    smoothly connected.
-5. **AI-pattern removal.** Strip both generic AI clichés and over-corrected, robotic templates.
+6. **AI-pattern removal.** Strip both generic AI clichés and over-corrected, robotic templates.
+
+---
+
+## The Non-Negotiable Rules
+
+These seven rules come from how the supervisor writes his own empirical papers, read against his 45
+comments on "Valuing Players" v1.5: Skogstad (2016), defence budgets and spatial econometrics, *Defence
+and Peace Economics*; Skogstad (2017), convoy escorts, *European Review of Economic History*; Skogstad
+(2021), the Emergency Gold Mining Assistance Act, *Resources Policy*; Skogstad and Petrunia (2019), labour
+policy at Ontario gold mines, *Cliometrica*; Petrunia and Skogstad (2024), gold-mining productivity,
+*International Journal of the Economics of Business*; and his working paper on NATO after the Cold War.
+Every pattern below appears in several of them. They are the standard the thesis is judged by. Each is
+written as a test: a passage that fails any part of a rule falls short, however good its sentences are. A
+review of a document checks every section against all seven and lists each shortfall with the rule and the
+part it fails.
+
+### N1. Lead the reader
+
+- The document opens by saying what it does and why it matters, and closes its introduction with a
+  roadmap: one sentence per section saying what that section does.
+- Every section and subsection opens with a paragraph that states its goal (what is to be estimated or
+  shown, and why the document needs it) before any method, data, or formula appears.
+- A multi-part procedure is laid out whole, in outline, before any part is detailed: the reader knows
+  every part and the order they come in before reading the first one in depth.
+- Each section ends where the next begins: its last paragraph says what it established, and the next
+  section's opening picks that up (*"Having established that X, the next step is Y"*).
+- The conclusion restates the findings in plain words with their key numbers, then what they imply, then
+  the main caveats and what remains open.
+
+Falls short: a section that starts with a mechanism ("The forecast has three parts..."), a detail whose
+place in the whole has not been given, or a section with no stated goal.
+
+### N2. Every choice carries its reason, its cost, how it was set, and its check
+
+Every modelling choice (a variable, a cutoff, a weight, a window, a functional form, a sample
+restriction) is stated in full sentences, in this order:
+
+1. **What** the choice is.
+2. **Why** it is made, in hockey or economic terms.
+3. **What it costs**: what it may get wrong, or what it gives up.
+4. **How the value was set**: from data, from an outside source (cited), or by judgement (said so).
+5. **The check**: whether the results change under reasonable alternatives, and by how much in a unit the
+   reader understands.
+
+Where the choice cannot be checked, say in which direction a wrong choice would push the results (*"any
+larger weight on labour would make the fall in strength larger than reported"*). The start and end of
+every period or window are choices too, and each gets its reason. Competing versions of an assumption may
+be laid out side by side, each with what it gets right and what makes it hard to believe, and the results
+reported under all of them.
+
+Falls short: a choice stated with only its check ("Any weight from 0.01 to 50 changes no RMSE by more
+than 0.13%"), a choice with no reason, or a cost left unsaid.
+
+### N3. Every regression is set up, shown, and walked through
+
+Each regression is presented in this order:
+
+1. **The question** it answers, and why the model needs the answer.
+2. **The estimating equation**, followed by a "where" sentence defining every symbol.
+3. **The estimator and the standard errors** (ordinary least squares, logit, Tobit; clustered on what),
+   with the reason for each.
+4. **The sample** (N4).
+5. **The results table.**
+6. **A walk through the table, one column or specification at a time.** For each: what was added, the
+   reason it might matter and the sign expected (given before its result), the coefficient in numbers,
+   and its meaning made concrete from a stated baseline to a new value (*"a player whose share was 10
+   percentage points higher plays about 5.5 more games"*; games, wins, dollars, percent of the cap, a
+   change in a probability).
+7. **What holds across the columns**, and which specification is kept and why.
+
+Each table has a note saying what it shows and how to read it, so a reader who turns to it knows what to
+look for. A variable the reader would expect but does not find is named and its absence explained. A
+calculation of several steps is laid out as numbered steps, then shown on one real case. Each robustness
+check gets its own short paragraph: what changed, why it might matter, what it costs (fewer observations,
+an added assumption), and whether the result held. A check that changes nothing may go in a footnote with
+its result. Variants that were tested and rejected get one or two sentences each, with the reason, and
+their table goes to an appendix. A result that is implausible is called implausible and explained; a
+coefficient that is not statistically significant is said to be so.
+
+Falls short: a table introduced in one sentence ("Table 6 builds the regression up one term at a time")
+and left for the reader to interpret; results stated without what they mean; an equation without its
+definitions; any regression the reader cannot recreate from the text.
+
+### N4. The sample is built step by step
+
+The data behind every estimate are described as a sequence: the full source (who produces it and why it
+is credible), then each restriction in turn with its reason and the number of observations left after it,
+ending at the estimation sample, with its unit of observation (player-season, contract, decision) and its
+period stated. Where the sample is a subset, say how much of the whole it covers (*"the contracts cover
+94% of cap dollars"*) and why what is missing should not change the answer.
+
+Falls short: a sample that appears only as a count in a table caption; a restriction with no reason;
+a count with no unit.
+
+### N5. Identification is argued in words
+
+For each estimate that selection, circularity, or look-ahead could bias, the text names the concern,
+describes the experiment that would rule it out, says why that experiment is unavailable, and argues
+from evidence (the data, the CBA, how clubs behave) either that the data come close to it or in which
+direction the bias runs. The same goes for each assumption a method needs: it is stated, and checked
+against outside evidence where any exists (a rate compared with a published benchmark, a behaviour the
+assumption rules out shown not to occur in the data).
+
+Falls short: a potential bias the reader can see that the text never addresses; a concern dismissed by
+assertion.
+
+### N6. Linked prose, one point per paragraph
+
+- Each paragraph makes one point, opens with it, and supports it in sentences joined by transitions
+  (*however*, *thus*, *on the other hand*, *therefore*, *as a result*).
+- Figures in the text are rounded and interpreted; the full precision lives in the tables. A p-value is
+  reported only where a conclusion turns on it.
+- No paragraph packs several findings, each with its test and p-value, into consecutive short sentences.
+
+Falls short: a paragraph of short declarative sentences, each carrying its own figure; a paragraph with
+two or more points; a figure with no interpretation.
+
+### N7. Expectation and the raw pattern before the regression
+
+- Before any estimate, say what is expected and why: the economics or the hockey that predicts a sign or
+  a size (*"a club rarely scratches its best players, so quality should raise the games share"*).
+- Show the plain pattern in the data first (a comparison of means, a count, a figure), then the
+  regression that conditions on the other factors.
+- After the result, say whether the expectation held. A surprise is named as a surprise and given its
+  most likely explanation, labelled as a possibility where it is not tested.
+
+Falls short: a regression whose results arrive with no prior expectation to judge them against; an
+estimate shown before the reader has seen the simple pattern it refines; a surprising sign passed over.
 
 ---
 
@@ -151,9 +283,10 @@ Do not over-compress prose into telegraphic fragments.
 
 The mechanical check (2.6) lists each of these; clear them all before handing a draft over.
 
-- **Zero forward references or meta-signposting.** Never write *"Section 5 checks..."*, *"The terminal
-  value is added in Section 4"*, or *"This section builds X; Section Y prices it."* Define terms where
-  they first appear and discuss later topics when they are reached.
+- **No deferred explanations.** Never use a later section to excuse a gap here (*"The terminal value is
+  explained in Section 4"* when the reader needs it now). Define terms where they first appear. The
+  roadmap, the section openings, and the outline of a procedure that N1 requires are not deferred
+  explanations: they are required.
 - **Zero dev-log leakage.** Never include script filenames (`forecast_term_audit.py`), internal run or
   audit dates, manual data-hygiene checks (for example, *"Ages are complete for goaltenders"*), or
   database export trivia. Write for an academic reader, not for the developer.
@@ -301,18 +434,24 @@ The rewrite:
 1. **For a small edit** (a sentence or a paragraph), make the edit with Pass 2 in mind.
 2. **For a section or a document:**
    1. Read the code first.
-   2. Write the story spine (1.1), and agree three to five take-aways with Thomas.
+   2. Write the story spine (1.1), and agree three to five take-aways with Thomas. The spine is the N1
+      outline: the goal of the whole, then each section's goal in order.
    3. Draft from the spine, with Pass 2 in mind from the start.
    4. Attach the evidence (1.3).
    5. Run the mechanical check (2.6); clear every BAN hit and decide every LOOK hit.
    6. Read the draft back once and fix what still tags it as AI-written, or as not Thomas's.
-   7. Run the final checklist on every sentence, caption, and table.
+   7. Check every section against N1 to N7 and list each shortfall with its rule and part; fix them all.
+   8. Run the final checklist on every sentence, caption, and table.
 
 ## Final Pre-Delivery Checklist
 
 - [ ] **Facts match the code** and the records that apply today.
 - [ ] **No first person** (*"I"*, *"me"*, *"my"*) and no personification anywhere in academic text.
-- [ ] **No forward references** (*"Section X will..."*) or meta-signposting.
+- [ ] **N1 to N7 met in every section** (the non-negotiable rules): goal before method and a roadmap;
+      every choice with its reason, cost, how it was set, and its check; every regression set up, shown,
+      and walked through; the sample built step by step; identification argued; linked prose; the
+      expectation and the raw pattern before the regression.
+- [ ] **No deferred explanations** (a later section used to excuse a gap here).
 - [ ] **No dev-log leakage** (zero script filenames, internal audit dates, or data-hygiene trivia) and no
       earlier versions of the model.
 - [ ] **Standard econometric terms used** (*dummy variable*, *interaction term*, *regression*, *RMSE*;

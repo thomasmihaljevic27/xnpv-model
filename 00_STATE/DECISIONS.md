@@ -4440,3 +4440,11 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   "Valuing Players" Karl asked to see, each figure checked against the document's numbers. New in sample: AIC and BIC for
   Table 12's forms (neither picks the adopted line) and each season's cap hit on that season's forecast. No model change.
   Session log 2026-12-14.
+
+### Change log, 2026-12-14b (writing-style v2.1: the non-negotiable rules from Karl's papers)
+
+- STYLE: writing-style v2.1 (`40_DOCS/writing-style/SKILL.md`) adds seven non-negotiable rules (N1 to N7) taken from seven
+  of Karl's papers and his comments on "Valuing Players" v1.5 (Thomas: "make them NON-NEGOTIATABLE"); they rank second,
+  after facts and code. The ban on signposting is replaced by a ban on deferred explanations. doc_check.py v1.1 (a hint
+  only). CLAUDE.md points at v2.1 and gains a rule from Thomas's correction. WORK_QUEUE 0l (the section-by-section review
+  after the 2026-12-15 meeting). No model change. Session log 2026-12-14.
