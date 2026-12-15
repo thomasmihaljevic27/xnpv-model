@@ -42,6 +42,41 @@ N6, linked prose, one point per paragraph, rounded figures; N7, the expectation 
 5. **A glossary.** You told Karl one "can add" for "Valuing Players". If it is added, the pick terms join it: club
    control, entry-level contract, qualifying offer, arbitration eligibility, star probability, star value.
 
+## Decided (Thomas, 2026-12-15)
+
+These replace the five decisions above, which stay as they were put to you.
+
+1. **Table 3.** Out-of-sample RMSE is dropped. The table reports each shape's R-squared and adjusted R-squared, and the text
+   gives the F-test (or t-test) on each added term. R-squared is computed by one formula for every shape,
+   1 - (residual sum of squares / total sum of squares around the mean), because Stata's R-squared for a regression
+   without an intercept (the adopted shape) is uncentred and cannot be compared with the others. Adjusted R-squared counts
+   every parameter, the intercept included: 1 - (1 - R-squared)(n - 1)/(n - k). Thomas's point on AIC and BIC: where two
+   shapes have the same number of parameters on the same sample, AIC, BIC, the log likelihood, and R-squared rank them
+   identically. The counts here run from one to three. To run on the laptop (this desktop's pick data are from
+   2026-10-23); the Stata codebook then needs the R-squared computed from `e(rss)` for the no-intercept shapes.
+2. **Table 2 is removed.** The point of the strategy note is to be choosy about which tested alternatives are mentioned,
+   not to give each one a paragraph (my reading of it was wrong). Row by row:
+   - End of club control: one sentence where contracts and qualifying offers come up, that a club holds the player's
+     rights until he can become an unrestricted free agent.
+   - Pricing before the regression: cut.
+   - Length of each season's contract: one sentence, each season valued as a one-season contract.
+   - Brief call-ups, entry-level slides, NPV below zero, goaltenders, the 2017 draft's final season, CBA Group 6: cut. On
+     goaltenders, as with defencemen before: nobody knows at the trade what player a pick becomes, so the document need
+     not say how goaltenders are treated.
+   - Drafted players who died: one sentence (Appendix A stays).
+   - Rights that lapsed: possibly cut, but Thomas sees it as a sentence in the document first (the draft is below).
+3. **The limitations section.** Settled by writing style v2.2 (N2): each limitation where its choice is made, the main
+   ones recalled in a conclusion that replaces the closing list.
+4. **The round average.** Kept as it is: a reasonable length, and the kind of choice the document should discuss.
+5. **Glossary.** Each document gets a glossary as an appendix for now; the thesis gets one when it is finished.
+
+A sentence for the lapsed rights, for Thomas to judge (the rights rule in Section 2 already says most of it):
+
+> A drafted player's seasons count toward his pick only while the drafting club held his rights. A player whose rights
+> the club let lapse, and who first played for another club, counts as zero (45 players, who held 2.5% of the positive
+> NPV of drafted skaters); a player who signed his entry-level contract with the drafting club and was later lost on
+> waivers or released counts in full (21 players).
+
 ## Three of Karl's comments the writing style did not cover (added in v2.2, 2026-12-15)
 
 I told you this morning that the writing style was up to date. It does reflect his published papers, but three points

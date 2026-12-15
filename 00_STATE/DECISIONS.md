@@ -4462,3 +4462,11 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   them"): specifications compared with the standard tests, out-of-sample RMSE only beside them with a reason (N3);
   limitations stated where the choice is made (N2, Pass 1 step 5); citations as Author (year) (1.3). CLAUDE.md points at
   v2.2. No model change. Session log 2026-12-15.
+
+### Change log, 2026-12-15c (the pick document's decisions)
+
+- DOCS: "Valuing Draft Picks" to be rewritten on Thomas's decisions (the review's "Decided" block): Table 3 compares the
+  shapes on R-squared (one centred formula) and adjusted R-squared, with F-tests on the added terms, out-of-sample RMSE
+  dropped; Table 2 removed (end of club control, one-season term and the deceased kept as sentences, the rest cut); the
+  round average kept; a glossary appendix in each document. CLAUDE.md gains a rule from Thomas's correction. No model
+  change. Session log 2026-12-15.

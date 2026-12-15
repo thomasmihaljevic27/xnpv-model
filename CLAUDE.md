@@ -725,6 +725,13 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   (2026-12-14). The problem was structural, and part of its cause was our own writing-style skill, which banned the
   roadmaps and section openings Karl asks for. End a turn on the decision that matters most to what was just found, and
   when a rule we wrote causes the problem, say that first.
+- **Don't answer "acknowledge it briefly" with more text.** Today's strategy note said variables outside the model are
+  acknowledged briefly, and the review of "Valuing Draft Picks" proposed a paragraph each for the larger pricing choices.
+  Thomas: "He doesn't want entire paragraphs. The point is to be very choosy about what tested alternatives get talked
+  about" (2026-12-15). He then cut nine of Table 2's eleven rows: a choice whose answer is obvious from the setup (negative
+  values counted; goaltenders pooled, since nobody knows at the trade what player a pick becomes) is not mentioned, and a
+  small one (call-ups, slides, CBA Group 6) is cut. Before proposing that a tested alternative stay, ask whether a reader
+  would wonder about it; default to cutting it.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
