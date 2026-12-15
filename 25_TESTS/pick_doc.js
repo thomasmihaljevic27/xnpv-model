@@ -68,6 +68,9 @@
 // 5.9%/5.3% check sits with his probabilities; "Move them": the intercept and the estimate leave Section 1, the first-pick
 // example joins the star value in Section 3.
 //
+// v1.12 (2026-12-15; Thomas: "Add a short clause"): the star count says it also requires 200 NHL games, so the text matches
+// the count (pick_star_and_rights_checks.py's NHLER_GP).
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -78,7 +81,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.11";
+const VERSION = "pick_doc.js v1.12";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -266,7 +269,7 @@ const BACON = P(`To determine the value of a draft pick, the chance that the pla
 // =====================================================================================================================
 add(H1("1. The Value of a Pick"));
 add(P(`A draft pick is a claim on the player a club selects with it, so its value has to come from what earlier selections at the same draft position delivered. Two features of the draft make that hard. One, outcomes are uneven. Of the ${comma(PK.n)} players drafted from 2007 to 2017, ${comma(PK.routes["never played"])} played no NHL game while their club held their rights, and the 5% of the players with the highest NPV over club control delivered ${pct(PK.top5.share, 0)} of the total value. Two, outcomes also arrive slowly. A club holds a drafted player's rights for about nine seasons, so the drafts that can be measured completely are years older than the trades being valued.`));
-add(P(`Most of the value that draft picks produce comes from the few players who went on to become stars. Bacon (2026), the source of the WAR used in the player model, defines a star as a player whose career WAR per 82 games is at least 1.8 for a forward or 1.23 for a defenceman. Of the ${comma(PK.stars.skaters)} skaters drafted from 2007 to 2015, ${PK.stars.stars} (${pct(PK.stars.share_players)}) became stars by Bacon's criteria. These ${PK.stars.stars} stars delivered ${pct(PK.stars.share_surplus)} of the NPV that their drafts' picks returned, and among players taken in the first ten draft positions, the ${pct(PK.stars.top10_share_players)} who became stars delivered ${pct(PK.stars.top10_share_surplus)} of the NPV.`));
+add(P(`Most of the value that draft picks produce comes from the few players who went on to become stars. Bacon (2026), the source of the WAR used in the player model, defines a star as a player whose career WAR per 82 games is at least 1.8 for a forward or 1.23 for a defenceman. Of the ${comma(PK.stars.skaters)} skaters drafted from 2007 to 2015, ${PK.stars.stars} (${pct(PK.stars.share_players)}) became stars by Bacon's criteria and played at least 200 NHL games. These ${PK.stars.stars} stars delivered ${pct(PK.stars.share_surplus)} of the NPV that their drafts' picks returned, and among players taken in the first ten draft positions, the ${pct(PK.stars.top10_share_players)} who became stars delivered ${pct(PK.stars.top10_share_surplus)} of the NPV.`));
 add(BACON);
 add(EQ(["pick xNPV = star value × star probability"]));
 add(P("The star probability is Bacon's probability that a player taken at a given draft position becomes a star. The star value is the value of a pick per unit of star probability, which is what a pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation. Despite its name, the star value does not measure stars alone. Draft positions with a higher star probability also produce more players who become NHL regulars without becoming stars, so the star value also carries the value of those regulars."));
