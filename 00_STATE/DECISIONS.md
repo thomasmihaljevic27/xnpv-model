@@ -4448,3 +4448,10 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   after facts and code. The ban on signposting is replaced by a ban on deferred explanations. doc_check.py v1.1 (a hint
   only). CLAUDE.md points at v2.1 and gains a rule from Thomas's correction. WORK_QUEUE 0l (the section-by-section review
   after the 2026-12-15 meeting). No model change. Session log 2026-12-14.
+
+### Change log, 2026-12-15 (the pick document reviewed against the non-negotiable rules)
+
+- DOCS: `40_DOCS/Valuing_Draft_Picks_Rewrite_Review.md`, the review of "Valuing Draft Picks" as sent to Karl against N1 to
+  N7 and the 2026-12-15 strategy note, with five decisions for Thomas. WORK_QUEUE 0m (the three documents Karl did not
+  comment on). Three of Karl's comments found missing from writing-style v2.1 (out-of-sample comparison, citation form,
+  limitations where they arise); not added. No model change. Session log 2026-12-15.

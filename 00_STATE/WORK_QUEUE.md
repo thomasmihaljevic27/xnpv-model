@@ -76,6 +76,11 @@ Order (Thomas, 2026-11-24): the items that need Thomas first, then 0g, then the 
    comments on v1.5), list each shortfall with its rule; Thomas drafts the fixed passages; then fine-tune them together.
    Karl's commented copy: `C:\Users\thoma\Downloads\Valuing Players.docx` (v1.5). The Stata pack for his number
    questions: `40_DOCS/Stata_Karl_Comments.md`, `30_OUTPUT/stata_karl_comments/` (session 2026-12-14).
+0m. Do, together (Thomas, 2026-12-15: "edit the remaining three documents Karl didn't send feedback on"; "start with Picks
+   today. Let's use the files we sent to Karl"): the same review as 0l for "Valuing Draft Picks", "Valuing Prospects" and
+   the Findings, each the copy sent to Karl, against N1 to N7 and `40_DOCS/1. rewrite stratedy.txt` (full tables for the adopted
+   build-up; variables outside the model briefly; Game Value cut back). Picks reviewed 2026-12-15:
+   `40_DOCS/Valuing_Draft_Picks_Rewrite_Review.md`; decide its five decisions, then Thomas drafts the fixes.
 1. Done 2026-11-18: the writeup revised on Thomas's 35 comments, then on his second round of 14 (`40_DOCS/Trade Back-test
    Findings.docx`, findings_doc.js v2.3; the second round's notes are in the ", revised" file, the first round's in the file
    without it). Earlier: (`40_DOCS/Trade Back-test, What We Found and How, revised.docx`;
