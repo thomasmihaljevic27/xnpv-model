@@ -46,6 +46,9 @@
 // section" and "Valuing Players" made "the player model" (the chunks become sections of one paper); no "same currency" or
 // "one currency"; the steps reworded (the first by what it calculates, the third by how the traded pick's position is set).
 //
+// v1.8 (2026-12-15; Thomas: "Fold into the steps"): the roadmap paragraph removed; each step names its section, and one
+// sentence names Sections 1 and 5.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -56,7 +59,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.7";
+const VERSION = "pick_doc.js v1.8";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -235,9 +238,8 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 // OPENING AND DATA
 // =====================================================================================================================
 add(P("A draft pick is a club's right to select a player in a given round of the NHL draft. A club that trades a pick gives up the player it would have selected with it, often before anyone knows who that player is or where the pick will fall. This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. The value of a drafted player's performance and the cost of keeping him are calculated in the same way as in the player model."));
-add(P("A draft pick's value is calculated in three steps. First, the net present value (NPV) that each pick delivered is calculated by pricing each player drafted from 2007 to 2017 over the seasons his club controlled him. Second, those NPVs are regressed on the probability that a player taken at each draft position becomes a star, which gives the value of a pick at every draft position. Third, the draft position of a traded pick is determined by what was known on the trade date: its actual position if it was traded during its draft, the position its original team's place in the standings gives if it was traded during the regular season before its draft, and the average of its round if it was traded earlier. The pick is then valued at that position."));
+add(P("A draft pick's value is calculated in three steps. First (Section 2), the net present value (NPV) that each pick delivered is calculated by pricing each player drafted from 2007 to 2017 over the seasons his club controlled him. Second (Section 3), those NPVs are regressed on the probability that a player taken at each draft position becomes a star, which gives the value of a pick at every draft position. Third (Section 4), the draft position of a traded pick is determined by what was known on the trade date: its actual position if it was traded during its draft, the position its original team's place in the standings gives if it was traded during the regular season before its draft, and the average of its round if it was traded earlier. The pick is then valued at that position. Before the steps, Section 1 sets out why a pick is valued through its chance of producing a star, and Section 5 concludes."));
 add(P(`The example used throughout is the 2019 second-round pick that the Montreal Canadiens received from the Vegas Golden Knights on September 10, 2018, with Tomas Tatar and Nick Suzuki, for Max Pacioretty. The pick, which originally belonged to Columbus, was traded before the 2018-19 season began and became the ${TPK.actual_slot}th pick of the 2019 draft.`));
-add(P(`Section 1 sets out why a pick is valued through its chance of producing a star. Section 2 prices each drafted player over club control, Section 3 estimates the value of a pick at each draft position, Section 4 values the traded picks, and Section 5 concludes. ${T("deceased")} in Appendix A lists the drafted players left out, and Appendix B defines the terms used.`));
 const BACON = P("The chance that a player taken at a given draft position becomes a star comes from the draft model of Bacon (2026). Patrick Bacon is the data scientist whose wins above replacement (WAR) measure performance throughout the player model, and the draft model is published with its method on HockeyStats.com. For each draft position, the model gives two probabilities from a logistic regression on pick number: that the player becomes a star, defined as a career WAR per 82 games of at least 1.8 for a forward or 1.23 for a defenceman, and, as a separate probability, that he plays 200 NHL games. Taking the probabilities from the same source as the WAR keeps one definition of performance across players and picks.");
 
 // =====================================================================================================================
