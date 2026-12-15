@@ -71,6 +71,12 @@
 // v1.12 (2026-12-15; Thomas: "Add a short clause"): the star count says it also requires 200 NHL games, so the text matches
 // the count (pick_star_and_rights_checks.py's NHLER_GP).
 //
+// v1.13 (2026-12-15; Thomas: "All five", on Section 2): the arbitration cost said plainly (the market price of the WAR
+// forecast for him from his earlier seasons; pick_curve.market_war, xNPV 1's start at that season); the NPV sum's range
+// (his draft season d to his final control season T) and the restatement explained, with Sissons's 2015-16 walked through;
+// Table 1's note gives the seasons without an NHL game, the league-minimum floor and the arbitration label; "more than any
+// other choice" dropped (Table 2 no longer shows it); a closing sentence leading into Section 3.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -81,7 +87,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.12";
+const VERSION = "pick_doc.js v1.13";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -140,7 +146,7 @@ function mathKids(pieces) {
     if (x[0] === "^") return new MathSuperScript({ children: mathKids(L(x[1])), superScript: mathKids(L(x[2])) });
     if (x[0] === "_") return new MathSubScript({ children: mathKids(L(x[1])), subScript: mathKids(L(x[2])) });
     if (x[0] === "/") return new MathFraction({ numerator: mathKids(x[1]), denominator: mathKids(x[2]) });
-    if (x[0] === "sum") return new MathSum({ children: mathKids(x[2]), subScript: mathKids(L(x[1])) });
+    if (x[0] === "sum") return new MathSum({ children: mathKids(x[2]), subScript: mathKids(L(x[1])), ...(x[3] ? { superScript: mathKids(L(x[3])) } : {}) });
     if (x[0] === "()") return new MathRoundBrackets({ children: mathKids(x[1]) });
     throw new Error(`EQ piece ${x[0]}`);
   });
@@ -152,7 +158,7 @@ function mathText(pieces) {
     if (x[0] === "^") return `${mathText(L(x[1]))}^${mathText(L(x[2]))}`;
     if (x[0] === "_") return `${mathText(L(x[1]))}_${mathText(L(x[2]))}`;
     if (x[0] === "/") return `(${mathText(x[1])}) / (${mathText(x[2])})`;
-    if (x[0] === "sum") return `Σ_${mathText(L(x[1]))} ${mathText(x[2])}`;
+    if (x[0] === "sum") return `Σ_${mathText(L(x[1]))}${x[3] ? "^" + mathText(L(x[3])) : ""} ${mathText(x[2])}`;
     return `(${mathText(x[1])})`;
   }).join("");
 }
@@ -281,11 +287,15 @@ add(H1("2. What a Drafted Player Delivered"));
 add(P(`To learn what a draft position returns, each player drafted from 2007 to 2017 is priced the way the player model prices a contract, over the seasons his club controlled him: from his draft to the end of club control, with seasons observed through 2025-26. A club holds a drafted player's rights until he can become an unrestricted free agent, so the pick secures him for those seasons only. That point, the end of club control, comes under Section 10.1(a) of the Collective Bargaining Agreement (CBA) between the NHL and the NHL Players' Association at 27 as of June 30 or after seven seasons of 40 or more NHL games (30 for a goaltender). The ${N3.deceased.n === 6 ? "six" : N3.deceased.n} drafted players who died before their club's control would have ended are left out (${T("deceased")}).`));
 add(P("Each draft's selections, with every draft position, club, and player, come from the NHL's draft records (NHL, 2026), and each drafted player's seasons are measured by Bacon's WAR. Entry-level signing dates come from PuckPedia (2026) and CapWages (2026), two public salary-cap databases, and the cap hits clubs paid drafted players come from PuckPedia from 2018-19 and from CapWages before. The rules for each season are as follows:"));
 add(BULLET("Value: Each season is valued as a one-season contract, at the market price of the performance he delivered, his WAR, on the price line at one year of term, floored at the league minimum; a goaltender's is priced on the goaltender price line. The seasons have been played, so delivered WAR is priced rather than a forecast. WAR in the shortened 2012-13, 2019-20, and 2020-21 seasons is scaled to 82 games."));
-add(BULLET("Cost: The entry-level maximum for his draft class from his first NHL season, for three seasons if he was 18 to 21 on September 15 of the year he signed, two if he was 22 or 23, and one if he was 24 or older. After it, a one-year qualifying offer each season, and once he is eligible for arbitration, the higher of the qualifying offer and the price line's price of his WAR, measured as for a player under contract by his starting level rebuilt from the seasons before. He becomes eligible after 4, 3, 2, or 1 seasons of 10 or more NHL games for a signing age of 20 or under, 21, 22 to 23, or 24 or older (CBA Section 12.1(a)). The game records hold no AHL games, so eligibility comes later than in fact and the cost of control is understated."));
+add(BULLET("Cost: The entry-level maximum for his draft class from his first NHL season, for three seasons if he was 18 to 21 on September 15 of the year he signed, two if he was 22 or 23, and one if he was 24 or older. After it, a one-year qualifying offer each season, and once he is eligible for arbitration, the higher of the qualifying offer and the market price of the WAR forecast for him that season from his earlier seasons, the same forecast the player model uses for a player under contract. He becomes eligible after 4, 3, 2, or 1 seasons of 10 or more NHL games for a signing age of 20 or under, 21, 22 to 23, or 24 or older (CBA Section 12.1(a)). The game records hold no AHL games, so eligibility comes later than in fact and the cost of control is understated."));
 add(BULLET("Seasons outside the NHL: A season without an NHL game is worth zero and costs zero, because a minor-league salary does not count against the cap. A season of fewer than 10 games is scaled by its games over 82, because a call-up counts against the cap only for his days on the roster."));
 add(P("The seasons have already been played, so each season's value and cost are in that season's dollars and each season's cap is known. Each season is restated at the 2025-26 cap, cap*, by multiplying it by cap* over that season's cap:"));
-add(EQ(["NPV = ", ["sum", "s", [["()", [SUB("V", "s"), " - ", SUB("C", "s")]], " × ", ["/", ["cap*"], [SUB("cap", "s")]]]]]));
-add(P("Here V_{s} and C_{s} are season s's value and cost in that season's dollars, and cap_{s} is that season's cap. This is the player model's discount at the cap's actual growth rather than at 3%. On the value side, cap growth and the discount cancel, so each season's value and cost become shares of that season's cap, and the NPV is the sum of those shares, stated at the 2025-26 cap. The seasons have been played, so this is a net present value rather than an expected one, and the pick's xNPV is estimated from these NPVs."));
+add(EQ(["NPV = ", ["sum", "s = d", [["()", [SUB("V", "s"), " - ", SUB("C", "s")]], " × ", ["/", ["cap*"], [SUB("cap", "s")]]], "T"]]));
+add(P("Here d is the season of his draft, T is his final season within club control, V_{s} and C_{s} are season s's value and cost in that season's dollars, cap_{s} is that season's cap, and cap* is the 2025-26 cap. The player model discounts a future season at 3% a year and projects the cap to grow at 3% a year. For a season already played, the cap's actual growth is known, so each season is discounted at that growth instead. Multiplying by cap* over cap_{s} does this, restating each season's value and cost as the same share of the cap in 2025-26 dollars. The seasons have been played, so this is a net present value rather than an expected one, and the pick's xNPV is estimated from these NPVs."));
+const WS = PT.seasons.find((x) => x.season === 2015);
+if (!WS || !WS.elc || !CAP["2015"]) throw new Error("the worked season (Sissons, 2015-16)");
+const inS = (x) => x * CAP["2015"] / CAP25;               // $M at the 2025-26 cap -> 2015-16 dollars
+add(P(`For example, in 2015-16, the second season of his entry-level contract, ${PT.name}'s performance was worth $${f2(inS(WS.value))} million and his cost was $${f2(inS(WS.cost))} million, ${money(WS.value)} and ${money(WS.cost)} of that season's cap of $${f1(CAP["2015"] / 1e6)} million. At the 2025-26 cap of $${f1(CAP25M)} million, the same shares are $${f2(WS.value)} million and $${f2(WS.cost)} million, so the season adds ${mil(WS.surplus)} to his NPV.`));
 const played_ = PT.seasons.filter((x) => x.gp > 0);
 add(P(`${T("sissons")} prices ${PT.name}, taken ${PT.pick}th in ${PT.draft} (star probability ${pct(PT.p_star)}), the draft position the example pick became in the 2019 draft. He played ${played_.length} NHL seasons within club control, and his NPV over them is ${mil(PT.surplus)}.`));
 add(TT("sissons", `${PT.name} (${PT.draft}, #${PT.pick}), from his draft to the end of club control`));
@@ -293,16 +303,20 @@ add(TABLE(["Season", "NHL games", "Season WAR", "Contract charged", "Value", "Co
   [...PT.seasons.map((x) => [`${x.season}-${String(x.season + 1).slice(2)}`, String(x.gp), x.gp > 0 ? f2(x.war82) : "", x.gp <= 0 ? "Not in the NHL" : (x.elc ? "Entry-level" : (x.arb ? `Arbitration (${f2(x.arb_war)} WAR)` : "Qualifying offer")), f2(x.value * K25), f2(x.cost * K25), f2(x.surplus * K25)]),
    ["Total", "", "", "", f2(PT.seasons.reduce((a, x) => a + x.value, 0) * K25), f2(PT.seasons.reduce((a, x) => a + x.cost, 0) * K25), `**${f2(PT.surplus * K25)}**`]],
   [1500, 1100, 1200, 2400, 1100, 1100, 1240], [1, 2, 4, 5, 6], new Set(), 16));
-add(CAPTION(`Percent of the 2025-26 cap. Value: his delivered WAR priced on the price line at one year of term. Arbitration: the price of his WAR (shown), his starting level rebuilt at that season, when it exceeds the qualifying offer. Season WAR: the WAR he delivered in the season, with the shortened 2019-20 and 2020-21 seasons scaled to 82 league games (by 82/70 and 82/56). His final season within club control was ${PT.window_end - 1}-${String(PT.window_end).slice(2)}.`));
+const shown = new Set(PT.seasons.map((x) => x.season));
+const absent = []; for (let y = PT.draft; y < PT.window_end; y++) if (!shown.has(y)) absent.push(`${y}-${String(y + 1).slice(2)}`);
+const floored = PT.seasons.filter((x) => x.gp > 0 && x.war82 < 0).map((x) => `${x.season}-${String(x.season + 1).slice(2)}`);
+add(CAPTION(`Percent of the 2025-26 cap. ${listAnd(absent)} ${absent.length === 1 ? "is" : "are"} not shown: he played no NHL game in ${absent.length === 1 ? "it" : "them"}, so ${absent.length === 1 ? "it is" : "each is"} worth zero and costs zero. Value: his delivered WAR priced on the price line at one year of term, floored at the league minimum salary; in ${listAnd(floored)}, when his WAR was below zero, the floor sets the value. Arbitration (shown WAR): the season is costed at the market price of that WAR, the WAR forecast for him that season from his earlier seasons, because that price exceeds the qualifying offer. Season WAR: the WAR he delivered in the season, with the shortened 2019-20 and 2020-21 seasons scaled to 82 league games (by 82/70 and 82/56). His final season within club control was ${PT.window_end - 1}-${String(PT.window_end).slice(2)}.`));
 
 add(H2("The cost of keeping a drafted player"));
 const qoPct = PK.qo_chain.star / CAP25M * 100;
-add(P(`How a drafted player's seasons are costed moves pick values more than any other choice. What clubs paid is not used, because it records contracts negotiated years after the draft, many of which also buy unrestricted seasons. The rule that costs a control season in the player model is used instead. A player eligible for arbitration can push his pay toward his market price, so from eligibility each season costs the higher of the qualifying offer and the price of his WAR, rebuilt as his starting level at that season. Costing every control season at the qualifying offer alone would raise the star value from ${money(STAR.b)} to ${f2(qoPct)}% of the cap.`));
+add(P(`What clubs paid drafted players is not used as their cost, because it records contracts negotiated years after the draft, many of which also buy unrestricted seasons. The rule that costs a control season in the player model is used instead. A player eligible for arbitration can push his pay toward his market price, so from eligibility each season costs the higher of the qualifying offer and the market price of the WAR forecast for him from his earlier seasons. The choice matters. Costing every control season at the qualifying offer alone would raise the star value from ${money(STAR.b)} to ${f2(qoPct)}% of the cap.`));
 add(P(`Even so, the rule's cost is below what clubs paid first-round picks (${F("pickcost")}): ${listAnd(PK.first_round.map((g, i) => `${pct(g.cost_arb / g.cost_actual, 0)}${i ? "" : " of what clubs paid"} for picks ${g.lo} to ${g.hi}`))}. Therefore, the model may overstate the value that draft picks provide.`));
 add(FIGURE("pickcost", "fig_pick_cost.png", "Value delivered and two measures of cost, first-round picks",
   `Average per first-round skater who played in the NHL for the club that drafted him (2007-2017 drafts), over the seasons his club held his rights, as a percentage of the 2025-26 cap: the value of the performance he delivered, his cost under the adopted rule, and what clubs paid (each season's cap hit; PuckPedia from 2018-19, CapWages before).`));
 if (!PK.first_round.every((g) => g.cost_actual > g.value)) throw new Error("what clubs paid is not above the value delivered in every first-round group");
 add(P("What clubs paid is above the value delivered in each first-round group because many of these players signed long contracts while their clubs still controlled them. A long contract's cap hit spreads the price of the unrestricted seasons it also buys, and the premium clubs pay for term, across the controlled seasons, while the value here is priced at one year of term over the controlled seasons alone."));
+add(P("Each player drafted from 2007 to 2017 now has an NPV over club control. The next step turns these NPVs into the value of a pick at each draft position."));
 
 // =====================================================================================================================
 // 3. ESTIMATING THE STAR VALUE
