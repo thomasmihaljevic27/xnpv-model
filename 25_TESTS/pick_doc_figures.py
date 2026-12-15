@@ -12,6 +12,8 @@ READS, each guarded by a single match or an equality:
   * pick_curve_players.csv, pick_curve_scales.csv, traded_pick_values.csv, SOURCE_DIR/draft_slot_baseline.csv,
     model_doc/numbers.json: the deceased left out or in, the intercept's effect on traded picks, Bacon's implied star
     share, the example pick's place in its round.
+  * v1.1 (2026-12-15): the centred total sum of squares behind Table 3's R-squared (shape_fit), guarded by the adopted
+    shape's residuals equalling model_doc's.
 WRITES: OUTPUT_DIR/pick_doc/numbers.json.
 Run from the repo root:  python 25_TESTS/pick_doc_figures.py
 """
@@ -22,10 +24,11 @@ import re
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_doc_figures.py v1.0 (2026-11-26)"
+SCRIPT_VERSION = "pick_doc_figures.py v1.1 (2026-12-15)"
 load_dotenv(".env")
 OUT, SRC = Path(os.environ["OUTPUT_DIR"]), Path(os.environ["SOURCE_DIR"])
 print(SCRIPT_VERSION)
@@ -109,6 +112,21 @@ if abs(r2.mean() - TPK["star_chance"]) > 1e-9:
 at = int((r2 - r2.mean()).abs().idxmin())
 N["example"] = {"first": 32, "last": 62, "middle": 47, "pick_nearest_avg": at, "p_at_50": float(bl.loc[50]),
                 "value_at_50_M": float(bl.loc[50] * STAR)}
+
+# Table 3's R-squared (v1.1; Thomas, 2026-12-15: the shapes compared on R-squared and adjusted R-squared, out-of-sample RMSE
+# dropped). One formula for every shape, centred on the mean NPV: R2 = 1 - n * rmse_in^2 / TSS, where rmse_in is each
+# shape's in-sample root mean squared residual from model_doc_figures.py on these same rows. Stata's R-squared after
+# `regress ..., noconstant` is uncentred, so the adopted shape's would not be comparable; this TSS is the centred one.
+sh = inc[~dead]
+y_ = sh["surplus"].to_numpy(float) / 1e6
+if len(y_) != MD["picks"]["n"]:
+    sys.exit(f"GUARD FAILED: {len(y_)} rows for the shapes, model_doc counts {MD['picks']['n']}")
+p_ = sh["p_star"].to_numpy(float)
+b_ = float((y_ * p_).sum() / (p_ ** 2).sum())
+rm_ = float(np.sqrt(np.mean((y_ - b_ * p_) ** 2)))
+if abs(rm_ - MD["picks"]["shapes"]["star probability (adopted)"]["rmse_in"]) > 1e-9:
+    sys.exit("GUARD FAILED: the adopted shape's residuals on these rows are not model_doc's")
+N["shape_fit"] = {"n": int(len(y_)), "tss_M2": float(((y_ - y_.mean()) ** 2).sum())}
 
 os.makedirs(OUT / "pick_doc", exist_ok=True)
 (OUT / "pick_doc" / "numbers.json").write_text(json.dumps(N, indent=1), encoding="utf-8")

@@ -725,6 +725,21 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   (2026-12-14). The problem was structural, and part of its cause was our own writing-style skill, which banned the
   roadmaps and section openings Karl asks for. End a turn on the decision that matters most to what was just found, and
   when a rule we wrote causes the problem, say that first.
+- **Don't answer "acknowledge it briefly" with more text.** Today's strategy note said variables outside the model are
+  acknowledged briefly, and the review of "Valuing Draft Picks" proposed a paragraph each for the larger pricing choices.
+  Thomas: "He doesn't want entire paragraphs. The point is to be very choosy about what tested alternatives get talked
+  about" (2026-12-15). He then cut nine of Table 2's eleven rows: a choice whose answer is obvious from the setup (negative
+  values counted; goaltenders pooled, since nobody knows at the trade what player a pick becomes) is not mentioned, and a
+  small one (call-ups, slides, CBA Group 6) is cut. Before proposing that a tested alternative stay, ask whether a reader
+  would wonder about it; default to cutting it.
+- **Don't trust the status-check rule to hold on its own; it failed again.** On 2026-12-15 the v1.10 build of "Valuing Draft
+  Picks" ran in the same command as `git status`, which printed "M", and wrote over the notes Thomas had saved in the
+  document; no copy survived. pick_doc.js now refuses to write over a file it did not last write. Give every builder that
+  writes a file Thomas edits (player_doc.js, prospect_doc.js, findings_doc.js, thesis_doc.js) the same guard before using it.
+- **Don't move to the next section until Thomas signs off on this one.** In the section-by-section edit of "Valuing Draft
+  Picks", Section 1's fixes were built and Section 2's shortfalls listed in the same reply. Thomas: "let's not get ahead of
+  ourselves. wait to move on until I sign off. I have to make my own notes too" (2026-12-15). After a section's edits are
+  built, show what changed and stop; raise the next section only when he says the current one is done.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
@@ -738,7 +753,7 @@ In chat with Thomas: plain English, high hockey fluency, a technical term named 
 explained plainly with why it matters, numbered steps with the reasoning behind them.
 
 In reader-facing documents (anything in `40_DOCS/` written for Karl or the thesis): the writing-style
-skill, version 2.1 (2026-12-14; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Its seven
+skill, version 2.2 (2026-12-15; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Its seven
 non-negotiable rules (N1 to N7, taken from Karl's own papers) come before every other rule in it. Those
 documents are written for an economics committee: impersonal (no first person), with the standard
 econometric terms (dummy variable, interaction term, regression, out-of-sample RMSE), each defined once
