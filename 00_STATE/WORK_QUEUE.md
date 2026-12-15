@@ -83,7 +83,7 @@ Order (Thomas, 2026-11-24): the items that need Thomas first, then 0g, then the 
    `40_DOCS/Valuing_Draft_Picks_Rewrite_Review.md`; decide its five decisions, then Thomas drafts the fixes.
    Decided 2026-12-15 (the review's "Decided" block): Table 3 on R-squared and adjusted R-squared with F-tests, out-of-sample
    RMSE dropped (laptop run); Table 2 removed, three choices kept as sentences; the round average kept; a glossary appendix
-   per document. Open: the lapsed-rights sentence for Thomas to judge.
+   per document. The lapsed rights cut, Section 2's Rights bullet with them (Thomas: "Cut it").
 1. Done 2026-11-18: the writeup revised on Thomas's 35 comments, then on his second round of 14 (`40_DOCS/Trade Back-test
    Findings.docx`, findings_doc.js v2.3; the second round's notes are in the ", revised" file, the first round's in the file
    without it). Earlier: (`40_DOCS/Trade Back-test, What We Found and How, revised.docx`;

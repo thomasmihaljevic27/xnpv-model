@@ -64,13 +64,14 @@ These replace the five decisions above, which stay as they were put to you.
      goaltenders, as with defencemen before: nobody knows at the trade what player a pick becomes, so the document need
      not say how goaltenders are treated.
    - Drafted players who died: one sentence (Appendix A stays).
-   - Rights that lapsed: possibly cut, but Thomas sees it as a sentence in the document first (the draft is below).
+   - Rights that lapsed: cut (Thomas, after reading the sentence below: "Cut it"). The sentence was the Rights bullet of
+     Section 2's pricing rules, so that bullet goes too. The model is unchanged: the 45 players still count as zero.
 3. **The limitations section.** Settled by writing style v2.2 (N2): each limitation where its choice is made, the main
    ones recalled in a conclusion that replaces the closing list.
 4. **The round average.** Kept as it is: a reasonable length, and the kind of choice the document should discuss.
 5. **Glossary.** Each document gets a glossary as an appendix for now; the thesis gets one when it is finished.
 
-A sentence for the lapsed rights, for Thomas to judge (the rights rule in Section 2 already says most of it):
+The sentence shown for the lapsed rights, cut:
 
 > A drafted player's seasons count toward his pick only while the drafting club held his rights. A player whose rights
 > the club let lapse, and who first played for another club, counts as zero (45 players, who held 2.5% of the positive
