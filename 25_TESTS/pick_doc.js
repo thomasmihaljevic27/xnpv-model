@@ -77,6 +77,11 @@
 // Table 1's note gives the seasons without an NHL game, the league-minimum floor and the arbitration label; "more than any
 // other choice" dropped (Table 2 no longer shows it); a closing sentence leading into Section 3.
 //
+// v1.14 (2026-12-15; Thomas: "really not sure that the bullet points are doing anything here"; "the cost bullet is just
+// spewing numbers"; "the first paragraph and the second paragraph too are really tough reads"): Section 2's opening, data
+// paragraph and three rule bullets rewritten as short prose paragraphs; the cost rule without the CBA's age and games
+// tables (the glossary keeps them). Thomas then edits the section by hand.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -87,7 +92,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.13";
+const VERSION = "pick_doc.js v1.14";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -284,11 +289,11 @@ add(P("The star probability is Bacon's probability that a player taken at a give
 // 2. WHAT A DRAFTED PLAYER DELIVERED
 // =====================================================================================================================
 add(H1("2. What a Drafted Player Delivered"));
-add(P(`To learn what a draft position returns, each player drafted from 2007 to 2017 is priced the way the player model prices a contract, over the seasons his club controlled him: from his draft to the end of club control, with seasons observed through 2025-26. A club holds a drafted player's rights until he can become an unrestricted free agent, so the pick secures him for those seasons only. That point, the end of club control, comes under Section 10.1(a) of the Collective Bargaining Agreement (CBA) between the NHL and the NHL Players' Association at 27 as of June 30 or after seven seasons of 40 or more NHL games (30 for a goaltender). The ${N3.deceased.n === 6 ? "six" : N3.deceased.n} drafted players who died before their club's control would have ended are left out (${T("deceased")}).`));
-add(P("Each draft's selections, with every draft position, club, and player, come from the NHL's draft records (NHL, 2026), and each drafted player's seasons are measured by Bacon's WAR. Entry-level signing dates come from PuckPedia (2026) and CapWages (2026), two public salary-cap databases, and the cap hits clubs paid drafted players come from PuckPedia from 2018-19 and from CapWages before. The rules for each season are as follows:"));
-add(BULLET("Value: Each season is valued as a one-season contract, at the market price of the performance he delivered, his WAR, on the price line at one year of term, floored at the league minimum; a goaltender's is priced on the goaltender price line. The seasons have been played, so delivered WAR is priced rather than a forecast. WAR in the shortened 2012-13, 2019-20, and 2020-21 seasons is scaled to 82 games."));
-add(BULLET("Cost: The entry-level maximum for his draft class from his first NHL season, for three seasons if he was 18 to 21 on September 15 of the year he signed, two if he was 22 or 23, and one if he was 24 or older. After it, a one-year qualifying offer each season, and once he is eligible for arbitration, the higher of the qualifying offer and the market price of the WAR forecast for him that season from his earlier seasons, the same forecast the player model uses for a player under contract. He becomes eligible after 4, 3, 2, or 1 seasons of 10 or more NHL games for a signing age of 20 or under, 21, 22 to 23, or 24 or older (CBA Section 12.1(a)). The game records hold no AHL games, so eligibility comes later than in fact and the cost of control is understated."));
-add(BULLET("Seasons outside the NHL: A season without an NHL game is worth zero and costs zero, because a minor-league salary does not count against the cap. A season of fewer than 10 games is scaled by its games over 82, because a call-up counts against the cap only for his days on the roster."));
+add(P(`To learn what each draft position returns, every player drafted from 2007 to 2017 is priced over the seasons his club controlled him, the way the player model prices a contract. A club holds a drafted player's rights until he can become an unrestricted free agent, which under Section 10.1(a) of the Collective Bargaining Agreement (CBA) between the NHL and the NHL Players' Association comes at 27 or after seven seasons of 40 or more NHL games. Seasons are observed through 2025-26, and the ${N3.deceased.n === 6 ? "six" : N3.deceased.n} drafted players who died before their club's control would have ended are left out (${T("deceased")}).`));
+add(P("Draft selections come from the NHL's draft records (NHL, 2026), and each player's performance from Bacon's WAR. Entry-level signing dates and the cap hits clubs paid come from two public salary-cap databases, PuckPedia (2026) and CapWages (2026)."));
+add(P("Each season is valued as a one-season contract, at the market price of the WAR he delivered on the price line at one year of term, with a floor at the league minimum salary. Because the seasons have been played, his delivered WAR is priced rather than a forecast. Goaltenders are priced on the goaltender price line, and WAR in the shortened 2012-13, 2019-20, and 2020-21 seasons is scaled to 82 games."));
+add(P("His cost follows his contract status. He is first charged the entry-level maximum for his draft class, for up to three seasons depending on his age when he signed. After that, each season costs a one-year qualifying offer until he is eligible for salary arbitration under CBA Section 12.1(a), and from then on the higher of the qualifying offer and the market price of the WAR forecast for him from his earlier seasons. Eligibility is counted from NHL games, and the game records hold no AHL games, so it comes later than in fact and the cost of control is understated."));
+add(P("A season without an NHL game is worth zero and costs zero, because a minor-league salary does not count against the cap. A season of fewer than 10 NHL games is scaled by its games over 82, because a call-up counts against the cap only for his days on the roster."));
 add(P("The seasons have already been played, so each season's value and cost are in that season's dollars and each season's cap is known. Each season is restated at the 2025-26 cap, cap*, by multiplying it by cap* over that season's cap:"));
 add(EQ(["NPV = ", ["sum", "s = d", [["()", [SUB("V", "s"), " - ", SUB("C", "s")]], " × ", ["/", ["cap*"], [SUB("cap", "s")]]], "T"]]));
 add(P("Here d is the season of his draft, T is his final season within club control, V_{s} and C_{s} are season s's value and cost in that season's dollars, cap_{s} is that season's cap, and cap* is the 2025-26 cap. The player model discounts a future season at 3% a year and projects the cap to grow at 3% a year. For a season already played, the cap's actual growth is known, so each season is discounted at that growth instead. Multiplying by cap* over cap_{s} does this, restating each season's value and cost as the same share of the cap in 2025-26 dollars. The seasons have been played, so this is a net present value rather than an expected one, and the pick's xNPV is estimated from these NPVs."));
