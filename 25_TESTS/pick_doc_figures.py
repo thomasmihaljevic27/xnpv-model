@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_doc_figures.py v1.1 (2026-12-15)"
+SCRIPT_VERSION = "pick_doc_figures.py v1.2 (2026-12-15)"
 load_dotenv(".env")
 OUT, SRC = Path(os.environ["OUTPUT_DIR"]), Path(os.environ["SOURCE_DIR"])
 print(SCRIPT_VERSION)
@@ -90,6 +90,12 @@ if abs(N["deceased"]["out_M"] - main) > 1e-9:
 # a single intercept: its effect on the traded picks and on the seventh-round ones
 SI = MD["picks"]["shapes"]["star probability and an intercept"]["terms"]
 tp = pd.read_csv(OUT / "traded_pick_values.csv")
+# v1.2 (2026-12-15): the declared window only (2017-07-01 to 2022-03-28), the picks the document's Table of traded picks
+# counts. A traded_pick_values.csv from the extended ledger (to 2026) moved the intercept's effect from 12.6% to 11.2%.
+_d = pd.to_datetime(tp["trade_date"])
+tp = tp[(_d >= "2017-07-01") & (_d <= "2022-03-28")].copy()
+if len(tp) != MD["picks"]["traded"]["n"]:
+    sys.exit(f"GUARD FAILED: {len(tp)} traded picks in the declared window, model_doc counts {MD['picks']['traded']['n']}")
 if abs(float((tp["star_chance"] * STAR).sum()) - float(tp["value_M"].sum())) > 1e-6:
     sys.exit("GUARD FAILED: traded picks are not star value x star chance")
 with_i = SI["intercept"]["b"] + SI["p_star"]["b"] * tp["star_chance"]
