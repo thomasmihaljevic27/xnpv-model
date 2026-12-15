@@ -50,7 +50,7 @@ import matplotlib                                                  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt                                    # noqa: E402
 
-SCRIPT_VERSION = "model_doc_figures.py v4.7 (2026-12-15)"   # v4.7: the three pick figures' axes as "% of the salary cap" (Thomas: "It should be 'salary cap' uniformly"; the shares are each season's, not the 2025-26 cap's); v4.6: the pick cost figure says "What clubs paid"; v4.5: the pick figure says NPV over club control (Thomas, comment 89 on v5.0); v4.4: the price-line figure's axis without "if he plays" (an outside review); v4.3: money axes as shares of the 2025-26 cap (Thomas: "Both documents"); v4.2: the prospect model with defenceman x production; the prospect document's tests read in; v4.1: figure labels say NPV and xNPV, not surplus (Thomas); v4.0: the model after 2026-10-21 (round-2 notes)
+SCRIPT_VERSION = "model_doc_figures.py v4.8 (2026-12-15)"   # v4.8: the pick-drafts figure without the without-2015-16 line (Thomas cut the sensitivity from the pick document); v4.7: the three pick figures' axes as "% of the salary cap" (Thomas: "It should be 'salary cap' uniformly"; the shares are each season's, not the 2025-26 cap's); v4.6: the pick cost figure says "What clubs paid"; v4.5: the pick figure says NPV over club control (Thomas, comment 89 on v5.0); v4.4: the price-line figure's axis without "if he plays" (an outside review); v4.3: money axes as shares of the 2025-26 cap (Thomas: "Both documents"); v4.2: the prospect model with defenceman x production; the prospect document's tests read in; v4.1: figure labels say NPV and xNPV, not surplus (Thomas); v4.0: the model after 2026-10-21 (round-2 notes)
 OUT, SRC = Path(os.environ["OUTPUT_DIR"]), Path(os.environ["SOURCE_DIR"])
 FIG = OUT / "model_doc"
 FIG.mkdir(exist_ok=True)
@@ -941,7 +941,6 @@ pdf_ = pd.DataFrame(PK["per_draft"])
 fig, ax = plt.subplots(figsize=(6.4, 2.9), dpi=200)
 ax.errorbar(pdf_["draft"], pdf_["star"] * SHR, yerr=2 * pdf_["se"] * SHR, fmt="o", color=A1, ms=4.5, capsize=0, elinewidth=1.2, zorder=3)
 ax.axhline(STAR * SHR, color=A2, lw=1.6, label=f"All eleven drafts ({STAR * SHR:.2f}%)")
-ax.axhline(PK["sensitivity"]["star"] * SHR, color=A2, lw=1.2, ls="--", label=f"Without 2015 and 2016 ({PK['sensitivity']['star'] * SHR:.2f}%)")
 ax.set_xticks(drafts)
 ax.set_xlabel("Draft")
 ax.set_ylabel("Star value (% of the salary cap)")
