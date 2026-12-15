@@ -55,6 +55,12 @@
 // moved from Section 3 to where the choice is made; the zero-at-zero restriction given its reason here (the intercept's
 // size and p-value); the definitions and the estimate in separate paragraphs.
 //
+// v1.10 (2026-12-15; Thomas's notes on Section 1): the inserted goal sentence removed (the next sentence does its job);
+// Bacon not re-introduced (the paper introduces him earlier); "draft picks" for picks as assets; the star count said
+// plainly, with the 200-game reading kept and given its reason (Bacon's definition is a rate; pick_star_and_rights_checks.py
+// adds 200 NHL games), and the 2015 cut said to be for this count; the stars' shares tightened into two sentences; the
+// star value's wider meaning said plainly; "intercept", not "fixed amount".
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -65,7 +71,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.9";
+const VERSION = "pick_doc.js v1.10";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -246,19 +252,19 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 add(P("A draft pick is a club's right to select a player in a given round of the NHL draft. A club that trades a pick gives up the player it would have selected with it, often before anyone knows who that player is or where the pick will fall. This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. The value of a drafted player's performance and the cost of keeping him are calculated in the same way as in the player model."));
 add(P("A draft pick's value is calculated in three steps. First (Section 2), the net present value (NPV) that each pick delivered is calculated by pricing each player drafted from 2007 to 2017 over the seasons his club controlled him. Second (Section 3), those NPVs are regressed on the probability that a player taken at each draft position becomes a star, which gives the value of a pick at every draft position. Third (Section 4), the draft position of a traded pick is determined by what was known on the trade date: its actual position if it was traded during its draft, the position its original team's place in the standings gives if it was traded during the regular season before its draft, and the average of its round if it was traded earlier. The pick is then valued at that position. Before the steps, Section 1 sets out why a pick is valued through its chance of producing a star, and Section 5 concludes."));
 add(P(`The example used throughout is the 2019 second-round pick that the Montreal Canadiens received from the Vegas Golden Knights on September 10, 2018, with Tomas Tatar and Nick Suzuki, for Max Pacioretty. The pick, which originally belonged to Columbus, was traded before the 2018-19 season began and became the ${TPK.actual_slot}th pick of the 2019 draft.`));
-const BACON = P("The chance that a player taken at a given draft position becomes a star comes from the draft model of Bacon (2026). Patrick Bacon is the data scientist whose wins above replacement (WAR) measure performance throughout the player model, and the draft model is published with its method on HockeyStats.com. For each draft position, the model gives two probabilities from a logistic regression on pick number: that the player becomes a star, defined as a career WAR per 82 games of at least 1.8 for a forward or 1.23 for a defenceman, and, as a separate probability, that he plays 200 NHL games. Taking the probabilities from the same source as the WAR keeps one definition of performance across players and picks. The cost is that his probabilities are estimated on largely the same drafts as the values here, so their agreement with these values is not independent confirmation.");
+const BACON = P("The chance that a player taken at a given draft position becomes a star comes from the draft model of Bacon (2026), the source of the WAR used in the player model. For each draft position, the model gives two probabilities from a logistic regression on pick number: that the player becomes a star, defined as a career WAR per 82 games of at least 1.8 for a forward or 1.23 for a defenceman, and, as a separate probability, that he plays 200 NHL games. Taking the probabilities from the same source as the WAR keeps one definition of performance across players and picks. The cost is that his probabilities are estimated on largely the same drafts as the values here, so their agreement with these values is not independent confirmation.");
 
 // =====================================================================================================================
 // 1. THE VALUE OF A PICK
 // =====================================================================================================================
 add(H1("1. The Value of a Pick"));
-add(P(`This section explains why the value of a draft pick is measured through its chance of producing a star. A draft pick is a claim on the player a club selects with it, so its value has to come from what earlier selections at the same draft position delivered. Two features of the draft make that hard. One, outcomes are uneven. Of the ${comma(PK.n)} players drafted from 2007 to 2017, ${comma(PK.routes["never played"])} played no NHL game while their club held their rights, and the ${PK.top5.n} with the highest NPV over club control, 5% of the players, delivered ${pct(PK.top5.share, 0)} of the total value. Two, outcomes also arrive slowly. A club holds a drafted player's rights for about nine seasons, so the drafts that can be measured completely are years older than the trades being valued.`));
+add(P(`A draft pick is a claim on the player a club selects with it, so its value has to come from what earlier selections at the same draft position delivered. Two features of the draft make that hard. One, outcomes are uneven. Of the ${comma(PK.n)} players drafted from 2007 to 2017, ${comma(PK.routes["never played"])} played no NHL game while their club held their rights, and the ${PK.top5.n} with the highest NPV over club control, 5% of the players, delivered ${pct(PK.top5.share, 0)} of the total value. Two, outcomes also arrive slowly. A club holds a drafted player's rights for about nine seasons, so the drafts that can be measured completely are years older than the trades being valued.`));
 add(BACON);
-add(P(`Most of the value that picks produce comes from the few players who become stars. Of the ${comma(PK.stars.skaters)} skaters drafted from 2007 to 2015, ${PK.stars.stars} became stars, meaning they met Bacon's definition and played at least 200 NHL games. These drafts are used because their careers have run ten or more seasons, so who became a star is settled; for the 2016 and 2017 drafts it is not. The ${PK.stars.stars} stars, ${pct(PK.stars.share_players)} of the players, delivered ${pct(PK.stars.share_surplus)} of the NPV those picks returned, and their share is close to the ${pct(N3.bacon_implied)} that Bacon's probabilities imply for the same players. Among the first ten picks, stars were ${pct(PK.stars.top10_share_players)} of the players and delivered ${pct(PK.stars.top10_share_surplus)} of it. A pick is therefore valued as a claim on a chance of a star:`));
+add(P(`Most of the value that draft picks produce comes from the few players who went on to become stars. Of the ${comma(PK.stars.skaters)} skaters drafted from 2007 to 2015, ${PK.stars.stars} (${pct(PK.stars.share_players)}) became stars by Bacon's criteria, close to the ${pct(N3.bacon_implied)} his probabilities imply for the same players. Only players with at least 200 NHL games are counted, because his criteria are a rate of WAR per 82 games, and a high rate over a handful of games is not a star career. The count stops at the 2015 draft because the careers of players drafted in 2016 and 2017 are still running, so whether they become stars is not yet known. These ${PK.stars.stars} stars delivered ${pct(PK.stars.share_surplus)} of the NPV that their drafts' picks returned, and among players taken in the first ten draft positions, the ${pct(PK.stars.top10_share_players)} who became stars delivered ${pct(PK.stars.top10_share_surplus)} of the NPV. A draft pick is therefore valued as a claim on a chance of a star:`));
 add(EQ(["pick xNPV = star value × star probability"]));
-add(P("The star probability is Bacon's probability that a player taken at the pick's draft position becomes a star. The star value is the value of a pick per unit of star probability, which is what a pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation. It measures more than the stars, because the number of players who become regulars without becoming stars also rises with the star probability."));
+add(P("The star probability is Bacon's probability that a player taken at the pick's draft position becomes a star. The star value is the value of a pick per unit of star probability, which is what a pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation. Despite its name, the star value does not measure stars alone. Draft positions with a higher star probability also produce more players who become NHL regulars without becoming stars, so the star value also carries the value of those regulars."));
 const SI1 = shp("star probability and an intercept").terms.intercept;
-add(P(`The formula has no fixed amount, so a draft position with no chance of a star is worth zero. When a fixed amount for every pick is estimated alongside the star value, it is ${mil(SI1.b)} and not statistically significant at the 5% level (${pq(SI1.p)}); ${T("nested")} in Section 3 reports it.`));
+add(P(`The star value is estimated by a regression with no intercept, so a draft position with no chance of a star is worth zero. With an intercept added, the intercept is ${mil(SI1.b)} and not statistically significant at the 5% level (${pq(SI1.p)}; ${T("nested")} in Section 3).`));
 add(P(`The star value is estimated at ${mil(STAR.b)}, so the first overall pick, with a star probability of ${pct(PS["1"])}, is worth ${f3(PS["1"])} × ${money(STAR.b)} = ${mil(STAR.b * PS["1"])}.`));
 
 // =====================================================================================================================
@@ -435,8 +441,30 @@ const doc = new Document({
 });
 module.exports = { VERSION, title: "Valuing Draft Picks", blocks: COMPANION, kids,
   n: new Set([...TABS, ...Object.keys(APPX)]).size + (typeof FIGS === "undefined" ? 0 : FIGS.length) };
+// THE GUARD AGAINST WRITING OVER THOMAS'S EDITS (v1.10, 2026-12-15): a rebuild ran in the same command as the status check
+// and wrote over his saved notes, which had no other copy. The builder now records the hash of each file it writes
+// (30_OUTPUT/pick_doc/last_build.sha256) and refuses to write when the file on disk is not the one it last wrote, or, with
+// no record, not the committed version. Save his copy first (git add + commit as his), carry his edits in, then rebuild.
+const crypto = require("crypto");
+const LAST = path.join(ROOT, "30_OUTPUT", "pick_doc", "last_build.sha256");
+const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
+function guardOverwrite() {
+  if (process.env.DOC_OUT || !fs.existsSync(OUTFILE)) return;
+  const now = sha(fs.readFileSync(OUTFILE));
+  let ok;
+  if (fs.existsSync(LAST)) ok = fs.readFileSync(LAST, "utf8").trim() === now;
+  else {
+    const cp = require("child_process");
+    const rel = path.relative(ROOT, OUTFILE).split(path.sep).join("/");
+    const head = cp.spawnSync("git", ["show", `HEAD:${rel}`], { cwd: ROOT, maxBuffer: 1 << 28 });
+    ok = head.status === 0 && sha(head.stdout) === now;
+  }
+  if (!ok) { console.error(`REFUSED: ${OUTFILE} has changed since the last build (Thomas's edits?). Commit his copy, carry his edits into this builder, then delete ${LAST} or rebuild from a clean file.`); process.exit(1); }
+}
+if (require.main === module) guardOverwrite();
 if (require.main === module) Packer.toBuffer(doc).then((buf) => {
   fs.writeFileSync(OUTFILE, buf);
+  if (!process.env.DOC_OUT) { fs.mkdirSync(path.dirname(LAST), { recursive: true }); fs.writeFileSync(LAST, sha(buf)); }
   if (process.env.LINT_OUT) fs.writeFileSync(process.env.LINT_OUT, TEXT.join("\n\n"), "utf8");
   console.log(`${VERSION} wrote ${OUTFILE} (${(buf.length / 1024).toFixed(0)} KB, ${TEXT.join(" ").split(/\s+/).length} words)`);
   // the banned-pattern check (25_TESTS/doc_check.py) on the file just written; each hit to 30_OUTPUT/doc_check/
