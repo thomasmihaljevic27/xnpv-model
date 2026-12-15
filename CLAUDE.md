@@ -732,6 +732,10 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   values counted; goaltenders pooled, since nobody knows at the trade what player a pick becomes) is not mentioned, and a
   small one (call-ups, slides, CBA Group 6) is cut. Before proposing that a tested alternative stay, ask whether a reader
   would wonder about it; default to cutting it.
+- **Don't move to the next section until Thomas signs off on this one.** In the section-by-section edit of "Valuing Draft
+  Picks", Section 1's fixes were built and Section 2's shortfalls listed in the same reply. Thomas: "let's not get ahead of
+  ourselves. wait to move on until I sign off. I have to make my own notes too" (2026-12-15). After a section's edits are
+  built, show what changed and stop; raise the next section only when he says the current one is done.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
