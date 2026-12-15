@@ -5,6 +5,9 @@ description: "Thomas's writing style for formal academic and technical text: the
 
 # Writing Style
 
+Version 2.2 (2026-12-15): three points from the supervisor's comments on "Valuing Players" that 2.1 left
+out: specifications compared with the tests standard in economics (N3), each limitation stated where its
+choice is made (N2, and 1.1 step 5), and citations in the form Author (year) (1.3, References).
 Version 2.1 (2026-12-14): the seven non-negotiable rules below, taken from how the supervisor writes his own
 published empirical papers; the ban on signposting in 2.3 is replaced by them. Version 2.0 (2026-11-25): the
 revamp Thomas wrote, merged with the parts of version 1 it had dropped (the personification ban, the
@@ -72,8 +75,11 @@ every period or window are choices too, and each gets its reason. Competing vers
 be laid out side by side, each with what it gets right and what makes it hard to believe, and the results
 reported under all of them.
 
+A limitation is part of a choice's cost, so it is stated where the choice is made, with its direction. It is
+never held back for a list at the end of the document; the conclusion recalls only the main ones (N1).
+
 Falls short: a choice stated with only its check ("Any weight from 0.01 to 50 changes no RMSE by more
-than 0.13%"), a choice with no reason, or a cost left unsaid.
+than 0.13%"), a choice with no reason, a cost left unsaid, or a limitation first stated in a closing list.
 
 ### N3. Every regression is set up, shown, and walked through
 
@@ -101,9 +107,16 @@ its result. Variants that were tested and rejected get one or two sentences each
 their table goes to an appendix. A result that is implausible is called implausible and explained; a
 coefficient that is not statistically significant is said to be so.
 
+Specifications are compared with the tests standard in economics, on the same sample: a t-test or F-test
+on the added terms (or a likelihood-ratio test) when one specification nests the other, and AIC and BIC
+when neither nests the other. Out-of-sample comparison (RMSE on observations the estimation did not use)
+is not standard in the discipline. It appears only beside the standard tests, with a stated reason why
+they do not settle the question, and never as the only basis for choosing a specification.
+
 Falls short: a table introduced in one sentence ("Table 6 builds the regression up one term at a time")
 and left for the reader to interpret; results stated without what they mean; an equation without its
-definitions; any regression the reader cannot recreate from the text.
+definitions; any regression the reader cannot recreate from the text; a specification chosen by
+out-of-sample RMSE alone.
 
 ### N4. The sample is built step by step
 
@@ -173,8 +186,9 @@ before writing.
    - **what else was tried and how much it matters** (the test result and its number);
    - **the take-away** (one sentence the reader should keep).
 4. **The result.** One worked example on a real case, end to end, with numbers the reader can check.
-5. **The limits.** What the method cannot do, and where the work stops. State the limit and what lies
-   beyond it, then move on.
+5. **The limits.** What the method cannot do, and where the work stops. Each limit is stated in the step
+   where it arises, as part of that choice's cost (N2); here the main ones are recalled in a sentence or
+   two, as the conclusion recalls them. A limit is never stated for the first time in a closing list.
 
 **For a judgement call** (a weight, cutoff, or window): state the risk it guards against, the rule, the
 value chosen, what that value means in practice, the sensitivity test (or state that it is untested), and
@@ -231,7 +245,9 @@ Where a meeting transcript or his own explanation exists, start from it and edit
   paragraph.
 - **References.** Cite peer-reviewed sources for non-standard econometric methods. Never invent a
   citation; write `[ref needed]` if a source must be verified. Name each data source with who it is and
-  why it is credible.
+  why it is credible. Cite in the economics form: the author and year in the text (*"Skogstad (2021)"*,
+  *"Skogstad and Petrunia (2019)"*), with the full reference in a list at the end. A website, database, or
+  model without a paper is cited the same way, by its author or publisher and the year of the version used.
 
 ---
 
@@ -254,7 +270,7 @@ Where a meeting transcript or his own explanation exists, start from it and edit
   - Write **interaction term**, never *"a slope for defencemen."*
   - Write **regression**, never *"the fit."*
   - Write **RMSE** (root mean squared error); on seasons the estimation did not use, **out-of-sample
-    RMSE**. Never *"held-out error."*
+    RMSE**, used only as N3 allows. Never *"held-out error."*
   - Name variables accurately (for example, *"year-over-year change"*, not *"trend"*, if it only
     measures two consecutive seasons).
   - Name a coined label by its technical name (a kernel's **bandwidth**, not *"yardstick"*).
@@ -450,7 +466,9 @@ The rewrite:
 - [ ] **N1 to N7 met in every section** (the non-negotiable rules): goal before method and a roadmap;
       every choice with its reason, cost, how it was set, and its check; every regression set up, shown,
       and walked through; the sample built step by step; identification argued; linked prose; the
-      expectation and the raw pattern before the regression.
+      expectation and the raw pattern before the regression; specifications compared with the standard
+      tests; each limitation stated where its choice is made.
+- [ ] **Citations** in the form Author (year), data sources included, with a reference list.
 - [ ] **No deferred explanations** (a later section used to excuse a gap here).
 - [ ] **No dev-log leakage** (zero script filenames, internal audit dates, or data-hygiene trivia) and no
       earlier versions of the model.

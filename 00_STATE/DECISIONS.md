@@ -4455,3 +4455,10 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   N7 and the 2026-12-15 strategy note, with five decisions for Thomas. WORK_QUEUE 0m (the three documents Karl did not
   comment on). Three of Karl's comments found missing from writing-style v2.1 (out-of-sample comparison, citation form,
   limitations where they arise); not added. No model change. Session log 2026-12-15.
+
+### Change log, 2026-12-15b (writing-style v2.2)
+
+- STYLE: writing-style v2.2 adds three rules from Karl's comments on "Valuing Players" that v2.1 missed (Thomas: "Yes, add
+  them"): specifications compared with the standard tests, out-of-sample RMSE only beside them with a reason (N3);
+  limitations stated where the choice is made (N2, Pass 1 step 5); citations as Author (year) (1.3). CLAUDE.md points at
+  v2.2. No model change. Session log 2026-12-15.

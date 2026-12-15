@@ -738,7 +738,7 @@ In chat with Thomas: plain English, high hockey fluency, a technical term named 
 explained plainly with why it matters, numbered steps with the reasoning behind them.
 
 In reader-facing documents (anything in `40_DOCS/` written for Karl or the thesis): the writing-style
-skill, version 2.1 (2026-12-14; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Its seven
+skill, version 2.2 (2026-12-15; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Its seven
 non-negotiable rules (N1 to N7, taken from Karl's own papers) come before every other rule in it. Those
 documents are written for an economics committee: impersonal (no first person), with the standard
 econometric terms (dummy variable, interaction term, regression, out-of-sample RMSE), each defined once

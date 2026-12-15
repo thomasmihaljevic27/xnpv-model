@@ -42,10 +42,11 @@ N6, linked prose, one point per paragraph, rounded figures; N7, the expectation 
 5. **A glossary.** You told Karl one "can add" for "Valuing Players". If it is added, the pick terms join it: club
    control, entry-level contract, qualifying offer, arbitration eligibility, star probability, star value.
 
-## Three of Karl's comments the writing style does not cover yet
+## Three of Karl's comments the writing style did not cover (added in v2.2, 2026-12-15)
 
 I told you this morning that the writing style was up to date. It does reflect his published papers, but three points
-from his comments on "Valuing Players" never made it into the rules:
+from his comments on "Valuing Players" never made it into the rules. All three are rules in v2.2 (Thomas: "Yes, add
+them"): the first in N3, the second in 1.3's References, the third in N2 and Pass 1's step 5.
 
 - Model comparison by out-of-sample RMSE (decision 1). The style tells the writer to call it "out-of-sample RMSE"; it
   says nothing about using it only with a justification against the standard tests.
