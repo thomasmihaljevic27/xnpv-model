@@ -50,7 +50,7 @@ import matplotlib                                                  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt                                    # noqa: E402
 
-SCRIPT_VERSION = "model_doc_figures.py v4.6 (2026-11-27)"   # v4.6: the pick cost figure says "What clubs paid"; v4.5: the pick figure says NPV over club control (Thomas, comment 89 on v5.0); v4.4: the price-line figure's axis without "if he plays" (an outside review); v4.3: money axes as shares of the 2025-26 cap (Thomas: "Both documents"); v4.2: the prospect model with defenceman x production; the prospect document's tests read in; v4.1: figure labels say NPV and xNPV, not surplus (Thomas); v4.0: the model after 2026-10-21 (round-2 notes)
+SCRIPT_VERSION = "model_doc_figures.py v4.7 (2026-12-15)"   # v4.7: the three pick figures' axes as "% of the salary cap" (Thomas: "It should be 'salary cap' uniformly"; the shares are each season's, not the 2025-26 cap's); v4.6: the pick cost figure says "What clubs paid"; v4.5: the pick figure says NPV over club control (Thomas, comment 89 on v5.0); v4.4: the price-line figure's axis without "if he plays" (an outside review); v4.3: money axes as shares of the 2025-26 cap (Thomas: "Both documents"); v4.2: the prospect model with defenceman x production; the prospect document's tests read in; v4.1: figure labels say NPV and xNPV, not surplus (Thomas); v4.0: the model after 2026-10-21 (round-2 notes)
 OUT, SRC = Path(os.environ["OUTPUT_DIR"]), Path(os.environ["SOURCE_DIR"])
 FIG = OUT / "model_doc"
 FIG.mkdir(exist_ok=True)
@@ -930,7 +930,7 @@ for nm, col, ls, lab in (("straight line in draft position", A4, ":", "Straight 
     ax.plot(xs, np.asarray(PK["shapes"][nm]["curve"], dtype=float) * SHR, color=col, lw=1.8, ls=ls, label=lab, zorder=3)
 ax.axhline(0, color=MUTED, lw=0.6)
 ax.set_xlabel("Draft position")
-ax.set_ylabel("NPV over club control (% of the 2025-26 cap)")
+ax.set_ylabel("NPV over club control (% of the salary cap)")
 ax.set_ylim(-3 * SHR, max(16, np.nanmax(PK["avg_curve"][:5]) + 1) * SHR)
 tidy(ax, "NPV over club control, and three shapes")
 ax.legend(frameon=False, fontsize=7.2, loc="upper right")
@@ -944,7 +944,7 @@ ax.axhline(STAR * SHR, color=A2, lw=1.6, label=f"All eleven drafts ({STAR * SHR:
 ax.axhline(PK["sensitivity"]["star"] * SHR, color=A2, lw=1.2, ls="--", label=f"Without 2015 and 2016 ({PK['sensitivity']['star'] * SHR:.2f}%)")
 ax.set_xticks(drafts)
 ax.set_xlabel("Draft")
-ax.set_ylabel("Star value (% of the 2025-26 cap)")
+ax.set_ylabel("Star value (% of the salary cap)")
 tidy(ax)
 ax.legend(frameon=False, fontsize=8, loc="upper left")
 fig.tight_layout(); fig.savefig(FIG / "fig_pick_drafts.png"); plt.close(fig)
@@ -960,7 +960,7 @@ for i, (col, c_, lab) in enumerate((("value", A3, "Value delivered"),
     for x_, v_ in zip(xg + (i - 1) * wbar, fr[col] * SHR):
         ax.text(x_, v_ + 0.4, f"{v_:.1f}", ha="center", va="bottom", fontsize=7, color=INK)
 ax.set_xticks(xg, [f"Picks {r.lo}-{r.hi}\n({r.n} players)" for r in fr.itertuples()], fontsize=8.5)
-ax.set_ylabel("% of the 2025-26 cap, per player")
+ax.set_ylabel("% of the salary cap, per player")
 tidy(ax)
 ax.legend(frameon=False, fontsize=7.5, loc="upper right")
 fig.tight_layout(); fig.savefig(FIG / "fig_pick_cost.png"); plt.close(fig)
