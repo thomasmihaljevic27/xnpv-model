@@ -42,6 +42,10 @@
 // Section 4); citations as Author (year) with a reference list (Bacon (2026) is the 2026 edition of his draft guide,
 // read 2026-12-15; CapFriendly's year is not established and is marked [ref needed]); the CBA spelled out at first use.
 //
+// v1.7 (2026-12-15; Thomas's notes on the opening): a draft pick defined in the first sentence; "this document" made "this
+// section" and "Valuing Players" made "the player model" (the chunks become sections of one paper); no "same currency" or
+// "one currency"; the steps reworded (the first by what it calculates, the third by how the traded pick's position is set).
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -52,7 +56,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.6";
+const VERSION = "pick_doc.js v1.7";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -230,8 +234,8 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 // =====================================================================================================================
 // OPENING AND DATA
 // =====================================================================================================================
-add(P("A club that trades a draft pick gives up the player it would have selected with it, often before anyone knows who that player is or where the pick will fall. This document values a draft pick in the same currency as a player under contract: its expected net present value (xNPV), stated as a share of the salary cap. The price of a season's performance and the cost of keeping a player are those of the player model, set out in Valuing Players, applied to drafted players."));
-add(P("The value is built in three steps. First, each player drafted from 2007 to 2017 is priced over the seasons his club controlled him, with the price of performance and the cost of control used for a player under contract, which gives the net present value (NPV) each pick delivered. Second, those NPVs are regressed on the probability that a player taken at each draft position becomes a star, which gives the value of a pick at every draft position. Third, a traded pick is placed at the draft position known or expected on the trade date and valued there."));
+add(P("A draft pick is a club's right to select a player in a given round of the NHL draft. A club that trades a pick gives up the player it would have selected with it, often before anyone knows who that player is or where the pick will fall. This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. The value of a drafted player's performance and the cost of keeping him are calculated in the same way as in the player model."));
+add(P("A draft pick's value is calculated in three steps. First, the net present value (NPV) that each pick delivered is calculated by pricing each player drafted from 2007 to 2017 over the seasons his club controlled him. Second, those NPVs are regressed on the probability that a player taken at each draft position becomes a star, which gives the value of a pick at every draft position. Third, the draft position of a traded pick is determined by what was known on the trade date: its actual position if it was traded during its draft, the position its original team's place in the standings gives if it was traded during the regular season before its draft, and the average of its round if it was traded earlier. The pick is then valued at that position."));
 add(P(`The example used throughout is the 2019 second-round pick that the Montreal Canadiens received from the Vegas Golden Knights on September 10, 2018, with Tomas Tatar and Nick Suzuki, for Max Pacioretty. The pick, which originally belonged to Columbus, was traded before the 2018-19 season began and became the ${TPK.actual_slot}th pick of the 2019 draft.`));
 add(P(`Section 1 sets out why a pick is valued through its chance of producing a star. Section 2 prices each drafted player over club control, Section 3 estimates the value of a pick at each draft position, Section 4 values the traded picks, and Section 5 concludes. ${T("deceased")} in Appendix A lists the drafted players left out, and Appendix B defines the terms used.`));
 const BACON = P("The chance that a player taken at a given draft position becomes a star comes from the draft model of Bacon (2026). Patrick Bacon is the data scientist whose wins above replacement (WAR) measure performance throughout the player model, and the draft model is published with its method on HockeyStats.com. For each draft position, the model gives two probabilities from a logistic regression on pick number: that the player becomes a star, defined as a career WAR per 82 games of at least 1.8 for a forward or 1.23 for a defenceman, and, as a separate probability, that he plays 200 NHL games. Taking the probabilities from the same source as the WAR keeps one definition of performance across players and picks.");
@@ -363,7 +367,7 @@ if (TPK.actual_slot - EX.middle !== 3) throw new Error("the example pick's place
 // =====================================================================================================================
 add(H1("5. Conclusion"));
 add(P(`A draft pick is valued as a claim on a chance that the player taken with it becomes a star. Each player drafted from 2007 to 2017 is priced over the seasons his club controlled him, and regressing those NPVs on Bacon's star probability gives a star value of ${mil(STAR.b)}. A pick is worth the star value times the star probability at its draft position: ${mil(STAR.b * PS["1"])} for the first overall pick, ${mil(STAR.b * PS["10"])} for the tenth, and ${mil(STAR.b * PS["50"])} for the 50th. Value therefore falls steeply over the first ten picks and is close to flat after the first round. A pick traded before its draft position is known is placed where the standings on the trade date put it, or at its round's average if its season has not started.`));
-add(P(`These values put draft picks on the same scale as players under contract, so a trade that exchanges picks for players can be valued in one currency. Two caveats matter most. First, the cost charged for a drafted player's control seasons is below what clubs paid first-round picks, so pick values may be overstated relative to players. Second, the star value is estimated on drafts whose seasons run past many of the trades valued; without the 2015 and 2016 drafts it is ${mil(PK.sensitivity.star)}, which lowers each pick's value by ${pct(1 - PK.sensitivity.star / STAR.b, 0)}.`));
+add(P(`These values put draft picks on the same scale as players under contract, so a trade that exchanges picks for players can be valued by one method. Two caveats matter most. First, the cost charged for a drafted player's control seasons is below what clubs paid first-round picks, so pick values may be overstated relative to players. Second, the star value is estimated on drafts whose seasons run past many of the trades valued; without the 2015 and 2016 drafts it is ${mil(PK.sensitivity.star)}, which lowers each pick's value by ${pct(1 - PK.sensitivity.star / STAR.b, 0)}.`));
 
 add(H1("References"));
 ["Bacon, P. (2026). NHL prospect projection explainer. HockeyStats.com. https://hockeystats.com/draft/guide",
@@ -394,7 +398,7 @@ add(H1("Appendix B. Glossary"));
  ["Expected net present value (xNPV)", "An asset's value at a valuation date, as a share of the salary cap. For a pick, the star value times the star probability."],
  ["Net present value (NPV) over club control", "The sum of a drafted player's season values less their costs over the seasons his club controlled him, each restated at the 2025-26 cap."],
  ["Net value", "One season's value less its cost."],
- ["Price line", "The market price of a season's performance, as a share of the cap per win of WAR and per year of term, estimated in Valuing Players."],
+ ["Price line", "The market price of a season's performance, as a share of the cap per win of WAR and per year of term, estimated in the player model."],
  ["Qualifying offer", "The offer a club makes to keep the rights to a player whose contract has expired before he can become an unrestricted free agent; each such season is charged a one-year qualifying offer."],
  ["Star", "A player whose career WAR per 82 games is at least 1.8 for a forward or 1.23 for a defenceman, Bacon's definition."],
  ["Star probability", "Bacon's probability that a player taken at a given draft position becomes a star."],
