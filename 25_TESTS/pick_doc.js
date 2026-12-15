@@ -29,6 +29,13 @@
 // v1.4 (2026-11-29; Thomas: the combined thesis draft): the thesis hook: when thesis_doc.js requires this file, each string is renumbered for its chapter and each heading gets its thesis level and number (global.XNPV_THESIS); the paragraphs are exported as `kids`. Run on its own it writes
 // the same document byte for byte (word/document.xml compared with the committed file).
 //
+// v1.5 (2026-12-15; Thomas: "apply all the edits that we've agreed to right now to this draft picks document", the decisions
+// of 2026-12-15 in 40_DOCS/Valuing_Draft_Picks_Rewrite_Review.md): Table 2 (the other pricing choices) removed; end of club
+// control, the one-season contract and the deceased kept as one sentence each, the rights bullet cut ("Cut it"); Table 3
+// compares the shapes on R-squared and adjusted R-squared (pick_doc_figures.py v1.1), out-of-sample RMSE dropped; the
+// limitations moved to where each choice is made (writing style v2.2, N2) or cut where the body already says them, and
+// Section 5 is a conclusion; Appendix B, a glossary ("for now each document gets a glossary as an appendix").
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -39,12 +46,12 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.4";
+const VERSION = "pick_doc.js v1.5";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
 const N3 = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "pick_doc", "numbers.json"), "utf8"));
-if (!String(N3.script).startsWith("pick_doc_figures.py v1.")) throw new Error(`pick_doc numbers from ${N3.script}`);
+if (!/^pick_doc_figures\.py v1\.([1-9]|\d\d)/.test(String(N3.script))) throw new Error(`pick_doc numbers from ${N3.script}`);
 if (!/^model_doc_figures\.py v4\.([5-9]|\d\d)/.test(String(N.script))) throw new Error(`model_doc numbers from ${N.script}`);
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Valuing Draft Picks.docx");
 const TEXT = [];
@@ -122,7 +129,7 @@ const SUB = (b, i) => ["_", b, i];
 const DISC = (i) => [["^", "1.03", i]];
 
 // tables and figures numbered from one list each
-const TABS = ["sissons", "choices", "shapes", "nested", "pickvals", "methods"];
+const TABS = ["sissons", "shapes", "nested", "pickvals", "methods"];
 const APPX = { deceased: "A1" };
 const FIGS = ["pickcost", "picks", "pickdrafts"];
 const tn = (k) => { if (APPX[k]) return APPX[k]; const i = TABS.indexOf(k); if (i < 0) throw new Error(`table ${k}`); return String(i + 1); };
@@ -166,6 +173,19 @@ function bestKeys(rows, cols, dp = 4) {
   return keys;
 }
 
+// the highest number in each listed column, at the precision shown; each tie bold
+function topKeys(rows, cols, dp = 4) {
+  const keys = new Set();
+  cols.forEach((c) => {
+    const vals = rows.map((r) => { const v = parseFloat(String(r[c]).replace(/[^0-9.-]/g, "")); return Number.isFinite(v) ? Number(v.toFixed(dp)) : null; });
+    const ok = vals.filter((v) => v !== null);
+    if (!ok.length) return;
+    const best = Math.max(...ok);
+    vals.forEach((v, j) => { if (v === best) keys.add(`${j},${c}`); });
+  });
+  return keys;
+}
+
 // ---- numbers -------------------------------------------------------------------------------------------------------------
 const H = N.heavy;
 const CAP = H.cap, CAP25 = CAP["2025"], CAP25M = CAP25 / 1e6;
@@ -175,9 +195,13 @@ const K25 = 100 / CAP25M;                                 // $M at the 2025-26 c
 const PK = N.picks, SH = PK.shapes, STAR = SH["star probability (adopted)"].terms.p_star;
 const PS = PK.p_star, LIN = PK.persistence, TPK = PK.trade_pick, PT = PK.point;
 const shp = (nm) => { if (!SH[nm]) throw new Error(`shape ${nm}`); return SH[nm]; };
-// the choices table's effects on the pick model as it runs (pick_choices_current.py)
-const PCH = Object.fromEntries(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "pick_choices_current.csv"), "utf8").replace(/\r/g, "").trim()
-  .split("\n").map((l, i, a) => (i ? Object.fromEntries(l.split(",").map((v, j) => [a[0].split(",")[j], v])) : null)).slice(1).map((r) => [r.choice, r]));
+// R-squared on one centred formula for every shape (pick_doc_figures.py v1.1): 1 - n * rmse_in^2 / TSS; adjusted R-squared
+// counts every parameter, the intercept included
+const DC = N3.deceased;
+const SF = N3.shape_fit;
+if (SF.n !== PK.n) throw new Error("the shapes' rows are not the pick model's");
+const r2 = (sh) => 1 - SF.n * sh.rmse_in ** 2 / SF.tss_M2;
+const ar2 = (sh) => 1 - (1 - r2(sh)) * (SF.n - 1) / (SF.n - sh.params);
 if (Math.abs(N3.deceased.out_M - STAR.b) > 1e-9) throw new Error("pick_doc numbers are not on this pick curve");
 
 // the companion hook (vv1.3): each table and figure is tagged as it is made; add() collects a titled table or figure
@@ -219,11 +243,10 @@ add(P(`The star probability is Bacon's probability that a player taken at the pi
 // 2. WHAT A DRAFTED PLAYER DELIVERED
 // =====================================================================================================================
 add(H1("2. What a Drafted Player Delivered"));
-add(P("To learn what a draft position returns, each player drafted from 2007 to 2017 is priced the way the player model prices a contract, over the seasons his club controlled him: from his draft to the end of club control, with seasons observed through 2025-26. Club control ends when he can become an unrestricted free agent under CBA Section 10.1(a), at 27 as of June 30 or after seven seasons of 40 or more NHL games (30 for a goaltender). The rules for each season are as follows:"));
-add(BULLET("Value: The market price of the performance he delivered, his WAR, on the price line at one year of term, floored at the league minimum; a goaltender's is priced on the goaltender price line. The seasons have been played, so delivered WAR is priced rather than a forecast. WAR in the shortened 2012-13, 2019-20, and 2020-21 seasons is scaled to 82 games."));
-add(BULLET("Cost: The entry-level maximum for his draft class from his first NHL season, for three seasons if he was 18 to 21 on September 15 of the year he signed, two if he was 22 or 23, and one if he was 24 or older. After it, a one-year qualifying offer each season, and once he is eligible for arbitration, the higher of the qualifying offer and the price line's price of his WAR, measured as for a player under contract by his starting level rebuilt from the seasons before. He becomes eligible after 4, 3, 2, or 1 seasons of 10 or more NHL games for a signing age of 20 or under, 21, 22 to 23, or 24 or older (CBA Section 12.1(a))."));
+add(P(`To learn what a draft position returns, each player drafted from 2007 to 2017 is priced the way the player model prices a contract, over the seasons his club controlled him: from his draft to the end of club control, with seasons observed through 2025-26. A club holds a drafted player's rights until he can become an unrestricted free agent, so the pick secures him for those seasons only. That point, the end of club control, comes under CBA Section 10.1(a) at 27 as of June 30 or after seven seasons of 40 or more NHL games (30 for a goaltender). The ${N3.deceased.n} drafted players who died before their club's control would have ended are left out (${T("deceased")}). The rules for each season are as follows:`));
+add(BULLET("Value: Each season is valued as a one-season contract, at the market price of the performance he delivered, his WAR, on the price line at one year of term, floored at the league minimum; a goaltender's is priced on the goaltender price line. The seasons have been played, so delivered WAR is priced rather than a forecast. WAR in the shortened 2012-13, 2019-20, and 2020-21 seasons is scaled to 82 games."));
+add(BULLET("Cost: The entry-level maximum for his draft class from his first NHL season, for three seasons if he was 18 to 21 on September 15 of the year he signed, two if he was 22 or 23, and one if he was 24 or older. After it, a one-year qualifying offer each season, and once he is eligible for arbitration, the higher of the qualifying offer and the price line's price of his WAR, measured as for a player under contract by his starting level rebuilt from the seasons before. He becomes eligible after 4, 3, 2, or 1 seasons of 10 or more NHL games for a signing age of 20 or under, 21, 22 to 23, or 24 or older (CBA Section 12.1(a)). The game records hold no AHL games, so eligibility comes later than in fact and the cost of control is understated."));
 add(BULLET("Seasons outside the NHL: A season without an NHL game is worth zero and costs zero, because a minor-league salary does not count against the cap. A season of fewer than 10 games is scaled by its games over 82, because a call-up counts against the cap only for his days on the roster."));
-add(BULLET(`Rights: A player belongs to the pick only while the drafting club held him. If the drafting club let his rights lapse, so that he first played for a different club without having been signed or traded by the drafting club, he is worth zero to the pick (${PK.routes.lapsed} players). If he signed his entry-level contract with the drafting club and was later lost on waivers or released, he counts (${PK.routes["signed by the drafting club"]} players), because the club held him.`));
 add(P("The seasons have already been played, so each season's value and cost are in that season's dollars and each season's cap is known. Each season is restated at the 2025-26 cap, cap*, by multiplying it by cap* over that season's cap:"));
 add(EQ(["NPV = ", ["sum", "s", [["()", [SUB("V", "s"), " − ", SUB("C", "s")]], " × ", ["/", ["cap*"], [SUB("cap", "s")]]]]]));
 add(P("Here V_{s} and C_{s} are season s's value and cost in that season's dollars, and cap_{s} is that season's cap. This is the player model's discount at the cap's actual growth rather than at 3%. On the value side, cap growth and the discount cancel, so each season's value and cost become shares of that season's cap, and the NPV is the sum of those shares, stated at the 2025-26 cap. The seasons have been played, so this is a net present value rather than an expected one, and the pick's xNPV is estimated from these NPVs."));
@@ -245,28 +268,6 @@ add(FIGURE("pickcost", "fig_pick_cost.png", "Value delivered and two measures of
 if (!PK.first_round.every((g) => g.cost_actual > g.value)) throw new Error("what clubs paid is not above the value delivered in every first-round group");
 add(P("What clubs paid is above the value delivered in each first-round group because many of these players signed long contracts while their clubs still controlled them. A long contract's cap hit spreads the price of the unrestricted seasons it also buys, and the premium clubs pay for term, across the controlled seasons, while the value here is priced at one year of term over the controlled seasons alone."));
 
-add(H2("Other choices in pricing a drafted player"));
-const pch = PCH;
-const g = (k, f) => { if (!pch[k] || pch[k][f] === undefined) throw new Error(`choice ${k} ${f}`); return Number(pch[k][f]); };
-const E = N3.elc, G6 = N3.group6, DC = N3.deceased;
-add(P(`Each remaining choice in pricing a drafted player is listed in ${T("choices")}, with what the alternative would have done.`));
-const CHS = [
-  ["End of club control", "Unrestricted free agency under CBA Section 10.1(a); games played stand in for roster games", "The pick secures the player only until he can sign with any club", `PuckPedia's projected free-agency year agrees with this rule for ${comma(N3.ufa_check.agree)} of the ${comma(N3.ufa_check.n)} drafted players it covers`],
-  ["Price before regression", "Each drafted player's seasons are priced, then his NPV over club control is regressed on the star probability", "Regressing WAR on draft position and pricing the prediction treats each player at a position as the average one and blurs the stars, who carry a pick's value", "-"],
-  ["Length of each season's contract", "Each season priced at one year of term", "An entry-level or qualifying-offer season buys no security beyond that season", `Pricing entry-level seasons at the term left on the deal would add up to ${money(E.max_pct * CAP25M / 100)} of the cap to a player who plays all three seasons of a three-year deal (${money(E.mean_pct * CAP25M / 100)} on average for the ${comma(E.players)} who did) and raise the star value by ${f0(E.pct)}%, to ${mil(E.star_M)}`],
-  ["Brief call-ups", "A season under 10 NHL games has its value and cost scaled by games over 82", "A call-up's cap hit counts only for his days on the roster", `Counting each as a full season would lower the star value by ${f1(-g("brief call-ups", "pct"))}%, to ${mil(g("brief call-ups", "star_M"))}`],
-  ["Entry-level slides", "Not modelled; the entry-level contract runs by calendar from his first NHL season", "The CBA lets an 18- or 19-year-old's contract slide a year when he plays under 10 NHL games, and modelling it changes little", `Modelled approximately, slides raise the star value by ${f2(g("entry-level slides", "pct"))}%; ${g("entry-level slides", "players").toFixed(0)} players have a season that would slide`],
-  ["NPV below zero", "Counted as negative", "A player who holds a roster spot while delivering less than his cost was a loss to his club", `Flooring each NPV at zero would raise each pick's value by ${f1(g("floored at zero", "pct"))}% (${comma(g("floored at zero", "negative"))} are negative)`],
-  ["Rights that lapsed", `Zero (${PK.routes.lapsed} players); kept when he signed his entry-level contract with the drafting club (${PK.routes["signed by the drafting club"]})`, "Value a club never held cannot belong to its pick; a club that signed him held him", `The lapsed players held ${pct(g("lapsed rights", "share_positive"))} of drafted skaters' positive NPV`],
-  ["Goaltenders", "Pooled with skaters, priced on the goaltender price line", "At a trade, nobody knows whether a pick will become a goaltender", `Goaltenders' value does not follow draft position (Holtby #93, Saros #99, Shesterkin #118); a separate goaltender star value (${mil(g("goaltender star value", "star_M"))}) would put a first-overall goaltender near ${mil(g("goaltender star value", "first_pick_M"))}`],
-  ["Drafted players who died", `Left out of every regression (${T("deceased")})`, "They never had the chance to deliver; left in, each counts as a pick worth zero", `Leaving them in would move the star value from ${mil(DC.out_M)} to ${mil(DC.in_M)}`],
-  ["The 2017 draft's final season", "Kept", `The data end with 2025-26, which cuts ${N3.d2017.past} of the ${N3.d2017.picks} players' control by one season`, "Scoring each draft out of sample already refits without 2017"],
-  ["CBA Group 6", "Not modelled", "Players 25 or older with three professional seasons and under 80 NHL games become free agents early; few drafted players qualify", `At its upper bound it lowers the star value by ${f2(-G6.pct)}%`],
-];
-add(TT("choices", "Other choices in pricing a drafted player"));
-add(TABLE(["Choice", "What the model does", "Why", "What the alternative would do"], CHS, [1500, 2800, 2700, 2640], [], new Set(), 15, false));
-add(CAPTION(`Each effect is measured on the pick model as it runs, compared with the star value of ${mil(STAR.b)}. Slides are modelled approximately, by moving one later season to the entry-level cost for each season that would slide. Group 6 at its upper bound applies it at 25 to every player under the games ceiling, as if each had three professional seasons.`));
-
 // =====================================================================================================================
 // 3. ESTIMATING THE STAR VALUE
 // =====================================================================================================================
@@ -276,18 +277,22 @@ const SHROWS = [["Straight line in draft position", "straight line in draft posi
   ["Log of draft position and its square", "log of draft position and its square"], ["Star value × star probability (adopted)", "star probability (adopted)"],
   ["Star probability and its square", "star probability and its square"], ["Star and 200-game probabilities", "star and NHL-player probabilities"]];
 const ADO = shp("star probability (adopted)");
-SHROWS.forEach(([, k]) => { if (k !== "star probability (adopted)" && !(shp(k).held > ADO.held)) throw new Error(`shape ${k} is not worse out of sample`); });
-add(P(`Value falls steeply over the first ten picks and is close to flat after the first round (${F("picks")}). Six shapes could describe that fall: a straight line in draft position, its logarithm, the logarithm and its square, Bacon's star probability times a star value, the star probability and its square, and the star probability with Bacon's probability of a 200-game NHL player. Each was estimated on all ${comma(PK.n)} picks and scored out of sample. Each draft was predicted from a regression on the other ten, and the out-of-sample root mean squared error (RMSE), the square root of the average squared miss, is taken over all picks (${T("shapes")}). Each comparison reports a one-sided p-value; below 0.05, the adopted shape is statistically significantly better at the 5% level.`));
+// the text's claims, guarded on the numbers as they run: the adopted shape has the highest adjusted R-squared at four decimals;
+// log of draft position and its square has the higher R-squared
+const a4 = (x) => Number(x.toFixed(4));
+SHROWS.forEach(([, k]) => { if (k !== "star probability (adopted)" && !(a4(ar2(shp(k))) < a4(ar2(ADO)))) throw new Error(`shape ${k}: adjusted R-squared not below the adopted shape's`); });
+const LSQ = shp("log of draft position and its square");
+if (!(r2(LSQ) > r2(ADO))) throw new Error("log and its square no longer has the higher R-squared");
+add(P(`Value falls steeply over the first ten picks and is close to flat after the first round (${F("picks")}). Six shapes could describe that fall: a straight line in draft position, its logarithm, the logarithm and its square, Bacon's star probability times a star value, the star probability and its square, and the star probability with Bacon's probability of a 200-game NHL player. Each was estimated by least squares on all ${comma(PK.n)} picks and compared on R-squared, the share of the variation in NPV across drafted players that the shape explains, and on adjusted R-squared, which lowers R-squared for each added parameter so that shapes with different numbers of parameters can be compared (${T("shapes")}). R-squared is computed around the mean NPV for every shape, including the adopted one, which has no intercept.`));
 const stLog2 = shp("log of draft position and its square"), sN = shp("star and NHL-player probabilities");
-add(P(`The adopted shape has the lowest out-of-sample RMSE, with a single parameter. A straight line values the first pick at ${mil(shp("straight line in draft position").at["1"])} and the logarithm at ${mil(shp("log of draft position").at["1"])}, compared with the ${mil(PK.avg_at["1"])} that first picks returned and the adopted ${mil(STAR.b * PS["1"])}. The logarithm with its square comes close, but it turns upward after pick ${stLog2.first_rise}, valuing the 200th pick above the 137th. Adding the square of the star probability, or Bacon's separate probability of a 200-game NHL player, adds nothing statistically significant (p = ${f3(shp("star probability and its square").terms.p_star_sq.p)} and ${f3(sN.terms.p_nhler.p)}).`));
+add(P(`Every shape explains a small share of the variation, at most ${pct(Math.max(...SHROWS.map(([, k]) => r2(shp(k)))), 1)}, because most of it lies in which players taken at the same position become stars, which no measure of draft position can predict. The adopted shape has the highest adjusted R-squared, with a single parameter. A straight line values the first pick at ${mil(shp("straight line in draft position").at["1"])} and the logarithm at ${mil(shp("log of draft position").at["1"])}, compared with the ${mil(PK.avg_at["1"])} that first picks returned and the adopted ${mil(STAR.b * PS["1"])}. The logarithm with its square has a slightly higher R-squared, ${f4(r2(LSQ))} compared with ${f4(r2(ADO))}, but a lower adjusted R-squared once its two extra parameters are counted, and it turns upward after pick ${stLog2.first_rise}, valuing the 200th pick above the 137th. Adding the square of the star probability, or Bacon's separate probability of a 200-game NHL player, adds nothing statistically significant. The t-test on each added term gives p = ${f3(shp("star probability and its square").terms.p_star_sq.p)} and ${f3(sN.terms.p_nhler.p)} respectively.`));
 add(P(`Bacon's probabilities are estimated on largely the same drafts, so their agreement with these values is not independent confirmation. Applied to these data, his definition marks ${pct(PK.stars.share_players)} of the skaters drafted from 2007 to 2015 as stars, compared with the ${pct(N3.bacon_implied)} his probabilities imply.`));
 add(TT("shapes", "Six shapes of value across draft positions"));
-const pShape = (k) => (shp(k).p_vs_adopted === null ? "-" : pr(1 - shp(k).p_vs_adopted));
-add(TABLE(["Shape", "Parameters", "#1", "#10", "#32", "#64", "Out-of-sample RMSE", "p"],
-  [...SHROWS.map(([lab, k]) => [lab, String(shp(k).params), f2(shp(k).at["1"] * K25), f2(shp(k).at["10"] * K25), f2(shp(k).at["32"] * K25), f2(shp(k).at["64"] * K25), f4(shp(k).held * K25), pShape(k)]),
+add(TABLE(["Shape", "Parameters", "#1", "#10", "#32", "#64", "R-squared", "Adjusted R-squared"],
+  [...SHROWS.map(([lab, k]) => [lab, String(shp(k).params), f2(shp(k).at["1"] * K25), f2(shp(k).at["10"] * K25), f2(shp(k).at["32"] * K25), f2(shp(k).at["64"] * K25), f4(r2(shp(k))), f4(ar2(shp(k)))]),
    ["Average of the eleven players taken", "", f2(PK.avg_at["1"] * K25), f2(PK.avg_at["10"] * K25), f2(PK.avg_at["32"] * K25), f2(PK.avg_at["64"] * K25), "", ""]],
-  [2900, 950, 700, 700, 700, 700, 1100, 1000], [1, 2, 3, 4, 5, 6, 7], bestKeys(SHROWS.map(([, k]) => ["", "", "", "", "", "", f4(shp(k).held * K25)]), [6], 4), 16));
-add(CAPTION("Values in percent of the 2025-26 cap, from each shape's regression on all picks. Out-of-sample RMSE: each draft predicted from a regression without it, over all picks, in percent of the cap; the lowest is in bold. p: one-sided p-value of the test that the adopted shape's RMSE is lower than the shape's. Each average rests on eleven players, so a single draft changes it a great deal."));
+  [2900, 950, 700, 700, 700, 700, 1000, 1100], [1, 2, 3, 4, 5, 6, 7], topKeys(SHROWS.map(([, k]) => ["", "", "", "", "", "", f4(r2(shp(k))), f4(ar2(shp(k)))]), [6, 7], 4), 16));
+add(CAPTION(`Values in percent of the 2025-26 cap, from each shape's least-squares regression on all ${comma(PK.n)} picks. R-squared: one minus the residual sum of squares over the total sum of squares around the mean NPV, the same formula for every shape. Adjusted R-squared: R-squared corrected for the number of parameters, the intercept included. The highest in each column is in bold. Each average rests on eleven players, so a single draft changes it a great deal.`));
 add(FIGURE("picks", "fig_picks.png", "Draft position and NPV over club control",
   "Left: Bacon's star probability by draft position (a logistic regression on pick number with a change of slope at pick 150). Right: the average NPV over club control of the eleven players taken at each draft position (2007-2017), and three of the shapes. Percent of the 2025-26 cap."));
 
@@ -312,7 +317,7 @@ add(H2("One star value for every draft"));
 const per = PK.per_draft;
 const lo = per.reduce((a, b) => (b.star < a.star ? b : a)), hi = per.reduce((a, b) => (b.star > a.star ? b : a));
 add(P(`Estimated on each draft separately, the star value ranges from ${mil(lo.star)} for the ${lo.draft} draft to ${mil(hi.star)} for ${hi.draft}, and the differences are statistically significant (${pq(PK.equal_test.p)}; ${F("pickdrafts")}). Some drafts are deeper than others, so differences are expected. A drift over time would matter more, because it would make an average over eleven drafts wrong for any one trade. With a linear trend across draft years, the star value rises by ${mil(PK.trend.all.b)} a draft (${pq(PK.trend.all.p)}). That rise rests on two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}).`));
-add(P(`The model therefore uses one star value for every draft, estimated on all eleven, so a club is taken to expect the same value from a given draft position each year and an exceptional draft is treated as noise. A star value for each trade season, estimated only on drafts whose control had run out by then, would rest the early trade seasons on two or three drafts. The 2015 and 2016 drafts finished after most of the trades studied, so the star value without them, ${mil(PK.sensitivity.star)}, is reported beside each value as a sensitivity; it lowers each pick's value by ${pct(1 - PK.sensitivity.star / STAR.b, 0)}.`));
+add(P(`The model therefore uses one star value for every draft, estimated on all eleven, so a club is taken to expect the same value from a given draft position each year and an exceptional draft is treated as noise. Because it uses all eleven drafts, the star value rests on drafts whose seasons run past many of the trades valued, so a club at the trade could not have known it. A star value for each trade season, estimated only on drafts whose control had run out by then, would rest the early trade seasons on two or three drafts. The 2015 and 2016 drafts finished after most of the trades studied, so the star value without them, ${mil(PK.sensitivity.star)}, is reported beside each value as a sensitivity; it lowers each pick's value by ${pct(1 - PK.sensitivity.star / STAR.b, 0)}.`));
 add(FIGURE("pickdrafts", "fig_pick_drafts.png", "The star value estimated on each draft",
   "Each dot is the star value estimated on one draft alone (all positions), with bars two standard errors either side. The solid line is the star value estimated on all eleven drafts and used by the model; the dashed line is the same regression without the 2015 and 2016 drafts. Percent of the 2025-26 cap."));
 add(H2("The value of a pick"));
@@ -331,7 +336,7 @@ add(H1("4. Valuing a Traded Pick"));
 const M_ = PK.traded.methods;
 const nRound = M_["round average (before the season's first game)"] + M_["round average (a later draft)"];
 if (M_["actual slot (traded during the draft)"] + M_["slot on the trade date"] + nRound !== PK.traded.n) throw new Error("traded pick methods do not add up");
-add(P(`A pick is often traded before its draft position is known, so its position is determined by what was known on the trade date, in one of three ways (${T("methods")}).`));
+add(P(`A pick is often traded before its draft position is known, so its position is determined by what was known on the trade date, in one of three ways (${T("methods")}). The draft lottery and the reordering of playoff teams are not modelled, and a conditional pick is valued as if its condition were met.`));
 add(TT("methods", "How a traded pick's draft position is determined"));
 add(TABLE(["When the pick was traded", "Picks", "Draft position used"],
   [["During its own draft", comma(M_["actual slot (traded during the draft)"]), "Its actual draft position"],
@@ -348,13 +353,9 @@ if (TPK.actual_slot - EX.middle !== 3) throw new Error("the example pick's place
 // =====================================================================================================================
 // 5. LIMITS
 // =====================================================================================================================
-add(H1("5. Limitations of the Pick Model"));
-add(BULLET("Estimated on later drafts. The star value is estimated on the 2007-2017 drafts, whose seasons run past many of the trades valued, so a club at the trade could not have known it, and a 2007-2017 draftee is inside the regression that values him. Bacon's probabilities are estimated on largely the same drafts."));
-add(BULLET(`Cost of control. The arbitration rule still charges first-round picks less than clubs paid them, ${pct(PK.first_round[0].cost_arb / PK.first_round[0].cost_actual, 0)} to ${pct(PK.first_round[PK.first_round.length - 1].cost_arb / PK.first_round[PK.first_round.length - 1].cost_actual, 0)} of what clubs paid, so picks may look more valuable relative to players than they are.`));
-add(BULLET("The round average. A pick traded before its season starts is valued at its round's average, which undervalues a weak team's future first-round pick and overvalues a strong team's."));
-add(BULLET("The lottery and conditions. The draft lottery and the reordering of playoff teams are not modelled, and a conditional pick is valued as if its condition were met."));
-add(BULLET("Goaltenders. Goaltenders share the skaters' star value, because a pick's position does not reveal whether it will become a goaltender."));
-add(BULLET("Arbitration eligibility. Eligibility is counted from NHL games, and the game records hold no AHL games, so eligibility comes later than in fact and the cost of control is understated."));
+add(H1("5. Conclusion"));
+add(P(`A draft pick is valued as a claim on a chance that the player taken with it becomes a star. Each player drafted from 2007 to 2017 is priced over the seasons his club controlled him, and regressing those NPVs on Bacon's star probability gives a star value of ${mil(STAR.b)}. A pick is worth the star value times the star probability at its draft position: ${mil(STAR.b * PS["1"])} for the first overall pick, ${mil(STAR.b * PS["10"])} for the tenth, and ${mil(STAR.b * PS["50"])} for the 50th. Value therefore falls steeply over the first ten picks and is close to flat after the first round. A pick traded before its draft position is known is placed where the standings on the trade date put it, or at its round's average if its season has not started.`));
+add(P(`These values put draft picks on the same scale as players under contract, so a trade that exchanges picks for players can be valued in one currency. Two caveats matter most. First, the cost charged for a drafted player's control seasons is below what clubs paid first-round picks, so pick values may be overstated relative to players. Second, the star value is estimated on drafts whose seasons run past many of the trades valued; without the 2015 and 2016 drafts it is ${mil(PK.sensitivity.star)}, which lowers each pick's value by ${pct(1 - PK.sensitivity.star / STAR.b, 0)}.`));
 
 // =====================================================================================================================
 // APPENDIX
@@ -368,6 +369,24 @@ add(P(`${T("deceased")} lists the ${DC.n} drafted players of 2007 to 2017 who ne
 add(TT("deceased", "Drafted players left out of every regression"));
 add(TABLE(["Player", "Drafted", "Club", "Died"], DEC, [2600, 1500, 2700, 2400]));
 add(CAPTION("Dates of death from each player's Elite Prospects profile, and from Hockey-Reference for Alexei Cherepanov and Kristians Pelss."));
+
+add(H1("Appendix B. Glossary"));
+[["Arbitration eligibility", "The point from which a player whose contract has expired may take his salary to arbitration. Under CBA Section 12.1(a) it comes after 4, 3, 2, or 1 seasons of 10 or more NHL games for a signing age of 20 or under, 21, 22 to 23, or 24 or older."],
+ ["CBA", "The Collective Bargaining Agreement between the NHL and the NHL Players' Association, which sets the rules for contracts, free agency, and the salary cap."],
+ ["Club control", "The seasons from a player's draft until he can become an unrestricted free agent, during which the club that drafted him holds his rights."],
+ ["Draft position", "A pick's overall place in the draft order, 1 for the first pick."],
+ ["Entry-level contract", "The first NHL contract a drafted player signs, at no more than the entry-level maximum for his draft class, for three, two, or one seasons by his age at signing."],
+ ["Expected net present value (xNPV)", "An asset's value at a valuation date, as a share of the salary cap. For a pick, the star value times the star probability."],
+ ["Net present value (NPV) over club control", "The sum of a drafted player's season values less their costs over the seasons his club controlled him, each restated at the 2025-26 cap."],
+ ["Net value", "One season's value less its cost."],
+ ["Price line", "The market price of a season's performance, as a share of the cap per win of WAR and per year of term, estimated in Valuing Players."],
+ ["Qualifying offer", "The offer a club makes to keep the rights to a player whose contract has expired before he can become an unrestricted free agent; each such season is charged a one-year qualifying offer."],
+ ["Star", "A player whose career WAR per 82 games is at least 1.8 for a forward or 1.23 for a defenceman, Bacon's definition."],
+ ["Star probability", "Bacon's probability that a player taken at a given draft position becomes a star."],
+ ["Star value", "The value of a pick per unit of star probability, estimated by regressing drafted players' NPV over club control on the star probability, with no intercept."],
+ ["Unrestricted free agent", "A player free to sign with any club."],
+ ["Wins above replacement (WAR)", "Patrick Bacon's measure of the wins a player adds compared with a replacement-level player, the performance measure used throughout."]]
+  .forEach(([t, d]) => add(P(`**${t}.** ${d}`)));
 
 // ---- every table and figure is referred to in the text before or at it --------------------------------------------
 const body = TEXT.join("\n");
