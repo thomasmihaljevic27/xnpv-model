@@ -78,6 +78,11 @@
 // the defencemen's expectation stated; late production kept on its hockey reason (out-of-sample RMSE dropped from the text);
 // "percent of the salary cap". thesis_doc.js: the trade's tables are now 7 and 8, its figure 3.
 //
+// v1.15 (2026-12-16): Thomas's saved edits to v1.14 (commit c19f58b) carried in verbatim (Section 2's opening sentence;
+// Figure 1 back before the regression paragraph); the opening of "Draft position and how its value fades" rewritten on his
+// direction: a transition from remaining NPV (what changes from season to season includes how informative his draft
+// position is), the draft-day value, then Figure 1 as the reason the weight of draft position should fade.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/prospect_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -88,7 +93,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.14";
+const VERSION = "prospect_doc.js v1.15";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -283,13 +288,14 @@ const TR_ = PR.traded;
 // 2. THE PROSPECT MODEL (the flow chart's second box): draft position, production, age, defencemen, the adopted model
 // =====================================================================================================================
 add(H1("2. The Prospect Model"));
-add(P("With each drafted player's remaining NPV in every season he was a prospect, the next step is to find what predicts it on the valuation date. The regression is built up one element at a time: draft position, then production outside the NHL, then age, then a term for defencemen, which together give the adopted model."));
+add(P("With each drafted player's remaining NPV in every season he was a prospect, the next step is to find what other information about that prospect predict that remaining NPV. The regression is built up one element at a time: draft position, then production outside the NHL, then age, then a term for defencemen, which together give the adopted model."));
 add(H2("Draft position and how its value fades"));
 const A10 = "picks 1-10", A37 = "rounds 3-7", AALL = "all drafted players";
-add(P(`At the draft, a draft pick is worth its draft position's star probability times the star value. A prospect starts with that value, and how it changes while he remains unproven depends on when drafted players reach the NHL. Of the ${comma(PK.n)} drafted players, ${f1(everA(AALL))}% played an NHL season of 10 or more games (for a goaltender, an NHL game) before their club's control ended (${F("arrival")}). Of the 110 players drafted in the first ten draft positions, ${f1(cumA(A10, 3))}% had reached the NHL by D+3. Of the players drafted in rounds 3 to 7, ${f1(cumA(A37, 4))}% had reached it by D+4, and ${f1(everA(A37))}% ever did. A top-ten draft pick who is still a prospect in D+4 is unusual, and later draft picks who reach the NHL reach it later.`));
-add(P("Each prospect's remaining NPV is regressed on the star probability for his draft position, interacted with a dummy variable for each season group, with no intercept:"));
+add(P(`A prospect's remaining NPV changes from one season to the next, and one of the things expected to change with it is how informative his draft position is about how good he will become. The longer a prospect goes without reaching the NHL, the less his draft position should matter. At the draft, a draft pick is worth its draft position's star probability times the star value, and a prospect starts with that value.`));
+add(P(`Draft position is expected to remain informative for a time, but ${F("arrival")} shows why its weight should fade. Of the ${comma(PK.n)} drafted players, ${f1(everA(AALL))}% played an NHL season of 10 or more games (for a goaltender, an NHL game) before their club's control ended. Of the 110 players drafted in the first ten draft positions, ${f1(cumA(A10, 3))}% had reached the NHL by D+3. Of the players drafted in rounds 3 to 7, ${f1(cumA(A37, 4))}% had reached it by D+4, and ${f1(everA(A37))}% ever did. A top-ten draft pick who is still a prospect in D+4 is, therefore, unusual, and the longer he remains one, the more his draft position overstates his chances.`));
 add(FIGURE("arrival", "fig_arrival.png", "When drafted players reach the NHL",
-  "Drafted players of 2007 to 2017. Each line is the share of a draft group's players who had reached the NHL by each season; the gap above a line at D+9 is the share who never did. Reaching the NHL means a first NHL season of 10 or more games (for a goaltender, a first NHL game), the point at which he is valued by the player model; only seasons within club control are counted.", 470));   // v1.14: after the paragraph that sets up the regression, so page 2 fills (rendered)
+  "Drafted players of 2007 to 2017. Each line is the share of a draft group's players who had reached the NHL by each season; the gap above a line at D+9 is the share who never did. Reaching the NHL means a first NHL season of 10 or more games (for a goaltender, a first NHL game), the point at which he is valued by the player model; only seasons within club control are counted.", 470));   // v1.15: back before the regression paragraph (Thomas's edit)
+add(P("Each prospect's remaining NPV is regressed on the star probability for his draft position, interacted with a dummy variable for each season group, with no intercept:"));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("θ", "n"), SUB("I", "nt"), SUB("S", "i")]], " + ", SUB("ε", "it")]));
 add(P("S_{i} is the star probability for player i's draft position. I_{nt} is a set of five dummy variables, one for each season group: D+1, D+2, D+3, D+4, and D+5 or later. Interacting the set with S_{i} gives the star probability a separate, estimated coefficient θ_{n} in each group, the star value for that group: a prospect's value at a star probability of 100%."));
 const S_ = PR.star;
