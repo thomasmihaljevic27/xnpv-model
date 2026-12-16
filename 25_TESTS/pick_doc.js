@@ -210,6 +210,12 @@
 // intercepts), the trend gets the direction of its possible error (it would understate the 2018 to 2025 drafts' draft
 // picks), and Table 4's paragraph no longer repeats the first overall value.
 //
+// v1.36 (2026-12-16; Thomas: "fold it into Section 2"): Section 3 removed. The per-draft star values, their Wald test
+// and their figure are gone (a draft's own depth cannot be known on the trade date, the draft intercepts' argument); the
+// trend stays as one paragraph at the end of Section 2's star-value subsection, with why a forecastable drift matters (every
+// traded draft pick is from a later draft than the estimation sample); Table 4 closes Section 2; traded draft picks are
+// Section 3. Figures 1 to 4.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -220,7 +226,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.35";
+const VERSION = "pick_doc.js v1.36";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -308,7 +314,7 @@ const DISC = (i) => [["^", "1.03", i]];
 // tables and figures numbered from one list each
 const TABS = ["sissons", "shapes", "nested", "pickvals", "methods"];
 const APPX = { deceased: "A1" };
-const FIGS = ["pickcost", "picks", "fits", "regulars", "pickdrafts"];
+const FIGS = ["pickcost", "picks", "fits", "regulars"];
 const tn = (k) => { if (APPX[k]) return APPX[k]; const i = TABS.indexOf(k); if (i < 0) throw new Error(`table ${k}`); return String(i + 1); };
 const T = (k) => `Table ${tn(k)}`;
 const F = (k) => { const i = FIGS.indexOf(k); if (i < 0) throw new Error(`figure ${k}`); return `Figure ${i + 1}`; };
@@ -402,7 +408,7 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 // OPENING (v1.21: the plan follows the new order; Thomas: "reorder and apply your edits")
 // =====================================================================================================================
 add(P("The next asset class for the model to value is draft picks. A draft pick is a club's right to select a player in a given round of the NHL draft and bring him into its organization, so its value is the value the player selected with it is expected to produce. However, a club that trades a draft pick gives up the player it would have selected with it before anyone knows who that player is, and often before anyone knows the draft pick's overall position. The study must, therefore, determine how to value that uncertainty when evaluating NHL trades that involve draft picks."));
-add(P("This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. A draft pick's value is calculated in three steps. First (Section 1), each draft pick made from 2007 to 2017 is linked to the player selected with it, and that player's NPV is calculated over the seasons his club controlled his rights. Second (Sections 2 and 3), to determine how a drafted player's NPV falls with his draft position, those NPVs are regressed on the probability that a player taken at each draft position becomes a star. Third (Section 4), because a draft pick is often traded before its overall selection is known, each traded draft pick is assigned a draft position from what was known on the trade date and valued at that position."));
+add(P("This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. A draft pick's value is calculated in three steps. First (Section 1), each draft pick made from 2007 to 2017 is linked to the player selected with it, and that player's NPV is calculated over the seasons his club controlled his rights. Second (Section 2), to determine how a drafted player's NPV falls with his draft position, those NPVs are regressed on the probability that a player taken at each draft position becomes a star. Third (Section 3), because a draft pick is often traded before its overall selection is known, each traded draft pick is assigned a draft position from what was known on the trade date and valued at that position."));
 add(P(`The example used throughout is the 2019 second-round draft pick that the Montreal Canadiens received from the Vegas Golden Knights on September 10, 2018, alongside Tomas Tatar and Nick Suzuki, for Max Pacioretty. The draft pick, which originally belonged to Columbus, was traded before the 2018-19 season began and became the ${TPK.actual_slot}th overall draft pick of the 2019 draft.`));
 
 // =====================================================================================================================
@@ -417,7 +423,7 @@ add(P("The value a drafted player produces in a season is given by his market pr
 add(P("Conversely, what clubs went on to pay drafted players is not used as their cost in calculating a drafted player's NPV, because those are contracts negotiated years after the draft, many of which also buy unrestricted free agency seasons. Instead, as with the player model, a player's bargaining rights determine his cost. He is first charged the entry-level maximum for his draft class, for up to three seasons depending on his age when he signed. After that, each season costs a one-year qualifying offer until he is eligible for salary arbitration, and from then on, his cost is the higher of his qualifying offer and the market price of his forecasted WAR."));
 if (!PK.first_round.every((g) => g.cost_actual > g.value)) throw new Error("what clubs paid is not above the value delivered in every first-round group");
 add(P(`${F("pickcost")} compares the model's cost of drafted players with what clubs in fact paid their first-round draft picks. The model's cost comes to ${listAnd(PK.first_round.map((g, i) => `${pct(g.cost_arb / g.cost_actual, 0)}${i ? "" : " of what clubs paid"} for draft positions ${g.lo} to ${g.hi}`))}, so the model may overstate the value draft picks provide. Clubs paid more because many of these players signed long contracts while still under club control. A long contract's cap hit blends cheaper restricted seasons with costlier unrestricted ones and carries the premium clubs pay for term, whereas the model prices each controlled season alone, at one year of term.`));
-const FIG1_W = 440;   // v1.17: narrower, so Figure 1 fits on the page with its paragraph
+const FIG1_W = 560;   // v1.36: wider, so page 3 fills before Figure 2 (rendered); v1.17 narrowed it to fit with its paragraph
 add(FIGURE("pickcost", "fig_pick_cost.png", "Market price of performance and two measures of cost, first-round draft picks",
   `Average per first-round skater who played in the NHL for the club that drafted him (2007-2017 drafts), over the seasons his club held his rights, as a percentage of each season's salary cap: the market price of the performance he delivered, his cost under the adopted rule, and what clubs paid (each season's cap hit; PuckPedia from 2018-19, CapWages before).`, FIG1_W));
 add(P("Gaps in the data prevent salary arbitration eligibility from being fully modelled. The CBA uses total professional games played to determine arbitration eligibility, but the data contain no record of professional games outside the NHL. Instead, the model’s eligibility projection is counted only from NHL games, so players are eligible later than they should be and the cost of control is, therefore, understated."));
@@ -448,7 +454,7 @@ add(CAPTION(`Percent of each season's salary cap. He played no NHL game in ${lis
 add(H1("2. From Players to Draft Positions"));
 // v1.32 (Thomas's notes 10 to 14): the data first, then the two kinds of specification, the comparison, the adopted
 // formula, the regulars, and the tests of added terms
-add(P("With each player drafted from 2007 to 2017 linked to his draft position and his NPV over club control, the next step is to find how that NPV falls with draft position. This section first shows how NPV is spread across drafted players and draft positions, then compares two kinds of specification for that fall, and estimates by regression the value of a draft pick at each draft position."));
+add(P("With each player drafted from 2007 to 2017 linked to his draft position and his NPV over club control, the next step is to find how that NPV falls with draft position. This section first shows how NPV is spread across drafted players and draft positions, then compares two kinds of specification for that fall, estimates by regression the value of a draft pick at each draft position, and checks whether that value has drifted across drafts."));
 add(P(`The functional form of the regression has to follow the data, and NPV is spread very unevenly. Most of it comes from the few players who went on to become stars. Of the ${comma(PK.n)} players drafted from 2007 to 2017, ${comma(PK.routes["never played"])} played no NHL game while their club held their rights, and the 5% of the players with the highest NPV over club control delivered ${pct(PK.top5.share, 0)} of the total NPV. Across draft positions, the average NPV falls steeply over the first ten draft positions and is close to flat after the first round (${F("picks")}). Because only eleven players were drafted at each position and outcomes are heavily skewed, raw position averages fluctuate sharply between adjacent draft positions. Estimating a smooth relationship across draft positions is, therefore, necessary to separate the underlying decline in draft pick value from small-sample noise.`));
 const FIG2_W = 620;   // v1.32: full width, so the text before Table 2 fills page 4 (checked by rendering)
 add(FIGURE("picks", "../pick_doc/fig_pick_npv.png", "Average NPV over club control by draft position",
@@ -516,20 +522,9 @@ add(TABLE(["Term", "Adopted", "+ an intercept", "+ an intercept\nfor each draft"
 add(CAPTION(`Ordinary least squares (OLS) on ${comma(PK.n)} drafted players, 2007-2017; NPV over club control in percent of the salary cap. Coefficient (heteroskedasticity-robust standard error) [two-sided p-value]. The adopted column is specification (4) of ${T("shapes")}.`));
 add(P(`Of the three added terms, only the intercepts for each draft are statistically significant at the 5% level (jointly ${pq(DI.joint_zero.p)}). The draft intercepts, which run from ${mil(Math.min(...diVals))} in the weakest draft to ${mil(Math.max(...diVals))} in the best, are left out because a draft pick traded before its draft has no intercept of its own and would have to be valued at the average across drafts.`));
 
-// =====================================================================================================================
-// 3. ONE STAR VALUE FOR EVERY DRAFT
-// =====================================================================================================================
-add(H1("3. One Star Value for Every Draft"));
 const TYR = N3.traded_draft_years;
 if (!TYR || TYR.lo !== 2018) throw new Error("the drafts of the traded draft picks (pick_doc_figures.py v1.4)");
-const per = PK.per_draft;
-const lo = per.reduce((a, b) => (b.star < a.star ? b : a)), hi = per.reduce((a, b) => (b.star > a.star ? b : a));
-add(P("With the regression settled, one remaining question is whether the relationship between value and draft position is stable over time. Each draft offers a different set of players, so the value of a given draft position need not be the same from one draft to the next. This section tests whether one star value fits every draft."));
-add(P(`Estimated on each draft separately, the star value ranges from ${mil(lo.star)} for the ${lo.draft} draft to ${mil(hi.star)} for ${hi.draft}, and a Wald test rejects the hypothesis that all eleven are equal (${pq(PK.equal_test.p)}; ${F("pickdrafts")}). Some drafts are deeper than others, so differences are expected. Differences of that kind cannot be used to value a traded draft pick, however, for the same reason the draft intercepts are left out in Section 2: a draft's own star value can be estimated only once its players have played their club-control seasons, years after any trade of its draft picks.`));
-add(FIGURE("pickdrafts", "fig_pick_drafts.png", "The star value estimated on each draft",
-  "Each dot is the star value estimated on one draft alone (all positions), with bars two standard errors either side. The line is the star value estimated on all eleven drafts and used by the model. Percent of the salary cap.", 520));
-add(P(`A drift over time would matter more, because it would make an average over eleven drafts wrong for any one trade. Such a drift could arise if clubs improved at drafting or if the net value of entry-level and restricted seasons widened over the decade. With a linear trend across draft years, the star value rises by ${mil(PK.trend.all.b)} each draft (${pq(PK.trend.all.p)}). However, that rise rests on only two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}). If the rise is real, the single star value understates the draft picks of the ${TYR.lo} to ${TYR.hi} drafts, which are the ones traded from July 2017 to March 2022.`));
-add(P("The model, therefore, uses one star value for every draft, estimated on all eleven drafts, so a club expects the same value from a given draft position each year."));
+add(P(`A drift in the star value over time is different, because it could be forecast from the drafts already played. Such a drift could arise if clubs improved at drafting or if the net value of entry-level and restricted seasons widened over the decade, and a draft pick in a later draft would then be worth more at the same star probability. It matters here because every draft pick traded from July 2017 to March 2022 is from the ${TYR.lo} to ${TYR.hi} drafts, all later than the drafts the star value is estimated on, so a drift would misprice them all in the same direction. With a linear trend across draft years, the star value rises by ${mil(PK.trend.all.b)} each draft (${pq(PK.trend.all.p)}). However, that rise rests on only two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}). The model, therefore, uses one star value for every draft, estimated on all eleven drafts; if the rise is real, that star value understates those traded draft picks.`));
 add(H2("The value of a draft pick"));
 const PSK = ["1", "2", "5", "10", "13", "20", "32", "50", "64", "100", "150", "200"];
 if (!(STAR.b * PS["50"] * K25 < 1)) throw new Error("the 50th pick is no longer under 1% of the salary cap");
@@ -542,9 +537,9 @@ add(CAPTION("Value: the star value times the star probability, in percent of the
 add(P("These are the values of draft picks whose draft position is known. A draft pick traded before its draft needs one more step: its draft position has to be set from what was known on the trade date."));
 
 // =====================================================================================================================
-// 4. VALUING A TRADED PICK
+// 3. VALUING A TRADED PICK (Section 4 until v1.36)
 // =====================================================================================================================
-add(H1("4. Valuing a Traded Draft Pick"));
+add(H1("3. Valuing a Traded Draft Pick"));
 const M_ = PK.traded.methods;
 const nRound = M_["round average (before the season's first game)"] + M_["round average (a later draft)"];
 if (M_["actual slot (traded during the draft)"] + M_["slot on the trade date"] + nRound !== PK.traded.n) throw new Error("traded pick methods do not add up");
