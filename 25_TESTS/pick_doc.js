@@ -197,6 +197,10 @@
 // and its two paragraphs merged (note 14). The first person, the closing bridge, the star probability defined twice and
 // Bacon introduced twice are gone; the robust standard error is explained at Table 2, where it first appears.
 //
+// v1.33 (2026-12-16): Thomas's saved edits to v1.32 (commit dcdacab) carried in verbatim: the specification paragraph's
+// opening, "continuously", the star value's standard error out of the sentence, Table 3's terms reworded, and the
+// paragraph below Table 3 cut to the draft intercepts.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -207,7 +211,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.32";
+const VERSION = "pick_doc.js v1.33";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -455,7 +459,7 @@ SPECS.forEach((k) => { if (k !== "star probability (adopted)" && !(a4(ar2(shp(k)
 const BEST4 = SPECS.slice(2).map((k) => ar2(shp(k)));
 if (Math.max(...BEST4) - Math.min(...BEST4) >= 0.001) throw new Error("the four best specifications no longer agree to the fourth decimal");
 if (!(ar2(shp(SPECS[0])) < Math.min(...BEST4) - 0.01 && ar2(shp(SPECS[1])) < Math.min(...BEST4) - 0.01)) throw new Error("the straight line and the logarithm no longer fit clearly worse");
-add(P(`Six specifications were compared, three of each kind: a straight line in draft position, its logarithm, and the logarithm and its square; and Bacon's star probability alone, the star probability and its square, and the star probability with Bacon's probability of a 200-game NHL career. The three in star probability have no intercept, so a draft position with no chance of a star is worth zero. Each specification was estimated by ordinary least squares (OLS) on all ${comma(PK.n)} drafted players, with robust standard errors. ${T("shapes")} reports the regressions.`));
+add(P(`To estimate the shape of the data, six specifications were compared: a straight line in draft position, its logarithm, and the logarithm and its square; and Bacon's star probability alone, the star probability and its square, and the star probability with Bacon's probability of a 200-game NHL career. The three using star probability have no intercept, so a draft position with no chance of a star is worth zero. Each specification was estimated by ordinary least squares (OLS) on all ${comma(PK.n)} drafted players, with robust standard errors. ${T("shapes")} reports the regressions.`));
 add(TT("shapes", "Six specifications of NPV across draft positions"));
 // the highest R-squared and adjusted R-squared, every tie at four decimals, in bold (rows 8 and 9)
 const T2BOLD = new Set();
@@ -475,13 +479,13 @@ add(TABLE(["", "(1) Straight line", "(2) Logarithm", "(3) Logarithm and its squa
   [1900, 1290, 1290, 1290, 1290, 1290, 1290], [1, 2, 3, 4, 5, 6], T2BOLD, 15));
 add(CAPTION(`Ordinary least squares (OLS) on ${comma(PK.n)} drafted players, 2007-2017; the dependent variable is NPV over club control, in percent of the salary cap. Coefficient (heteroskedasticity-robust standard error, which allows the variance of the residuals to differ across players) [two-sided p-value]. Specifications (4) to (6) have no intercept.`));
 add(P(`Every specification explains a small share of the variation, at most ${pct(Math.max(...SPECS.map((k) => r2(shp(k)))), 1)}, because most of the variation lies in which specific players taken at the same position become stars, which no measure of draft position can predict. The straight line and the logarithm fit worse, and both value the first overall draft pick far below what first overall draft picks returned: ${mil(shp(SPECS[0]).at["1"])} and ${mil(shp(SPECS[1]).at["1"])}, compared with the ${mil(PK.avg_at["1"])} that the eleven first overall draft picks delivered on average. The logarithm with its square matches the top of the draft more closely, but it turns upward after draft position ${stLog2.first_rise}, which implies that the 200th overall draft pick is worth more than the 137th.`));
-add(P(`The remaining three specifications based on star probability cannot be told apart on fit, as their adjusted R-squared values differ only in the fourth decimal. Adding the square of the star probability, or Bacon's separate probability of a 200-game NHL career, to the star probability adds nothing statistically significant (p = ${f3(shp("star probability and its square").terms.p_star_sq.p)} and ${f3(sN.terms.p_nhler.p)}). The star probability alone is, therefore, kept because it requires only a single parameter and declines monotonically across all draft positions.`));
+add(P(`The remaining three specifications based on star probability cannot be told apart on fit, as their adjusted R-squared values differ only in the fourth decimal. Adding the square of the star probability, or Bacon's separate probability of a 200-game NHL career, to the star probability adds nothing statistically significant (p = ${f3(shp("star probability and its square").terms.p_star_sq.p)} and ${f3(sN.terms.p_nhler.p)}). The star probability alone is, therefore, kept because it requires only a single parameter and declines continuously across all draft positions.`));
 
 add(H2("The star value"));
 const EXP50 = N3.example;
 add(P("With the star probability adopted, a draft pick is valued as a claim on a chance of a star:"));
 add(EQ(["draft pick xNPV = star value × star probability"]));
-add(P(`The star value is the coefficient on the star probability in specification (4), ${mil(STAR.b)} (robust standard error ${f2(STAR.se * K25)}). It is what a draft pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation. At that value, the first overall draft pick, with a star probability of ${pct(PS["1"])}, is worth ${f3(PS["1"])} × ${money(STAR.b)} = ${mil(STAR.b * PS["1"])}, and the 50th overall draft pick, the position the example draft pick became, with a star probability of ${pct(EXP50.p_at_50, 1)}, is worth ${mil(EXP50.value_at_50_M)}.`));
+add(P(`The star value is the coefficient on the star probability in specification (4), ${mil(STAR.b)}. It is what a draft pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation. At that value, the first overall draft pick, with a star probability of ${pct(PS["1"])}, is worth ${f3(PS["1"])} × ${money(STAR.b)} = ${mil(STAR.b * PS["1"])}, and the 50th overall draft pick, the position the example draft pick became, with a star probability of ${pct(EXP50.p_at_50, 1)}, is worth ${mil(EXP50.value_at_50_M)}.`));
 if (!(NREG.corr > 0.8)) throw new Error("the two probabilities no longer move closely together");
 add(P(`Pricing a draft pick solely by its star probability raises an obvious concern: it appears to ignore the value of regular NHL players who never become stars. In practice, despite its name, the star value does not measure stars alone. Bacon's probability of a 200-game NHL career falls with draft position in step with his star probability (${F("regulars")}), and across the ${NREG.n_positions} draft positions the two have a correlation of ${f2(NREG.corr)}. Draft positions that produce more stars also produce more regulars, so the NPV of those regulars moves with the star probability and the star value carries it too. That is why Bacon's 200-game probability adds nothing to the star probability in specification (6) of ${T("shapes")}.`));
 add(FIGURE("regulars", "../pick_doc/fig_pick_regulars.png", "The star probability and the probability of a 200-game NHL career, by draft position",
@@ -489,7 +493,7 @@ add(FIGURE("regulars", "../pick_doc/fig_pick_regulars.png", "The star probabilit
 const DI = PK.draft_intercepts, diVals = Object.values(DI.values);
 const sI = shp("star probability and an intercept"), sP = shp("star probability, draft position and an intercept");
 const moveMax = Math.max(...[sI.terms.p_star.b, DI.star.b, sP.terms.p_star.b].map((b) => Math.abs(b - STAR.b)));
-add(P(`${T("nested")} adds three terms in turn to test whether the star probability misses anything about a draft pick's value. An intercept would give every draft pick a fixed amount whatever its chance of a star. An intercept for each draft would let deep and shallow drafts differ in level. Draft position itself would pick up any fall in NPV that Bacon's curve misses. If the star probability captures a draft pick's value, each added term should be close to zero.`));
+add(P(`${T("nested")} adds three terms in turn to test whether the star probability misses anything about a draft pick's value. An intercept would give every draft pick a fixed amount whatever its chance of a star. Including a different intercept for each draft would let deep and shallow drafts differ in level. Including draft position itself would pick up any fall in NPV that Bacon's curve misses. If the star probability captures a draft pick's value, each added term should be close to zero.`));
 add(TT("nested", "The star value, with each term added"));
 add(TABLE(["Term", "Adopted", "+ an intercept", "+ an intercept\nfor each draft", "+ draft position\nand an intercept"],
   [["Star probability (the star value)", cc(STAR, 2, K25), cc(sI.terms.p_star, 2, K25), cc(DI.star, 2, K25), cc(sP.terms.p_star, 2, K25)],
@@ -499,7 +503,7 @@ add(TABLE(["Term", "Adopted", "+ an intercept", "+ an intercept\nfor each draft"
    ["R-squared", f4(r2(ADO)), f4(r2(sI)), f4(r2({ rmse_in: DI.rmse_in, params: 12 })), f4(r2(sP))]],
   [2600, 1700, 1700, 1700, 1700], [1, 2, 3, 4], new Set(), 16));
 add(CAPTION(`Ordinary least squares (OLS) on ${comma(PK.n)} drafted players, 2007-2017; NPV over club control in percent of the salary cap. Coefficient (heteroskedasticity-robust standard error) [two-sided p-value]. The adopted column is specification (4) of ${T("shapes")}.`));
-add(P(`Of the three added terms, only the intercepts for each draft are statistically significant at the 5% level (jointly ${pq(DI.joint_zero.p)}); a single intercept (${pq(sI.terms.intercept.p)}) and draft position (${pq(sP.terms.pick.p)}) are not, and no addition moves the star value by more than ${mil(moveMax)}. The single intercept, ${mil(sI.terms.intercept.b)}, is excluded. Although statistically indistinguishable from zero, it would raise the value of all traded draft picks by ${f1(N3.intercept.all_pct)}% and of seventh-round draft picks by ${f0(N3.intercept.r7_pct)}%, because a fixed amount is large next to their small star probabilities. The draft intercepts, which run from ${mil(Math.min(...diVals))} in the weakest draft to ${mil(Math.max(...diVals))} in the best, are left out because a draft pick traded before its draft has no intercept of its own and would have to be valued at the average across drafts.`));
+add(P(`Of the three added terms, only the intercepts for each draft are statistically significant at the 5% level (jointly ${pq(DI.joint_zero.p)}). The draft intercepts, which run from ${mil(Math.min(...diVals))} in the weakest draft to ${mil(Math.max(...diVals))} in the best, are left out because a draft pick traded before its draft has no intercept of its own and would have to be valued at the average across drafts.`));
 
 // =====================================================================================================================
 // 3. ONE STAR VALUE FOR EVERY DRAFT
