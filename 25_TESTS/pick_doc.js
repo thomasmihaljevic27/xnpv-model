@@ -186,6 +186,9 @@
 // open the sources paragraph; the call-up paragraph's cost sentence cut; the star count's 2015-and-skaters reason cut;
 // Table 2's R-squared definitions cut from its caption.
 //
+// v1.31 (2026-12-16; Thomas: "fix points 1 through 3"): the club-control paragraph: "it holds" for a club; the
+// granting clause reworded; "The model, therefore, attempts to match this structure" cut.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -196,7 +199,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.30";
+const VERSION = "pick_doc.js v1.31";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -386,7 +389,7 @@ add(P(`The example used throughout is the 2019 second-round draft pick that the 
 // =====================================================================================================================
 add(H1("1. What a Drafted Player Delivered"));
 add(P("Because a draft pick is a claim on a future player, its expected value must be inferred from what earlier selections at the same draft position delivered. The first step is, therefore, to measure what each drafted player delivered to the club that drafted him. That is the market price of his performance less his cost, in each season his club controlled his rights, calculated the way the player model values a contract."));
-add(P("An NHL club only receives value from a drafted player as long as they hold his rights, so the draft model must grant player rights to teams that match how they are determined by the league. The NHL’s Collective Bargaining Agreement (CBA) lets the club that drafts a player hold his rights until he can become an unrestricted free agent, which the CBA grants at age 27 or after seven seasons of 40 or more NHL games. The model, therefore, attempts to match this structure."));
+add(P("An NHL club only receives value from a drafted player as long as it holds his rights, so only those seasons, as the league's rules define them, are counted. The NHL’s Collective Bargaining Agreement (CBA) lets the club that drafts a player hold his rights until he can become an unrestricted free agent, which the CBA grants at age 27 or after seven seasons of 40 or more NHL games."));
 add(P("Unlike a trade, which occurs on a single date, club control unfolds over roughly nine seasons, so measuring a draft pick's realized value completely requires drafts whose club control can be observed in full. Draft selections come from the NHL's draft records (NHL, 2026), and each player's performance is measured using Bacon's WAR, the same WAR used in the player model. Entry-level contract signing dates and the cap hits clubs paid come from two public salary-cap databases, PuckPedia (2026) and CapWages (2026)."));
 add(P(`The sample starts with the 2007 draft, the first whose players' NHL seasons are all measured by Bacon's WAR, which begins in 2007-08, and ends with the 2017 draft; careers are observed through the 2025-26 season. Between 2007 and 2017, ${comma(PK.n + DC.n)} players were drafted. Excluding the ${DC.n === 6 ? "six" : DC.n} who died before their club's control would have ended leaves an estimation sample of ${comma(PK.n)} drafted players.`));
 add(P("The value a drafted player produces in a season is given by his market price, which is the price of the WAR he delivered that season. That price comes from the player model's price line, the regression that gives what clubs pay for a season of WAR, at one year of term and with a floor at the league minimum salary. Because the seasons have been played, his delivered WAR, rather than a forecast of it, is priced."));
