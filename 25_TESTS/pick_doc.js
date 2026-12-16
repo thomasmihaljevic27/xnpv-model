@@ -149,6 +149,9 @@
 // "does not measure stars alone"; the first-pick values that Table 2 no longer shows moved into the text; "in fact" for the
 // banned "actually"; first person rewritten.
 //
+// v1.24 (2026-12-15): the one-star-value decision back after the drift paragraph (v1.23's move of Figure 3 carried it
+// ahead of the evidence).
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -159,7 +162,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.23";
+const VERSION = "pick_doc.js v1.24";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -453,9 +456,9 @@ const lo = per.reduce((a, b) => (b.star < a.star ? b : a)), hi = per.reduce((a, 
 add(P("Each draft offers a different set of players, so the value of a given draft position need not be the same from one draft to the next. This section tests whether one star value fits every draft."));
 add(FIGURE("pickdrafts", "fig_pick_drafts.png", "The star value estimated on each draft",
   "Each dot is the star value estimated on one draft alone (all positions), with bars two standard errors either side. The line is the star value estimated on all eleven drafts and used by the model. Percent of the salary cap.", 600));
-add(P("The model therefore uses one star value for every draft, estimated on all eleven drafts, so a club expects the same value from a given draft position each year."));
 add(P(`Estimated on each draft separately, NPV_{i} = β_{d}p_{i} + ε_{i} for the players of draft d, the star value ranges from ${mil(lo.star)} for the ${lo.draft} draft to ${mil(hi.star)} for ${hi.draft}, and a Wald test rejects the hypothesis that all eleven are equal (${pq(PK.equal_test.p)}; ${F("pickdrafts")}). Some drafts are deeper than others, so differences are expected.`));
 add(P(`A drift over time would matter more, because it would make an average over eleven drafts wrong for any one trade. With a linear trend across draft years, NPV_{i} = (β + c(y_{i} − 2012))p_{i} + ε_{i}, where y_{i} is player i's draft year, the star value rises by c = ${mil(PK.trend.all.b)} each draft (${pq(PK.trend.all.p)}). That rise rests on two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}).`));
+add(P("The model therefore uses one star value for every draft, estimated on all eleven drafts, so a club expects the same value from a given draft position each year."));
 add(H2("The value of a pick"));
 const PSK = ["1", "2", "5", "10", "13", "20", "32", "50", "64", "100", "150", "200"];
 if (!(STAR.b * PS["50"] * K25 < 1)) throw new Error("the 50th pick is no longer under 1% of the salary cap");
