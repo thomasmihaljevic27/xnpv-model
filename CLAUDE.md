@@ -740,6 +740,13 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   Picks", Section 1's fixes were built and Section 2's shortfalls listed in the same reply. Thomas: "let's not get ahead of
   ourselves. wait to move on until I sign off. I have to make my own notes too" (2026-12-15). After a section's edits are
   built, show what changed and stop; raise the next section only when he says the current one is done.
+- **Don't review a document gently.** A writing-skill review of "Valuing Draft Picks" from another model found what mine had
+  not: the sample's starting count, why the window starts in 2007, why least squares on an outcome with 1,144 zeros, the
+  general equation before the estimated one, the 10-game cutoff's reason, the traded players' seasons, the missing comma
+  around "therefore", and the "why" before each new concept. Thomas: "it seemed much more critical than you were. I would
+  prefer this level of criticism" (2026-12-15). A review checks every section against every part of N1 to N7 and the Pass 2
+  rules, names each gap with the sentence it sits in and a drop-in fix, and says first where a concept or choice arrives
+  before the problem it solves. Check the reviewer's own claims against the code before passing them on.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
