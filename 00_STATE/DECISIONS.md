@@ -4487,3 +4487,12 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DOCS: writing-style skill v2.3. N1 is now the structure Thomas built in his rewrite of "Valuing Draft Picks" v1.27 and
   identified as the one Karl asked for: a chain of questions, with the hand-off at each section's opening. CLAUDE.md
   updated. Record: 40_DOCS/Valuing_Draft_Picks_Feedback.md. Session log 2026-12-16.
+
+### Change log, 2026-12-16b (Valuing Draft Picks finished)
+
+- DOCS: "Valuing Draft Picks" v1.37 signed off section by section: "draft pick" for the asset and "Xth overall" throughout;
+  Section 2 reordered (the data, the two kinds of specification, the comparison, the adopted formula); Figure 2 split into the
+  data and the fitted specifications (pick_npv_figures.py); Figure 3 redrawn as Bacon's two probabilities (pick_regulars_figure.py
+  v1.1); Table 3 without the column that repeated specification (6); the per-draft star values and their Wald test cut, the
+  trend kept in Section 2. writing-style skill: Thomas's cleaned-up copy adopted; "we" and "our" banned (doc_check v1.2).
+  No model change. Session log 2026-12-16.

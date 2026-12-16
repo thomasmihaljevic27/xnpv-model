@@ -75,3 +75,17 @@ Prospects" and the findings document.
 | 13 | "(1.82)    N = 2,316    R-squared = 0.1635" | Something about the way this is presented bothers me |
 | 14 | "Only the intercepts for each draft are statistically significant ..." and the intercept paragraph after it | These could be condensed and merged perhaps |
 | 15 | "Standings on each trade date are computed from the NHL's game results (NHL, 2026)." | Just a sentence all alone, idk if it belongs in this paragraph |
+
+## Round 1, how each note was answered (v1.29 to v1.37, all signed off 2026-12-16)
+
+- 0, 3, 4: "draft pick" for the asset, "draft position N" or "Nth overall" for a place, "controlled his rights", throughout.
+- 1, 2: the roadmap's first and third steps reworded. 5: the club-control paragraph opens on why those seasons count (then his own
+  rewrite). 6: market price as the value a player produces. 7: the call-up paragraph rewritten. 8: Table 1's caption cut.
+  9: Figure 1 moved under the cost paragraph.
+- 10: Section 2 reordered: the data, the two kinds of specification, the comparison, then the adopted formula. 11, 12: Figure 3
+  redrawn as both of Bacon's probabilities by draft position (his 200-game probability includes stars). 13: the separate display
+  of the estimated equation removed. 14: Table 3's repeated 200-game column dropped and its paragraphs merged.
+- 15: the standings sentence placed in a paragraph on the standings rule.
+- After the notes: Figure 2 split so the star probability is not shown before it is introduced; Section 3 folded into Section 2
+  (Thomas: the draft-to-draft test answers what the draft-intercept argument already settles; the trend kept because a drift
+  could be forecast and every traded draft pick is from a later draft).
