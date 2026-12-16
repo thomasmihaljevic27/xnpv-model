@@ -767,6 +767,12 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   of the section"; the purpose of scoring outside the NHL "needs to be understood by the reader before we say where the scoring
   ... comes from" (2026-12-16). The section opens on what a club acquires and why the quantity is what it is (remaining NPV:
   the control seasons left, where the prospect stands in them); a data paragraph says what the data tell us before naming them.
+- **Don't ask Thomas to sign off a section you have only patched.** After fixing the review's list for Section 2 of "Valuing
+  Prospects", I asked whether it was signed off; his note landed on its first paragraph, and a full re-read then found a claim
+  Table 1 contradicts, a symbol renamed without a word, the estimator never stated, and subsections opening on facts instead of
+  their question. Thomas: "you asked me if section 2 should be signed off on, and like clearly it was nowhere close"
+  (2026-12-16). Before asking for sign-off, re-read every paragraph of the section against N1 to N7, his question-first
+  openers and Pass 2, and check every claim against its table.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
