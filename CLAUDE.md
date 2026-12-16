@@ -751,6 +751,11 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   cut the single intercept's p-value and reason from "Valuing Draft Picks", and I said Table 3's column was left unexplained;
   the sentence he kept, "only the intercepts for each draft are statistically significant at the 5% level", already says the
   single intercept is not (2026-12-16). Before calling a cut a gap, read what the remaining text says by implication.
+- **Don't structure a write-up chunk on its own; take its steps from the method flow chart.** Thomas's
+  `xNPV_All_Files/0 Method Flow.pdf` (one column per asset, one box per step) is the structure Karl pointed to: "Steps in the
+  flow chart should match the steps in the document" (2026-12-16). "Valuing Draft Picks" had three sections that mixed the
+  chart's last two boxes; v1.38 has one section per box, titled after it, and a roadmap giving the same steps in the same
+  order. Before drafting or reviewing Prospects or the Findings, map each section to its box, and title it after the box.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
