@@ -761,6 +761,12 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   argument that someone would make"; Karl said to remove these where possible, and keep them only when necessary
   (2026-12-16). Before adding a paragraph that answers a possible objection, ask whether the result already answers it (here,
   specification (6) of Table 2 did) and, if so, leave it out.
+- **Don't open a section or a paragraph on its first step or its data source; open on the question it answers.** Section 1
+  of "Valuing Prospects" began "The first step is to measure ... what he went on to deliver", and the scoring paragraph began
+  "Scoring outside the NHL comes from Elite Prospects". Thomas: "It's a lot way too soon without like introducing the concept
+  of the section"; the purpose of scoring outside the NHL "needs to be understood by the reader before we say where the scoring
+  ... comes from" (2026-12-16). The section opens on what a club acquires and why the quantity is what it is (remaining NPV:
+  the control seasons left, where the prospect stands in them); a data paragraph says what the data tell us before naming them.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
