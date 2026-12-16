@@ -4481,3 +4481,9 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   on the declared window; R-squared's sum of squares; goaltender and conditional counts); model_doc_figures.py v4.9 (axes and
   legends). pick_doc.js refuses to write over a file it did not last write. CLAUDE.md gains five rules. No model change.
   Session log 2026-12-15.
+
+### Change log, 2026-12-16 (the writing standard's N1)
+
+- DOCS: writing-style skill v2.3. N1 is now the structure Thomas built in his rewrite of "Valuing Draft Picks" v1.27 and
+  identified as the one Karl asked for: a chain of questions, with the hand-off at each section's opening. CLAUDE.md
+  updated. Record: 40_DOCS/Valuing_Draft_Picks_Feedback.md. Session log 2026-12-16.

@@ -5,6 +5,12 @@ description: "Thomas's writing style for formal academic and technical text: the
 
 # Writing Style
 
+Version 2.3 (2026-12-16): N1 rewritten as a chain of questions, from Thomas's own edits to "Valuing Draft
+Picks" v1.27, which he identified as the structure the supervisor asked for: the problem before the procedure,
+a hand-off at the opening of each section (what is settled, then the question left) in place of closing
+bridges, each paragraph's kind named first, verdicts after their evidence, and "how exactly" detail moved out of
+the line of argument; a new subsection says why the structure works, so it is applied with judgement and not as a
+template.
 Version 2.2 (2026-12-15): three points from the supervisor's comments on "Valuing Players" that 2.1 left
 out: specifications compared with the tests standard in economics (N3), each limitation stated where its
 choice is made (N2, and 1.1 step 5), and citations in the form Author (year) (1.3, References).
@@ -41,21 +47,66 @@ written as a test: a passage that fails any part of a rule falls short, however 
 review of a document checks every section against all seven and lists each shortfall with the rule and the
 part it fails.
 
-### N1. Lead the reader
+### N1. Lead the reader: a chain of questions
 
-- The document opens by saying what it does and why it matters, and closes its introduction with a
-  roadmap: one sentence per section saying what that section does.
-- Every section and subsection opens with a paragraph that states its goal (what is to be estimated or
-  shown, and why the document needs it) before any method, data, or formula appears.
-- A multi-part procedure is laid out whole, in outline, before any part is detailed: the reader knows
-  every part and the order they come in before reading the first one in depth.
-- Each section ends where the next begins: its last paragraph says what it established, and the next
-  section's opening picks that up (*"Having established that X, the next step is Y"*).
-- The conclusion restates the findings in plain words with their key numbers, then what they imply, then
-  the main caveats and what remains open.
+A document is an argument, not a description of the model: a chain of questions in which each answer raises
+the next. Every part of this rule serves that chain.
 
-Falls short: a section that starts with a mechanism ("The forecast has three parts..."), a detail whose
-place in the whole has not been given, or a section with no stated goal.
+- **The problem before the procedure.** The document opens on what the asset or quantity is, why its value
+  cannot simply be observed, and what the study must therefore solve. The roadmap follows in its own
+  paragraph, one sentence per section, each step named by what it finds before how it finds it (*"to
+  determine how value falls with draft position, those NPVs are regressed on ..."*).
+- **A hand-off at the opening of every section and subsection.** Its first sentence states what is now
+  settled and the question that remains, then the section's goal and plan follow: *"With each drafted player
+  linked to his draft position and his NPV, the next step is to find how NPV falls with draft position"*;
+  *"With the regression settled, the remaining question is whether one star value fits every draft."* The
+  hand-off belongs at the opening, where the reader needs it. A closing sentence that announces the next
+  section says the same thing about material the reader has not yet met, so it is cut. The frame recurs at
+  each section join by design, because it is what makes the chain visible; vary its wording, not its job.
+- **The whole before the parts.** A multi-part procedure is laid out in outline before any part is detailed.
+- **Each paragraph names its kind first.** The opening sentence says what kind of paragraph follows and how
+  it connects to the one before: a contrast (*"Conversely, ..."*), a limitation (*"Gaps in the data prevent
+  ..."*), a set of choices (*"The way prospects develop forces two modelling choices. First, ... Second,
+  ..."*). A paragraph that carries several items counts them before giving them, and each reason comes
+  before its rule (*"because a minor-league salary does not count against the salary cap, a season outside
+  the NHL is not counted"*).
+- **The verdict after its evidence.** The paragraph that says which specification wins follows the table; the
+  paragraph that interprets a figure follows the figure or the sentence that first cites it; a claim sits in
+  the paragraph whose evidence shows it, not in a definition paragraph before that evidence.
+- **Limits where the step is made, once it is whole.** A step's limits are stated in its own section after the
+  step has been described (N2): not before the method, and not in a closing list.
+- **Detail that does not move the argument leaves the main text.** A count, an equation a table already
+  shows, a robustness figure, a worked season: each goes to a table, a caption or an appendix, or is cut.
+  A reviewer's question is answered in the main text only where a reader would stop on it there.
+- **The conclusion**, where a document has one, restates the findings in plain words with their key numbers,
+  then what they imply, then the main caveats and what remains open.
+
+Falls short: a section that starts with a mechanism ("The forecast has three parts...") or opens without
+saying what the previous one settled; a closing bridge that repeats the next section's opening; a detail
+whose place in the whole has not been given; a verdict stated before its table or figure; a paragraph whose
+kind (limitation, choice, evidence) the reader learns only at its end; the main text interrupted by an
+answer to a question no reader would ask there.
+
+#### Why this structure works
+
+Applied as a template, the frames above go stale; applied for their reasons, they carry over to any document.
+
+1. **A method is intelligible only as the answer to a problem.** Given without its problem, each step reads
+   as arbitrary: points arrive without being set up, which is the supervisor's central complaint.
+2. **A reader carries one thing across a section break: what was just established.** Opening on that, then
+   the question it leaves, joins the sections at the point the reader is standing. A closing preview asks the
+   reader to hold a question about material not yet read, and repeats the next opening besides.
+3. **Naming a paragraph's kind first lets the reader file each detail as it arrives** (a weakness, a decision,
+   a result), and a count tells the reader when the paragraph is done.
+4. **Evidence before verdict lets the reader check each claim as it is made**, instead of taking it on trust
+   and checking it backwards once the table appears.
+5. **Every sentence either advances the chain or supports the link in hand.** Anything else interrupts it,
+   however true. Answering every question a reviewer could raise is not flow: the outside review of "Valuing
+   Draft Picks" (2026-12-15) added a sentence for each of its questions, and Thomas cut most of them.
+
+The source is Thomas's own rewrite of "Valuing Draft Picks" v1.27 (2026-12-16), recorded move by move in
+`40_DOCS/Valuing_Draft_Picks_Feedback.md`. His rewrite used the first person ("we can now find"); the frame is
+kept and the voice made impersonal ("the next step is to find").
 
 ### N2. Every choice carries its reason, its cost, how it was set, and its check
 
@@ -214,7 +265,8 @@ Where a meeting transcript or his own explanation exists, start from it and edit
   example across tables or text, state that up front.
 - **Anti-template rule.** Never stamp the same sentence frame across consecutive subsections (for
   example, repeating *"The options were X or Y. Y was adopted..."*). Vary how decisions are introduced:
-  lead with the problem, the data, or the rule itself.
+  lead with the problem, the data, or the rule itself. The hand-off at a section's opening (N1) is the
+  exception: its job recurs at every join, though its wording should not.
 - **Cut repeats.** When two paragraphs say the same thing, keep the shorter one.
 
 ### 1.3 Evidence and econometric standards
@@ -451,7 +503,8 @@ The rewrite:
 2. **For a section or a document:**
    1. Read the code first.
    2. Write the story spine (1.1), and agree three to five take-aways with Thomas. The spine is the N1
-      outline: the goal of the whole, then each section's goal in order.
+      chain: the problem of the whole, then for each section the question it answers, what it settles,
+      and the question that leaves for the next.
    3. Draft from the spine, with Pass 2 in mind from the start.
    4. Attach the evidence (1.3).
    5. Run the mechanical check (2.6); clear every BAN hit and decide every LOOK hit.
@@ -463,7 +516,9 @@ The rewrite:
 
 - [ ] **Facts match the code** and the records that apply today.
 - [ ] **No first person** (*"I"*, *"me"*, *"my"*) and no personification anywhere in academic text.
-- [ ] **N1 to N7 met in every section** (the non-negotiable rules): goal before method and a roadmap;
+- [ ] **N1 to N7 met in every section** (the non-negotiable rules): the problem before the procedure and a roadmap; each section opening on a hand-off (what is settled, the
+      question left) with no closing bridge repeating it; each paragraph's kind named first; verdicts after
+      their evidence;
       every choice with its reason, cost, how it was set, and its check; every regression set up, shown,
       and walked through; the sample built step by step; identification argued; linked prose; the
       expectation and the raw pattern before the regression; specifications compared with the standard

@@ -760,8 +760,12 @@ In chat with Thomas: plain English, high hockey fluency, a technical term named 
 explained plainly with why it matters, numbered steps with the reasoning behind them.
 
 In reader-facing documents (anything in `40_DOCS/` written for Karl or the thesis): the writing-style
-skill, version 2.2 (2026-12-15; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Its seven
-non-negotiable rules (N1 to N7, taken from Karl's own papers) come before every other rule in it. Those
+skill, version 2.3 (2026-12-16; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Its seven
+non-negotiable rules (N1 to N7, taken from Karl's own papers) come before every other rule in it. N1 is the structure
+Karl asked for, as Thomas built it in his own rewrite of "Valuing Draft Picks" (2026-12-16): the document is a chain of
+questions; it opens on the problem before the procedure; each section opens on what is settled and the question left
+(no closing bridge repeating it); each paragraph names its kind first; verdicts follow their evidence; detail that does
+not move the argument goes to a table or is cut. Read N1's "Why this structure works" before drafting or reviewing. Those
 documents are written for an economics committee: impersonal (no first person), with the standard
 econometric terms (dummy variable, interaction term, regression, out-of-sample RMSE), each defined once
 at first use, and plain sentence structure. Plain English there governs the sentences, not the
