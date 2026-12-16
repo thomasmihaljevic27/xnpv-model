@@ -216,6 +216,10 @@
 // traded draft pick is from a later draft than the estimation sample); Table 4 closes Section 2; traded draft picks are
 // Section 3. Figures 1 to 4.
 //
+// v1.37 (2026-12-16; Thomas's note 15 and Section 3's review): Section 2's closing bridge cut and its job moved into
+// Section 3's opening hand-off; the window of traded draft picks given its reason (the trades the study evaluates); the
+// standings sentence that stood alone now sits in a paragraph on the standings rule, with why points percentage is used.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -226,7 +230,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.36";
+const VERSION = "pick_doc.js v1.37";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -534,7 +538,6 @@ add(TABLE(["Draft position", ...PSK],
   [["Star probability", ...PSK.map((k) => pct(PS[k]))], ["Value", ...PSK.map((k) => f2(STAR.b * PS[k] * K25))]],
   [1680, ...PSK.map(() => 663)], PSK.map((_, i) => i + 1), new Set(), 15));
 add(CAPTION("Value: the star value times the star probability, in percent of the salary cap."));
-add(P("These are the values of draft picks whose draft position is known. A draft pick traded before its draft needs one more step: its draft position has to be set from what was known on the trade date."));
 
 // =====================================================================================================================
 // 3. VALUING A TRADED PICK (Section 4 until v1.36)
@@ -543,7 +546,7 @@ add(H1("3. Valuing a Traded Draft Pick"));
 const M_ = PK.traded.methods;
 const nRound = M_["round average (before the season's first game)"] + M_["round average (a later draft)"];
 if (M_["actual slot (traded during the draft)"] + M_["slot on the trade date"] + nRound !== PK.traded.n) throw new Error("traded pick methods do not add up");
-add(P(`Because NHL draft order depends on regular-season standings and playoff finishes that are often unknown on the trade date, a traded draft pick must be valued using only the information available when the trade occurred. Across the ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022, each draft pick's draft position is determined in one of three ways depending on when the trade took place (${T("methods")}). Standings on each trade date are computed from the NHL's game results (NHL, 2026).`));
+add(P(`With a value for every draft position, the remaining step is to assign a draft position to each traded draft pick. Because NHL draft order depends on regular-season standings and playoff finishes that are often unknown on the trade date, a traded draft pick must be valued using only the information available when the trade occurred. Across the ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022, the trades this study evaluates, each draft pick's draft position is determined in one of three ways depending on when the trade took place (${T("methods")}).`));
 add(TT("methods", "How a traded draft pick's draft position is determined"));
 add(TABLE(["When the draft pick was traded", "Draft picks", "Draft position used"],
   [["During its own draft", comma(M_["actual slot (traded during the draft)"]), "Its actual draft position"],
@@ -551,6 +554,7 @@ add(TABLE(["When the draft pick was traded", "Draft picks", "Draft position used
    ["Before that season started, or for a later draft", comma(nRound), "The average star probability of its round"]],
   [3200, 900, 5500], [1], new Set(), 16, false));
 add(CAPTION(`The ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022.`));
+add(P("A draft pick traded once its season's regular season has started is given the draft position implied by its original club's place in the standings on the trade date. Clubs are ranked by points percentage, points earned divided by points available, because on any given date clubs have played different numbers of games. The standings on each trade date are computed from the NHL's game results (NHL, 2026)."));
 add(P(`The round average is used because a team's draft position is a weak predictor of its position a year or two later. Across the 2005 to 2026 drafts, a team's own first-round position has a correlation of ${f2(LIN.corr1)} with its position in the next draft and ${f2(LIN.corr2)} with its position two drafts later, and it moves a median of ${f1(LIN.median_move)} places in a year. However, draft position year over year is not purely random, so the round average loses some information. The round average is kept for its simplicity.`));
 add(P("Three features of draft-order determination are left out of this assignment: the draft lottery, the reordering of playoff teams by their playoff results, and draft pick conditions. Leaving out the lottery overstates the value of the worst teams' draft picks and understates that of the teams just above them. A conditional draft pick is valued as the draft pick listed in the trade, ignoring its condition."));
 const EX = N3.example;
