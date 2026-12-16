@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_doc_figures.py v1.2 (2026-12-15)"
+SCRIPT_VERSION = "pick_doc_figures.py v1.3 (2026-12-15)"
 load_dotenv(".env")
 OUT, SRC = Path(os.environ["OUTPUT_DIR"]), Path(os.environ["SOURCE_DIR"])
 print(SCRIPT_VERSION)
@@ -133,6 +133,10 @@ rm_ = float(np.sqrt(np.mean((y_ - b_ * p_) ** 2)))
 if abs(rm_ - MD["picks"]["shapes"]["star probability (adopted)"]["rmse_in"]) > 1e-9:
     sys.exit("GUARD FAILED: the adopted shape's residuals on these rows are not model_doc's")
 N["shape_fit"] = {"n": int(len(y_)), "tss_M2": float(((y_ - y_.mean()) ** 2).sum())}
+# v1.3 (2026-12-15): the goaltenders in the sample and the conditional picks among the declared window's traded picks, for
+# the document's sample and Section 4 sentences
+N["goalies"] = int(sh["is_goalie"].astype(bool).sum())
+N["conditional"] = int(tp["conditional"].astype(bool).sum())
 
 os.makedirs(OUT / "pick_doc", exist_ok=True)
 (OUT / "pick_doc" / "numbers.json").write_text(json.dumps(N, indent=1), encoding="utf-8")
