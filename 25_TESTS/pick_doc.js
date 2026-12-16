@@ -152,6 +152,10 @@
 // v1.24 (2026-12-15): the one-star-value decision back after the drift paragraph (v1.23's move of Figure 3 carried it
 // ahead of the evidence).
 //
+// v1.25 (2026-12-15; Thomas: "Yes, build it", on his comment "Would it be useful to show this? Some kind of graph with a
+// correlation?"): Figure 3, the chance of a 200-game career without becoming a star against the star probability
+// (pick_regulars_figure.py v1.0); the sentence it supports corrected, since the two rise together only up to about pick 8.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -162,11 +166,14 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.24";
+const VERSION = "pick_doc.js v1.25";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
 const N3 = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "pick_doc", "numbers.json"), "utf8"));
+// v1.25: the regulars figure and its numbers (25_TESTS/pick_regulars_figure.py, from Bacon's probabilities in SOURCE_DIR)
+const NREG = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "pick_doc", "regulars.json"), "utf8"));
+if (!String(NREG.script).startsWith("pick_regulars_figure.py v1.")) throw new Error(`regulars figure from ${NREG.script}`);
 if (!/^pick_doc_figures\.py v1\.([1-9]|\d\d)/.test(String(N3.script))) throw new Error(`pick_doc numbers from ${N3.script}`);
 if (!/^model_doc_figures\.py v4\.([5-9]|\d\d)/.test(String(N.script))) throw new Error(`model_doc numbers from ${N.script}`);
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Valuing Draft Picks.docx");
@@ -247,7 +254,7 @@ const DISC = (i) => [["^", "1.03", i]];
 // tables and figures numbered from one list each
 const TABS = ["sissons", "shapes", "nested", "pickvals", "methods"];
 const APPX = { deceased: "A1" };
-const FIGS = ["pickcost", "picks", "pickdrafts"];
+const FIGS = ["pickcost", "picks", "regulars", "pickdrafts"];
 const tn = (k) => { if (APPX[k]) return APPX[k]; const i = TABS.indexOf(k); if (i < 0) throw new Error(`table ${k}`); return String(i + 1); };
 const T = (k) => `Table ${tn(k)}`;
 const F = (k) => { const i = FIGS.indexOf(k); if (i < 0) throw new Error(`figure ${k}`); return `Figure ${i + 1}`; };
@@ -395,7 +402,10 @@ add(P("A draft position is therefore measured by its chance of producing a star.
 add(P(`The cost of this decision is that Bacon’s probabilities are estimated on largely the same drafts as the NPVs here, so their agreement with these values is not independent confirmation. As a check, his probabilities imply that ${pct(N3.bacon_implied)} of the skaters drafted from 2007 to 2015 would become stars, close to the ${pct(PK.stars.share_players)} who did.`));
 add(P("A draft pick is valued as a claim on a chance of a star:"));
 add(EQ(["pick xNPV = star value × star probability"]));
-add(P("The star probability is Bacon's probability that a player taken at a given draft position becomes a star. The star value is the value of a pick per unit of star probability, which is what a pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation. Despite its name, the star value does not measure stars alone. Draft positions with a higher star probability also produce more players who become NHL regulars without becoming stars, so the star value also carries the NPV of those regulars."));
+add(P("The star probability is Bacon's probability that a player taken at a given draft position becomes a star. The star value is the value of a pick per unit of star probability, which is what a pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation. Despite its name, the star value does not measure stars alone."));
+add(P(`Bacon's probability of a 200-game NHL career without becoming a star rises with the star probability from the late rounds up to about pick ${NREG.peak_pick}, and falls only above it, where more of the players taken become stars instead (${F("regulars")}). Across the ${NREG.n_positions} draft positions the two have a correlation of ${f2(NREG.corr)}. The NPV of those regulars therefore also moves with the star probability, so the star value carries it too.`));
+add(FIGURE("regulars", "../pick_doc/fig_pick_regulars.png", "The star probability and the chance of a regular career without becoming a star",
+  `Each point on the line is a draft position, 1 to ${NREG.n_positions}; labels mark selected positions. Vertical axis: Bacon's probability of a 200-game NHL career less his star probability. Both probabilities from Bacon (2026).`, 540));
 
 add(H2("The slope of draft value"));
 const ADO = shp("star probability (adopted)");
@@ -454,9 +464,9 @@ add(H1("3. One Star Value for Every Draft"));
 const per = PK.per_draft;
 const lo = per.reduce((a, b) => (b.star < a.star ? b : a)), hi = per.reduce((a, b) => (b.star > a.star ? b : a));
 add(P("Each draft offers a different set of players, so the value of a given draft position need not be the same from one draft to the next. This section tests whether one star value fits every draft."));
-add(FIGURE("pickdrafts", "fig_pick_drafts.png", "The star value estimated on each draft",
-  "Each dot is the star value estimated on one draft alone (all positions), with bars two standard errors either side. The line is the star value estimated on all eleven drafts and used by the model. Percent of the salary cap.", 600));
 add(P(`Estimated on each draft separately, NPV_{i} = β_{d}p_{i} + ε_{i} for the players of draft d, the star value ranges from ${mil(lo.star)} for the ${lo.draft} draft to ${mil(hi.star)} for ${hi.draft}, and a Wald test rejects the hypothesis that all eleven are equal (${pq(PK.equal_test.p)}; ${F("pickdrafts")}). Some drafts are deeper than others, so differences are expected.`));
+add(FIGURE("pickdrafts", "fig_pick_drafts.png", "The star value estimated on each draft",
+  "Each dot is the star value estimated on one draft alone (all positions), with bars two standard errors either side. The line is the star value estimated on all eleven drafts and used by the model. Percent of the salary cap.", 520));
 add(P(`A drift over time would matter more, because it would make an average over eleven drafts wrong for any one trade. With a linear trend across draft years, NPV_{i} = (β + c(y_{i} − 2012))p_{i} + ε_{i}, where y_{i} is player i's draft year, the star value rises by c = ${mil(PK.trend.all.b)} each draft (${pq(PK.trend.all.p)}). That rise rests on two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}).`));
 add(P("The model therefore uses one star value for every draft, estimated on all eleven drafts, so a club expects the same value from a given draft position each year."));
 add(H2("The value of a pick"));
