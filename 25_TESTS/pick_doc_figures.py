@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_doc_figures.py v1.3 (2026-12-15)"
+SCRIPT_VERSION = "pick_doc_figures.py v1.4 (2026-12-16)"
 load_dotenv(".env")
 OUT, SRC = Path(os.environ["OUTPUT_DIR"]), Path(os.environ["SOURCE_DIR"])
 print(SCRIPT_VERSION)
@@ -137,6 +137,8 @@ N["shape_fit"] = {"n": int(len(y_)), "tss_M2": float(((y_ - y_.mean()) ** 2).sum
 # the document's sample and Section 4 sentences
 N["goalies"] = int(sh["is_goalie"].astype(bool).sum())
 N["conditional"] = int(tp["conditional"].astype(bool).sum())
+# v1.4 (2026-12-16): the drafts the declared window's traded draft picks were for (Section 3's trend sentence)
+N["traded_draft_years"] = {"lo": int(tp["pick_year"].min()), "hi": int(tp["pick_year"].max())}
 
 os.makedirs(OUT / "pick_doc", exist_ok=True)
 (OUT / "pick_doc" / "numbers.json").write_text(json.dumps(N, indent=1), encoding="utf-8")

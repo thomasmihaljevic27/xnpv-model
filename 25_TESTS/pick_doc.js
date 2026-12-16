@@ -205,6 +205,11 @@
 // alone (no star probability before it is introduced); a new Figure 3, the averages with specifications (1), (2) and (4),
 // follows the paragraph that cites it after Table 2 (both from pick_npv_figures.py); "monotonically" restored.
 //
+// v1.35 (2026-12-16; Section 3, no notes from Thomas; reviewed against N1 to N7): the rejected equality across drafts
+// now gets its reason (a draft's own star value is known only years after its draft picks are traded, as with the draft
+// intercepts), the trend gets the direction of its possible error (it would understate the 2018 to 2025 drafts' draft
+// picks), and Table 4's paragraph no longer repeats the first overall value.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -215,7 +220,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.34";
+const VERSION = "pick_doc.js v1.35";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -515,18 +520,20 @@ add(P(`Of the three added terms, only the intercepts for each draft are statisti
 // 3. ONE STAR VALUE FOR EVERY DRAFT
 // =====================================================================================================================
 add(H1("3. One Star Value for Every Draft"));
+const TYR = N3.traded_draft_years;
+if (!TYR || TYR.lo !== 2018) throw new Error("the drafts of the traded draft picks (pick_doc_figures.py v1.4)");
 const per = PK.per_draft;
 const lo = per.reduce((a, b) => (b.star < a.star ? b : a)), hi = per.reduce((a, b) => (b.star > a.star ? b : a));
 add(P("With the regression settled, one remaining question is whether the relationship between value and draft position is stable over time. Each draft offers a different set of players, so the value of a given draft position need not be the same from one draft to the next. This section tests whether one star value fits every draft."));
-add(P(`Estimated on each draft separately, the star value ranges from ${mil(lo.star)} for the ${lo.draft} draft to ${mil(hi.star)} for ${hi.draft}, and a Wald test rejects the hypothesis that all eleven are equal (${pq(PK.equal_test.p)}; ${F("pickdrafts")}). Some drafts are deeper than others, so differences are expected.`));
+add(P(`Estimated on each draft separately, the star value ranges from ${mil(lo.star)} for the ${lo.draft} draft to ${mil(hi.star)} for ${hi.draft}, and a Wald test rejects the hypothesis that all eleven are equal (${pq(PK.equal_test.p)}; ${F("pickdrafts")}). Some drafts are deeper than others, so differences are expected. Differences of that kind cannot be used to value a traded draft pick, however, for the same reason the draft intercepts are left out in Section 2: a draft's own star value can be estimated only once its players have played their club-control seasons, years after any trade of its draft picks.`));
 add(FIGURE("pickdrafts", "fig_pick_drafts.png", "The star value estimated on each draft",
   "Each dot is the star value estimated on one draft alone (all positions), with bars two standard errors either side. The line is the star value estimated on all eleven drafts and used by the model. Percent of the salary cap.", 520));
-add(P(`A drift over time would matter more, because it would make an average over eleven drafts wrong for any one trade. Such a drift could arise if clubs improved at drafting or if the net value of entry-level and restricted seasons widened over the decade. With a linear trend across draft years, the star value rises by ${mil(PK.trend.all.b)} each draft (${pq(PK.trend.all.p)}). However, that rise rests on only two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}).`));
+add(P(`A drift over time would matter more, because it would make an average over eleven drafts wrong for any one trade. Such a drift could arise if clubs improved at drafting or if the net value of entry-level and restricted seasons widened over the decade. With a linear trend across draft years, the star value rises by ${mil(PK.trend.all.b)} each draft (${pq(PK.trend.all.p)}). However, that rise rests on only two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}). If the rise is real, the single star value understates the draft picks of the ${TYR.lo} to ${TYR.hi} drafts, which are the ones traded from July 2017 to March 2022.`));
 add(P("The model, therefore, uses one star value for every draft, estimated on all eleven drafts, so a club expects the same value from a given draft position each year."));
 add(H2("The value of a draft pick"));
 const PSK = ["1", "2", "5", "10", "13", "20", "32", "50", "64", "100", "150", "200"];
 if (!(STAR.b * PS["50"] * K25 < 1)) throw new Error("the 50th pick is no longer under 1% of the salary cap");
-add(P(`${T("pickvals")} gives the resulting value at selected draft positions. A first overall draft pick is worth ${mil(STAR.b * PS["1"])} and a tenth overall draft pick ${mil(STAR.b * PS["10"])}, and from the 50th overall draft pick on, a draft pick is worth under 1% of the salary cap.`));
+add(P(`${T("pickvals")} gives the resulting value at selected draft positions. A tenth overall draft pick is worth ${mil(STAR.b * PS["10"])}, and from the 50th overall draft pick on, a draft pick is worth under 1% of the salary cap.`));
 add(TT("pickvals", "The value of a draft pick at selected draft positions"));
 add(TABLE(["Draft position", ...PSK],
   [["Star probability", ...PSK.map((k) => pct(PS[k]))], ["Value", ...PSK.map((k) => f2(STAR.b * PS[k] * K25))]],
