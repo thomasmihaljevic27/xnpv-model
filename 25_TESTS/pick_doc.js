@@ -201,6 +201,10 @@
 // opening, "continuously", the star value's standard error out of the sentence, Table 3's terms reworded, and the
 // paragraph below Table 3 cut to the draft intercepts.
 //
+// v1.34 (2026-12-16; Thomas: "split it, bring back monotonicity"): Figure 2 is the average NPV by draft position
+// alone (no star probability before it is introduced); a new Figure 3, the averages with specifications (1), (2) and (4),
+// follows the paragraph that cites it after Table 2 (both from pick_npv_figures.py); "monotonically" restored.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -211,7 +215,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.33";
+const VERSION = "pick_doc.js v1.34";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -299,7 +303,7 @@ const DISC = (i) => [["^", "1.03", i]];
 // tables and figures numbered from one list each
 const TABS = ["sissons", "shapes", "nested", "pickvals", "methods"];
 const APPX = { deceased: "A1" };
-const FIGS = ["pickcost", "picks", "regulars", "pickdrafts"];
+const FIGS = ["pickcost", "picks", "fits", "regulars", "pickdrafts"];
 const tn = (k) => { if (APPX[k]) return APPX[k]; const i = TABS.indexOf(k); if (i < 0) throw new Error(`table ${k}`); return String(i + 1); };
 const T = (k) => `Table ${tn(k)}`;
 const F = (k) => { const i = FIGS.indexOf(k); if (i < 0) throw new Error(`figure ${k}`); return `Figure ${i + 1}`; };
@@ -442,8 +446,8 @@ add(H1("2. From Players to Draft Positions"));
 add(P("With each player drafted from 2007 to 2017 linked to his draft position and his NPV over club control, the next step is to find how that NPV falls with draft position. This section first shows how NPV is spread across drafted players and draft positions, then compares two kinds of specification for that fall, and estimates by regression the value of a draft pick at each draft position."));
 add(P(`The functional form of the regression has to follow the data, and NPV is spread very unevenly. Most of it comes from the few players who went on to become stars. Of the ${comma(PK.n)} players drafted from 2007 to 2017, ${comma(PK.routes["never played"])} played no NHL game while their club held their rights, and the 5% of the players with the highest NPV over club control delivered ${pct(PK.top5.share, 0)} of the total NPV. Across draft positions, the average NPV falls steeply over the first ten draft positions and is close to flat after the first round (${F("picks")}). Because only eleven players were drafted at each position and outcomes are heavily skewed, raw position averages fluctuate sharply between adjacent draft positions. Estimating a smooth relationship across draft positions is, therefore, necessary to separate the underlying decline in draft pick value from small-sample noise.`));
 const FIG2_W = 620;   // v1.32: full width, so the text before Table 2 fills page 4 (checked by rendering)
-add(FIGURE("picks", "fig_picks.png", "Draft position and NPV over club control",
-  "Left: Bacon's star probability by draft position. Right: the average NPV over club control of the eleven players taken at each draft position (2007-2017), and three of the specifications compared in Table 2. Percent of the salary cap.", FIG2_W));
+add(FIGURE("picks", "../pick_doc/fig_pick_npv.png", "Average NPV over club control by draft position",
+  "The average NPV over club control of the eleven players taken at each draft position, 2007-2017 drafts. Percent of the salary cap.", FIG2_W));
 add(P("Two kinds of specification can describe that decline. The first fits a curve directly to draft position. The second measures each draft position by its chance of producing a star, because stars deliver most of the NPV."));
 add(P(`Bacon (2026) defines a star as a player whose career WAR per 82 games is at least 1.8 for a forward or 1.23 for a defenceman. Of the ${comma(PK.stars.skaters)} skaters drafted from 2007 to 2015, ${PK.stars.stars} (${pct(PK.stars.share_players)}) became stars by Bacon's criteria and played at least 200 NHL games, and they delivered ${pct(PK.stars.share_surplus)} of the NPV returned by the draft picks in those drafts. Among players taken in the first ten draft positions, the ${pct(PK.stars.top10_share_players)} who became stars delivered ${pct(PK.stars.top10_share_surplus)} of the NPV.`));
 add(P(`A draft position's chance of producing a star is its star probability, which comes from Bacon's draft model. That model estimates two probabilities for each draft position from a logistic regression on draft position: that the player becomes a star, and separately that he plays 200 NHL games. Taking the probabilities from the same source as the WAR keeps one definition of performance across players and draft picks.`));
@@ -478,8 +482,10 @@ add(TABLE(["", "(1) Straight line", "(2) Logarithm", "(3) Logarithm and its squa
    ["Adjusted R-squared", ...SPECS.map((k) => f4(ar2(shp(k))))]],
   [1900, 1290, 1290, 1290, 1290, 1290, 1290], [1, 2, 3, 4, 5, 6], T2BOLD, 15));
 add(CAPTION(`Ordinary least squares (OLS) on ${comma(PK.n)} drafted players, 2007-2017; the dependent variable is NPV over club control, in percent of the salary cap. Coefficient (heteroskedasticity-robust standard error, which allows the variance of the residuals to differ across players) [two-sided p-value]. Specifications (4) to (6) have no intercept.`));
-add(P(`Every specification explains a small share of the variation, at most ${pct(Math.max(...SPECS.map((k) => r2(shp(k)))), 1)}, because most of the variation lies in which specific players taken at the same position become stars, which no measure of draft position can predict. The straight line and the logarithm fit worse, and both value the first overall draft pick far below what first overall draft picks returned: ${mil(shp(SPECS[0]).at["1"])} and ${mil(shp(SPECS[1]).at["1"])}, compared with the ${mil(PK.avg_at["1"])} that the eleven first overall draft picks delivered on average. The logarithm with its square matches the top of the draft more closely, but it turns upward after draft position ${stLog2.first_rise}, which implies that the 200th overall draft pick is worth more than the 137th.`));
-add(P(`The remaining three specifications based on star probability cannot be told apart on fit, as their adjusted R-squared values differ only in the fourth decimal. Adding the square of the star probability, or Bacon's separate probability of a 200-game NHL career, to the star probability adds nothing statistically significant (p = ${f3(shp("star probability and its square").terms.p_star_sq.p)} and ${f3(sN.terms.p_nhler.p)}). The star probability alone is, therefore, kept because it requires only a single parameter and declines continuously across all draft positions.`));
+add(P(`Every specification explains a small share of the variation, at most ${pct(Math.max(...SPECS.map((k) => r2(shp(k)))), 1)}, because most of the variation lies in which specific players taken at the same position become stars, which no measure of draft position can predict. The straight line and the logarithm fit worse, and both value the first overall draft pick far below what first overall draft picks returned: ${mil(shp(SPECS[0]).at["1"])} and ${mil(shp(SPECS[1]).at["1"])}, compared with the ${mil(PK.avg_at["1"])} that the eleven first overall draft picks delivered on average (${F("fits")}). The logarithm with its square matches the top of the draft more closely, but it turns upward after draft position ${stLog2.first_rise}, which implies that the 200th overall draft pick is worth more than the 137th.`));
+add(FIGURE("fits", "../pick_doc/fig_pick_fits.png", "The fitted specifications against the average NPV by draft position",
+  `The averages of ${F("picks")} with the fitted values of specifications (1), (2) and (4) of ${T("shapes")}. Percent of the salary cap.`, 560));
+add(P(`The remaining three specifications based on star probability cannot be told apart on fit, as their adjusted R-squared values differ only in the fourth decimal. Adding the square of the star probability, or Bacon's separate probability of a 200-game NHL career, to the star probability adds nothing statistically significant (p = ${f3(shp("star probability and its square").terms.p_star_sq.p)} and ${f3(sN.terms.p_nhler.p)}). The star probability alone is, therefore, kept because it requires only a single parameter and declines monotonically across all draft positions.`));
 
 add(H2("The star value"));
 const EXP50 = N3.example;

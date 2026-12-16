@@ -747,6 +747,10 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   prefer this level of criticism" (2026-12-15). A review checks every section against every part of N1 to N7 and the Pass 2
   rules, names each gap with the sentence it sits in and a drop-in fix, and says first where a concept or choice arrives
   before the problem it solves. Check the reviewer's own claims against the code before passing them on.
+- **Don't flag a cut as leaving something unexplained until the sentences that remain are read for what they imply.** Thomas
+  cut the single intercept's p-value and reason from "Valuing Draft Picks", and I said Table 3's column was left unexplained;
+  the sentence he kept, "only the intercepts for each draft are statistically significant at the 5% level", already says the
+  single intercept is not (2026-12-16). Before calling a cut a gap, read what the remaining text says by implication.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
