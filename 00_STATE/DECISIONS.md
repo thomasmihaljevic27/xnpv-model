@@ -4470,3 +4470,14 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   dropped; Table 2 removed (end of club control, one-season term and the deceased kept as sentences, the rest cut); the
   round average kept; a glossary appendix in each document. CLAUDE.md gains a rule from Thomas's correction. No model
   change. Session log 2026-12-15.
+
+### Change log, 2026-12-15d (Valuing Draft Picks rewritten)
+
+- DOCS: "Valuing Draft Picks" rebuilt through v1.27 in the session's section-by-section edit: pricing first, then the star
+  probability and the regressions, then one star value per draft, then traded picks; one term for each kind of value (market
+  price, cost, net value, NPV, value); Table 2 as six regressions on R-squared and adjusted R-squared (no AIC or BIC, Thomas);
+  the estimated star-value regression shown; the regulars figure (pick_regulars_figure.py); Gemini's edited draft carried in
+  with three fixes; no conclusion; the round average kept for its simplicity. pick_doc_figures.py v1.3 (the intercept's effect
+  on the declared window; R-squared's sum of squares; goaltender and conditional counts); model_doc_figures.py v4.9 (axes and
+  legends). pick_doc.js refuses to write over a file it did not last write. CLAUDE.md gains five rules. No model change.
+  Session log 2026-12-15.

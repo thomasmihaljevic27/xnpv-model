@@ -164,6 +164,9 @@
 // specifications written out, Table 2's highest R-squared values in bold, Table 3's observations and R-squared, the lottery
 // and the conditional picks with their counts and direction. The round average's "simplicity" is kept (Thomas's decision).
 //
+// v1.27 (2026-12-15; Thomas: "fix the gap"): Table 1 may break across pages with its header repeated, and Figure 4 follows the
+// drift paragraph; rendered through Word, every page but the last runs to at least 665 of 792 points.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -174,7 +177,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.26";
+const VERSION = "pick_doc.js v1.27";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -384,7 +387,7 @@ add(TT("sissons", `${PT.name} (${PT.draft}, #${PT.pick}), from his draft to the 
 add(TABLE(["Season", "NHL games", "Season WAR", "Contract charged", "Market price", "Cost", "Net value"],
   [...PT.seasons.map((x) => [`${x.season}-${String(x.season + 1).slice(2)}`, String(x.gp), x.gp > 0 ? f2(x.war82) : "", x.gp <= 0 ? "Not in the NHL" : (x.elc ? "Entry-level" : (x.arb ? `Arbitration (${f2(x.arb_war)} WAR)` : "Qualifying offer")), f2(x.value * K25), f2(x.cost * K25), f2(x.surplus * K25)]),
    ["Total", "", "", "", f2(PT.seasons.reduce((a, x) => a + x.value, 0) * K25), f2(PT.seasons.reduce((a, x) => a + x.cost, 0) * K25), `**${f2(PT.surplus * K25)}**`]],
-  [1500, 1100, 1200, 2400, 1100, 1100, 1240], [1, 2, 4, 5, 6], new Set(), 16));
+  [1500, 1100, 1200, 2400, 1100, 1100, 1240], [1, 2, 4, 5, 6], new Set(), 16, false));   // v1.27: may break across pages, header repeated (closes the page-2 gap)
 const shown = new Set(PT.seasons.map((x) => x.season));
 const absent = []; for (let y = PT.draft; y < PT.window_end; y++) if (!shown.has(y)) absent.push(`${y}-${String(y + 1).slice(2)}`);
 const floored = PT.seasons.filter((x) => x.gp > 0 && x.war82 < 0).map((x) => `${x.season}-${String(x.season + 1).slice(2)}`);
@@ -481,9 +484,9 @@ const per = PK.per_draft;
 const lo = per.reduce((a, b) => (b.star < a.star ? b : a)), hi = per.reduce((a, b) => (b.star > a.star ? b : a));
 add(P("Each draft offers a different set of players, so the value of a given draft position need not be the same from one draft to the next. This section tests whether one star value fits every draft."));
 add(P(`Estimated on each draft separately, NPV_{i} = β_{d}p_{i} + ε_{i} for the players of draft d, the star value ranges from ${mil(lo.star)} for the ${lo.draft} draft to ${mil(hi.star)} for ${hi.draft}, and a Wald test rejects the hypothesis that all eleven are equal (${pq(PK.equal_test.p)}; ${F("pickdrafts")}). Some drafts are deeper than others, so differences are expected.`));
+add(P(`A drift over time would matter more, because it would make an average over eleven drafts wrong for any one trade. Such a drift could arise if clubs improved at drafting or if the net value of entry-level and restricted seasons widened over the decade. With a linear trend across draft years, NPV_{i} = (β + c(y_{i} − 2012))p_{i} + ε_{i}, where y_{i} is player i's draft year (centred at 2012, the midpoint of the sample, so β represents the 2012 star value), the star value rises by c = ${mil(PK.trend.all.b)} each draft (${pq(PK.trend.all.p)}). That rise rests on two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}).`));
 add(FIGURE("pickdrafts", "fig_pick_drafts.png", "The star value estimated on each draft",
   "Each dot is the star value estimated on one draft alone (all positions), with bars two standard errors either side. The line is the star value estimated on all eleven drafts and used by the model. Percent of the salary cap.", 520));
-add(P(`A drift over time would matter more, because it would make an average over eleven drafts wrong for any one trade. Such a drift could arise if clubs improved at drafting or if the net value of entry-level and restricted seasons widened over the decade. With a linear trend across draft years, NPV_{i} = (β + c(y_{i} − 2012))p_{i} + ε_{i}, where y_{i} is player i's draft year (centred at 2012, the midpoint of the sample, so β represents the 2012 star value), the star value rises by c = ${mil(PK.trend.all.b)} each draft (${pq(PK.trend.all.p)}). That rise rests on two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}).`));
 add(P("The model, therefore, uses one star value for every draft, estimated on all eleven drafts, so a club expects the same value from a given draft position each year."));
 add(H2("The value of a pick"));
 const PSK = ["1", "2", "5", "10", "13", "20", "32", "50", "64", "100", "150", "200"];
