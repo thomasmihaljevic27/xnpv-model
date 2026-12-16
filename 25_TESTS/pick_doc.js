@@ -235,6 +235,9 @@
 // "while playing in the NHL"; the regulars paragraph and its figure deleted (Thomas: unnecessary, and pre-empting an
 // argument; Karl: remove such passages unless necessary). regulars.json is no longer read.
 //
+// v1.41 (2026-12-16; Thomas: "Define it there"): the roadmap's second step again names the star value, so the fourth
+// step does not use it undefined.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -245,7 +248,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.40";
+const VERSION = "pick_doc.js v1.41";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -425,7 +428,7 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 // OPENING (v1.21: the plan follows the new order; Thomas: "reorder and apply your edits")
 // =====================================================================================================================
 add(P("After players, draft picks are the next asset class to value. A draft pick is a club's right to select a player in a given round of the NHL draft and bring him into its organization, so its value is the value the player selected with it is expected to produce. However, a club that trades a draft pick gives up the player it would have selected with it before anyone knows who that player is, and often before anyone knows the draft pick's overall position. The study must, therefore, determine how to value that uncertainty when evaluating NHL trades that involve draft picks."));
-add(P("This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. A draft pick's value is calculated in four steps. First (Section 1), each draft pick made from 2007 to 2017 is linked to the player selected with it, and that player's NPV is calculated over the seasons his club controlled his rights. Second (Section 2), to determine how that NPV falls with draft position, it is regressed on the probability that a player taken at his draft position becomes a star. Third (Section 3), because a draft pick is often traded before its overall selection is known, each traded draft pick is assigned a draft position from what was known on the trade date. Fourth (Section 4), a draft pick's xNPV is the star value times the star probability of the draft position assigned to it."));
+add(P("This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. A draft pick's value is calculated in four steps. First (Section 1), each draft pick made from 2007 to 2017 is linked to the player selected with it, and that player's NPV is calculated over the seasons his club controlled his rights. Second (Section 2), to determine how that NPV falls with draft position, it is regressed on the probability that a player taken at his draft position becomes a star; the coefficient is the star value. Third (Section 3), because a draft pick is often traded before its overall selection is known, each traded draft pick is assigned a draft position from what was known on the trade date. Fourth (Section 4), a draft pick's xNPV is the star value times the star probability of the draft position assigned to it."));
 add(P(`The example used throughout is the 2019 second-round draft pick that the Montreal Canadiens received from the Vegas Golden Knights on September 10, 2018, alongside Tomas Tatar and Nick Suzuki, for Max Pacioretty. The draft pick, which originally belonged to Columbus, was traded before the 2018-19 season began and became the ${TPK.actual_slot}th overall draft pick of the 2019 draft.`));
 
 // =====================================================================================================================
