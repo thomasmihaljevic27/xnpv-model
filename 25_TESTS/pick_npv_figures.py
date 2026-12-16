@@ -15,6 +15,10 @@ re-estimated: the curves are the ones Table 2 reports.
 WRITES OUTPUT_DIR/pick_doc/fig_pick_npv.png (the averages alone) and OUTPUT_DIR/pick_doc/fig_pick_fits.png (the averages
 with the straight line, the logarithm and the adopted star probability), in model_doc_figures.py's style.
 
+v1.1 (2026-12-16; an editing note Thomas passed on: Figure 1's axis read "Picks 1-10" while the text says draft
+positions): also draws OUTPUT_DIR/pick_doc/fig_pick_cost.png, model_doc_figures.py's first-round cost figure from the same
+numbers (picks.first_round), labelled by draft position. model_doc_figures.py v4.10 carries the same label.
+
 Run from the repo root:  python 25_TESTS/pick_npv_figures.py
 """
 import json
@@ -26,9 +30,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_npv_figures.py v1.0 (2026-12-16)"
+SCRIPT_VERSION = "pick_npv_figures.py v1.1 (2026-12-16)"
 load_dotenv(".env")
 OUT = Path(os.environ["OUTPUT_DIR"])
 print(SCRIPT_VERSION)
@@ -74,4 +79,19 @@ for nm, col, ls, lab in (("straight line in draft position", A4, ":", "(1) Strai
     ax.plot(xs, np.asarray(PK["shapes"][nm]["curve"], dtype=float) * SHR, color=col, lw=1.8, ls=ls, label=lab, zorder=3)
 ax.legend(frameon=False, fontsize=8, loc="upper right")
 fig.tight_layout(); fig.savefig(OUT / "pick_doc" / "fig_pick_fits.png"); plt.close(fig)
-print(f"wrote {OUT / 'pick_doc' / 'fig_pick_npv.png'} and fig_pick_fits.png ({len(avg)} draft positions)")
+# Figure 1: first-round draft picks, market price and two measures of cost (as model_doc_figures.py, draft-position labels)
+fr = pd.DataFrame(PK["first_round"])
+fig, ax = plt.subplots(figsize=(6.4, 3.0), dpi=200)
+xg = np.arange(len(fr))
+wbar = 0.26
+for i, (col, c_, lab) in enumerate((("value", A3, "Market price of performance"),
+                                    ("cost_arb", A1, "Cost: adopted rule"), ("cost_actual", A2, "What clubs paid"))):
+    ax.bar(xg + (i - 1) * wbar, fr[col] * SHR, width=wbar, color=c_, label=lab, zorder=3)
+    for x_, v_ in zip(xg + (i - 1) * wbar, fr[col] * SHR):
+        ax.text(x_, v_ + 0.4, f"{v_:.1f}", ha="center", va="bottom", fontsize=7.5, color=INK)   # 7.5: at 7, matplotlib 3.11 draws Calibri in the corner
+ax.set_xticks(xg, [f"Draft positions {r.lo}-{r.hi}\n({r.n} players)" for r in fr.itertuples()], fontsize=8.5)
+ax.set_ylabel("% of the salary cap, per player")
+ax.grid(axis="y", color=GRID, lw=0.6, zorder=0)
+ax.legend(frameon=False, fontsize=7.5, loc="upper right")
+fig.tight_layout(); fig.savefig(OUT / "pick_doc" / "fig_pick_cost.png"); plt.close(fig)
+print(f"wrote {OUT / 'pick_doc' / 'fig_pick_npv.png'}, fig_pick_fits.png and fig_pick_cost.png ({len(avg)} draft positions)")

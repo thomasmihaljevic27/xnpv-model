@@ -50,7 +50,7 @@ import matplotlib                                                  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt                                    # noqa: E402
 
-SCRIPT_VERSION = "model_doc_figures.py v4.9 (2026-12-15)"   # v4.9: the pick cost figure's legend "Market price of performance" (Thomas: "Use these terms", value kept for a pick's xNPV); v4.8: the pick-drafts figure without the without-2015-16 line (Thomas cut the sensitivity from the pick document); v4.7: the three pick figures' axes as "% of the salary cap" (Thomas: "It should be 'salary cap' uniformly"; the shares are each season's, not the 2025-26 cap's); v4.6: the pick cost figure says "What clubs paid"; v4.5: the pick figure says NPV over club control (Thomas, comment 89 on v5.0); v4.4: the price-line figure's axis without "if he plays" (an outside review); v4.3: money axes as shares of the 2025-26 cap (Thomas: "Both documents"); v4.2: the prospect model with defenceman x production; the prospect document's tests read in; v4.1: figure labels say NPV and xNPV, not surplus (Thomas); v4.0: the model after 2026-10-21 (round-2 notes)
+SCRIPT_VERSION = "model_doc_figures.py v4.10 (2026-12-16)"   # v4.9: the pick cost figure's legend "Market price of performance" (Thomas: "Use these terms", value kept for a pick's xNPV); v4.8: the pick-drafts figure without the without-2015-16 line (Thomas cut the sensitivity from the pick document); v4.7: the three pick figures' axes as "% of the salary cap" (Thomas: "It should be 'salary cap' uniformly"; the shares are each season's, not the 2025-26 cap's); v4.6: the pick cost figure says "What clubs paid"; v4.5: the pick figure says NPV over club control (Thomas, comment 89 on v5.0); v4.4: the price-line figure's axis without "if he plays" (an outside review); v4.3: money axes as shares of the 2025-26 cap (Thomas: "Both documents"); v4.2: the prospect model with defenceman x production; the prospect document's tests read in; v4.1: figure labels say NPV and xNPV, not surplus (Thomas); v4.0: the model after 2026-10-21 (round-2 notes)
 OUT, SRC = Path(os.environ["OUTPUT_DIR"]), Path(os.environ["SOURCE_DIR"])
 FIG = OUT / "model_doc"
 FIG.mkdir(exist_ok=True)
@@ -957,8 +957,8 @@ for i, (col, c_, lab) in enumerate((("value", A3, "Market price of performance")
                                     ("cost_arb", A1, "Cost: adopted rule"), ("cost_actual", A2, "What clubs paid"))):
     ax.bar(xg + (i - 1) * wbar, fr[col] * SHR, width=wbar, color=c_, label=lab, zorder=3)
     for x_, v_ in zip(xg + (i - 1) * wbar, fr[col] * SHR):
-        ax.text(x_, v_ + 0.4, f"{v_:.1f}", ha="center", va="bottom", fontsize=7, color=INK)
-ax.set_xticks(xg, [f"Picks {r.lo}-{r.hi}\n({r.n} players)" for r in fr.itertuples()], fontsize=8.5)
+        ax.text(x_, v_ + 0.4, f"{v_:.1f}", ha="center", va="bottom", fontsize=7.5, color=INK)   # 7.5: at 7, matplotlib 3.11 draws Calibri in the corner
+ax.set_xticks(xg, [f"Draft positions {r.lo}-{r.hi}\n({r.n} players)" for r in fr.itertuples()], fontsize=8.5)   # v4.10: draft positions
 ax.set_ylabel("% of the salary cap, per player")
 tidy(ax)
 ax.legend(frameon=False, fontsize=7.5, loc="upper right")
