@@ -756,6 +756,11 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   flow chart should match the steps in the document" (2026-12-16). "Valuing Draft Picks" had three sections that mixed the
   chart's last two boxes; v1.38 has one section per box, titled after it, and a roadmap giving the same steps in the same
   order. Before drafting or reviewing Prospects or the Findings, map each section to its box, and title it after the box.
+- **Don't pre-empt an objection the reader has not raised unless the argument needs it.** Thomas deleted the paragraph
+  and figure answering "the star value ignores regulars" from "Valuing Draft Picks": "really unnecessary and preempting an
+  argument that someone would make"; Karl said to remove these where possible, and keep them only when necessary
+  (2026-12-16). Before adding a paragraph that answers a possible objection, ask whether the result already answers it (here,
+  specification (6) of Table 2 did) and, if so, leave it out.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised

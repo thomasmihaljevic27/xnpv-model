@@ -230,6 +230,11 @@
 // editing notes he passed on: the opening sentence, "in fact" cut, an Oxford comma, "the value of", "club" for "team"
 // throughout Section 3, and Figure 1 redrawn with draft-position labels (pick_npv_figures.py v1.1).
 //
+// v1.40 (2026-12-16): Thomas's saved edits to v1.39 (commit 71c0964) carried in verbatim: "After players," in the
+// opening; the roadmap's second step without "with no intercept" and the star value's definition; Section 1's first step
+// "while playing in the NHL"; the regulars paragraph and its figure deleted (Thomas: unnecessary, and pre-empting an
+// argument; Karl: remove such passages unless necessary). regulars.json is no longer read.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -240,14 +245,12 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.39";
+const VERSION = "pick_doc.js v1.40";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
 const N3 = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "pick_doc", "numbers.json"), "utf8"));
 // v1.25: the regulars figure and its numbers (25_TESTS/pick_regulars_figure.py, from Bacon's probabilities in SOURCE_DIR)
-const NREG = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "pick_doc", "regulars.json"), "utf8"));
-if (!String(NREG.script).startsWith("pick_regulars_figure.py v1.")) throw new Error(`regulars figure from ${NREG.script}`);
 if (!/^pick_doc_figures\.py v1\.([1-9]|\d\d)/.test(String(N3.script))) throw new Error(`pick_doc numbers from ${N3.script}`);
 if (!/^model_doc_figures\.py v4\.([5-9]|\d\d)/.test(String(N.script))) throw new Error(`model_doc numbers from ${N.script}`);
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Valuing Draft Picks.docx");
@@ -328,7 +331,7 @@ const DISC = (i) => [["^", "1.03", i]];
 // tables and figures numbered from one list each
 const TABS = ["sissons", "shapes", "nested", "methods", "pickvals"];   // v1.38: the draft-position rule (Section 3) before the values (Section 4)
 const APPX = {};   // v1.39: the deceased-players appendix deleted (Thomas)
-const FIGS = ["pickcost", "picks", "fits", "regulars"];
+const FIGS = ["pickcost", "picks", "fits"];
 const tn = (k) => { if (APPX[k]) return APPX[k]; const i = TABS.indexOf(k); if (i < 0) throw new Error(`table ${k}`); return String(i + 1); };
 const T = (k) => `Table ${tn(k)}`;
 const F = (k) => { const i = FIGS.indexOf(k); if (i < 0) throw new Error(`figure ${k}`); return `Figure ${i + 1}`; };
@@ -421,15 +424,15 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 // =====================================================================================================================
 // OPENING (v1.21: the plan follows the new order; Thomas: "reorder and apply your edits")
 // =====================================================================================================================
-add(P("Draft picks are the next asset class to value. A draft pick is a club's right to select a player in a given round of the NHL draft and bring him into its organization, so its value is the value the player selected with it is expected to produce. However, a club that trades a draft pick gives up the player it would have selected with it before anyone knows who that player is, and often before anyone knows the draft pick's overall position. The study must, therefore, determine how to value that uncertainty when evaluating NHL trades that involve draft picks."));
-add(P("This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. A draft pick's value is calculated in four steps. First (Section 1), each draft pick made from 2007 to 2017 is linked to the player selected with it, and that player's NPV is calculated over the seasons his club controlled his rights. Second (Section 2), to determine how that NPV falls with draft position, it is regressed, with no intercept, on the probability that a player taken at his draft position becomes a star; the coefficient is the star value. Third (Section 3), because a draft pick is often traded before its overall selection is known, each traded draft pick is assigned a draft position from what was known on the trade date. Fourth (Section 4), a draft pick's xNPV is the star value times the star probability of the draft position assigned to it."));
+add(P("After players, draft picks are the next asset class to value. A draft pick is a club's right to select a player in a given round of the NHL draft and bring him into its organization, so its value is the value the player selected with it is expected to produce. However, a club that trades a draft pick gives up the player it would have selected with it before anyone knows who that player is, and often before anyone knows the draft pick's overall position. The study must, therefore, determine how to value that uncertainty when evaluating NHL trades that involve draft picks."));
+add(P("This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. A draft pick's value is calculated in four steps. First (Section 1), each draft pick made from 2007 to 2017 is linked to the player selected with it, and that player's NPV is calculated over the seasons his club controlled his rights. Second (Section 2), to determine how that NPV falls with draft position, it is regressed on the probability that a player taken at his draft position becomes a star. Third (Section 3), because a draft pick is often traded before its overall selection is known, each traded draft pick is assigned a draft position from what was known on the trade date. Fourth (Section 4), a draft pick's xNPV is the star value times the star probability of the draft position assigned to it."));
 add(P(`The example used throughout is the 2019 second-round draft pick that the Montreal Canadiens received from the Vegas Golden Knights on September 10, 2018, alongside Tomas Tatar and Nick Suzuki, for Max Pacioretty. The draft pick, which originally belonged to Columbus, was traded before the 2018-19 season began and became the ${TPK.actual_slot}th overall draft pick of the 2019 draft.`));
 
 // =====================================================================================================================
 // 1. DRAFTED PLAYERS' NPV OVER CLUB CONTROL (the pricing, first: every later number rests on it)
 // =====================================================================================================================
 add(H1("1. Drafted Players' NPV over Club Control"));
-add(P("Because a draft pick is a claim on a future player, its expected value must be inferred from what earlier selections at the same draft position delivered. The first step is, therefore, to measure what each drafted player delivered to the club that drafted him. That is the market price of his performance less his cost, in each season his club controlled his rights, calculated the way the player model values a contract."));
+add(P("Because a draft pick is a claim on a future player, its expected value must be inferred from what earlier selections at the same draft position delivered. The first step is, therefore, to measure what each drafted player delivered while playing in the NHL. That is the market price of his performance less his cost, in each season his club controlled his rights, calculated the way the player model values a contract."));
 add(P("An NHL club only receives value from a drafted player as long as it holds his rights, so only those seasons, as the league's rules define them, are counted. The NHL’s Collective Bargaining Agreement (CBA) lets the club that drafts a player hold his rights until he can become an unrestricted free agent, which the CBA grants at age 27 or after seven seasons of 40 or more NHL games."));
 add(P("Unlike a trade, which occurs on a single date, club control unfolds over roughly nine seasons, so measuring a draft pick's realized value completely requires drafts whose club control can be observed in full. Draft selections come from the NHL's draft records (NHL, 2026), and each player's performance is measured using Bacon's WAR, the same WAR used in the player model. Entry-level contract signing dates and the cap hits clubs paid come from two public salary-cap databases, PuckPedia (2026) and CapWages (2026)."));
 add(P(`The sample starts with the 2007 draft, the first whose players' NHL seasons are all measured by Bacon's WAR, which begins in 2007-08, and ends with the 2017 draft; careers are observed through the 2025-26 season. Between 2007 and 2017, ${comma(PK.n + DC.n)} players were drafted. Excluding the ${DC.n === 6 ? "six" : DC.n} who died before their club's control would have ended leaves an estimation sample of ${comma(PK.n)} drafted players.`));
@@ -515,10 +518,6 @@ add(P(`The remaining three specifications based on star probability cannot be to
 add(H2("The estimated star value"));
 const EXP50 = N3.example;
 add(P(`With the star probability adopted, the star value is its coefficient in specification (4), ${mil(STAR.b)}. It is what a draft pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation.`));
-if (!(NREG.corr > 0.8)) throw new Error("the two probabilities no longer move closely together");
-add(P(`Pricing a draft pick solely by its star probability raises an obvious concern: it appears to ignore the value of regular NHL players who never become stars. In practice, despite its name, the star value does not measure stars alone. Bacon's probability of a 200-game NHL career falls with draft position in step with his star probability (${F("regulars")}), and across the ${NREG.n_positions} draft positions the two have a correlation of ${f2(NREG.corr)}. Draft positions that produce more stars also produce more regulars, so the NPV of those regulars moves with the star probability and the star value carries it too. That is why Bacon's 200-game probability adds nothing to the star probability in specification (6) of ${T("shapes")}.`));
-add(FIGURE("regulars", "../pick_doc/fig_pick_regulars.png", "The star probability and the probability of a 200-game NHL career, by draft position",
-  `Bacon's two probabilities for each draft position, 1 to ${NREG.n_positions}, in percent. The 200-game probability includes the players who become stars. Both probabilities from Bacon (2026).`, 540));
 const DI = PK.draft_intercepts, diVals = Object.values(DI.values);
 const sI = shp("star probability and an intercept"), sP = shp("star probability, draft position and an intercept");
 const moveMax = Math.max(...[sI.terms.p_star.b, DI.star.b, sP.terms.p_star.b].map((b) => Math.abs(b - STAR.b)));
