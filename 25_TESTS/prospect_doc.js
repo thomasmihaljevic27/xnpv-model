@@ -64,6 +64,9 @@
 // minor-league contract is in neither model); the introduction's second paragraph without "says"/"tells" or a colon joining
 // sentences; the scoring paragraph's opener; "draft pick models"; "totalling 14,598 prospect-seasons".
 //
+// v1.12 (2026-12-16): Thomas's saved edits to v1.11 (commit 887b900) carried in verbatim: how Bacon estimates NHLe cut;
+// "the draft pick model" for "Valuing Draft Picks" twice; the D+1 rule cut.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/prospect_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -74,7 +77,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.11";
+const VERSION = "prospect_doc.js v1.12";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -261,8 +264,8 @@ add(P("When a club acquires a prospect, it acquires his rights for the seasons o
 add(P("The outcome to be predicted is, therefore, a prospect's remaining NPV, the net present value he delivered from a given season to the end of club control. It is measured for each drafted player in each season in which he was a prospect:"));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "s ≥ t", [["/", [["()", [SUB("V", "s"), " - ", SUB("C", "s")]]], [SUB("cap", "s")]]]]]));
 add(P("Here t is the valuation season, V_{s} and C_{s} are season s's market price and cost in that season's dollars, priced as for a drafted player in Valuing Draft Picks, and cap_{s} is that season's salary cap. Dividing each season by its own salary cap discounts it at the salary cap's actual growth, in place of the player model's assumed 3% annual discount rate, and states it as a share of the salary cap. Seasons are named from the draft: D0 is the season of the draft, D+1 the season starting the autumn after it, and so on."));
-add(P("Because a prospect is a known player, more information is available to project his value. Beyond his draft position, most of what is known about a prospect comes from his performance in other leagues. A prospect who scores at a high rate in junior, college, or a European league is more likely to reach the NHL and to contribute when he does, so his scoring outside the NHL carries information about what he will deliver in it. That scoring information comes from Elite Prospects, the largest public database of player statistics across junior, college, and professional leagues worldwide, which records each player's games and points by league and season. Because scoring rates vary by league, each non-NHL league’s scoring must be put in NHL terms. That translation is done using NHL equivalency (NHLe) factors of Patrick Bacon, the data scientist whose WAR and draft model the player and draft pick models use, published with their method on HockeyStats.com. A league's NHLe factor is the number of NHL points that one point in that league and season is worth. Bacon estimates it from players who played full seasons in two different leagues in consecutive years, adjusted for a year of development, on a rolling four-season window, so a league's factor changes over time. The draft records, the star probabilities, and the pricing of a drafted player's seasons are those of Valuing Draft Picks."));
-add(P(`The model is estimated on the ${comma(PK.n)} players drafted from 2007 to 2017 that Valuing Draft Picks uses, in each season from D+1 on in which a player was still a prospect and his club still controlled his rights, totalling ${comma(FS.separate.rows)} prospect-seasons. Goaltenders, who lack scoring statistics and standardized performance ratings, are valued on draft position alone (Section 3). A prospect traded between the draft and the start of D+1 is valued as in D+1, because nothing about him has been observed since the draft. Suzuki was traded at the start of his D+2 season, so D+2 is the example season throughout.`));
+add(P("Because a prospect is a known player, more information is available to project his value. Beyond his draft position, most of what is known about a prospect comes from his performance in other leagues. A prospect who scores at a high rate in junior, college, or a European league is more likely to reach the NHL and to contribute when he does, so his scoring outside the NHL carries information about what he will deliver in it. That scoring information comes from Elite Prospects, the largest public database of player statistics across junior, college, and professional leagues worldwide, which records each player's games and points by league and season. Because scoring rates vary by league, each non-NHL league’s scoring must be put in NHL terms. That translation is done using NHL equivalency (NHLe) factors of Patrick Bacon, the data scientist whose WAR and draft model the player and draft pick models use, published with their method on HockeyStats.com. A league's NHLe factor is the number of NHL points that one point in that league and season is worth. The draft records, the star probabilities, and the pricing of a drafted player's seasons are those of the draft pick model."));
+add(P(`The model is estimated on the ${comma(PK.n)} players drafted from 2007 to 2017 that the draft pick model uses, in each season from D+1 on in which a player was still a prospect and his club still controlled his rights, totalling ${comma(FS.separate.rows)} prospect-seasons. Goaltenders, who lack scoring statistics and standardized performance ratings, are valued on draft position alone (Section 3). Suzuki was traded at the start of his D+2 season, so D+2 is the example season throughout.`));
 const TR_ = PR.traded;
 
 // =====================================================================================================================
