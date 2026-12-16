@@ -47,7 +47,7 @@ const CHAPTERS = {
   player: { mod: "player_doc", ch: 2, app: "A" },
   pick: { mod: "pick_doc", ch: 3, app: "B" },
   prospect: { mod: "prospect_doc", ch: 4, app: "C",
-    moved: { section: 5, to: 5, title: "The Trade on One Scale" }, tables: { 7: "5.1", 8: "5.2" }, figs: { 3: "5.1" },
+    moved: { section: 5, to: 5, title: "The Trade on One Scale" }, tables: { 7: "5.1", 8: "5.2" }, figs: { 4: "5.1" },
     sections: { 5: "Chapter 5" } },   // prospect_doc.js v1.5: five sections, the trade is Section 5
   findings: { mod: "findings_doc", ch: 6, app: "D",
     moved: { section: 5, to: 7, title: "Discussion" }, sections: { 5: "Chapter 7", 6: "6.5" } },

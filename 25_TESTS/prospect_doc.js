@@ -97,6 +97,12 @@
 // age opens on what production alone leaves out; the age-adjusted points paragraph without out-of-sample RMSE; defencemen
 // open on what the model so far assumes.
 //
+// v1.18 (2026-12-16): Thomas's saved edits to v1.17 (commit fd27cea, up to Age) carried in verbatim, Table 2's traded-
+// prospects column removed with them; his notes: Table 2 names its sample (the 2007-2017 drafted skaters, every season from
+// D+1 on, in one regression) and its adopted row; the NHLe chart of the earlier draft back, in Section 1 where NHLe is
+// introduced (prospect_doc_figures.py v3.0's fig_nhle.png and leagues). One symbol standard (Thomas): the star value is
+// beta throughout (no theta, no a), the defenceman dummy is Def (D names the seasons, D0, D+1).
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/prospect_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -107,10 +113,14 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.17";
+const VERSION = "prospect_doc.js v1.18";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
+// v1.18: the leagues and NHLe factors behind the NHLe figure (prospect_doc_figures.py, which also drew fig_nhle.png)
+const NPF = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "prospect_doc", "numbers.json"), "utf8"));
+if (!String(NPF.script).startsWith("prospect_doc_figures.py v3.")) throw new Error(`prospect figures from ${NPF.script}`);
+const LG = (lg) => NPF.leagues.find((r) => r.league === lg);
 if (!/^model_doc_figures\.py v4\.([5-9]|\d\d)/.test(String(N.script))) throw new Error(`model_doc numbers from ${N.script}`);
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Valuing Prospects.docx");
 const TEXT = [];
@@ -190,7 +200,7 @@ const DISC = (i) => [["^", "1.03", i]];
 // tables and figures numbered from one list each
 const TABS = ["pstar", "prod", "age", "def", "adopted", "suzuki", "trade", "sides"];
 const APPX = { fade: "A1", buildAll: "A2" };   // v1.14: the decline shapes moved here from Section 2
-const FIGS = ["arrival", "prospect", "trade"];   // v1.14: the figure of the rejected decline shapes cut
+const FIGS = ["nhle", "arrival", "prospect", "trade"];   // v1.18: the NHLe figure (Thomas)   // v1.14: the figure of the rejected decline shapes cut
 const tn = (k) => { if (APPX[k]) return APPX[k]; const i = TABS.indexOf(k); if (i < 0) throw new Error(`table ${k}`); return String(i + 1); };
 const T = (k) => `Table ${tn(k)}`;
 const F = (k) => { const i = FIGS.indexOf(k); if (i < 0) throw new Error(`figure ${k}`); return `Figure ${i + 1}`; };
@@ -294,7 +304,9 @@ add(P("When a club acquires a prospect, it acquires his rights for the seasons o
 add(P("The outcome to be predicted is, therefore, a prospect's remaining NPV, the net present value he delivered from a given season to the end of club control. It is measured for each drafted player in each season in which he was a prospect:"));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "s ≥ t", [["/", [["()", [SUB("V", "s"), " - ", SUB("C", "s")]]], [SUB("cap", "s")]]]]]));
 add(P("Here t is the valuation season, V_{s} and C_{s} are season s's market price and cost in that season's dollars, priced as for a drafted player in Valuing Draft Picks, and cap_{s} is that season's salary cap. Dividing each season by its own salary cap discounts it at the salary cap's actual growth, in place of the player model's assumed 3% annual discount rate, and states it as a share of the salary cap. Seasons are named from the draft: D0 is the season of the draft, D+1 the season starting the autumn after it, and so on."));
-add(P("Because a prospect is a known player, more information is available to project his value. Beyond his draft position, most of what is known about a prospect comes from his performance in other leagues. A prospect who scores at a high rate in junior, college, or a European league is more likely to reach the NHL and to contribute when he does, so his scoring outside the NHL carries information about what he will deliver in it. That scoring information comes from Elite Prospects, the largest public database of player statistics across junior, college, and professional leagues worldwide, which records each player's games and points by league and season. Because scoring rates vary by league, each non-NHL league’s scoring must be put in NHL terms. That translation is done using NHL equivalency (NHLe) factors of Patrick Bacon, the data scientist whose WAR and draft model the player and draft pick models use, published with their method on HockeyStats.com. A league's NHLe factor is the number of NHL points that one point in that league and season is worth."));
+add(P(`Because a prospect is a known player, more information is available to project his value. Beyond his draft position, most of what is known about a prospect comes from his performance in other leagues. A prospect who scores at a high rate in junior, college, or a European league is more likely to reach the NHL and to contribute when he does, so his scoring outside the NHL carries information about what he will deliver in it. That scoring information comes from Elite Prospects, the largest public database of player statistics across junior, college, and professional leagues worldwide, which records each player's games and points by league and season. Because scoring rates vary by league, each non-NHL league’s scoring must be put in NHL terms. That translation is done using NHL equivalency (NHLe) factors of Patrick Bacon, the data scientist whose WAR and draft model the player and draft pick models use, published with their method on HockeyStats.com. A league's NHLe factor is the number of NHL points that one point in that league and season is worth. ${F("nhle")} shows the factors for the ten leagues in which the most 2007-2017 draftees played their draft season, which together hold ${f1(100 * NPF.leagues_share_top10)}% of those draft seasons; an OHL point, for example, was worth ${f3(LG("ohl").nhle_2006)} NHL points in 2006-07 and ${f3(LG("ohl").nhle_2025)} in 2025-26.`));
+add(FIGURE("nhle", "../prospect_doc/fig_nhle.png", "NHLe factors over time for the leagues most draftees came from",
+  "Bacon's NHLe factor for each league and season (NHL points per point scored in the league). Leagues are the ten in which the most 2007-2017 draftees played their draft season, by games played; the count of draftees is in the legend. The OHL is drawn thicker.", 520));
 add(P(`The model is estimated on the ${comma(PK.n)} players drafted from 2007 to 2017 that the draft pick model uses, in each season from D+1 on in which a player was still a prospect and his club still controlled his rights, totalling ${comma(FS.separate.rows)} prospect-seasons. Goaltenders, who lack scoring statistics and standardized performance ratings, are valued on draft position alone (Section 3). Suzuki was traded at the start of his D+2 season, so D+2 is the example season throughout.`));
 const TR_ = PR.traded;
 
@@ -302,7 +314,7 @@ const TR_ = PR.traded;
 // 2. THE PROSPECT MODEL (the flow chart's second box): draft position, production, age, defencemen, the adopted model
 // =====================================================================================================================
 add(H1("2. The Prospect Model"));
-add(P("With each drafted player's remaining NPV recorded in every season he was a prospect, the next step in creating the prospect valuation model is to find what other information about that prospect predicts his remaining NPV. In this section the regression is built up one element at a time: draft position, production outside the NHL, age, then a term for defencemen, which together give the adopted model."));
+add(P("With each drafted player's remaining NPV recorded in every season he was a prospect, the next step in creating the prospect valuation model is to find what other information about that prospect predicts his remaining NPV. In this section the regression is built using the following variable: draft position, production outside the NHL, age, then a term for defencemen."));
 add(H2("Draft position and how its value fades"));
 const A10 = "picks 1-10", A37 = "rounds 3-7", AALL = "all drafted players";
 add(P(`As a prospect's remaining NPV changes from one season to the next, the question is what influences that change. One variable which may be informative is his draft position. However, its effect may change over time. The longer a prospect goes without reaching the NHL, the less his draft position may reveal about how valuable a player he is.`));
@@ -310,10 +322,10 @@ add(P(`While draft position is expected to remain informative for a time, ${F("a
 add(FIGURE("arrival", "fig_arrival.png", "When drafted players reach the NHL",
   "Drafted players of 2007 to 2017. Each line is the share of a draft group's players who had reached the NHL by each season.", 470));   // v1.15: back before the regression paragraph (Thomas's edit)
 add(P("Each prospect's remaining NPV is regressed on the star probability for his draft position, as in the draft model, and interacted with a dummy variable for each season group, with no intercept:"));
-add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("θ", "n"), SUB("I", "nt"), SUB("S", "i")]], " + ", SUB("ε", "it")]));
-add(P("S_{i} is the star probability for player i's draft position. I_{nt} is a set of five dummy variables, one for each season group: D+1 through to D+5 or later. Exactly one of them equals 1 for each prospect-season, so interacting the set with S_{i} gives the star probability a separate, estimated coefficient θ_{n} in each group, which is the star value for that group. The regression is estimated by ordinary least squares, with standard errors clustered by player, because the same player appears in several seasons."));
+add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("β", "n"), SUB("I", "nt"), SUB("S", "i")]], " + ", SUB("ε", "it")]));
+add(P("S_{i} is the star probability for player i's draft position. I_{nt} is a set of five dummy variables, one for each season group: D+1 through to D+5 or later. Exactly one of them equals 1 for each prospect-season, so interacting the set with S_{i} gives the star probability a separate, estimated coefficient β_{n} in each group, which is the star value for that group. The regression is estimated by ordinary least squares, with standard errors clustered by player, because the same player appears in several seasons."));
 const S_ = PR.star;
-add(P(`The regression results show a prospect keeps most of his draft position's value through D+3 before it begins to sharply fall (${T("pstar")}). The star value is ${mil(S_["0"].b)} in D+1 and ${money(S_["2"].b)} in D+3, then ${money(S_["3"].b)} in D+4 and ${money(S_["4+"].b)} from D+5 on; for a 13th overall draft pick, that is ${money(S_["0"].b * PS["13"])} in D+1 and ${money(S_["3"].b * PS["13"])} in D+4. By D+4, most top-ten draft picks who will reach the NHL have done so. The prospects left are mostly later draft picks and top-ten draft picks who did not develop, and among them draft position is a much weaker guide to who will succeed.`));
+add(P(`The regression results show a prospect keeps most of his draft position's value through D+3 before it begins to sharply fall (${T("pstar")}). By D+4, the prospects left are mostly later draft picks and top-ten draft picks who did not develop, and among them draft position is a much weaker guide to who will succeed.`));
 add(TT("pstar", "The star value for a player still a prospect, by season"));
 add(TABLE(["Season", "Prospect-seasons", "Star value (s.e.)", "p-value", "1st overall", "13th overall", "32nd overall"],
   G5.map((g) => [g === "0" ? "D+1 (at the draft)" : SEAS[g], comma(S_[g].rows), `${money(S_[g].b)} (${f2(S_[g].se * K25)})`, pfmt(p2(S_[g].b, S_[g].se)), money(S_[g].b * PS["1"]), money(S_[g].b * PS["13"]), money(S_[g].b * PS["32"])]),
@@ -326,25 +338,26 @@ if (!(FS["straight line"].rmse_M > FS.separate.rmse_M && FS["same percentage"].r
 // 3. PRODUCTION
 // =====================================================================================================================
 add(H2("Production"));
-add(P("Draft position is fixed on draft day, but a prospect keeps playing after it, and his scoring outside the NHL changes from season to season. Production can, therefore, show how a prospect is developing in a way his draft position cannot. Draft position also reflects how clubs evaluated him at the draft, and that evaluation may carry errors or biases; a prospect can separate himself from it through how he scores afterward. Production is also the only way to tell apart prospects drafted at the same position. A player taken 20th overall in one draft and another taken 20th overall the next have the same star probability, and in the same season after their drafts they would be valued alike on draft position alone."));
-add(P("Higher production is, therefore, expected to raise a prospect's remaining NPV. It enters the regression as his scoring put in NHL terms with the NHLe factors."));
-add(P(`A season's production is the player's points times his league-season's NHLe factor, per 82 games, counted for seasons of 10 or more games, because a scoring rate over a few games is too noisy to say much about a player. His production level weights his three seasons before the valuation season 50/30/20, rescaled over the seasons he has, because his most recent seasons say most about his current level (the weighting the player model uses); a prospect valued in D+1 is measured on D0, D-1, and D-2, the scoring scouts saw before the draft. A prospect with no counted season (${pct(PR.no_record_share)} of prospect-seasons) has a production level of zero, so he is valued on his draft position alone; if he scored in a league with no record, his value is understated. Because goaltenders are valued on draft position alone, the regressions from here on use the ${comma(PR.rows)} prospect-seasons of the ${comma(PR.players)} drafted skaters.`));
+add(P("While a prospects draft position is fixed on draft day, a prospect keeps playing after being drafted, and his scoring outside the NHL changes from season to season. Production can, therefore, show how a prospect is developing in a way his draft position cannot. Draft position also reflects how clubs evaluated him at the draft, and that evaluation may carry errors or biases; a prospect can separate himself from it through how he scores afterward. Production is also the only way to tell apart prospects drafted at the same position. A player taken 20th overall in one draft and another taken 20th overall the next have the same star probability, and in the same season after their drafts they would be valued alike on draft position alone."));
+add(P("Higher production is, therefore, expected to raise a prospect's remaining NPV. It enters the regression as his scoring put in NHL terms using Bacon’s NHLe factors."));
+add(P(`A season's production is introduced to the regression as the player's points times his league-season's NHLe factor, per 82 games, counted for seasons of 10 or more games, because a scoring rate over a few games is too noisy to say much about a player. His production level is weighted by his three seasons before the valuation season 50/30/20, rescaled over the seasons he has, because his most recent seasons say most about his current level (the weighting the player model uses). For example, a prospect valued in D+1 is measured on his D0, D-1, and D-2 production levels. Because goaltenders are valued on draft position alone, the regressions from here on use the ${comma(PR.rows)} prospect-seasons of the ${comma(PR.players)} drafted skaters.`));
 const PROW = [["(1) Draft position alone", "slot", "-"], ["(2) Linear production alone", "lin_alone", "-"],
   ["(3) Draft position + linear production", "slot_lin", `vs (1): ${pr(PTS.lin_vs_slot.p)}`],
   ["(4) Draft position + linear and squared production", "slot_linsq", `vs (3): ${pr(PTS.sq_given_lin.p)}`],
-  ["(5) As (4), draft position in D+1 to D+3 only", "s2", `vs (4), without draft position in D+4 and later: ${pr(PTS.slot_late.p)}`],
+  ["(5) As (4), draft position in D+1 to D+3 only (adopted)", "s2", `vs (4), without draft position in D+4 and later: ${pr(PTS.slot_late.p)}`],
   ["(6) As (5), production squared alone", "s2_sq_alone", `vs (5), without linear production: ${pr(PTS.lin_s2.p)}`]];
 const MROW = (rows) => rows.map(([lab, nm, t]) => [lab, f4(PM[nm].r2), t, money(pdr(nm))]);
 const MHD = (first) => [first, "R-squared", "Test of the added terms (p)", `${PR.traded.drafted} traded drafted prospects`];
 add(P(`${T("prod")} adds production to draft position one term at a time.`));
 add(TT("prod", "Production added to draft position: each candidate"));
-add(TABLE(MHD("Candidate"), MROW(PROW), [4400, 1100, 2700, 1440], [1, 3], bestHigh(MROW(PROW), 1), 16));
-add(CAPTION(`Each candidate is one regression with the full set of interaction terms, on the same ${comma(PR.rows)} prospect-seasons, before age and the defenceman term. R-squared measured from zero; the highest is in bold. Test of the added terms: Wald test, standard errors clustered by player, that the coefficients named are zero in every season where they appear; for (5) and (6), the test of the terms dropped. Traded drafted prospects: the total xNPV of the ${PR.traded.drafted} drafted prospects traded from July 2017 to March 2022 under each candidate, goaltenders on draft position alone, in percent of the salary cap.`));
-add(P(`Added to draft position, NHLe production is statistically significant (${pq(PTS.lin_vs_slot.p)}). With linear production each additional NHLe point adds the same share of the salary cap; with production squared, each point adds more the higher a prospect already scores. The squared term was added because most of a draft pick's value comes from the few players who become stars, and every prospect at a draft position has the same star probability whatever he scores. It is statistically significant (${pq(PTS.sq_given_lin.p)}) and raises R-squared from ${f4(PM.slot_lin.r2)} to ${f4(PM.slot_linsq.r2)}, while production squared alone, without linear production, is rejected (${pq(PTS.lin_s2.p)}).`));
-add(P(`Once production is in the model, draft position stops carrying information in D+4. Its coefficients in D+4 and from D+5 on are together not statistically significant (p = ${f3(PTS.slot_late.p)}), so draft position is kept from D+1 to D+3 only.`));
-add(P("With production added and draft position dropped from D+4 on (a_{4} = a_{5} = 0), the regression becomes:"));
-add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("a", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"]]]]], " + ", SUB("ε", "it")]));
-add(P("Here P_{it} is his production level in NHLe points per 82 games in season t, a_{n} is the coefficient on the star probability in season group n (the star value θ_{n} above, now estimated alongside production), and b_{n} and c_{n} are the coefficients on production and its square."));
+const PROW3 = MROW(PROW).map((r) => r.slice(0, 3));   // v1.18: no traded-prospects column (Thomas deleted it)
+add(TABLE(MHD("Candidate").slice(0, 3), PROW3, [5300, 1300, 3040], [1], bestHigh(PROW3, 1), 16));
+add(CAPTION(`Each row is one regression with the full set of interaction terms, on the same ${comma(PR.rows)} prospect-seasons: the drafted skaters of 2007 to 2017, in every season from D+1 on, in one regression. Test of the added terms: Wald test, standard errors clustered by player, that the coefficients named are zero in every season where they appear; for (5) and (6), the test of the terms dropped.`));
+add(P(`When added to the regression, NHLe production is statistically significant (${pq(PTS.lin_vs_slot.p)}). With linear production each additional NHLe point adds the same share of the salary cap; with production squared, each point adds more the higher a prospect already scores. The squared term was added because most of a draft pick's value comes from the few players who become stars, and every prospect at a draft position has the same star probability whatever he scores.`));
+add(P(`Once production is included in the model, draft position stops carrying information in D+4. Its coefficients in D+4 and from D+5 on are together not statistically significant (p = ${f3(PTS.slot_late.p)}), so draft position is kept from D+1 to D+3 only and dropped from the model afterwards.`));
+add(P("With production added and draft position dropped from D+4 on (β_{4} = β_{5} = 0), the regression becomes:"));
+add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"]]]]], " + ", SUB("ε", "it")]));
+add(P("Here P_{it} is his production level in NHLe points per 82 games in season t, β_{n} is still the star value for season group n, now estimated alongside production, and b_{n} and c_{n} are the coefficients on production and its square."));
 
 // =====================================================================================================================
 // 4. AGE
@@ -353,7 +366,7 @@ add(H2("Age"));
 add(P("Production alone values the same points the same, whatever the age at which they were scored. A player who scores at a given rate at 18 is, however, expected to be a better prospect than one who scores at the same rate at 20, because the younger player has more seasons of development ahead of him. Age is the player's age on September 15 of the valuation season, the date the CBA uses. A player is first eligible for the draft in the year he is 18 by September 15, so in D+1 a player drafted at his first opportunity is 18 to 19."));
 add(P("The prospects compared within one season are all the same number of seasons past their draft. Among them, the older prospect scored his points at an older age, which is what age measures here. From one season to the next, every prospect is a year older and a year further from his draft, so age and seasons since the draft move together; age therefore has its own coefficient in each season rather than one across all seasons."));
 add(P("Age enters as a discount on production. With A_{it} his age on September 15 of season t, the term d_{n}P_{it}(A_{it} − 18) changes the value of each of his points by d_{n} for each year of age above 18; d_{n} is negative, so the same points are worth less when scored older. The discount is out from D+5 (d_{5} = 0):"));
-add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("a", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"], " + ", SUB("d", "n"), SUB("P", "it"), ["()", [SUB("A", "it"), " - 18"]]]]]], " + ", SUB("ε", "it")]));
+add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"], " + ", SUB("d", "n"), SUB("P", "it"), ["()", [SUB("A", "it"), " - 18"]]]]]], " + ", SUB("ε", "it")]));
 const AROW = [["(5) Draft position in D+1 to D+3, linear and squared production", "s2", "-"],
   ["(7) Plus age as a flat amount, D+1 to D+4", "s3_flat", `vs (5): ${pr(PTS.flat.p)}`],
   ["(8) Plus age discounting production, D+1 to D+4 (adopted)", "s3", `vs (5): ${pr(PTS.disc.p)}`],
@@ -372,7 +385,7 @@ add(P(`A third form, which applies the discount to the points themselves so that
 // =====================================================================================================================
 add(H2("Defencemen"));
 const MPP = PD.prod_median_pos, EC = PD.econ;
-add(P(`The model so far values a point the same for every skater, but defencemen score less than forwards. Among prospects with a production record in D+2, the median defenceman scores ${f1(MPP["1"].D)} NHLe points per 82 games and the median forward scores ${f1(MPP["1"].F)}. Because points are scarcer for defencemen, each point a defenceman scores may reveal more about his ability, so his points are expected to be worth more. To test whether a defenceman's point is worth a different amount, a defenceman dummy variable D_{i}, equal to 1 for a defenceman and 0 for a forward, is interacted with production, so D_{i} × P_{it} enters each season with its own coefficient f_{n} (${T("def")}).`));
+add(P(`The model so far values a point the same for every skater, but defencemen score less than forwards. Among prospects with a production record in D+2, the median defenceman scores ${f1(MPP["1"].D)} NHLe points per 82 games and the median forward scores ${f1(MPP["1"].F)}. Because points are scarcer for defencemen, each point a defenceman scores may reveal more about his ability, so his points are expected to be worth more. To test whether a defenceman's point is worth a different amount, a defenceman dummy variable Def_{i}, equal to 1 for a defenceman and 0 for a forward, is interacted with production, so Def_{i} × P_{it} enters each season with its own coefficient f_{n} (${T("def")}).`));
 const DROW = [["(8) Model with age", "s3", "-"], ["(11) Plus defenceman × production (adopted)", "adopted", `vs (8): ${pr(PTS.def.p)}`],
   ["(12) As (11), plus defenceman × production squared", "adopted_dq", `vs (11): ${pr(PTS.dq.p)}`],
   ["(13) As (11), plus defenceman × star probability, D+1 to D+3", "adopted_ds", `vs (11): ${pr(PTS.ds.p)}`]];
@@ -385,10 +398,10 @@ add(P(`The defenceman term is statistically significant (${pq(PTS.def.p)}) and p
 // 6. THE ADOPTED MODEL
 // =====================================================================================================================
 add(H2("The adopted model"));
-add(P("The adopted model values a prospect as follows, with draft position out from D+4 (a_{4} = a_{5} = 0) and the age discount out from D+5 (d_{5} = 0):"));
-add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("a", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"], " + ", SUB("d", "n"), SUB("P", "it"), ["()", [SUB("A", "it"), " - 18"]], " + ", SUB("f", "n"), SUB("D", "i"), SUB("P", "it")]]]], " + ", SUB("ε", "it")]));
+add(P("The adopted model values a prospect as follows, with draft position out from D+4 (β_{4} = β_{5} = 0) and the age discount out from D+5 (d_{5} = 0):"));
+add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"], " + ", SUB("d", "n"), SUB("P", "it"), ["()", [SUB("A", "it"), " - 18"]], " + ", SUB("f", "n"), SUB("Def", "i"), SUB("P", "it")]]]], " + ", SUB("ε", "it")]));
 add(P(`${T("adopted")} gives its coefficients in each season, and ${F("prospect")} shows what they imply for a forward drafted 13th overall, in D+2. Appendix A builds each season's regression up one term at a time.`));
-const BROW = [["S", "Star probability (a)", 3], ["P", "Production (b)", 3], ["Q", "Production squared (c)", 4], ["A", "Production × (age − 18) (d)", 3], ["D", "Defenceman × production (f)", 3]];
+const BROW = [["S", "Star probability (β)", 3], ["P", "Production (b)", 3], ["Q", "Production squared (c)", 4], ["A", "Production × (age − 18) (d)", 3], ["D", "Defenceman × production (f)", 3]];
 add(TT("adopted", "The adopted prospect model, by season"));
 add(TABLE(["Term", ...G5.map((g) => SEAS[g])],
   [...BROW.map(([k, lab, d]) => [lab, ...G5.map((g) => cc(PC.adopted[g][k], d, K25))]), ["Prospect-seasons", ...G5.map((g) => comma(PR.adopted[g].rows))], ["R-squared", ...G5.map((g) => f3(PD.season_r2.adopted[g]))]],
@@ -418,7 +431,7 @@ add(P("With the regression and its exceptions in place, a prospect's xNPV on the
 add(P(`Suzuki was traded at the start of his D+2 season. He is a forward who was ${f1(PW.age)} on September 15, 2018, having been drafted at his first opportunity. His draft position's star probability is ${pct(PW.inputs.S)}, and his production level of ${f1(PW.prod)} NHLe points per 82 games is above the 90th percentile for D+2 prospects (${f1(PR.pct_d2["90"])}). ${T("suzuki")} builds his value from the D+2 regression.`));
 add(TT("suzuki", "Nick Suzuki's xNPV, term by term"));
 add(TABLE(["Term", "His input", "Coefficient (D+2)", "Contribution"],
-  [...BROW.map(([k, lab]) => [lab.replace(/ \([a-f]\)$/, ""), k === "S" ? f3(PW.inputs[k]) : f2(PW.inputs[k]), k === "Q" ? f4(PW.coefs[k] * K25) : f3(PW.coefs[k] * K25), money(PW.parts[k])]),
+  [...BROW.map(([k, lab]) => [lab.replace(/ \([a-fβ]\)$/, ""), k === "S" ? f3(PW.inputs[k]) : f2(PW.inputs[k]), k === "Q" ? f4(PW.coefs[k] * K25) : f3(PW.coefs[k] * K25), money(PW.parts[k])]),
    ["xNPV, adopted model", "", "", `**${money(PW.value)}**`], ["xNPV on draft position alone", "", "", money(PW.slot)],
    ["xNPV with his draft left out of the regression", "", "", money(PW.own_out)]],
   [3500, 1800, 2000, 2340], [1, 2, 3]));
@@ -472,8 +485,8 @@ add(P(`${T("buildAll")} builds the prospect model up one term at a time in each 
 const BR = [];
 G5.forEach((g) => { BSP.forEach((s, i) => { BR.push([i === 0 ? `**${SEAS[g]}**\n${BLAB[i]}` : BLAB[i], ...BROW.map(([k, , d]) => cc(PC[s][g][k], d, K25)), f3(PD.season_r2[s][g])]); }); });
 add(TT("buildAll", "The prospect model built up one term at a time, by season"));
-add(TABLE(["Season and model", "S", "P", "P²", "P × (age − 18)", "D × P", "R-squared"], BR, [2140, 1350, 1300, 1300, 1450, 1300, 800], [1, 2, 3, 4, 5, 6], new Set(), 15));
-add(CAPTION("Each block is one season, each row one regression with the full set of season interactions and no intercept. S: star probability; P: production level; D: 1 for a defenceman. Coefficient (standard error, clustered by player) [two-sided p-value]; R-squared measured from zero; percent of the 2025-26 cap."));
+add(TABLE(["Season and model", "S", "P", "P²", "P × (age − 18)", "Def × P", "R-squared"], BR, [2140, 1350, 1300, 1300, 1450, 1300, 800], [1, 2, 3, 4, 5, 6], new Set(), 15));
+add(CAPTION("Each block is one season, each row one regression with the full set of season interactions and no intercept. S: star probability; P: production level; Def: 1 for a defenceman. Coefficient (standard error, clustered by player) [two-sided p-value]; R-squared measured from zero; percent of the 2025-26 cap."));
 
 // ---- every table and figure is referred to in the text before or at it --------------------------------------------
 const body = TEXT.join("\n");
