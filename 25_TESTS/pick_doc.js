@@ -220,6 +220,11 @@
 // Section 3's opening hand-off; the window of traded draft picks given its reason (the trades the study evaluates); the
 // standings sentence that stood alone now sits in a paragraph on the standings rule, with why points percentage is used.
 //
+// v1.38 (2026-12-16; Thomas: "Steps in the flow chart should match the steps in the document", 0 Method Flow.pdf): four
+// sections, one per box of the chart's draft-pick column (drafted players' NPV over club control; the star value; a traded
+// draft pick's draft position; draft pick xNPV), titled after them; the roadmap gives the four steps; the xNPV formula, the
+// first overall worked number, Table 4 and the Montreal example move into Section 4.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -230,7 +235,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.37";
+const VERSION = "pick_doc.js v1.38";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -316,7 +321,7 @@ const SUB = (b, i) => ["_", b, i];
 const DISC = (i) => [["^", "1.03", i]];
 
 // tables and figures numbered from one list each
-const TABS = ["sissons", "shapes", "nested", "pickvals", "methods"];
+const TABS = ["sissons", "shapes", "nested", "methods", "pickvals"];   // v1.38: the draft-position rule (Section 3) before the values (Section 4)
 const APPX = { deceased: "A1" };
 const FIGS = ["pickcost", "picks", "fits", "regulars"];
 const tn = (k) => { if (APPX[k]) return APPX[k]; const i = TABS.indexOf(k); if (i < 0) throw new Error(`table ${k}`); return String(i + 1); };
@@ -412,13 +417,13 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 // OPENING (v1.21: the plan follows the new order; Thomas: "reorder and apply your edits")
 // =====================================================================================================================
 add(P("The next asset class for the model to value is draft picks. A draft pick is a club's right to select a player in a given round of the NHL draft and bring him into its organization, so its value is the value the player selected with it is expected to produce. However, a club that trades a draft pick gives up the player it would have selected with it before anyone knows who that player is, and often before anyone knows the draft pick's overall position. The study must, therefore, determine how to value that uncertainty when evaluating NHL trades that involve draft picks."));
-add(P("This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. A draft pick's value is calculated in three steps. First (Section 1), each draft pick made from 2007 to 2017 is linked to the player selected with it, and that player's NPV is calculated over the seasons his club controlled his rights. Second (Section 2), to determine how a drafted player's NPV falls with his draft position, those NPVs are regressed on the probability that a player taken at each draft position becomes a star. Third (Section 3), because a draft pick is often traded before its overall selection is known, each traded draft pick is assigned a draft position from what was known on the trade date and valued at that position."));
+add(P("This section values a draft pick by the same method as a player under contract, as its expected net present value (xNPV), stated as a share of the salary cap. A draft pick's value is calculated in four steps. First (Section 1), each draft pick made from 2007 to 2017 is linked to the player selected with it, and that player's NPV is calculated over the seasons his club controlled his rights. Second (Section 2), to determine how that NPV falls with draft position, it is regressed, with no intercept, on the probability that a player taken at his draft position becomes a star; the coefficient is the star value. Third (Section 3), because a draft pick is often traded before its overall selection is known, each traded draft pick is assigned a draft position from what was known on the trade date. Fourth (Section 4), a draft pick's xNPV is the star value times the star probability of the draft position assigned to it."));
 add(P(`The example used throughout is the 2019 second-round draft pick that the Montreal Canadiens received from the Vegas Golden Knights on September 10, 2018, alongside Tomas Tatar and Nick Suzuki, for Max Pacioretty. The draft pick, which originally belonged to Columbus, was traded before the 2018-19 season began and became the ${TPK.actual_slot}th overall draft pick of the 2019 draft.`));
 
 // =====================================================================================================================
-// 1. WHAT A DRAFTED PLAYER DELIVERED (the pricing, first: every later number rests on it)
+// 1. DRAFTED PLAYERS' NPV OVER CLUB CONTROL (the pricing, first: every later number rests on it)
 // =====================================================================================================================
-add(H1("1. What a Drafted Player Delivered"));
+add(H1("1. Drafted Players' NPV over Club Control"));
 add(P("Because a draft pick is a claim on a future player, its expected value must be inferred from what earlier selections at the same draft position delivered. The first step is, therefore, to measure what each drafted player delivered to the club that drafted him. That is the market price of his performance less his cost, in each season his club controlled his rights, calculated the way the player model values a contract."));
 add(P("An NHL club only receives value from a drafted player as long as it holds his rights, so only those seasons, as the league's rules define them, are counted. The NHL’s Collective Bargaining Agreement (CBA) lets the club that drafts a player hold his rights until he can become an unrestricted free agent, which the CBA grants at age 27 or after seven seasons of 40 or more NHL games."));
 add(P("Unlike a trade, which occurs on a single date, club control unfolds over roughly nine seasons, so measuring a draft pick's realized value completely requires drafts whose club control can be observed in full. Draft selections come from the NHL's draft records (NHL, 2026), and each player's performance is measured using Bacon's WAR, the same WAR used in the player model. Entry-level contract signing dates and the cap hits clubs paid come from two public salary-cap databases, PuckPedia (2026) and CapWages (2026)."));
@@ -453,12 +458,12 @@ add(CAPTION(`Percent of each season's salary cap. He played no NHL game in ${lis
 
 
 // =====================================================================================================================
-// 2. FROM PLAYERS TO DRAFT POSITIONS (the pattern, then the measure, then the regression)
+// 2. THE STAR VALUE (the pattern, then the measure, then the regression)
 // =====================================================================================================================
-add(H1("2. From Players to Draft Positions"));
+add(H1("2. The Star Value"));
 // v1.32 (Thomas's notes 10 to 14): the data first, then the two kinds of specification, the comparison, the adopted
 // formula, the regulars, and the tests of added terms
-add(P("With each player drafted from 2007 to 2017 linked to his draft position and his NPV over club control, the next step is to find how that NPV falls with draft position. This section first shows how NPV is spread across drafted players and draft positions, then compares two kinds of specification for that fall, estimates by regression the value of a draft pick at each draft position, and checks whether that value has drifted across drafts."));
+add(P("With each player drafted from 2007 to 2017 linked to his draft position and his NPV over club control, the next step is to find how that NPV falls with draft position. This section first shows how NPV is spread across drafted players and draft positions, then compares two kinds of specification for that fall, estimates the one adopted, and checks whether its estimate has drifted across drafts."));
 add(P(`The functional form of the regression has to follow the data, and NPV is spread very unevenly. Most of it comes from the few players who went on to become stars. Of the ${comma(PK.n)} players drafted from 2007 to 2017, ${comma(PK.routes["never played"])} played no NHL game while their club held their rights, and the 5% of the players with the highest NPV over club control delivered ${pct(PK.top5.share, 0)} of the total NPV. Across draft positions, the average NPV falls steeply over the first ten draft positions and is close to flat after the first round (${F("picks")}). Because only eleven players were drafted at each position and outcomes are heavily skewed, raw position averages fluctuate sharply between adjacent draft positions. Estimating a smooth relationship across draft positions is, therefore, necessary to separate the underlying decline in draft pick value from small-sample noise.`));
 const FIG2_W = 620;   // v1.32: full width, so the text before Table 2 fills page 4 (checked by rendering)
 add(FIGURE("picks", "../pick_doc/fig_pick_npv.png", "Average NPV over club control by draft position",
@@ -468,7 +473,7 @@ add(P(`Bacon (2026) defines a star as a player whose career WAR per 82 games is 
 add(P(`A draft position's chance of producing a star is its star probability, which comes from Bacon's draft model. That model estimates two probabilities for each draft position from a logistic regression on draft position: that the player becomes a star, and separately that he plays 200 NHL games. Taking the probabilities from the same source as the WAR keeps one definition of performance across players and draft picks.`));
 add(P(`The cost of this decision is that Bacon’s probabilities are estimated on largely the same drafts as the NPVs here, so their agreement with these values is not independent confirmation. As a check, his probabilities imply that ${pct(N3.bacon_implied)} of the skaters drafted from 2007 to 2015 would become stars, close to the ${pct(PK.stars.share_players)} who did.`));
 
-add(H2("The slope of draft value"));
+add(H2("Comparing specifications"));
 const ADO = shp("star probability (adopted)");
 const LSQ = shp("log of draft position and its square");
 const stLog2 = LSQ, sN = shp("star and NHL-player probabilities");
@@ -502,11 +507,9 @@ add(FIGURE("fits", "../pick_doc/fig_pick_fits.png", "The fitted specifications a
   `The averages of ${F("picks")} with the fitted values of specifications (1), (2) and (4) of ${T("shapes")}. Percent of the salary cap.`, 560));
 add(P(`The remaining three specifications based on star probability cannot be told apart on fit, as their adjusted R-squared values differ only in the fourth decimal. Adding the square of the star probability, or Bacon's separate probability of a 200-game NHL career, to the star probability adds nothing statistically significant (p = ${f3(shp("star probability and its square").terms.p_star_sq.p)} and ${f3(sN.terms.p_nhler.p)}). The star probability alone is, therefore, kept because it requires only a single parameter and declines monotonically across all draft positions.`));
 
-add(H2("The star value"));
+add(H2("The estimated star value"));
 const EXP50 = N3.example;
-add(P("With the star probability adopted, a draft pick is valued as a claim on a chance of a star:"));
-add(EQ(["draft pick xNPV = star value × star probability"]));
-add(P(`The star value is the coefficient on the star probability in specification (4), ${mil(STAR.b)}. It is what a draft pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation. At that value, the first overall draft pick, with a star probability of ${pct(PS["1"])}, is worth ${f3(PS["1"])} × ${money(STAR.b)} = ${mil(STAR.b * PS["1"])}, and the 50th overall draft pick, the position the example draft pick became, with a star probability of ${pct(EXP50.p_at_50, 1)}, is worth ${mil(EXP50.value_at_50_M)}.`));
+add(P(`With the star probability adopted, the star value is its coefficient in specification (4), ${mil(STAR.b)}. It is what a draft pick would be worth at a star probability of 100%. No draft position comes near that, so the star value is an extrapolation.`));
 if (!(NREG.corr > 0.8)) throw new Error("the two probabilities no longer move closely together");
 add(P(`Pricing a draft pick solely by its star probability raises an obvious concern: it appears to ignore the value of regular NHL players who never become stars. In practice, despite its name, the star value does not measure stars alone. Bacon's probability of a 200-game NHL career falls with draft position in step with his star probability (${F("regulars")}), and across the ${NREG.n_positions} draft positions the two have a correlation of ${f2(NREG.corr)}. Draft positions that produce more stars also produce more regulars, so the NPV of those regulars moves with the star probability and the star value carries it too. That is why Bacon's 200-game probability adds nothing to the star probability in specification (6) of ${T("shapes")}.`));
 add(FIGURE("regulars", "../pick_doc/fig_pick_regulars.png", "The star probability and the probability of a 200-game NHL career, by draft position",
@@ -529,24 +532,14 @@ add(P(`Of the three added terms, only the intercepts for each draft are statisti
 const TYR = N3.traded_draft_years;
 if (!TYR || TYR.lo !== 2018) throw new Error("the drafts of the traded draft picks (pick_doc_figures.py v1.4)");
 add(P(`A drift in the star value over time is different, because it could be forecast from the drafts already played. Such a drift could arise if clubs improved at drafting or if the net value of entry-level and restricted seasons widened over the decade, and a draft pick in a later draft would then be worth more at the same star probability. It matters here because every draft pick traded from July 2017 to March 2022 is from the ${TYR.lo} to ${TYR.hi} drafts, all later than the drafts the star value is estimated on, so a drift would misprice them all in the same direction. With a linear trend across draft years, the star value rises by ${mil(PK.trend.all.b)} each draft (${pq(PK.trend.all.p)}). However, that rise rests on only two drafts. Without 2015 (Connor McDavid, Jack Eichel) and 2016 (Auston Matthews), the trend falls to ${mil(PK.trend.without_2015_2016.b)} a draft and is not statistically significant (${pq(PK.trend.without_2015_2016.p)}). The model, therefore, uses one star value for every draft, estimated on all eleven drafts; if the rise is real, that star value understates those traded draft picks.`));
-add(H2("The value of a draft pick"));
-const PSK = ["1", "2", "5", "10", "13", "20", "32", "50", "64", "100", "150", "200"];
-if (!(STAR.b * PS["50"] * K25 < 1)) throw new Error("the 50th pick is no longer under 1% of the salary cap");
-add(P(`${T("pickvals")} gives the resulting value at selected draft positions. A tenth overall draft pick is worth ${mil(STAR.b * PS["10"])}, and from the 50th overall draft pick on, a draft pick is worth under 1% of the salary cap.`));
-add(TT("pickvals", "The value of a draft pick at selected draft positions"));
-add(TABLE(["Draft position", ...PSK],
-  [["Star probability", ...PSK.map((k) => pct(PS[k]))], ["Value", ...PSK.map((k) => f2(STAR.b * PS[k] * K25))]],
-  [1680, ...PSK.map(() => 663)], PSK.map((_, i) => i + 1), new Set(), 15));
-add(CAPTION("Value: the star value times the star probability, in percent of the salary cap."));
-
 // =====================================================================================================================
-// 3. VALUING A TRADED PICK (Section 4 until v1.36)
+// 3. A TRADED DRAFT PICK'S DRAFT POSITION
 // =====================================================================================================================
-add(H1("3. Valuing a Traded Draft Pick"));
+add(H1("3. A Traded Draft Pick's Draft Position"));
 const M_ = PK.traded.methods;
 const nRound = M_["round average (before the season's first game)"] + M_["round average (a later draft)"];
 if (M_["actual slot (traded during the draft)"] + M_["slot on the trade date"] + nRound !== PK.traded.n) throw new Error("traded pick methods do not add up");
-add(P(`With a value for every draft position, the remaining step is to assign a draft position to each traded draft pick. Because NHL draft order depends on regular-season standings and playoff finishes that are often unknown on the trade date, a traded draft pick must be valued using only the information available when the trade occurred. Across the ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022, the trades this study evaluates, each draft pick's draft position is determined in one of three ways depending on when the trade took place (${T("methods")}).`));
+add(P(`With the star value estimated, the next step is to assign a draft position to each traded draft pick. Because NHL draft order depends on regular-season standings and playoff finishes that are often unknown on the trade date, a traded draft pick must be valued using only the information available when the trade occurred. Across the ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022, the trades this study evaluates, each draft pick's draft position is determined in one of three ways depending on when the trade took place (${T("methods")}).`));
 add(TT("methods", "How a traded draft pick's draft position is determined"));
 add(TABLE(["When the draft pick was traded", "Draft picks", "Draft position used"],
   [["During its own draft", comma(M_["actual slot (traded during the draft)"]), "Its actual draft position"],
@@ -557,6 +550,22 @@ add(CAPTION(`The ${comma(PK.traded.n)} draft picks traded from July 2017 to Marc
 add(P("A draft pick traded once its season's regular season has started is given the draft position implied by its original club's place in the standings on the trade date. Clubs are ranked by points percentage, points earned divided by points available, because on any given date clubs have played different numbers of games. The standings on each trade date are computed from the NHL's game results (NHL, 2026)."));
 add(P(`The round average is used because a team's draft position is a weak predictor of its position a year or two later. Across the 2005 to 2026 drafts, a team's own first-round position has a correlation of ${f2(LIN.corr1)} with its position in the next draft and ${f2(LIN.corr2)} with its position two drafts later, and it moves a median of ${f1(LIN.median_move)} places in a year. However, draft position year over year is not purely random, so the round average loses some information. The round average is kept for its simplicity.`));
 add(P("Three features of draft-order determination are left out of this assignment: the draft lottery, the reordering of playoff teams by their playoff results, and draft pick conditions. Leaving out the lottery overstates the value of the worst teams' draft picks and understates that of the teams just above them. A conditional draft pick is valued as the draft pick listed in the trade, ignoring its condition."));
+
+// =====================================================================================================================
+// 4. DRAFT PICK xNPV (the flow chart's last box: the star value times the star probability assigned)
+// =====================================================================================================================
+add(H1("4. Draft Pick xNPV"));
+add(P("With each traded draft pick assigned a draft position, or its round's average star probability, its xNPV is the star value times that star probability:"));
+add(EQ(["draft pick xNPV = star value × star probability"]));
+const PSK = ["1", "2", "5", "10", "13", "20", "32", "50", "64", "100", "150", "200"];
+if (!(STAR.b * PS["50"] * K25 < 1)) throw new Error("the 50th pick is no longer under 1% of the salary cap");
+add(P(`At the star value of ${mil(STAR.b)}, the first overall draft pick, with a star probability of ${pct(PS["1"])}, is worth ${f3(PS["1"])} × ${money(STAR.b)} = ${mil(STAR.b * PS["1"])}. ${T("pickvals")} gives the value at selected draft positions: a tenth overall draft pick is worth ${mil(STAR.b * PS["10"])}, and from the 50th overall draft pick on, a draft pick is worth under 1% of the salary cap.`));
+add(TT("pickvals", "The value of a draft pick at selected draft positions"));
+add(TABLE(["Draft position", ...PSK],
+  [["Star probability", ...PSK.map((k) => pct(PS[k]))], ["Value", ...PSK.map((k) => f2(STAR.b * PS[k] * K25))]],
+  [1680, ...PSK.map(() => 663)], PSK.map((_, i) => i + 1), new Set(), 15));
+add(CAPTION("Value: the star value times the star probability, in percent of the salary cap."));
+
 const EX = N3.example;
 add(P(`The 2019 second-round draft pick Montreal received was traded before the 2018-19 season began, so it is given the average star probability over round 2's draft positions, ${EX.first} to ${EX.last} of a 31-team draft. That average, ${pct(TPK.star_chance, 2)}, is the star probability of about the ${EX.pick_nearest_avg}th overall draft pick, and the draft pick is worth ${f4(TPK.star_chance)} × ${money(STAR.b)} = ${mil(TPK.value)}. It became the ${TPK.actual_slot}th overall draft pick; at that position its star probability is ${pct(EX.p_at_50, 2)} and its value is ${mil(EX.value_at_50_M)}.`));
 if (TPK.actual_slot - EX.middle !== 3) throw new Error("the example pick's place in its round");
