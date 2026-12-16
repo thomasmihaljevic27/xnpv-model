@@ -280,7 +280,7 @@ Where a meeting transcript or his own explanation exists, start from it and edit
 
 ### 2.1 Register and academic terminology
 
-- **No first person.** Do not use *"I"*, *"me"*, or *"my"* in academic writing. Use impersonal
+- **No first person, singular or plural.** Do not use *"I"*, *"me"*, *"my"*, *"we"*, *"us"*, or *"our"* in academic writing. Use impersonal
   constructions (*"A separate value was chosen..."*, *"The model estimates..."*, *"Each prospect's
   remaining NPV is regressed on..."*).
 - **No personification.** A model, forecast, regression, discount, or price line does not act, know,
@@ -488,7 +488,7 @@ The rewrite:
 ## Final Pre-Delivery Checklist
 
 - [ ] **Facts match the code** and the records that apply today.
-- [ ] **No first person** (*"I"*, *"me"*, *"my"*) and no personification anywhere in academic text.
+- [ ] **No first person** (*"I"*, *"me"*, *"my"*, *"we"*, *"us"*, *"our"*) and no personification anywhere in academic text.
 - [ ] **N1 to N7 met in every section** (the non-negotiable rules): the problem before the procedure and a
       roadmap; each section opening on a hand-off (what is settled, the question left) with no closing
       bridge repeating it; each paragraph's kind named first; verdicts after their evidence; every choice

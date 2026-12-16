@@ -766,7 +766,7 @@ Karl asked for, as Thomas built it in his own rewrite of "Valuing Draft Picks" (
 questions; it opens on the problem before the procedure; each section opens on what is settled and the question left
 (no closing bridge repeating it); each paragraph names its kind first; verdicts follow their evidence; detail that does
 not move the argument goes to a table or is cut. Read N1's "Why this structure works" before drafting or reviewing. Those
-documents are written for an economics committee: impersonal (no first person), with the standard
+documents are written for an economics committee: impersonal (no first person, "we" and "our" included), with the standard
 econometric terms (dummy variable, interaction term, regression, out-of-sample RMSE), each defined once
 at first use, and plain sentence structure. Plain English there governs the sentences, not the
 technical terms; folk English such as "yes-or-no input", "the fit" or "held-out error" is what Thomas

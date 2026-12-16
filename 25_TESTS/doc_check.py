@@ -32,15 +32,17 @@ import re
 import sys
 import zipfile
 
-SCRIPT_VERSION = "doc_check v1.1"
+SCRIPT_VERSION = "doc_check v1.2"
 
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 
+# v1.2 (2026-12-16; Thomas: "Ban them"): first person includes "we", "us", "our", "ours", "ourselves" (lower case or
+# capitalised; "US" in capitals is not matched).
 # (name, kind, pattern, fix). kind: BAN = the skill forbids it; LOOK = read the sentence and decide.
 # Patterns run on one paragraph at a time, case-sensitive unless (?i) is given.
 RULES = [
     # Register
-    ("first_person", "BAN", r"\b(?:I(?![_\w])|me|my|mine|myself)\b(?![-_])",
+    ("first_person", "BAN", r"\b(?:I(?![_\w])|me|my|mine|myself|[Ww]e|[Uu]s|[Oo]urs?|[Oo]urselves)\b(?![-_])",
      "No first person: use an impersonal construction (\"The model estimates\", \"was chosen\")."),
     ("contraction", "BAN", r"(?i)\b\w+n't\b|\b(?:it|that|there|here|what|he|they|we|you)(?:'|\u2019)(?:s|re|ll|ve|d)\b(?!\w)",
      "No contractions: write \"do not\", \"it is\"."),
