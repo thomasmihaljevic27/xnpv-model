@@ -5,21 +5,6 @@ description: "Thomas's writing style for formal academic and technical text: the
 
 # Writing Style
 
-Version 2.3 (2026-12-16): N1 rewritten as a chain of questions, from Thomas's own edits to "Valuing Draft
-Picks" v1.27, which he identified as the structure the supervisor asked for: the problem before the procedure,
-a hand-off at the opening of each section (what is settled, then the question left) in place of closing
-bridges, each paragraph's kind named first, verdicts after their evidence, and "how exactly" detail moved out of
-the line of argument; a new subsection says why the structure works, so it is applied with judgement and not as a
-template.
-Version 2.2 (2026-12-15): three points from the supervisor's comments on "Valuing Players" that 2.1 left
-out: specifications compared with the tests standard in economics (N3), each limitation stated where its
-choice is made (N2, and 1.1 step 5), and citations in the form Author (year) (1.3, References).
-Version 2.1 (2026-12-14): the seven non-negotiable rules below, taken from how the supervisor writes his own
-published empirical papers; the ban on signposting in 2.3 is replaced by them. Version 2.0 (2026-11-25): the
-revamp Thomas wrote, merged with the parts of version 1 it had dropped (the personification ban, the
-project vocabulary, two worked rewrites, the mechanical check, and "write what you say"). The
-version-controlled copy is `40_DOCS/writing-style/SKILL.md` in the xNPV repository.
-
 This skill governs all formal academic and technical writing. It operates on a strict priority
 hierarchy. When rules conflict, the higher item wins:
 
@@ -36,16 +21,9 @@ hierarchy. When rules conflict, the higher item wins:
 
 ## The Non-Negotiable Rules
 
-These seven rules come from how the supervisor writes his own empirical papers, read against his 45
-comments on "Valuing Players" v1.5: Skogstad (2016), defence budgets and spatial econometrics, *Defence
-and Peace Economics*; Skogstad (2017), convoy escorts, *European Review of Economic History*; Skogstad
-(2021), the Emergency Gold Mining Assistance Act, *Resources Policy*; Skogstad and Petrunia (2019), labour
-policy at Ontario gold mines, *Cliometrica*; Petrunia and Skogstad (2024), gold-mining productivity,
-*International Journal of the Economics of Business*; and his working paper on NATO after the Cold War.
-Every pattern below appears in several of them. They are the standard the thesis is judged by. Each is
-written as a test: a passage that fails any part of a rule falls short, however good its sentences are. A
-review of a document checks every section against all seven and lists each shortfall with the rule and the
-part it fails.
+Every section is judged against these seven rules. Each is written as a test: a passage that fails any
+part of a rule falls short, however good its sentences are. A review of a document checks every section
+against all seven and lists each shortfall with the rule and the part it fails.
 
 ### N1. Lead the reader: a chain of questions
 
@@ -92,7 +70,7 @@ answer to a question no reader would ask there.
 Applied as a template, the frames above go stale; applied for their reasons, they carry over to any document.
 
 1. **A method is intelligible only as the answer to a problem.** Given without its problem, each step reads
-   as arbitrary: points arrive without being set up, which is the supervisor's central complaint.
+   as arbitrary: points arrive without being set up.
 2. **A reader carries one thing across a section break: what was just established.** Opening on that, then
    the question it leaves, joins the sections at the point the reader is standing. A closing preview asks the
    reader to hold a question about material not yet read, and repeats the next opening besides.
@@ -101,12 +79,7 @@ Applied as a template, the frames above go stale; applied for their reasons, the
 4. **Evidence before verdict lets the reader check each claim as it is made**, instead of taking it on trust
    and checking it backwards once the table appears.
 5. **Every sentence either advances the chain or supports the link in hand.** Anything else interrupts it,
-   however true. Answering every question a reviewer could raise is not flow: the outside review of "Valuing
-   Draft Picks" (2026-12-15) added a sentence for each of its questions, and Thomas cut most of them.
-
-The source is Thomas's own rewrite of "Valuing Draft Picks" v1.27 (2026-12-16), recorded move by move in
-`40_DOCS/Valuing_Draft_Picks_Feedback.md`. His rewrite used the first person ("we can now find"); the frame is
-kept and the voice made impersonal ("the next step is to find").
+   however true. Answering every question a reviewer could raise is not flow.
 
 ### N2. Every choice carries its reason, its cost, how it was set, and its check
 
@@ -516,13 +489,13 @@ The rewrite:
 
 - [ ] **Facts match the code** and the records that apply today.
 - [ ] **No first person** (*"I"*, *"me"*, *"my"*) and no personification anywhere in academic text.
-- [ ] **N1 to N7 met in every section** (the non-negotiable rules): the problem before the procedure and a roadmap; each section opening on a hand-off (what is settled, the
-      question left) with no closing bridge repeating it; each paragraph's kind named first; verdicts after
-      their evidence;
-      every choice with its reason, cost, how it was set, and its check; every regression set up, shown,
-      and walked through; the sample built step by step; identification argued; linked prose; the
-      expectation and the raw pattern before the regression; specifications compared with the standard
-      tests; each limitation stated where its choice is made.
+- [ ] **N1 to N7 met in every section** (the non-negotiable rules): the problem before the procedure and a
+      roadmap; each section opening on a hand-off (what is settled, the question left) with no closing
+      bridge repeating it; each paragraph's kind named first; verdicts after their evidence; every choice
+      with its reason, cost, how it was set, and its check; every regression set up, shown, and walked
+      through; the sample built step by step; identification argued; linked prose; the expectation and the
+      raw pattern before the regression; specifications compared with the standard tests; each limitation
+      stated where its choice is made.
 - [ ] **Citations** in the form Author (year), data sources included, with a reference list.
 - [ ] **No deferred explanations** (a later section used to excuse a gap here).
 - [ ] **No dev-log leakage** (zero script filenames, internal audit dates, or data-hygiene trivia) and no
