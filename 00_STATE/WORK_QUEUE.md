@@ -89,6 +89,12 @@ Order (Thomas, 2026-11-24): the items that need Thomas first, then 0g, then the 
    into the writing-style skill as N1, v2.3); his 16 notes answered; Section 3 folded into Section 2 (the trend kept); three
    sections, four figures. Left: Figure 1's axis labels read "Picks 1-10" (model_doc_figures.py, a laptop run). Next:
    "Valuing Prospects", then the Findings, the same way (N1's chain first, then section by section with his sign-off).
+   Prospects done 2026-12-16: "Valuing Prospects" v1.23 (prospect_doc.js), every section signed off by Thomas: restructured to
+   the flow chart's boxes (1. Remaining NPV; 2. The Prospect Model; 3. Goaltenders and Undrafted Players; 4. Prospect xNPV;
+   5. The Trade on One Scale, to become its own section); one symbol standard with the other chunks (beta, Def_i, S_i); the
+   age definition on his note (the season dummies group prospects, age separates them by draft age); tables comparing
+   regressions show D+2 (Suzuki's season), every season in Tables A4-A6 (prospect_table_coefs.py, run on the laptop), a
+   layout he expects Karl may revisit; goaltender and undrafted values in Tables A2-A3. Next: the Findings, the same way.
 1. Done 2026-11-18: the writeup revised on Thomas's 35 comments, then on his second round of 14 (`40_DOCS/Trade Back-test
    Findings.docx`, findings_doc.js v2.3; the second round's notes are in the ", revised" file, the first round's in the file
    without it). Earlier: (`40_DOCS/Trade Back-test, What We Found and How, revised.docx`;
