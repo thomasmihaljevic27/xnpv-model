@@ -108,6 +108,12 @@
 // affects what production reveals, to control for it), the reason (an older prospect has had more time to develop and is
 // often physically more mature), then the conclusion (18 versus 20); the definition of age joins the next paragraph.
 //
+// v1.20 (2026-12-16): Thomas's saved edits to v1.19 (commit 785232e) carried in verbatim (the discount's D+5 clause, the
+// age-adjusted points paragraph, Table 4's row (13) and the defenceman worked example cut); the age passage simplified on
+// his note ("tough to read ... redundancy"): September 15 said once, why age has a coefficient per season in one sentence,
+// 18 given its reason where the discount is defined, the worked number without restating the discount; defencemen open on
+// whether position changes what production is worth.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/prospect_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -118,7 +124,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.19";
+const VERSION = "prospect_doc.js v1.20";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -369,8 +375,8 @@ add(P("Here P_{it} is his production level in NHLe points per 82 games in season
 // =====================================================================================================================
 add(H2("Age"));
 add(P("The next question is how a prospect's age affects what his production reveals about him, so that age can be controlled for. Production alone values the same points the same, whatever the age at which they were scored. An older prospect, however, has had more time to develop his skills and is often physically more mature than the younger players he scores against, so his production is expected to be less impressive than a younger player's equivalent production. A player who scores at a given rate at 18 is, therefore, expected to be a better prospect than one who scores at the same rate at 20."));
-add(P("Age is the player's age on September 15 of the valuation season, the date the CBA uses. A player is first eligible for the draft in the year he is 18 by September 15, so in D+1 a player drafted at his first opportunity is 18 to 19. The prospects compared within one season are all the same number of seasons past their draft. Among them, the older prospect scored his points at an older age, which is what age measures here. From one season to the next, every prospect is a year older and a year further from his draft, so age and seasons since the draft move together; age therefore has its own coefficient in each season rather than one across all seasons."));
-add(P("Age enters as a discount on production. With A_{it} his age on September 15 of season t, the term d_{n}P_{it}(A_{it} − 18) changes the value of each of his points by d_{n} for each year of age above 18; d_{n} is negative, so the same points are worth less when scored older. The discount is out from D+5 (d_{5} = 0):"));
+add(P("Age is measured on September 15 of the valuation season, the date the CBA uses. Across seasons, a prospect's age rises with the seasons since his draft, so age gets its own coefficient in each season; within a season, where every prospect is the same number of seasons past his draft, it compares the ages at which prospects scored."));
+add(P("Age enters as a discount on production. With A_{it} his age in season t, the term d_{n}P_{it}(A_{it} − 18) changes the value of each of his points by d_{n} for each year he is older than 18, the age at which players are first eligible for the draft. A negative d_{n} means the same points are worth less when scored older:"));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"], " + ", SUB("d", "n"), SUB("P", "it"), ["()", [SUB("A", "it"), " - 18"]]]]]], " + ", SUB("ε", "it")]));
 const AROW = [["(5) Draft position in D+1 to D+3, linear and squared production", "s2", "-"],
   ["(7) Plus age as a flat amount, D+1 to D+4", "s3_flat", `vs (5): ${pr(PTS.flat.p)}`],
@@ -378,26 +384,24 @@ const AROW = [["(5) Draft position in D+1 to D+3, linear and squared production"
   ["(9) Plus both", "s3_both", `vs (8), the flat amount: ${pr(PTS.flat_given_disc.p)}`],
   ["(10) As (8), the discount from D+5 on as well", "s3_age_late", `vs (8): ${pr(PTS.age_late.p)}`]];
 const d2_ = PC.adopted["1"].A.b;   // v1.14: the adopted model's D+2 coefficient (was the model before the defenceman term)
-add(P(`Two forms of age were tested (${T("age")}). The adopted form, age discounting production, makes each point worth less the older the player was when he scored it: in D+2, of two prospects with 10 points, the one a year older is worth ${mil(-10 * d2_)} less. The alternative, age as a flat amount, subtracts the same share of the salary cap for each year of age whatever the player scores: ${mil(-PC.s3_flat["1"].F.b)} a year in D+2.`));
-add(P(`Each form is statistically significant on its own (${pq(PTS.disc.p)} for the discount, ${pq(PTS.flat.p)} for the flat amount). With both in the model, the discount stays statistically significant (${pq(PTS.disc_given_flat.p)}) and the flat amount does not (p = ${f3(PTS.flat_given_disc.p)}), so the discount is adopted. It also directly measures what age was included to account for, which is how much a player's scoring says about him given his age. From D+5 on the discount is not statistically significant (p = ${f3(PTS.age_late.p)}), so it applies from D+1 to D+4.`));
+add(P(`Two forms of age were tested (${T("age")}). Under the adopted discount, of two prospects in D+2 with 10 points, the one a year older is worth ${mil(-10 * d2_)} less. The alternative, age as a flat amount, subtracts the same share of the salary cap for each year of age whatever the player scores, ${mil(-PC.s3_flat["1"].F.b)} a year in D+2.`));
+add(P(`Each form is statistically significant on its own (${pq(PTS.disc.p)} for the discount, ${pq(PTS.flat.p)} for the flat amount). With both in the model, the discount stays statistically significant (${pq(PTS.disc_given_flat.p)}) and the flat amount does not (p = ${f3(PTS.flat_given_disc.p)}), so the discount is adopted. It also measures what age was included to capture: how much a player's scoring reveals about him given his age. From D+5 on the discount is not statistically significant (p = ${f3(PTS.age_late.p)}), so it applies from D+1 to D+4.`));
 add(TT("age", "Each age candidate added to the model with production"));
 add(TABLE(MHD("Candidate"), MROW(AROW), [4400, 1100, 2700, 1440], [1, 3], bestHigh(MROW(AROW), 1), 16));
-add(CAPTION(`As ${T("prod")}. Age is his age on September 15 of the valuation season, less 18.`));
-add(P(`A third form, which applies the discount to the points themselves so that a point scored a year older counts as a fraction of a point, was tested and not adopted. Its closest version, age-adjusted points, has a slightly higher R-squared (${f4(PD.disc_forms.adj_disc.r2)} compared with ${f4(PD.disc_forms.adopted.r2)}). Neither model is a special case of the other, so no test of added terms can compare them. The linear age discount was adopted for simplicity.`));
+add(CAPTION(`As ${T("prod")}. Age is measured from 18.`));
 
 // =====================================================================================================================
 // 5. DEFENCEMEN
 // =====================================================================================================================
 add(H2("Defencemen"));
 const MPP = PD.prod_median_pos, EC = PD.econ;
-add(P(`The model so far values a point the same for every skater, but defencemen score less than forwards. Among prospects with a production record in D+2, the median defenceman scores ${f1(MPP["1"].D)} NHLe points per 82 games and the median forward scores ${f1(MPP["1"].F)}. Because points are scarcer for defencemen, each point a defenceman scores may reveal more about his ability, so his points are expected to be worth more. To test whether a defenceman's point is worth a different amount, a defenceman dummy variable Def_{i}, equal to 1 for a defenceman and 0 for a forward, is interacted with production, so Def_{i} × P_{it} enters each season with its own coefficient f_{n} (${T("def")}).`));
+add(P(`A prospect's position may also change what his production is worth. The model so far values a point the same for every skater, but defencemen score less than forwards. Among prospects with a production record in D+2, the median defenceman scores ${f1(MPP["1"].D)} NHLe points per 82 games and the median forward scores ${f1(MPP["1"].F)}. Because points are scarcer for defencemen, each point a defenceman scores may reveal more about his ability, so his points are expected to be worth more. To test this, a defenceman dummy variable Def_{i}, equal to 1 for a defenceman and 0 for a forward, is interacted with production, so Def_{i} × P_{it} enters each season with its own coefficient f_{n} (${T("def")}).`));
 const DROW = [["(8) Model with age", "s3", "-"], ["(11) Plus defenceman × production (adopted)", "adopted", `vs (8): ${pr(PTS.def.p)}`],
-  ["(12) As (11), plus defenceman × production squared", "adopted_dq", `vs (11): ${pr(PTS.dq.p)}`],
-  ["(13) As (11), plus defenceman × star probability, D+1 to D+3", "adopted_ds", `vs (11): ${pr(PTS.ds.p)}`]];
+  ["(12) As (11), plus defenceman × production squared", "adopted_dq", `vs (11): ${pr(PTS.dq.p)}`]];
 add(TT("def", "Defenceman terms added to the model with age"));
 add(TABLE(MHD("Model"), MROW(DROW), [4400, 1100, 2700, 1440], [1, 3], bestHigh(MROW(DROW), 1), 16));
 add(CAPTION(`As ${T("prod")}.`));
-add(P(`The defenceman term is statistically significant (${pq(PTS.def.p)}) and positive in each season. A 20th overall draft pick in D+2 who is 19.5 and scores 20 points is worth ${mil(EC.fwd_20_k1)} as a forward and ${mil(EC.def_20_k1_value)} as a defenceman. Defenceman × production squared (p = ${f3(PTS.dq.p)}) and a separate star value for defencemen (p = ${f3(PTS.ds.p)}) are not statistically significant once defenceman × production is in the model.`));
+add(P(`The defenceman term is statistically significant (${pq(PTS.def.p)}) and positive in each season.`));
 
 // =====================================================================================================================
 // 6. THE ADOPTED MODEL
@@ -410,7 +414,7 @@ const BROW = [["S", "Star probability (β)", 3], ["P", "Production (b)", 3], ["Q
 add(TT("adopted", "The adopted prospect model, by season"));
 add(TABLE(["Term", ...G5.map((g) => SEAS[g])],
   [...BROW.map(([k, lab, d]) => [lab, ...G5.map((g) => cc(PC.adopted[g][k], d, K25))]), ["Prospect-seasons", ...G5.map((g) => comma(PR.adopted[g].rows))], ["R-squared", ...G5.map((g) => f3(PD.season_r2.adopted[g]))]],
-  [2440, 1440, 1440, 1440, 1440, 1440], [1, 2, 3, 4, 5]));
+  [2440, 1440, 1440, 1440, 1440, 1440], [1, 2, 3, 4, 5], new Set(), 17, false));   // v1.20: may break across pages, header repeated (rendered)
 add(CAPTION(`Dependent variable: remaining NPV, percent of the salary cap. One regression with a full set of interaction terms and no intercept, drafted skaters 2007-2017; coefficient (standard error clustered by player) [two-sided p-value]; R-squared within each season, measured from zero (${f4(PM.adopted.r2)} over all prospect-seasons). Production squared is in squared points (15 points enter as 225). A blank cell means the term is not in that season's model. The low R-squared reflects how uneven outcomes are, since most prospects deliver no NHL value.`));
 add(FIGURE("prospect", "fig_prospect.png", "A prospect drafted 13th overall, in D+2",
   `The adopted model's xNPV for a forward against production level, at ages 19, 20, and 21 on September 15 of the valuation season, with Nick Suzuki at the trade. Vertical lines mark the 25th, 50th, 75th, and 90th percentiles of production level among prospects in D+2 with a record. Percent of the salary cap.`));
