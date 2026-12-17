@@ -4496,3 +4496,17 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   v1.1); Table 3 without the column that repeated specification (6); the per-draft star values and their Wald test cut, the
   trend kept in Section 2. writing-style skill: Thomas's cleaned-up copy adopted; "we" and "our" banned (doc_check v1.2).
   No model change. Session log 2026-12-16.
+
+### Change log, 2026-12-16c (writing-style v2.4, from Sydney Ambury's copy-edit)
+
+- DOCS: writing-style skill v2.4 (Thomas: "add them"), the patterns of Sydney Ambury's tracked edits and comments on
+  "Valuing Draft Picks" and the ones from an outside review of them that held: one fact per sentence, rarely over 30 words
+  (doc_check v1.3 adds the LOOK rule long_sentence: 32, 49, 106 and 38 hits in Picks, Prospects, Players and Findings);
+  context before a choice; a reason sentence in the paragraph whose choice it explains; both ends of every window; a
+  cross-reference made once; outside facts cited where stated (CBA rules with their section); terms defined at first use,
+  roadmap included, the glossary no excuse; each figure labelled data or model; each transformation explained by its effect;
+  sections do not act in the roadmap; precise verbs, not longer ones; tense (present for method, past for history and
+  sample building); scoped quantifiers; lists numbered as their tables; a reworded sentence's facts rechecked. Not taken
+  from that review: a rule of "more than two commas" as a hard rule (kept as a hint), the CBA year 2020 (the code cites the
+  2013 CBA; the year is to be confirmed before citing), and its plain-English discounting clause (it misstates what the
+  division does). CLAUDE.md updated. No model change. Session log 2026-12-16.

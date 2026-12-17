@@ -786,7 +786,9 @@ In chat with Thomas: plain English, high hockey fluency, a technical term named 
 explained plainly with why it matters, numbered steps with the reasoning behind them.
 
 In reader-facing documents (anything in `40_DOCS/` written for Karl or the thesis): the writing-style
-skill, version 2.3 (2026-12-16; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Its seven
+skill, version 2.4 (2026-12-16, with the patterns of Sydney Ambury's copy-edit of "Valuing Draft Picks": one fact per
+sentence and doc_check's 30-word LOOK, outside facts cited where stated, terms defined at first use, both ends of every
+window, data or model for each figure, tense; the version-controlled copy is `40_DOCS/writing-style/SKILL.md`). Its seven
 non-negotiable rules (N1 to N7, taken from Karl's own papers) come before every other rule in it. N1 is the structure
 Karl asked for, as Thomas built it in his own rewrite of "Valuing Draft Picks" (2026-12-16): the document is a chain of
 questions; it opens on the problem before the procedure; each section opens on what is settled and the question left

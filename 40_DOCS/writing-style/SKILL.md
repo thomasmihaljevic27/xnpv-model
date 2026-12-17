@@ -240,7 +240,19 @@ Where a meeting transcript or his own explanation exists, start from it and edit
   example, repeating *"The options were X or Y. Y was adopted..."*). Vary how decisions are introduced:
   lead with the problem, the data, or the rule itself. The hand-off at a section's opening (N1) is the
   exception: its job recurs at every join, though its wording should not.
-- **Cut repeats.** When two paragraphs say the same thing, keep the shorter one.
+- **Cut repeats.** When two paragraphs say the same thing, keep the shorter one. A cross-reference to another
+  model (*"the same WAR used in the player model"*, *"the same approach"*) is made once, where it first matters,
+  and not repeated as a reminder.
+- **Context before the choice.** A paragraph that states a modelling choice opens on the situation that
+  calls for it, then the choice: *"Most players spend seasons in junior, college, European, or minor-league
+  hockey before they are prepared for the NHL ... Two additional modelling choices reflect this."*
+- **Each sentence where it does its job.** A sentence that gives the reason for a choice sits in the paragraph
+  that makes the choice. *"Club control unfolds over roughly nine seasons, so measuring a draft pick's realized
+  value requires drafts whose club control can be observed in full"* is the reason the sample ends in 2017; in
+  the data-sources paragraph it explains nothing.
+- **Both ends of every window.** A sample, window, or cutoff gets the reason for its start and the reason for
+  its end, side by side. A start explained and an end left bare (*"ends with the 2017 draft"*) draws the
+  reader's first question.
 
 ### 1.3 Evidence and econometric standards
 
@@ -273,6 +285,23 @@ Where a meeting transcript or his own explanation exists, start from it and edit
   why it is credible. Cite in the economics form: the author and year in the text (*"Skogstad (2021)"*,
   *"Skogstad and Petrunia (2019)"*), with the full reference in a list at the end. A website, database, or
   model without a paper is cited the same way, by its author or publisher and the year of the version used.
+- **Cite each outside fact where it is stated.** A CBA rule (with its section, *"(CBA Section 10.1)"*), a
+  trade's details, a draft position, the season a data series begins, and an outside model's output each carry
+  their citation in the sentence that states them, however well known they are in hockey. A source cited in the
+  data paragraph is cited again where a later sentence leans on one of its facts. A citation not yet confirmed
+  is written `[ref needed]`, never guessed (the CBA's year and edition included).
+- **Define every term at first use, the introduction and the roadmap included.** A term used in the roadmap
+  (*"star"*) is defined there, in a clause, even when a later section defines it in full. The glossary helps a
+  reader who skips ahead; it never excuses an undefined term in the text. A coined term is announced as a name:
+  *"The probability that a draft position produces a star is referred to as its star probability."* A pointer
+  to a definition that is not there (*"as the league's rules define them"*) is cut or replaced by the rule.
+- **Say whether each figure comes from the data or the model.** *"Close to the 5.9% who did"* leaves the reader
+  unsure whether 5.9% is observed or predicted; write *"close to the 5.9% observed in the data"*, or *"implied by
+  the model"*, wherever the two are compared.
+- **Say what each transformation does to the number.** A division, a restatement, or a discount is explained by
+  its effect, in plain words, before or beside its name: *"Dividing each season by its own salary cap does two
+  things: it states the season as a share of the salary cap, and it discounts it at the rate the salary cap
+  grew, in place of the player model's assumed 3% annual discount rate."*
 
 ---
 
@@ -285,7 +314,9 @@ Where a meeting transcript or his own explanation exists, start from it and edit
   remaining NPV is regressed on..."*).
 - **No personification.** A model, forecast, regression, discount, or price line does not act, know,
   ask, see, read, learn, or treat. Say what is done to what: *"A cap hit is in fixed dollars, so on the
-  cost side discounting is present,"* never *"on the cost side only the discount acts."*
+  cost side discounting is present,"* never *"on the cost side only the discount acts."* A section does not act
+  either: the roadmap names each step and puts its section in parentheses (*"First (Section 1), each draft pick
+  is linked to the player selected with it"*), never *"Section 1 links ..."*.
 - **No contractions.** Write *"do not"*, *"cannot"*, *"it is"*.
 - **No personality injection.** Do not add humour, tangents, or casual commentary to sound human.
   Precision and directness are the voice.
@@ -318,6 +349,11 @@ Do not over-compress prose into telegraphic fragments.
   *"contract length"*, *"pick value"*) over a forced possessive (*"the forecast's error"*). Keep the
   possessive when the compound would be ambiguous or a stack of four or more nouns, and for people
   (*"Pacioretty's contract"*).
+- **One fact per sentence, and rarely more than 30 words.** A sentence that joins two separate facts (a data
+  source and a modelling rule; a setup and its caveat; a cause and its consequence) is split, and the second
+  sentence opens on its connector (*"Therefore,"*, *"As a result,"*, *"Accordingly,"*, *"However,"*). A sentence
+  whose clauses are chained by *", so"*, a semicolon, or three or more commas is the usual candidate. The
+  mechanical check (2.6) lists every sentence over 30 words; each is split or kept on purpose.
 - **Do not shorten past clarity.** The goal is a sentence the reader cannot misread, not the shortest one.
 
 ### 2.3 Hard bans and mandatory swaps
@@ -372,7 +408,24 @@ The mechanical check (2.6) lists each of these; clear them all before handing a 
 - **One term per concept.** Never rotate synonyms (for example, *"comparables"* / *"similar players"* /
   *"matches"* / *"the pool"*). Spell out full proper names (*"the Game Value metric"*, *"salary cap
   ceiling"*). Name a model version by its terms (*"linear and squared production"*), never by its shape
-  (*"the full curve"*).
+  (*"the full curve"*). Where a claim covers a subgroup, use the subgroup's term (*"skaters"*, when goaltenders
+  are left out), even beside sentences about all *"players"*.
+- **The precise verb over the spoken one.** *"Selected"* (not *"taken"*), *"declines"* (not *"falls"*),
+  *"distributed"* (not *"spread"*), *"summed"* (not *"added up"*), *"accounted for"* or *"generated"* (not
+  *"delivered"*, when it repeats), *"the amounts clubs paid"* (not *"what clubs paid"*), *"are taken from"* or *"are
+  obtained from"* (not *"come from"*) for data. Precise is not longer: *"prior to"*, *"utilize"*, and *"in order
+  to"* stay out, and the AI checklist (2.5) still applies.
+- **Tense.** The present for what the model and the document do (*"Each season is stated as a share of the
+  salary cap"*); the past for what happened (drafts, trades, careers) and for the steps taken to build the sample
+  (*"Six players who died before their club control ended were excluded"*).
+- **Scope each quantifier.** A claim about some members of a group says so: *"some players become eligible
+  later in the model than they would in practice"*, not *"players are eligible later than they should be"*.
+- **Number parallel items to match their table.** A list of specifications or groups in the text uses the
+  numbers its table uses, all the way through; a list that starts numbering and stops is a run-on.
+- **A rewording keeps its facts.** After any sentence is reworded, by anyone, each fact in it is checked again
+  against the code. A smoother sentence that changes a fact is wrong: *"the value each drafted player provided
+  to the club that selected him"* misstates an NPV that counts every season of club control, including those
+  after his rights were traded.
 
 ### 2.5 Standard AI checklist (always remove)
 
@@ -397,7 +450,7 @@ can see structure.
   a text file; a copy is in this skill's `scripts/`). It lists each hit of the hard bans in 2.3, the
   project vocabulary, first person, contractions, personification, and the AI checklist, with its
   paragraph and context. BAN rules are cleared before a draft is handed over; LOOK rules (a colon, a
-  section number, "trend") are read and decided one by one. Both document builders run it on the file
+  section number, "trend", a sentence over 30 words) are read and decided one by one. Both document builders run it on the file
   they write.
 - **The clarity linter.** `python scripts/ste-lint.py --disable semicolon draft.md` (adapted from the
   ASD-STE100 skill, MIT, see `scripts/LICENSE-ste-lint`). It flags long sentences, phrasal verbs, nouns
@@ -508,6 +561,12 @@ The rewrite:
 - [ ] **Full-sentence flow:** every sentence has a clear subject, main verb, and transition; no staccato
       openers or "mic drops."
 - [ ] **No copy-paste templates** repeated across consecutive subsections; forced inanimate `'s` cleaned up.
+- [ ] **Sentences:** every sentence over 30 words read and split or kept on purpose; one fact per sentence.
+- [ ] **Outside facts cited where stated** (CBA rules with their section, trades, draft positions, data start
+      dates, outside models); every term defined at first use, roadmap included; both ends of every window
+      explained; each figure labelled as data or model; each transformation explained by its effect.
+- [ ] **Tense** present for the method, past for history and sample construction; quantifiers scoped; parallel
+      lists numbered as their tables; every reworded sentence's facts rechecked.
 - [ ] **Equations and evidence:** updated equation shown each time a term is added, written in full with
       discounting; one worked number per formula; rejected options labeled rejected before description;
       ties bolded; each p-value says what it tests against.

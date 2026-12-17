@@ -32,10 +32,12 @@ import re
 import sys
 import zipfile
 
-SCRIPT_VERSION = "doc_check v1.2"
+SCRIPT_VERSION = "doc_check v1.3"
 
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 
+# v1.3 (2026-12-16; Thomas: "add them", the patterns of Sydney Ambury's copy-edit): LOOK long_sentence, every sentence of
+# more than 30 words (31 or more tokens before one that ends a sentence; a decimal such as 0.78% does not end one).
 # v1.2 (2026-12-16; Thomas: "Ban them"): first person includes "we", "us", "our", "ours", "ourselves" (lower case or
 # capitalised; "US" in capitals is not matched).
 # (name, kind, pattern, fix). kind: BAN = the skill forbids it; LOOK = read the sentence and decide.
@@ -120,6 +122,9 @@ RULES = [
      "\"to\", \"because\", \"now\"."),
     ("not_just", "BAN", r"(?i)\bnot just\b.{0,60}\bbut\b|\bnot only\b.{0,60}\bbut also\b",
      "State it directly."),
+    # v1.3: sentence length (writing-style 2.2, "One fact per sentence, and rarely more than 30 words")
+    ("long_sentence", "LOOK", r"(?:^|(?<=[.!?] ))(?:\S*[^\s.!?]\s+){30,}\S+",
+     "Over 30 words: split where it joins two separate facts, or keep it on purpose."),
 ]
 
 
