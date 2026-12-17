@@ -4523,3 +4523,8 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   production quartile and round group: share reaching the NHL, mean remaining NPV), from the new
   25_TESTS/prospect_production_pattern.py (run on the laptop, guarded on the adopted regression). No model change. Session log
   2026-12-16 (its 2026-12-17 entries).
+
+### Change log, 2026-12-17 (Prospects v1.28, regressions renumbered)
+
+- DOCS: "Valuing Prospects" v1.28: Thomas's edits carried in; Tables 2-4's regressions renumbered (1)-(10) without gaps; regression
+  (4) adopted on the highest D+2 R-squared with every term significant. No model change. Session log 2026-12-16.
