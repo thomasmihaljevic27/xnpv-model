@@ -113,6 +113,12 @@
 // his note ("tough to read ... redundancy"): September 15 said once, why age has a coefficient per season in one sentence,
 // 18 given its reason where the discount is defined, the worked number without restating the discount; defencemen open on
 // whether position changes what production is worth.
+// v1.21 (2026-12-16): Thomas's saved edits to v1.20 (commit 217bde0) carried in (the draft-bias sentence, the weighting's
+// reason and the star-probability clause cut; his age opening, with "as is in", "a prospects" and "they were" fixed); the
+// age definition on his note: the season dummies group prospects by seasons since the draft, so a draft moves through the
+// groups together, and age separates prospects within a group by draft age (D+1 range and the 0.96 pooled correlation
+// from prospect_doc_figures' age_corr); why age and the season dummies are not collinear. "Age enters as a discount" cut
+// (his opening says it).
 //
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/prospect_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
@@ -124,7 +130,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.20";
+const VERSION = "prospect_doc.js v1.21";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -349,9 +355,9 @@ if (!(FS["straight line"].rmse_M > FS.separate.rmse_M && FS["same percentage"].r
 // 3. PRODUCTION
 // =====================================================================================================================
 add(H2("Production"));
-add(P("While a prospect’s draft position is fixed on draft day, a prospect keeps playing after being drafted, and his scoring outside the NHL changes from season to season. Production can, therefore, show how a prospect is developing in a way his draft position cannot. Draft position also reflects how clubs evaluated him at the draft, and that evaluation may carry errors or biases; a prospect can separate himself from it through how he scores afterward. Production is also the only way to tell apart prospects drafted at the same position. A player taken 20th overall in one draft and another taken 20th overall the next have the same star probability, and in the same season after their drafts they would be valued alike on draft position alone."));
+add(P("While a prospect’s draft position is fixed on draft day, a prospect keeps playing after being drafted, and his scoring outside the NHL changes from season to season. Production can, therefore, show how a prospect is developing in a way his draft position cannot. Production is also the only way to tell apart prospects drafted at the same position. A player taken 20th overall in one draft and another taken 20th overall the next have the same star probability, and in the same season after their drafts they would be valued alike on draft position alone."));
 add(P("Higher production is, therefore, expected to raise a prospect's remaining NPV. It enters the regression as his scoring put in NHL terms using Bacon’s NHLe factors."));
-add(P(`A season's production is introduced to the regression as the player's points times his league-season's NHLe factor, per 82 games, counted for seasons of 10 or more games, because a scoring rate over a few games is too noisy to say much about a player. His production level is weighted by his three seasons before the valuation season 50/30/20, rescaled over the seasons he has, because his most recent seasons say most about his current level (the weighting the player model uses). For example, a prospect valued in D+1 is measured on his D0, D-1, and D-2 production levels. Because goaltenders are valued on draft position alone, the regressions from here on use the ${comma(PR.rows)} prospect-seasons of the ${comma(PR.players)} drafted skaters.`));
+add(P(`A season's production is introduced to the regression as the player's points times his league-season's NHLe factor, per 82 games, counted for seasons of 10 or more games, because a scoring rate over a few games is too noisy to say much about a player. His production level is weighted the same way as in the player model. For example, a prospect valued in D+1 is measured on his D0, D-1, and D-2 production levels. Because goaltenders are valued on draft position alone, the regressions from here on use the ${comma(PR.rows)} prospect-seasons of the ${comma(PR.players)} drafted skaters.`));
 const PROW = [["(1) Draft position alone", "slot", "-"], ["(2) Linear production alone", "lin_alone", "-"],
   ["(3) Draft position + linear production", "slot_lin", `vs (1): ${pr(PTS.lin_vs_slot.p)}`],
   ["(4) Draft position + linear and squared production", "slot_linsq", `vs (3): ${pr(PTS.sq_given_lin.p)}`],
@@ -364,7 +370,7 @@ add(TT("prod", "Production added to draft position: each candidate"));
 const PROW3 = MROW(PROW).map((r) => r.slice(0, 3));   // v1.18: no traded-prospects column (Thomas deleted it)
 add(TABLE(MHD("Candidate").slice(0, 3), PROW3, [5300, 1300, 3040], [1], bestHigh(PROW3, 1), 16));
 add(CAPTION(`Each row is one regression with the full set of interaction terms, on the same ${comma(PR.rows)} prospect-seasons: the drafted skaters of 2007 to 2017, in every season from D+1 on, in one regression. Test of the added terms: Wald test, standard errors clustered by player, that the coefficients named are zero in every season where they appear; for (5) and (6), the test of the terms dropped.`));
-add(P(`When added to the regression, NHLe production is statistically significant (${pq(PTS.lin_vs_slot.p)}). With linear production each additional NHLe point adds the same share of the salary cap; with production squared, each point adds more the higher a prospect already scores. The squared term was added because most of a draft pick's value comes from the few players who become stars, and every prospect at a draft position has the same star probability whatever he scores.`));
+add(P(`When added to the regression, NHLe production is statistically significant (${pq(PTS.lin_vs_slot.p)}). With linear production each additional NHLe point adds the same share of the salary cap; with production squared, each point adds more the higher a prospect already scores. The squared term was added because most of a draft pick's value comes from the few players who become stars.`));
 add(P(`Once production is included in the model, draft position stops carrying information in D+4. Its coefficients in D+4 and from D+5 on are together not statistically significant (p = ${f3(PTS.slot_late.p)}), so draft position is kept from D+1 to D+3 only and dropped from the model afterwards.`));
 add(P("With production added and draft position dropped from D+4 on (β_{4} = β_{5} = 0), the regression becomes:"));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"]]]]], " + ", SUB("ε", "it")]));
@@ -374,9 +380,10 @@ add(P("Here P_{it} is his production level in NHLe points per 82 games in season
 // 4. AGE
 // =====================================================================================================================
 add(H2("Age"));
-add(P("The next question is how a prospect's age affects what his production reveals about him, so that age can be controlled for. Production alone values the same points the same, whatever the age at which they were scored. An older prospect, however, has had more time to develop his skills and is often physically more mature than the younger players he scores against, so his production is expected to be less impressive than a younger player's equivalent production. A player who scores at a given rate at 18 is, therefore, expected to be a better prospect than one who scores at the same rate at 20."));
-add(P("Age is measured on September 15 of the valuation season, the date the CBA uses. Across seasons, a prospect's age rises with the seasons since his draft, so age gets its own coefficient in each season; within a season, where every prospect is the same number of seasons past his draft, it compares the ages at which prospects scored."));
-add(P("Age enters as a discount on production. With A_{it} his age in season t, the term d_{n}P_{it}(A_{it} − 18) changes the value of each of his points by d_{n} for each year he is older than 18, the age at which players are first eligible for the draft. A negative d_{n} means the same points are worth less when scored older:"));
+add(P("The next factor that must be accounted for in the model is age and how age influences production. When unadjusted, equivalent production is worth the same to the model, whatever the age at which it was scored. An older prospect, however, has had more time to develop his skills and is often physically more mature than the younger players he scores against, so his production is expected to be less impressive than a younger player's equivalent production. The model accounts for this by discounting production given a prospect's age."));
+const AR = NPF.age_corr;   // v1.21: age's correlation with the seasons since the draft, and its range in D+1 (prospect_doc_figures)
+add(P(`The season dummy variables group prospects by the seasons since their draft. Every prospect in his D+2 season, from whichever draft, shares the D+2 coefficients, so the prospects of one draft move from one season group to the next together. Age is what separates prospects within a season group. Since every prospect in a group is the same number of seasons past his draft, their ages differ only by how old each was when drafted; in D+1, for example, ages range from ${f1(AR.age_range["0"][0])} to ${f1(AR.age_range["0"][1])}. This is also why age and the season dummies are not collinear. Pooled across seasons, a prospect's age has a correlation of ${f2(AR.age_vs_k)} with the seasons since his draft; within a season group, however, the seasons since the draft are fixed, so the age coefficient in each group is estimated from differences in draft age alone.`));
+add(P("Age is measured on September 15 of the valuation season, the date the CBA uses. With A_{it} his age in season t, the term d_{n}P_{it}(A_{it} − 18) changes the value of each of his points by d_{n} for each year he is older than 18, the age at which players are first eligible for the draft. A negative d_{n} means the same points are worth less when scored older:"));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"], " + ", SUB("d", "n"), SUB("P", "it"), ["()", [SUB("A", "it"), " - 18"]]]]]], " + ", SUB("ε", "it")]));
 const AROW = [["(5) Draft position in D+1 to D+3, linear and squared production", "s2", "-"],
   ["(7) Plus age as a flat amount, D+1 to D+4", "s3_flat", `vs (5): ${pr(PTS.flat.p)}`],
