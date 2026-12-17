@@ -773,6 +773,11 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   their question. Thomas: "you asked me if section 2 should be signed off on, and like clearly it was nowhere close"
   (2026-12-16). Before asking for sign-off, re-read every paragraph of the section against N1 to N7, his question-first
   openers and Pass 2, and check every claim against its table.
+- **Don't introduce a measure or its data source before the section that uses it.** "Valuing Prospects" explained scoring
+  outside the NHL, Elite Prospects and NHLe (with their figure) in Section 1, on remaining NPV, a whole section before production
+  enters the regression. Thomas had to comment it, and: "Randomly explaining NHLe before we talk about production is so jarring"
+  (2026-12-17); a review of the document had passed over it twice. When reviewing, check each paragraph against the section it
+  sits in: a measure, its data and its figure go where the variable is introduced, and nothing earlier names it.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised

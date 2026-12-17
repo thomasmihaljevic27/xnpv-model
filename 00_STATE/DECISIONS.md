@@ -4510,3 +4510,9 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   from that review: a rule of "more than two commas" as a hard rule (kept as a hint), the CBA year 2020 (the code cites the
   2013 CBA; the year is to be confirmed before citing), and its plain-English discounting clause (it misstates what the
   division does). CLAUDE.md updated. No model change. Session log 2026-12-16.
+
+### Change log, 2026-12-17 (Prospects v1.26, Picks v1.44)
+
+- DOCS: "Valuing Prospects" v1.26: NHLe, Elite Prospects and their figure move to the production subsection (Thomas's comment);
+  "Valuing Draft Picks" v1.44: his edits carried in. CLAUDE.md gains a rule on introducing a measure where its variable enters.
+  No model change. Session log 2026-12-16 (its 2026-12-17 entries).
