@@ -4516,3 +4516,10 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DOCS: "Valuing Prospects" v1.26: NHLe, Elite Prospects and their figure move to the production subsection (Thomas's comment);
   "Valuing Draft Picks" v1.44: his edits carried in. CLAUDE.md gains a rule on introducing a measure where its variable enters.
   No model change. Session log 2026-12-16 (its 2026-12-17 entries).
+
+### Change log, 2026-12-17 (Prospects v1.27, the raw production pattern)
+
+- DOCS: "Valuing Prospects" v1.27: Thomas's edits carried in; Figure 3 shows the raw pattern behind production (D+2 skaters by
+  production quartile and round group: share reaching the NHL, mean remaining NPV), from the new
+  25_TESTS/prospect_production_pattern.py (run on the laptop, guarded on the adopted regression). No model change. Session log
+  2026-12-16 (its 2026-12-17 entries).
