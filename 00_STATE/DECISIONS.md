@@ -4563,3 +4563,7 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DECISION (Thomas): the window keeps its July 1, 2017 start, with its true reasons stated (contract records, retained salary,
   the pick curve's sample). CODE: traded_pick_values v1.3, traded_player_values v1.7, page_2017_values v1.10 value three of the
   four excluded trades; not yet run live. No model change to any valuation rule.
+- CODE: the four left-out trades valued (traded_pick_values v1.3, traded_player_values v1.7, contracts_2017 v1.3 with every
+  CapWages reader through contracts_for, page_2017_values v1.10, backtest v1.10, rights_values v1.7, clause_fill v1.1);
+  findings_refresh.py (26 steps); backtest_cuts v1.7's reference check compares the extended run's declared window with the
+  declared run instead of pinned figures. The window has 567 trades; the Findings figures move with the laptop run.
