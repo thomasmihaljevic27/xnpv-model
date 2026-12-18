@@ -4584,3 +4584,7 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   Section 5 tightened as Gemini proposed ("gemini on 3"). DOCS: Findings tracked changes and replies for his 14 notes on
   v6.10 (not yet built; the builder carries the accepted copy). The 18-groups test proposed cut (its groups predate the
   regression's variables), Thomas to accept or reject.
+- DOCS: Findings v6.11 built (findings_doc.js v6.11) on Thomas's accepted copy: the any player rule and the 18-groups test
+  gone, the asset classes as Table 2, Section 5 tightened. Then the rules and style review he asked for, as tracked
+  suggestions in the built file; the critical item is "Received any player" meeting the finding rule (net gains on both
+  measures), not mentioned since the merge. Waits on his accept/reject.
