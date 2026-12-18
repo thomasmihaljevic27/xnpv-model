@@ -28,9 +28,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
-SCRIPT_VERSION = "one_regression_replication.py v1.2 (2026-12-18)"   # v1.2: the former top-10 pick a finding (one_regression v2.5); v1.1: on one_regression v2.4 (one row a trade); trades = nobs
+SCRIPT_VERSION = "one_regression_replication.py v1.3 (2026-12-18)"   # v1.3: the defenceman a finding under the any player rule too; v1.2: the former top-10 pick a finding (one_regression v2.5); v1.1: on one_regression v2.4 (one row a trade); trades = nobs
 CONT = {"trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}   # the continuous terms (as one_regression)
-FINDINGS = {"main player rule": ["main_clause", "age28", "defence", "top10"], "any player rule": ["any_clause", "any_top10"]}   # the document's (v1.2: the former top-10 pick)
+FINDINGS = {"main player rule": ["main_clause", "age28", "defence", "top10"], "any player rule": ["any_clause", "any_defence", "any_top10"]}   # the document's (v1.2: the former top-10 pick; v1.3: the any-rule defenceman)
 LOG, OUT = [], []
 
 

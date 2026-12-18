@@ -77,6 +77,8 @@
 // The games share is significant in realized NPV alone under the main player rule (p = 0.047): one sentence in 'Other
 // characteristics' says so and why it is not a finding.
 // Thomas's saved copy (ee0d8bc) has a hyphen for the minus sign in Section 1's three equations; carried.
+// v6.10 (2026-12-18; Thomas: "Add the row"): Table 4 carries the any-rule defenceman; each after-2022 claim guarded.
+// Needs numbers.json from findings_numbers v1.5.
 // v6.7 (2026-12-18; his copy ec1b0d6, the rounds of 2026-12-18 afternoon as he left them, and the laptop's numbers.json after
 // the four left-out trades were valued, 567 trades): his Section 1 and Section 3 rewrites; Gemini's points he kept; Section 4
 // rebuilt on his notes (no limitation paragraph; the plain-averages table removed, as he rejected its move); Sections 5-6's
@@ -111,7 +113,7 @@ if (process.env.FINDINGS_NUMBERS && !process.env.DOC_OUT) throw new Error("FINDI
 const N = JSON.parse(fs.readFileSync(process.env.FINDINGS_NUMBERS || path.join(ROOT, "30_OUTPUT", "findings_doc", "numbers.json"), "utf8"));
 if (!N.pick_lookahead) throw new Error("numbers.json has no pick_lookahead: run findings_numbers.py v1.3");
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Findings.docx");   // 2026-11-24: renamed by Thomas
-const VERSION = "findings_doc.js v6.9";
+const VERSION = "findings_doc.js v6.10";
 const TEXT = [];
 // the thesis hook (thesis_doc.js v1.0): when the combined thesis draft requires this file it first sets
 // global.XNPV_THESIS, which renumbers each string for its chapter and sets each heading's level and number. Unset (this
@@ -368,12 +370,17 @@ add(P(`Under the any player rule a cheaper second player who is 28 to 31, or a d
 if (!(r_(AR, "any_age28", 0)[2] >= 0.05 && r_(AR, "any_age28", 1)[2] >= 0.05)) throw new Error("any_age28 is now significant on a measure: rewrite the any player rule paragraph");
 add(H2("The trades after March 2022"));
 const rp = (k, o) => REP[k][O[o]];
-add(P(`The same regression on the ${comma(N.replication_n)} two-club trades from June 2022 to March 2026 tests whether the findings hold out of the regression sample (${T("rep")}). Because these trades have had at most four seasons to observe results from, most of their realized NPV is re-valued, so trade-day xNPV is the better measure for them. Age 28 to 31 holds on both. The contract clause holds on trade day under both rules but not in realized NPV. The former top-10 draft pick holds in realized NPV under both rules but not on trade day. The defenceman finding does not hold.`));
+add(P(`The same regression on the ${comma(N.replication_n)} two-club trades from June 2022 to March 2026 tests whether the findings hold out of the regression sample (${T("rep")}). Because these trades have had at most four seasons to observe results from, most of their realized NPV is re-valued, so trade-day xNPV is the better measure for them. Age 28 to 31 holds on both. The contract clause holds on trade day under both rules but not in realized NPV. The former top-10 draft pick holds in realized NPV under both rules but not on trade day. The defenceman finding does not hold under either rule.`));
 // v6.8: the former top-10 pick's pattern after 2022, as the sentence above states it
+// v6.10: every after-2022 claim in the sentence above, guarded (Thomas, "Add the row": the any-rule defenceman in Table 4)
+const RPv = (k) => { const x = N.replication_full[k]; if (!x) throw new Error(`${k}: no after-2022 row (needs findings_numbers v1.5)`); return [x[O[0]][2] < 0.05, x[O[1]][2] < 0.05]; };
+for (const k of ["main player rule|age28"]) if (RPv(k).join() !== "true,true") throw new Error(`${k} after 2022: no longer holds on both`);
+for (const k of ["main player rule|main_clause", "any player rule|any_clause"]) if (RPv(k).join() !== "true,false") throw new Error(`${k} after 2022: no longer trade-day only`);
+for (const k of ["main player rule|defence", "any player rule|any_defence"]) if (RPv(k).join() !== "false,false") throw new Error(`${k} after 2022: now holds on a measure`);
 for (const k of ["main player rule|top10", "any player rule|any_top10"]) { const x = N.replication_full[k]; if (!x || !(x[O[0]][2] >= 0.05 && x[O[1]][2] < 0.05)) throw new Error(`${k} after 2022 is no longer realized-only: rewrite`); }
 add(TT("rep", "The findings on the trades after March 2022"));
 add(TABLE(["Club received", "Rule", "Trade-day xNPV", "Realized NPV"],
-  [["A player with a contract clause", "Main player", "main player rule|main_clause"], ["", "Any player", "any player rule|any_clause"], ["A player aged 28 to 31", "Main player", "main player rule|age28"], ["A defenceman", "Main player", "main player rule|defence"], ["A former top-10 draft pick", "Main player", "main player rule|top10"], ["", "Any player", "any player rule|any_top10"]]
+  [["A player with a contract clause", "Main player", "main player rule|main_clause"], ["", "Any player", "any player rule|any_clause"], ["A player aged 28 to 31", "Main player", "main player rule|age28"], ["A defenceman", "Main player", "main player rule|defence"], ["", "Any player", "any player rule|any_defence"], ["A former top-10 draft pick", "Main player", "main player rule|top10"], ["", "Any player", "any player rule|any_top10"]]
     .map(([lab, rule, k]) => [lab, rule, cc(N.replication_full[k][O[0]]), cc(N.replication_full[k][O[1]])]),
   [3200, 1500, 2250, 2250], [2, 3]));
 add(CAPTION(`The regression of Section 3 on ${comma(N.replication_n)} two-club trades from June 10, 2022 to March 13, 2026; share of the 2025-26 cap (robust standard error) [two-sided p-value].`));

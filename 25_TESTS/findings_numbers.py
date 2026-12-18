@@ -41,7 +41,7 @@ load_dotenv()
 OUT = Path(os.environ["OUTPUT_DIR"])
 EXT = OUT / "_extended_run"
 DECLARED_END = "2022-03-28"                                  # v1.3: the declared window's end (Backtest_Protocol.md)
-SCRIPT_VERSION = "findings_numbers.py v1.4 (2026-12-18)"   # v1.4: the former top-10 pick a finding (one_regression v2.5); the top-10 swap files no longer read   # v1.3: the draft-pick look-ahead on the current curve, the clause checks' range, the sellers' regression n, A1/A2 R-squared   # v1.2: raw means (N7), Table 4 standard errors, the played-out R-squared   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
+SCRIPT_VERSION = "findings_numbers.py v1.5 (2026-12-18)"   # v1.5: the any-rule defenceman in the replication rows (Thomas: "Add the row")   # v1.4: the former top-10 pick a finding (one_regression v2.5); the top-10 swap files no longer read   # v1.3: the draft-pick look-ahead on the current curve, the clause checks' range, the sellers' regression n, A1/A2 R-squared   # v1.2: raw means (N7), Table 4 standard errors, the played-out R-squared   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
 N = {"script": SCRIPT_VERSION}
 
 
@@ -146,7 +146,8 @@ def main():
     REP = {}
     # v1.4 (Thomas, 2026-12-18: "Upgrade"): the former top-10 pick is a finding, under both rules
     for rule, col in (("main player rule", "main_clause"), ("main player rule", "age28"), ("main player rule", "defence"),
-                      ("main player rule", "top10"), ("any player rule", "any_clause"), ("any player rule", "any_top10")):
+                      ("main player rule", "top10"), ("any player rule", "any_clause"), ("any player rule", "any_defence"),
+                      ("any player rule", "any_top10")):
         REP[f"{rule}|{col}"] = {o: [row(rep, rule=rule, col=col, outcome=o).estimate, row(rep, rule=rule, col=col, outcome=o).p]
                                 for o in OUTC[:2]}
     N["replication"] = REP

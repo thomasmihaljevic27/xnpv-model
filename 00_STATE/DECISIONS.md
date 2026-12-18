@@ -4574,3 +4574,7 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   NPV alone under the main player rule (p = 0.047, was 0.055). The other findings hold. DOCS: findings_doc.js v6.9 reports both
   (Section 4's finding list and any-rule paragraph; one games-share sentence under "Other characteristics"), and carries the
   hyphen in Section 1's three equations from Thomas's saved copy. Built; validation passed; doc_check BAN 0.
+- DECISION (Thomas, 2026-12-18, "Add the row"): Table 4 carries the any-player-rule defenceman. CODE: one_regression_replication
+  v1.3 (any_defence among the findings), findings_numbers v1.5 (its replication row). DOCS: findings_doc.js v6.10 (the row;
+  "does not hold under either rule"; every after-2022 claim guarded). Tested on a stand-in row; waits on the laptop's rerun
+  from step 16.
