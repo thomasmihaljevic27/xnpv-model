@@ -4554,3 +4554,6 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DOCS: Thomas accepted every edit of suggested edits 4; findings_doc.js v6.5 carries them (scratch build identical to his copy).
   Thomas: "Merge as proposed": Section 4 into Section 5 drafted as "Findings - suggested edits 5.docx" (tracked), with an optional
   heading change for the contract section. No model change.
+- DECISION (Thomas): "the price line" is retired in Findings; "the market price" in its place. Workflow: tracked edits and
+  replies go in Findings.docx itself, not in suggested copies. DOCS: Findings.docx carries this round's tracked edits on his notes.
+  No model change.

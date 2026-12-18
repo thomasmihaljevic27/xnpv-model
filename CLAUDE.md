@@ -778,6 +778,14 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   enters the regression. Thomas had to comment it, and: "Randomly explaining NHLe before we talk about production is so jarring"
   (2026-12-17); a review of the document had passed over it twice. When reviewing, check each paragraph against the section it
   sits in: a measure, its data and its figure go where the variable is introduced, and nothing earlier names it.
+- **Don't make a separate "suggested edits" copy of a document Thomas is editing.** Three rounds of copies on 2026-12-18 left
+  him accepting in one file while the builder and the main file fell behind. Thomas: "Couldn't you just make the tracked edits
+  and comments in the main file?" Commit his saved copy first, then put the tracked changes and the replies to his comments in
+  the main file itself (the builders' overwrite guard keeps a build from writing over it); carry what he accepts into the
+  builder, and check a scratch build against his copy, before the next build.
+- **Don't call the market price "the price line".** Thomas: "'The price line' sucks" (2026-12-18). In documents, a season is
+  valued at its market price, the share of the cap clubs pay in contracts for that performance (Findings so far; the other
+  chapters wait on his say).
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
