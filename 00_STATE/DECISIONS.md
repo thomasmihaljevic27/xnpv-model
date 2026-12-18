@@ -4536,3 +4536,4 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DOCS: "Valuing Prospects" v1.30 built into 40_DOCS: four wording fixes Thomas approved. No model change.
 - DOCS: "Valuing Prospects" v1.31: Tables 2-4 carry each regression's test across all seasons; the three remaining tests in
   table notes, so every p-value in the text is in a table. No model change.
+- DOCS: "Valuing Prospects" v1.32: Thomas's edits on v1.31 carried in; the final writing sweep applied as triaged. No model change.
