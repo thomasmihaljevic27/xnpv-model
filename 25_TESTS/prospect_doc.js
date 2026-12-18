@@ -143,6 +143,9 @@
 // to Section 1's sample paragraph (his comment); the scoring paragraph split; Section 2 without its mini-roadmap; NHL (2026)
 // on the arrival figures; his Table 5 walkthrough with units, guarded, its untested cause cut; the linear-production
 // paragraph shortened; the undrafted paragraph split, "in this currency" cut; his Suzuki walkthrough; Appendix B, a glossary.
+// v1.31 (2026-12-17): Tables 2-4 gain a column with each regression's test across all seasons together (Thomas: "Add the column"),
+// so every p-value the text quotes is in a table; dropping draft position from D+4 on (0.653) in Table 2's note, production from
+// D+5 on (0.137) in Table 5's, extending the discount to D+5 on (0.079) in Table 3's; tables of three rows or fewer kept on one page.
 // v1.30 (2026-12-17): four wording fixes Thomas approved: "regression (4)" for "specification 4"; "the draft position
 // coefficients ... are"; one "and" dropped from the age-forms list; "flat penalty" in Table 3 and its appendix panel, as in the text.
 // v1.29 (2026-12-17): his saved edits to v1.28 (commit b910d82) carried in verbatim (the adoption sentence his way, the draft-position
@@ -173,7 +176,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.30";
+const VERSION = "prospect_doc.js v1.31";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -357,13 +360,16 @@ function PANELS(spec) {   // one Table 5-style block per regression: its title a
   return TABLE(["Term", ...G5.map((g) => SEAS[g])], rows, [2440, 1440, 1440, 1440, 1440, 1440], [1, 2, 3, 4, 5], new Set(), 15, false);   // v1.23: 7.5 pt in the appendix
 }
 const D2SYM = { S: "S (β)", P: "P (b)", Q: "P² (c)", F: "Age − 18", A: "P × (age − 18) (d)", D: "Def × P (f)", DQ: "Def × P²" };
-function D2TABLE(spec) {   // v1.23 (Thomas): tables in the text show each regression's D+2 season; Appendix A has every season
+function D2TABLE(spec, tests) {   // v1.23 (Thomas): tables in the text show each regression's D+2 season; Appendix A has every season
+  // v1.31: tests[i] is row i's test across all seasons together (the Wald test the text quotes), "–" where nothing is added
+  if (tests.length !== spec.length) throw new Error("one test cell per row");
   const used = PTERMS.filter(([k]) => spec.some(([, nm]) => TC.models[nm].coefs["1"][k]));
-  const rows = spec.map(([lab, nm]) => { const m = TC.models[nm]; return [lab, ...used.map(([k, , d]) => cc(m.coefs["1"][k], d, K25)), f3(m.season_r2["1"])]; });
-  const w = used.length > 5 ? 1080 : 1250, lw = 9600 - used.length * w - 900;
-  return TABLE(["Regression", ...used.map(([k]) => D2SYM[k]), "R-squared, D+2"], rows, [lw, ...used.map(() => w), 900],
-    [...used.map((_, i) => i + 1), used.length + 1], new Set(), 15, false);   // may break across pages, header repeated
+  const rows = spec.map(([lab, nm], i) => { const m = TC.models[nm]; return [lab, ...used.map(([k, , d]) => cc(m.coefs["1"][k], d, K25)), f3(m.season_r2["1"]), tests[i]]; });
+  const TW = 950, RW = 760, w = Math.min(1250, Math.floor((9600 - TW - RW - 1250) / used.length)), lw = 9600 - used.length * w - RW - TW;
+  return TABLE(["Regression", ...used.map(([k]) => D2SYM[k]), "R-squared, D+2", "Test, all seasons (p)"], rows, [lw, ...used.map(() => w), RW, TW],
+    [...used.map((_, i) => i + 1), used.length + 1, used.length + 2], new Set(), 15, spec.length <= 3);   // v1.31: three rows or fewer kept on one page; longer may break, header repeated
 }
+const VS = (ref, p) => `vs ${ref}\n${pr(p)}`;
 // v1.27: the raw production pattern (Figure 3), from prospect_production_pattern.py, run where numbers.json was built
 const PP_PREVIEW = !!process.env.TABLE_COEFS_PREVIEW;
 const PP_PATH = path.join(ROOT, "30_OUTPUT", "prospect_doc", PP_PREVIEW ? "production_pattern_preview.json" : "production_pattern.json");
@@ -374,7 +380,7 @@ if (PP.guard !== "strict" && !(PP_PREVIEW && process.env.DOC_OUT)) throw new Err
 if (PP.n_d2 !== TC.models.slot.rows["1"]) throw new Error(`production_pattern on ${PP.n_d2} D+2 rows, the tables on ${TC.models.slot.rows["1"]}`);
 for (const [rg, q] of Object.entries(PPR)) { const v = ["Bottom", "Second", "Third", "Top"].map((k) => q[k].reached_pct);   // 'rises with each quartile'
   if (!v.every((x, i) => i === 0 || x > v[i - 1])) throw new Error(`the share reaching the NHL does not rise with each quartile in ${rg}`); }
-const D2_NOTE = () => `Prospects in D+2 (${comma(TC.models.slot.rows["1"])} prospect-seasons). Each row is one regression with the full set of interaction terms and no intercept, estimated on all ${comma(PR.rows)} prospect-seasons of the drafted skaters of 2007 to 2017, from D+1 on; its D+2 coefficients are shown. Coefficient (standard error clustered by player) [two-sided p-value], percent of the salary cap; R-squared within D+2, measured from zero. Each bracketed p-value tests one D+2 coefficient; the p-values in the text test a term's coefficients in several seasons together.`;
+const D2_NOTE = () => `Prospects in D+2 (${comma(TC.models.slot.rows["1"])} prospect-seasons). Each row is one regression with the full set of interaction terms and no intercept, estimated on all ${comma(PR.rows)} prospect-seasons of the drafted skaters of 2007 to 2017, from D+1 on; its D+2 coefficients are shown. Coefficient (standard error clustered by player) [two-sided p-value], percent of the salary cap; R-squared within D+2, measured from zero. Each bracketed p-value tests one D+2 coefficient. The final column is a Wald test, in all seasons together, of the terms by which the regression differs from the one named; a dash marks a regression with nothing added to test.`;
 const PANEL_NOTE = `Each panel is one regression with the full set of interaction terms and no intercept, on the same ${comma(PR.rows)} prospect-seasons: the drafted skaters of 2007 to 2017, in every season from D+1 on. Dependent variable: remaining NPV, percent of the salary cap; coefficient (standard error clustered by player) [two-sided p-value]; R-squared measured from zero, within each season and over all seasons. A blank cell means the term is not in that season's regression.`;
 
 // the companion hook (vv1.3): each table and figure is tagged as it is made; add() collects a titled table or figure
@@ -459,8 +465,9 @@ const MROW = (rows) => rows.map(([lab, nm, t]) => [lab, f4(PM[nm].r2), t, money(
 const MHD = (first) => [first, "R-squared", "Test of the added terms (p)", `${PR.traded.drafted} traded drafted prospects`];
 add(P(`With this positive relationship established in the raw data, weighted NHLe production is introduced to the regression one term at a time (${T("prod")}). Only seasons of 10 or more games are counted, because a scoring rate over a few games is too noisy to measure a player's ability. A prospect with no counted season of 10 or more games is assigned a production level of zero, so he is valued on his draft position alone. Because goaltenders are valued on draft position alone, the regressions from here on use the ${comma(PR.rows)} prospect-seasons of the ${comma(PR.players)} drafted skaters.`));
 add(TT("prod", "Production added to draft position: each candidate"));
-add(D2TABLE([PROW[0], PROW[1], PROW[2], ["(4) Draft position + linear and squared production (adopted)", "slot_linsq"], PROW[5]]));
-add(CAPTION(`${D2_NOTE()} Every season of each regression, with (4) as adopted (draft position dropped from D+4 on): ${T("prodAll")}.`));
+add(D2TABLE([PROW[0], PROW[1], PROW[2], ["(4) Draft position + linear and squared production (adopted)", "slot_linsq"], PROW[5]],
+  ["–", "–", VS("(1)", PTS.lin_vs_slot.p), VS("(3)", PTS.sq_given_lin.p), VS("(4)", PTS.lin_s2.p)]));
+add(CAPTION(`${D2_NOTE()} Dropping draft position from D+4 on in (4): p = ${f3(PTS.slot_late.p)}. Every season of each regression, with (4) as adopted (draft position dropped from D+4 on): ${T("prodAll")}.`));
 // v1.28: his rewrite; the adoption sentence his way (Thomas: (4) has the highest R-squared and every term significant)
 const P4 = TC.models.slot_linsq, P4P = Object.values(P4.coefs["1"]).map((v) => v.p);
 if (!["slot", "lin_alone", "slot_lin", "s2_sq_alone"].every((nm) => TC.models[nm].season_r2["1"] < P4.season_r2["1"])) throw new Error("(4) is not the highest D+2 R-squared in Table 2");
@@ -486,8 +493,8 @@ const AROW = [["(6) Plus a flat age penalty, D+1 to D+4", "s3_flat", `vs (4): ${
 const d2_ = PC.s3["1"].A.b;   // v1.24: regression (8)'s D+2 coefficient, as Table 3 shows (Gemini: 0.72% was the adopted model's)
 add(P(`Three forms of the age adjustment are tested in ${T("age")}: a flat penalty per year of age, an age discount on production, and both together.`));
 add(TT("age", "Each age candidate added to the model with production"));
-add(D2TABLE(AROW.slice(0, 3)));
-add(CAPTION(`As ${T("prod")}. Age is measured from 18. Every season of each regression, with (7) extended to D+5 on: ${T("ageAll")}.`));
+add(D2TABLE(AROW.slice(0, 3), [VS("(4)", PTS.flat.p), VS("(4)", PTS.disc.p), `Flat penalty\nvs (7): ${pr(PTS.flat_given_disc.p)}\nDiscount\nvs (6): ${pr(PTS.disc_given_flat.p)}`]));
+add(CAPTION(`As ${T("prod")}. Age is measured from 18. Extending the discount to D+5 on in (7): p = ${f3(PTS.age_late.p)}. Every season of each regression, with (7) extended to D+5 on: ${T("ageAll")}.`));
 add(P(`Across D+1 to D+4, each form is statistically significant on its own (${pq(PTS.flat.p)} for the flat penalty and ${pq(PTS.disc.p)} for the discount). When both are included in regression (8), however, the discount remains statistically significant (${pq(PTS.disc_given_flat.p)}) while the flat penalty does not (p = ${f3(PTS.flat_given_disc.p)}), so regression (7) is adopted. Because the discount is not statistically significant from D+5 on (p = ${f3(PTS.age_late.p)}), it is applied only from D+1 to D+4.`));
 
 // =====================================================================================================================
@@ -499,7 +506,7 @@ add(P(`The model so far values a point the same for every skater, but a prospect
 const DROW = [["(9) Plus defenceman × production (adopted)", "adopted", `vs (7): ${pr(PTS.def.p)}`],
   ["(10) As (9), plus defenceman × production squared", "adopted_dq", `vs (9): ${pr(PTS.dq.p)}`]];
 add(TT("def", "Defenceman terms added to the model with age"));
-add(D2TABLE(DROW));
+add(D2TABLE(DROW, [VS("(7)", PTS.def.p), VS("(9)", PTS.dq.p)]));
 add(CAPTION(`As ${T("prod")}; regression (7) is in ${T("age")}. Every season of each regression: ${T("defAll")}.`));
 add(P(`Across the five seasons together, the defenceman term is statistically significant (${pq(PTS.def.p)}), and it is positive in each season. Adding defenceman × production squared (10) is not statistically significant (p = ${f3(PTS.dq.p)}), so regression (9) is adopted.`));
 
@@ -515,7 +522,7 @@ add(TT("adopted", "The adopted prospect model, by season"));
 add(TABLE(["Term", ...G5.map((g) => SEAS[g])],
   [...BROW.map(([k, lab, d]) => [lab, ...G5.map((g) => cc(PC.adopted[g][k], d, K25))]), ["Prospect-seasons", ...G5.map((g) => comma(PR.adopted[g].rows))], ["R-squared", ...G5.map((g) => f3(PD.season_r2.adopted[g]))]],
   [2440, 1440, 1440, 1440, 1440, 1440], [1, 2, 3, 4, 5], new Set(), 17, false));   // v1.20: may break across pages, header repeated (rendered)
-add(CAPTION(`Dependent variable: remaining NPV, percent of the salary cap. One regression with a full set of interaction terms and no intercept, drafted skaters 2007-2017; coefficient (standard error clustered by player) [two-sided p-value]; R-squared within each season, measured from zero (${f4(PM.adopted.r2)} over all prospect-seasons). Production squared is in squared points (15 points enter as 225). A blank cell means the term is not in that season's model. The low R-squared reflects how uneven outcomes are, since most prospects deliver no NHL value.`));
+add(CAPTION(`Dependent variable: remaining NPV, percent of the salary cap. One regression with a full set of interaction terms and no intercept, drafted skaters 2007-2017; coefficient (standard error clustered by player) [two-sided p-value]; R-squared within each season, measured from zero (${f4(PM.adopted.r2)} over all prospect-seasons). Production and its square from D+5 on, tested together: p = ${f3(PTS.late_prod.p)}. Production squared is in squared points (15 points enter as 225). A blank cell means the term is not in that season's model. The low R-squared reflects how uneven outcomes are, since most prospects deliver no NHL value.`));
 const AdS = (g) => PC.adopted[g].S.b * K25, AdQ = (g) => PC.adopted[g].Q.b * K25, AdA = (g) => PC.adopted[g].A.b * K25;
 if (!(AdS("0") > AdS("1") && AdS("1") > AdS("2") && AdQ("0") > AdQ("4+") && AdA("0") < AdA("3") && AdA("3") < 0)) throw new Error("Table 5's walkthrough no longer holds");
 add(P(`Across the five seasons, the adopted coefficients follow the expected pattern as prospects develop (${T("adopted")}). The star value declines steadily from ${f2(AdS("0"))}% of the salary cap in D+1 to ${f2(AdS("2"))}% in D+3 before it is dropped in D+4. The coefficient on squared production declines from ${f4(AdQ("0"))} in D+1 to ${f4(AdQ("4+"))} from D+5 on, in percent of the salary cap per squared point. The age discount narrows from ${f3(AdA("0"))} in D+1 to ${f3(AdA("3"))} in D+4, in percent of the salary cap per point for each year of age.`));
