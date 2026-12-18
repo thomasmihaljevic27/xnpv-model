@@ -4545,3 +4545,9 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   still describe it: Thomas to decide.
 - DOCS: findings_doc.js v6.0 restructured to the flow chart (built 2026-12-17 on the laptop's numbers.json); findings_numbers.py
   v1.1 adds the WAR-only smallest group p-value. No model change.
+
+### Change log, 2026-12-18 (Findings introduction: his notes, suggested edits 4)
+
+- DOCS: Thomas's Findings copy with his introduction edits and five comments committed as his. "Findings - suggested edits 4.docx":
+  tracked suggestions on the introduction (and the cap* sentence the cut paragraph's dollar figure moves to), roadmap written for
+  Section 4 merged into Section 5. findings_doc.js not changed yet. No model change. Session log 2026-12-18.
