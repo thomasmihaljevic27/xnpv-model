@@ -4578,3 +4578,4 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   v1.3 (any_defence among the findings), findings_numbers v1.5 (its replication row). DOCS: findings_doc.js v6.10 (the row;
   "does not hold under either rule"; every after-2022 claim guarded). Tested on a stand-in row; waits on the laptop's rerun
   from step 16.
+- DOCS: Findings v6.10 built on findings_numbers v1.5 (the any-rule defenceman after 2022 holds on neither measure).
