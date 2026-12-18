@@ -56,6 +56,11 @@
 // "sets out" (casual) to "describes" and "specifies"; Section 2 "tests whether". The CBA article for clauses, 11.8(a),
 // confirmed. Table A3 cut (it repeated Table 6). The 567 trades in the window counted from trades.db (2026-12-17).
 //
+// v6.2 (2026-12-17; numbers.json from findings_numbers.py v1.2, run on the laptop): the window's start explained by the
+// NHL game records (Thomas: "The game log decision makes a lot of sense"), with NHL (2026) in References; the raw pattern
+// before the regression (N7) as Table 3, the findings renumbered; Table 5 (the trades after March 2022) with standard errors
+// in the format of Tables 4 and 6; Table 1's played-out R-squared filled.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/findings_doc.js   (LINT_OUT=<file.md> writes the prose for the linter)
 
 const fs = require("fs");
@@ -68,7 +73,7 @@ const {
 const ROOT = path.resolve(__dirname, "..");
 const N = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "findings_doc", "numbers.json"), "utf8"));
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Findings.docx");   // 2026-11-24: renamed by Thomas
-const VERSION = "findings_doc.js v6.1";
+const VERSION = "findings_doc.js v6.2";
 const TEXT = [];
 // the thesis hook (thesis_doc.js v1.0): when the combined thesis draft requires this file it first sets
 // global.XNPV_THESIS, which renumbers each string for its chapter and sets each heading's level and number. Unset (this
@@ -133,7 +138,7 @@ function mathText(pieces) {
 const EQ = (pieces) => { TEXT.push(mathText(pieces)); return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 100, after: 140 }, children: [new OMath({ children: mathKids(pieces) })] }); };
 const SUB = (b, i) => ["_", b, i];
 
-const TABS = ["s2", "vars", "find", "rep", "top10", "price", "A1", "A2"];   // v6.1: A3 cut (it repeated Table 6)   // v6.0: in order of appearance
+const TABS = ["s2", "vars", "raw", "find", "rep", "top10", "price", "A1", "A2"];   // v6.2: the raw pattern (Table 3)   // v6.1: A3 cut (it repeated Table 6)   // v6.0: in order of appearance
 const APPX = { A1: "A1", A2: "A2" };
 const tn = (k) => (APPX[k] ? APPX[k] : String(TABS.indexOf(k) + 1));
 const T = (k) => `Table ${tn(k)}`;
@@ -195,7 +200,7 @@ add(P(`Section 1 describes the trades and calculates what each traded asset in e
 add(H1("1. Realized NPV"));
 add(P(`A club's trade is judged twice: by its trade-day xNPV, the models' value on the trade date of what it received less what it gave up, and by its realized NPV, the value of what those assets went on to deliver. The first is built in "Valuing Players", "Valuing Draft Picks", and "Valuing Prospects". This section sets out the trades and builds the second.`));
 add(H2("The trades"));
-add(P(`The trades to March 2022 come from CapFriendly's trade records, which list each trade's assets and any retained salary (CapFriendly, 2024). Of the 567 trades made from July 1, 2017 to March 28, 2022, the ${comma(N.trades_s2)} with every asset valued are the sample. It ends four seasons before the most recent season played, so the assets traded in it have had at least four seasons to deliver. The trades after it, to March 2026, from PuckPedia's trade records (PuckPedia, 2026), are used to test whether a result holds out of the regression sample. A conditional draft pick is valued as if its condition were met, in ${N.conditional_trades} trades. Where a condition was not met, this overstates the trade-day xNPV of the club that received the pick.`));
+add(P(`The trades to March 2022 come from CapFriendly's trade records, which list each trade's assets and any retained salary (CapFriendly, 2024). Of the 567 trades made from July 1, 2017 to March 28, 2022, the ${comma(N.trades_s2)} with every asset valued are the sample. It starts with the 2017-18 league year, the first season of the NHL game records used to divide an in-season trade's season between the two clubs (NHL, 2026). It ends four seasons before the most recent season played, so the assets traded in it have had at least four seasons to deliver. The trades after it, to March 2026, from PuckPedia's trade records (PuckPedia, 2026), are used to test whether a result holds out of the regression sample. A conditional draft pick is valued as if its condition were met, in ${N.conditional_trades} trades. Where a condition was not met, this overstates the trade-day xNPV of the club that received the pick.`));
 add(H2("Trade-day xNPV"));
 add(P(`On the trade date each asset is valued by either the player, draft pick, or prospect model, and that value is its expected net present value (xNPV). A club's trade-day xNPV is the xNPV of what it received less the xNPV of what it gave up:`));
 add(EQ(["trade-day xNPV = ", ["sum", "a ∈ received", [SUB("xNPV", "a")]], " − ", ["sum", "a ∈ given", [SUB("xNPV", "a")]]]));
@@ -216,7 +221,7 @@ add(TT("s2", "Trade-day xNPV compared with realized NPV"));
 add(TABLE(["", "All trades", "Fully played-out trades"],
   [["Favoured club came out ahead", `${pct(S2.war.fav[0])} [${pct(S2.war.fav[1])}, ${pct(S2.war.fav[2])}]`, `${pct(S2.played_out.fav_nz[0])} [${pct(S2.played_out.fav_nz[1])}, ${pct(S2.played_out.fav_nz[2])}]`],
    ["Slope of realized NPV on trade-day xNPV", `${f3(S2.war.slope[0])} [${f3(S2.war.slope[1])}, ${f3(S2.war.slope[2])}]`, `${f3(S2.played_out.slope[0])} [${f3(S2.played_out.slope[1])}, ${f3(S2.played_out.slope[2])}]`],
-   ["R-squared", f3(S2.r2), ""],
+   ["R-squared", f3(S2.r2), f3(S2.played_out.r2)],
    ["Trades", comma(S2.war.n), comma(S2.played_out.n)]],
   [4000, 2800, 2800], [1, 2]));
 add(CAPTION(`Trades from July 1, 2017 to March 28, 2022. 95% confidence intervals in square brackets, from resampling whole trades, so that both clubs of a trade are drawn together. Fully played-out trades: those in which every asset has reached the NHL and no season is re-valued; the share leaves out the sides whose realized NPV is exactly zero.`));
@@ -276,7 +281,17 @@ add(P(`The rule cannot exclude one alternative. Only trades that were made are o
 // 5. WHAT CLUBS OVERPAY FOR
 // =====================================================================================================================
 add(H1("5. What Clubs Overpay For"));
-add(P(`With the rule set, the question is which characteristics meet it. ${T("find")} gives the characteristics that are findings. A player with a contract clause, a no-trade or no-move clause, is a finding under both rules. A player aged 28 to 31 and a defenceman are findings under the main player rule. In each case the coefficient is negative. The club that received such a player came out behind on trade day, and further behind in realized NPV.`));
+const RW = N.raw, RWR = [["A player with a contract clause", MR, "main_clause"], ["", AR, "any_clause"], ["A player aged 28 to 31", MR, "age28"], ["A defenceman", MR, "defence"]];
+if (!RW || RWR.some(([, rule, col]) => !(RW[`${rule}|${col}`]["trade-day grade"][0] < 0 && RW[`${rule}|${col}`]["realized value, WAR"][0] < 0))) throw new Error("the raw pattern is no longer negative on both measures: rewrite");
+const rw = (col, o) => RW[`${MR}|${col}`][o][0];
+add(P(`With the rule set, the question is which characteristics meet it. The plain pattern comes first (${T("raw")}). In the ${RW[`${MR}|main_clause`].n} trades in which only one club received a main player with a contract clause, that club's trade-day xNPV averaged ${sh(rw("main_clause", "trade-day grade"))} of the cap and its realized NPV ${sh(rw("main_clause", "realized value, WAR"))}. The clubs that received a main player aged 28 to 31, or a defenceman, were also behind on both measures. These averages hold nothing else constant, so they are larger than the regression's coefficients, which separate each characteristic from the others.`));
+add(TT("raw", "The raw pattern: clubs that received the characteristic when the other club did not"));
+add(TABLE(["Club received", "Rule", "Trades", "Trade-day xNPV", "Realized NPV"],
+  RWR.map(([lab, rule, col]) => { const x = RW[`${rule}|${col}`]; return [lab, rule === MR ? "Main player" : "Any player", comma(x.n),
+    `${sg(x["trade-day grade"][0] * K25)}\n(${f2(x["trade-day grade"][1] * K25)})`, `${sg(x["realized value, WAR"][0] * K25)}\n(${f2(x["realized value, WAR"][1] * K25)})`]; }),
+  [3000, 1400, 1100, 2050, 2050], [2, 3, 4]));
+add(CAPTION(`Data. The ${comma(N.reg_n)} two-club trades from July 2017 to March 2022; the trades in which only one club received the characteristic, and that club's mean value as a share of the 2025-26 cap (standard error of the mean). No other characteristic is held constant.`));
+add(P(`${T("find")} gives the characteristics that are findings. A player with a contract clause, a no-trade or no-move clause, is a finding under both rules. A player aged 28 to 31 and a defenceman are findings under the main player rule. In each case the coefficient is negative. The club that received such a player came out behind on trade day, and further behind in realized NPV.`));
 for (const [rule, col] of [[MR, "main_clause"], [AR, "any_clause"], [MR, "age28"], [MR, "defence"]]) if (!(r_(rule, col, 1)[0] < r_(rule, col, 0)[0] && r_(rule, col, 0)[0] < 0)) throw new Error(`${col}: not further behind in realized NPV`);
 add(TT("find", "The findings: the club that received the player"));
 const FROW = [["A player with a contract clause", MR, "main_clause"], ["", AR, "any_clause"], ["A player aged 28 to 31", MR, "age28"], ["", AR, "any_age28"], ["A defenceman", MR, "defence"], ["", AR, "any_defence"]];
@@ -300,9 +315,9 @@ add(P(`The same regression on the ${comma(N.replication_n)} two-club trades from
 add(TT("rep", "The findings on the trades after March 2022"));
 add(TABLE(["Club received", "Rule", "Trade-day xNPV", "Realized NPV"],
   [["A player with a contract clause", "Main player", "main player rule|main_clause"], ["", "Any player", "any player rule|any_clause"], ["A player aged 28 to 31", "Main player", "main player rule|age28"], ["A defenceman", "Main player", "main player rule|defence"]]
-    .map(([lab, rule, k]) => [lab, rule, `${sh(rp(k, 0)[0])}\n[${pv(rp(k, 0)[1])}]`, `${sh(rp(k, 1)[0])}\n[${pv(rp(k, 1)[1])}]`]),
+    .map(([lab, rule, k]) => [lab, rule, cc(N.replication_full[k][O[0]]), cc(N.replication_full[k][O[1]])]),
   [3200, 1500, 2250, 2250], [2, 3]));
-add(CAPTION(`The regression of Section 3 on ${comma(N.replication_n)} two-club trades from June 10, 2022 to March 13, 2026; share of the 2025-26 cap [two-sided p-value].`));
+add(CAPTION(`The regression of Section 3 on ${comma(N.replication_n)} two-club trades from June 10, 2022 to March 13, 2026; share of the 2025-26 cap (robust standard error) [two-sided p-value].`));
 add(H2("Other characteristics"));
 const sig = (t) => t[2] < 0.05;
 const classify = (rows, rule) => {
@@ -381,6 +396,7 @@ add(H1("References"));
 ["Bacon, P. (2026a). WAR methodology. HockeyStats.com. https://hockeystats.com/methodology/war",
  "CapFriendly (2024). NHL trade tracker, retrieved through the Internet Archive. https://www.capfriendly.com",
  "NHL and NHLPA (2013). Collective Bargaining Agreement between the National Hockey League and the National Hockey League Players' Association.",
+ "NHL (2026). NHL game records: game logs and shifts, 2017-18 to 2025-26. https://www.nhl.com",
  "PuckPedia (2026). NHL contracts and trades. https://puckpedia.com"].forEach((x) => add(P(x)));
 
 add(H1("Appendix. Full Regression Results"));
