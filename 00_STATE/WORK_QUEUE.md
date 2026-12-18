@@ -8,6 +8,19 @@
 
 ## Live (audited 2026-11-15)
 
+**Parked 2026-12-17 (Thomas): Game Value out of Valuing Players and the flow chart.** Thomas signed off removing Game Value from
+the player document and the flow charts, but parked it: Picks, Prospects and Findings go to Karl first, and Valuing Players
+after his sign-off. Do then: `25_TESTS/player_doc.js` (8 mentions), `25_TESTS/flow_diagram.py` (the Game Value data box and
+"then checked on Game Value"; his copy is `xNPV_All_Files/0 Method Flow.pdf`), and check `companion_doc.js` (1 mention) and the
+Stata codebook's Game Value sections. Reason: "it's way too much for this paper to claim that we've created an expected goals
+model and have it featured so prominently" (agreed with Karl); an outside measure (Natural Stat Trick or similar) may replace
+it later.
+
+**Findings, 2026-12-17:** v6.0 restructure signed off. `40_DOCS/Findings - suggested edits.docx` holds the merged critique
+(Claude's and Gemini's) as tracked changes with a comment each; Thomas accepts and rejects, then works section by section.
+Carry his accepted copy into `findings_doc.js` before any rebuild. Laptop runs some edits need: the raw-pattern table (N7),
+Table 4's standard errors, the played-out R-squared.
+
 **From the findings meeting of 2026-11-23 (session 2026-11-23 has Karl's words; Thomas's answers 2026-11-24, session
 2026-11-24).** Deadline: end of December, with his review, the changes and his sign-off inside it ("sooner is better").
 Order (Thomas, 2026-11-24): the items that need Thomas first, then 0g, then the documents.
