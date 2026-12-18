@@ -4567,3 +4567,5 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   CapWages reader through contracts_for, page_2017_values v1.10, backtest v1.10, rights_values v1.7, clause_fill v1.1);
   findings_refresh.py (26 steps); backtest_cuts v1.7's reference check compares the extended run's declared window with the
   declared run instead of pinned figures. The window has 567 trades; the Findings figures move with the laptop run.
+- DECISION (Thomas, 2026-12-18): the former top-10 pick replaces the former top-15 pick in the main regression under both rules and
+  is reported as a regular finding, with no exploratory label and no sentence about the earlier cutoff. Backtest_Protocol amended.

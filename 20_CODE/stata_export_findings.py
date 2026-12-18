@@ -13,8 +13,8 @@ complete == True). Yes/no columns pick out each section's sample:
   first_club  1 for the first club (alphabetically) of a two-team trade: who_overpaid.py part A's one row a trade
   in_reg_after  v1.3: the two-team trades after 2022-03-28 of the findings' Table 4 (one_regression_replication.pick):
               both clubs' rows; m_<term> and a_<term> filled for them as for in_reg
-  m_top10, a_top10  v1.3: the former top-10 pick in place of the top-15 (Table 5; top10_replication.with_cut), side less
-              other side, on the in_reg and in_reg_after rows
+  m_top10, a_top10  v1.4: the former top-10 pick, a regular term of the main regression (one_regression v2.5), on the in_reg
+              and in_reg_after rows like every other term (v1.3 built it beside the regression for Table 5)
 
 COLUMNS (Stata names; the codebook, 40_DOCS/Stata_Findings_Codebook.md, says what each is):
   outcomes    grade (trade-day grade), real_war, real_gv (realized value on WAR, Game Value), real_played (seasons played)
@@ -35,8 +35,7 @@ regression, every term, both rules, four outcomes (one_regression.csv); the clau
 without the cap dumps (clause_disguise.csv); the clause and seller averages (groups_any.csv, groups_clustered.csv); the
 sellers with the cap hit held (who_overpaid.csv); Section 4's three price fits (who_overpaid_checks.csv; the two-stage
 coefficients only, its standard errors there being resampled); v1.3: Table 4's regression after 2022, every term, both
-rules, four outcomes (one_regression_replication.csv); Table 5's top-10 swap, every term (top10_swap.csv), and after 2022
-(top10_replication.csv). The do-file's expected figures are computed as Stata
+rules, four outcomes (one_regression_replication.csv). The do-file's expected figures are computed as Stata
 computes them (stata_expected.OLS: robust errors HC1, p-values on t with N-K degrees of freedom; clustered errors
 G/(G-1) x (N-1)/(N-K), p-values on t with G-1 degrees of freedom; the
 document's p-values use the normal, so a third decimal can differ).
@@ -63,7 +62,7 @@ import stata_expected as SE                                                  # n
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 EXT = OUTPUT_DIR / "_extended_run"
 OUT = OUTPUT_DIR / "stata"
-SCRIPT_VERSION = "stata_export_findings.py v1.3 (2026-11-27)"   # v1.3: Findings Tables 4 and 5 (the trades after 2022, the former top-10 pick; Thomas: "Yes"); v1.2: Section 3 on one row a trade (one_row_per_trade == 1), robust errors (Thomas: "Yes, switch"); v1.1: plain variable names (Thomas: "variable names that make sense"); nothing else changes
+SCRIPT_VERSION = "stata_export_findings.py v1.4 (2026-12-18)"   # v1.4: the former top-10 pick in the main regression (one_regression v2.5; Thomas: "Upgrade"), Table 5's separate top-10 rows and check 8 removed; v1.3: Findings Tables 4 and 5 (the trades after 2022, the former top-10 pick; Thomas: "Yes"); v1.2: Section 3 on one row a trade (one_row_per_trade == 1), robust errors (Thomas: "Yes, switch"); v1.1: plain variable names (Thomas: "variable names that make sense"); nothing else changes
 DECLARED_END = "2022-03-28"
 TOL = 1e-9
 LOG, DO = [], []
@@ -74,10 +73,10 @@ STEM = {"t_futures": "sold_picks", "t_deadline_buyer": "deadline_buyer", "t_othe
         "t_single": "one_for_many", "t_dump": "took_dump", "t_newgm": "new_gm", "a_newgm": "new_gm",
         "m_rfa": "rfa_final", "a_rfa": "rfa_final", "t_late": "late_picks",
         "age28": "age28_31", "age32": "age32_plus", "defence": "defence", "main_clause": "clause", "ufa": "ufa_signed",
-        "left2": "left2", "left3": "left3_plus", "top15": "top15", "trailing_war": "production", "rep_gap": "above_fcst",
+        "left2": "left2", "left3": "left3_plus", "top15": "top15", "top10": "top10", "trailing_war": "production", "rep_gap": "above_fcst",
         "gp_share_last": "games_share", "goalie": "goalie",
         "any_age28": "age28_31", "any_age32": "age32_plus", "any_defence": "defence", "any_clause": "clause",
-        "any_ufa": "ufa_signed", "any_left2": "left2", "any_left3": "left3_plus", "any_top15": "top15", "avg_war": "production",
+        "any_ufa": "ufa_signed", "any_left2": "left2", "any_left3": "left3_plus", "any_top15": "top15", "any_top10": "top10", "avg_war": "production",
         "avg_gap": "above_fcst", "avg_gs": "games_share", "any_goalie": "goalie", "recv": "got_player"}
 JSTEM = {"t_futures": "j_sold_picks", "t_deadline_buyer": "j_deadline_buyer", "t_other_buyer": "j_earlier_buyer",
          "t_rental": "j_rental", "t_retained": "j_retained", "t_age28": "j_age28_31", "t_age32": "j_age32_plus",
@@ -91,7 +90,7 @@ _TYPE = {"sold_picks": "sold_for_just_picks", "deadline_buyer": "deadline_buyer"
          "took_dump": "took_cap_dump", "new_gm": "new_gm_sold_old_contract", "rfa_final": "got_final_year_rfa",
          "late_picks": "got_only_late_picks", "age28_31": "age_28_31", "age32_plus": "age_32_plus", "defence": "defenceman",
          "goalie": "goalie", "clause": "clause", "ufa_signed": "signed_as_ufa", "left2": "two_seasons_left",
-         "left3_plus": "three_plus_seasons_left", "top15": "former_top15_pick", "production": "recent_war",
+         "left3_plus": "three_plus_seasons_left", "top15": "former_top15_pick", "top10": "former_top10_pick", "production": "recent_war",
          "above_fcst": "war_above_forecast", "games_share": "games_played_share", "got_player": "got_a_player"}
 NICE = {"grade": "tradeday_grade", "real_war": "realized_war", "real_gv": "realized_gamevalue",
         "real_played": "realized_war_played_only", "declared": "in_2017_22", "favoured": "favoured_by_grade",
@@ -200,36 +199,22 @@ def main():
     dump = ((A["t_dump"] == 1) | (B["t_dump"] == 1)).astype(int).values
     sec3["dump_trade"] = np.r_[dump, dump]
 
-    # v1.3: Table 5's former top-10 pick (top10_replication.with_cut, frame's construction at 10), and Table 4's rows,
-    # the two-team trades after 2022-03-28 (one_regression_replication.pick), with the terms its fit keeps
-    RP, TR = load("one_regression_replication"), load("top10_replication")
-    RP.log = TR.log = (lambda s="": None)
-    t10 = t.copy()
-    t10["top15"], t10["any_top15"] = TR.with_cut(t, f, key, 10)
-    Ad10, Bd10, _ = RP.pick(t10, key, after=False)
-    assert list(Ad10.index) == list(A.index) and list(Bd10["club"]) == list(B["club"]), "the declared rows, top-10"
-    for nm, c in (("m_top10", "top15"), ("a_top10", "any_top15")):
-        dd = Ad10[c].astype(float).values - Bd10[c].astype(float).values
-        sec3[nm] = np.r_[dd, -dd]
+    # Table 4's rows, the two-team trades after 2022-03-28 (one_regression_replication.pick), with the terms its fit keeps
+    # (v1.4: the former top-10 pick is in the main regression, so no separate top-10 rows)
+    RP = load("one_regression_replication")
+    RP.log = (lambda s="": None)
     Aa, Ba, _ = RP.pick(t, key, after=True)
-    Aa10, Ba10, _ = RP.pick(t10, key, after=True)
-    assert list(Aa10.index) == list(Aa.index), "the rows after 2022, top-10"
-    after_cols, after10_cols = {}, {}
+    after_cols = {}
     for rule, pre in (("main player rule", "m_"), ("any player rule", "a_")):
         cols = [c for c in OR.P5[rule] if c not in OR.DUP[rule] and c != OR.BELOW[rule]] + OR.PC[rule] + ["recv"]
         _, ka = OR.joint(Aa, Ba, cols, set(cols) - RP.CONT)
-        _, ka10 = OR.joint(Aa10, Ba10, cols, set(cols) - RP.CONT)
         after_cols[rule] = [(c, pre + STEM[c]) for c in ka]
-        top = "top15" if rule == "main player rule" else "any_top15"
-        after10_cols[rule] = [(c, pre + ("top10" if c == top else STEM[c])) for c in ka10]
-    allc = {nm: c for rule in after_cols for c, nm in after_cols[rule] + reg_cols[rule] if not nm.endswith("top10")}
+    allc = {nm: c for rule in after_cols for c, nm in after_cols[rule] + reg_cols[rule]}
     rows = []
     for side, sign in ((Aa, 1.0), (Ba, -1.0)):
         r = pd.DataFrame({"trade_id": side.index, "club": side["club"].values})
         for nm, c in allc.items():
             r[nm] = sign * (Aa[c].astype(float).values - Ba[c].astype(float).values)
-        r["m_top10"] = sign * (Aa10["top15"].astype(float).values - Ba10["top15"].astype(float).values)
-        r["a_top10"] = sign * (Aa10["any_top15"].astype(float).values - Ba10["any_top15"].astype(float).values)
         rows.append(r)
     sec3a = pd.concat(rows, ignore_index=True)
     sec3a["in_reg_after"] = 1
@@ -327,7 +312,7 @@ def main():
                 eq(o.sei(nm), rr.at[col, "se"], f"{rule} {ylab} {nm} se")
                 n_ok += 1
             figs = "; ".join(f"{nm} {o.coef(nm):+.4f} ({pfmt(o.pval(nm))})" for nm in names if nm.split("_", 1)[1] in
-                             ("clause", "age28_31", "defence"))
+                             ("clause", "age28_31", "defence", "top10"))
             do(f"2. Section 3, {rule}, {NICE[ystata]}: the first club's side less the other's, one row a trade",
                f"regress {ystata} {' '.join(names)} if in_reg == 1 & first_club == 1, noconstant vce(robust)", figs)
     log(f"  check 2: Section 3's regression from the CSV equals one_regression.csv on {n_ok} coefficients and standard errors (PASS)")
@@ -435,38 +420,13 @@ def main():
                 eq(o.sei(nm), rr.at[col, "se"], f"after 2022 {rule} {ylab} {nm} se")
                 n_ok += 1
             figs = "; ".join(f"{nm} {o.coef(nm):+.4f} ({pfmt(o.pval(nm))})" for nm in names
-                             if nm.split("_", 1)[1] in ("clause", "age28_31", "defence"))
+                             if nm.split("_", 1)[1] in ("clause", "age28_31", "defence", "top10"))
             do(f"7. Table 4, the trades after 2022-03-28, {rule}, {NICE[ystata]}: one row a trade",
                f"regress {ystata} {' '.join(names)} if in_reg_after == 1 & first_club == 1, noconstant vce(robust)", figs)
     log(f"  check 7: Table 4's regression from the CSV equals one_regression_replication.csv on {n_ok} coefficients and "
         f"standard errors (PASS)")
 
-    # 8. v1.3: Table 5, the former top-10 pick in place of the top-15, 2017-22 and after 2022
-    sw = pd.read_csv(OUTPUT_DIR / "top10_swap.csv")
-    sw = sw[sw["version"] == "top-10 swap"]
-    t10r = pd.read_csv(OUTPUT_DIR / "top10_replication.csv")
-    n_ok = 0
-    for rule, pre in (("main player rule", "m_"), ("any player rule", "a_")):
-        top = "top15" if rule == "main player rule" else "any_top15"
-        for lab_w, rows_, cols_, ref_ in (("2017-22", R1, [(c, pre + "top10" if c == top else nm) for c, nm in reg_cols[rule]], sw),
-                                          ("after 2022", RA1, after10_cols[rule], t10r)):
-            names = [nm for _, nm in cols_]
-            cond = "in_reg == 1 & first_club == 1" if lab_w == "2017-22" else "in_reg_after == 1 & first_club == 1"
-            for (ystata, _), ylab in zip(YS, labs):
-                o = SE.OLS(rows_[ystata], rows_[names], names, robust=True)
-                rr = ref_[(ref_["rule"] == rule) & (ref_["outcome"] == ylab)]
-                rr = rr[~rr["col"].duplicated()].set_index("col")
-                for col, nm in cols_:
-                    if col in rr.index:                    # top10_replication.csv reports the top-10 term and the findings
-                        eq(o.coef(nm), rr.at[col, "estimate"], f"top-10 {lab_w} {rule} {ylab} {nm}")
-                        eq(o.sei(nm), rr.at[col, "se"], f"top-10 {lab_w} {rule} {ylab} {nm} se")
-                        n_ok += 1
-                assert top in rr.index, f"the top-10 term in the reference, {lab_w} {rule}"
-                do(f"8. Table 5, the former top-10 pick in place of the top-15, {lab_w}, {rule}, {NICE[ystata]}",
-                   f"regress {ystata} {' '.join(names)} if {cond}, noconstant vce(robust)",
-                   f"{pre}top10 {expect(o, pre + 'top10')}")
-    log(f"  check 8: Table 5's top-10 regressions from the CSV equal top10_swap.csv and top10_replication.csv on {n_ok} "
-        f"coefficients and standard errors (PASS)")
+    # v1.4: check 8 (Table 5's separate top-10 regressions) removed; the former top-10 pick is checked with every term in checks 2 and 7
 
     out = [x if x.startswith("* ") and not x.startswith("*   expect:") else plain(x) for x in DO]
     (OUT / "findings_walkthrough.do").write_text("\n".join(out), encoding="utf-8")

@@ -42,7 +42,7 @@ from dotenv import load_dotenv
 load_dotenv()
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 EXT = OUTPUT_DIR / "_extended_run"
-SCRIPT_VERSION = "one_regression.py v2.4 (2026-11-21)"   # v2.4: one row a trade, robust (HC1) standard errors, coefficients unchanged (Thomas: "Yes, switch"); v2.3: two rows a trade, standard errors clustered by trade, coefficients unchanged (Thomas); v2.2: a goalie indicator beside the defenceman one; missing positions filled; v2.1: the rows built in frame() (results unchanged); v2.0: missing player facts filled (facts_fill.py); v1.2: logs the clubs with two or more players (log only); v1.1: the former top-15 pick below the average dropped (Thomas)
+SCRIPT_VERSION = "one_regression.py v2.5 (2026-12-18)"   # v2.5: the former top-10 pick in place of the former top-15 pick, both rules (Thomas: "Upgrade"); v2.4: one row a trade, robust (HC1) standard errors, coefficients unchanged (Thomas: "Yes, switch"); v2.3: two rows a trade, standard errors clustered by trade, coefficients unchanged (Thomas); v2.2: a goalie indicator beside the defenceman one; missing positions filled; v2.1: the rows built in frame() (results unchanged); v2.0: missing player facts filled (facts_fill.py); v1.2: logs the clubs with two or more players (log only); v1.1: the former top-15 pick below the average dropped (Thomas)
 BELOW = {"main player rule": "m_top15", "any player rule": "t_top15"}     # the below-average top-15 term, by rule
 DECLARED_END = "2022-03-28"
 YS = [("trade-day grade", "net_M"), ("realized value, WAR", "out_net_M"), ("realized value, Game Value", "gv_net_M"),
@@ -54,10 +54,12 @@ P5 = {"main player rule": ["t_futures", "t_deadline_buyer", "t_other_buyer", "t_
       "any player rule": ["t_futures", "t_deadline_buyer", "t_other_buyer", "a_rental", "t_retained", "a_age28", "a_age32",
                           "a_def", "t_clause", "t_top15", "t_single", "t_dump", "a_newgm", "a_rfa", "t_late"]}
 # the player characteristics each rule enters (who_overpaid_any v1.4's names)
-PC = {"main player rule": ["age28", "age32", "defence", "main_clause", "ufa", "left2", "left3", "top15", "trailing_war",
+# v2.5 (Thomas, 2026-12-18: "Upgrade, no sentence"): the former top-10 pick replaces the former top-15 pick under both rules
+# (the supervisor's suggestion at the 2026-11-23 meeting; tested 2026-11-24 by top10_swap.py, which this now is)
+PC = {"main player rule": ["age28", "age32", "defence", "main_clause", "ufa", "left2", "left3", "top10", "trailing_war",
                            "rep_gap", "gp_share_last", "goalie"],
       "any player rule": ["any_age28", "any_age32", "any_defence", "any_clause", "any_ufa", "any_left2", "any_left3",
-                          "any_top15", "avg_war", "avg_gap", "avg_gs", "any_goalie"]}   # v2.2: goalie (Thomas)
+                          "any_top10", "avg_war", "avg_gap", "avg_gs", "any_goalie"]}   # v2.2: goalie (Thomas)
 DUP = {"main player rule": {"t_age28": "age28", "t_age32": "age32", "t_def": "defence", "m_clause": "main_clause"},
        "any player rule": {"a_age28": "any_age28", "a_age32": "any_age32", "a_def": "any_defence", "t_clause": "any_clause"}}
 NAME = {"t_futures": "sold a player for picks and prospects", "t_deadline_buyer": "higher in the standings, deadline",
@@ -69,7 +71,7 @@ NAME = {"t_futures": "sold a player for picks and prospects", "t_deadline_buyer"
         "t_late": "only picks in rounds 6 and 7", "recv": "received a player"}
 for r in PC:
     for k, lab in zip(PC[r], ["aged 28 to 31", "aged 32 or over", "defenceman", "clause", "signed as a free agent",
-                              "two seasons left", "three or more seasons left", "former top-15 pick",
+                              "two seasons left", "three or more seasons left", "former top-10 pick",
                               "production, each WAR", "record above the forecast, each WAR", "games share, all against none",
                               "goalie"]):
         NAME[k] = lab
@@ -161,6 +163,25 @@ def frame():
     log(f"  check 1: on {len(kp)} sides with a known player, part 5's flags differing from who_overpaid's: {bad}")
     assert all(v == 0 for v in bad.values()), bad
     log("  (PASS)")
+    # v2.5: the former top-10 pick, both rules, built as top10_replication.with_cut built it (each player's draft position
+    # in the extended run's prospect_values.csv; the main player's from who_overpaid.build). GUARD: the same construction at 15
+    # gives back the top-15 flags who_overpaid and who_overpaid_any built, on every side that received a player.
+    pv = pd.read_csv(EXT / "prospect_values.csv", low_memory=False)[["asset_id", "pick"]].drop_duplicates("asset_id")
+    ff = f[key + ["asset_id"]].merge(pv, on="asset_id", how="left", validate="many_to_one")
+    assert len(ff) == len(f)
+    recv = t["recv"] == 1
+    idx = pd.MultiIndex.from_frame(t[key])
+    def _cut(c):
+        anyf = (ff["pick"] <= c).astype(int).groupby([ff["trade_id"], ff["club"]]).max()
+        return (np.where(recv, (t["pick"] <= c).astype(float), 0.0),
+                np.where(recv, anyf.reindex(idx).fillna(0).values.astype(float), 0.0))
+    m15, a15 = _cut(15)
+    dm = int((m15 != np.where(recv, t["top15"].fillna(0).astype(float), 0.0)).sum())
+    da = int((a15 != np.where(recv, t["any_top15"].fillna(0).astype(float), 0.0)).sum())
+    log(f"  check 3: the top-15 flags rebuilt from draft positions differ from who_overpaid's on {dm} and {da} of {len(t)} sides")
+    assert dm == 0 and da == 0
+    t["top10"], t["any_top10"] = _cut(10)
+    log(f"  former top-10 pick: {int(t['top10'].sum())} sides (main player rule), {int(t['any_top10'].sum())} (any player rule)")
     # a club with no player: every player characteristic 0
     allpc = sorted(set(PC["main player rule"] + PC["any player rule"]))
     for c in allpc:
@@ -196,8 +217,9 @@ def main():
     npl = f.groupby(key).size()                                       # v1.2 (log only): clubs with two or more players
     m2 = sum(int(npl.get((tid, s["club"]), 0) >= 2) for X in (A, B) for tid, s in X.iterrows())
     log(f"  of them, received two or more players: {m2}")
-    for rule, top in (("main player rule", "top15"), ("any player rule", "any_top15")):
-        dx, dy = A[BELOW[rule]].astype(float) - B[BELOW[rule]].astype(float), A[top].astype(float) - B[top].astype(float)
+    for rule, top in (("main player rule", "top15"), ("any player rule", "any_top15")):   # log only (v2.5: still the top-15 flag)
+        dx = A[BELOW[rule]].astype(float) - B[BELOW[rule]].astype(float)
+        dy = A[top].fillna(0).astype(float) - B[top].fillna(0).astype(float)
         log(f"  {rule}: correlation of the two top-15 terms' differences {np.corrcoef(dx, dy)[0, 1]:.2f}; trades where the "
             f"below-average term differs {int((dx != 0).sum())}, the top-15 term {int((dy != 0).sum())}")
     res = {}

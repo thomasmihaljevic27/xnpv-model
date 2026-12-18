@@ -13,7 +13,6 @@ SOURCES (OUTPUT_DIR unless _extended_run is named):
   played_out_trades_log.txt                             Section 2: R-squared; the fully played-out trades
   one_regression.csv                                    Section 3 and Tables A1-A2 (556 trades, both rules, four outcomes)
   one_regression_replication.csv                        the three findings after 2022-03-28
-  top10_swap.csv, top10_replication.csv                 the exploratory former top-10 pick
   clause_disguise.csv                                   the clause's profile; the clause with the cap hit held
   defence_checks_log.txt                                defencemen against their forecast
   trend_both.csv                                        change over time (declared window)
@@ -42,7 +41,7 @@ load_dotenv()
 OUT = Path(os.environ["OUTPUT_DIR"])
 EXT = OUT / "_extended_run"
 DECLARED_END = "2022-03-28"                                  # v1.3: the declared window's end (Backtest_Protocol.md)
-SCRIPT_VERSION = "findings_numbers.py v1.3.1 (2026-12-17)"   # v1.3: the draft-pick look-ahead on the current curve, the clause checks' range, the sellers' regression n, A1/A2 R-squared   # v1.2: raw means (N7), Table 4 standard errors, the played-out R-squared   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
+SCRIPT_VERSION = "findings_numbers.py v1.4 (2026-12-18)"   # v1.4: the former top-10 pick a finding (one_regression v2.5); the top-10 swap files no longer read   # v1.3: the draft-pick look-ahead on the current curve, the clause checks' range, the sellers' regression n, A1/A2 R-squared   # v1.2: raw means (N7), Table 4 standard errors, the played-out R-squared   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
 N = {"script": SCRIPT_VERSION}
 
 
@@ -145,8 +144,9 @@ def main():
 
     rep = pd.read_csv(OUT / "one_regression_replication.csv")
     REP = {}
+    # v1.4 (Thomas, 2026-12-18: "Upgrade"): the former top-10 pick is a finding, under both rules
     for rule, col in (("main player rule", "main_clause"), ("main player rule", "age28"), ("main player rule", "defence"),
-                      ("any player rule", "any_clause")):
+                      ("main player rule", "top10"), ("any player rule", "any_clause"), ("any player rule", "any_top10")):
         REP[f"{rule}|{col}"] = {o: [row(rep, rule=rule, col=col, outcome=o).estimate, row(rep, rule=rule, col=col, outcome=o).p]
                                 for o in OUTC[:2]}
     N["replication"] = REP
@@ -160,21 +160,8 @@ def main():
             assert REP[k][o][0] == N["replication_full"][k][o][0] and REP[k][o][1] == N["replication_full"][k][o][2], (k, o)
     N["replication_n"] = int(rep["n_trades"].iloc[0])
 
-    t10 = pd.read_csv(OUT / "top10_swap.csv")
-    t10r = pd.read_csv(OUT / "top10_replication.csv")
-    T10 = {}
-    for rule, col in (("main player rule", "top15"), ("any player rule", "any_top15")):
-        T10[rule] = {"2017-22": {o: [row(t10, rule=rule, version="top-10 swap", col=col, outcome=o).estimate,
-                                     row(t10, rule=rule, version="top-10 swap", col=col, outcome=o).se,
-                                     row(t10, rule=rule, version="top-10 swap", col=col, outcome=o).p] for o in OUTC},
-                     "after 2022": {o: [row(t10r, rule=rule, col=col, outcome=o).estimate, row(t10r, rule=rule, col=col, outcome=o).se,
-                                        row(t10r, rule=rule, col=col, outcome=o).p] for o in OUTC}}
-        # GUARD: the document's top-15 row is one_regression's
-        for o in OUTC:
-            d_ = row(t10, rule=rule, version="document", col=col, outcome=o)
-            assert abs(d_.estimate - R[rule][col][o][0]) < 1e-9
-    N["top10"] = T10
-    N["top10_n_after"] = int(t10r["n_trades"].iloc[0])
+    # v1.4: the former top-10 pick is in the main regression (one_regression v2.5); top10_swap.csv and top10_replication.csv
+    # are no longer read
 
     cd = pd.read_csv(OUT / "clause_disguise.csv")
     prof = cd[cd["part"] == "profile"]

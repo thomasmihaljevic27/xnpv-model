@@ -858,3 +858,16 @@ exit_hazard); the source file is not written. The forecast's training rows chang
 can move slightly; the contract chain, the trade chain, the back-test with its Game Value runs and their readers are
 re-run on the declared window and the extended ledger. No rule, test or group of the protocol changes. If the price line
 no longer reproduces its lock within its tolerance, the re-run stops for Thomas's decision.
+
+## Amendment, 2026-12-18: the former top-10 pick in the main regression (Thomas: "Upgrade, no sentence")
+
+What changed: the former top-15 pick term of the main regression (one_regression.py, both rules) is replaced by the former
+top-10 pick (draft position 10 or better; the main player's under the main player rule, any player received under the any
+player rule), and the former top-10 pick is read by the finding rule like every other term. Before, it was reported beside the
+three findings as an exploratory result (the two sections above). Why: Thomas, after the four left-out trades were valued and the
+run re-done: the top-10 cutoff was the supervisor's own suggestion, so the term should be part of the regression and reported as a
+regular finding, without the exploratory label. What the record already shows, for the reader of this protocol: the top-10
+cutoff was suggested after the top-15 term met the rule on trade day only (2026-11-23), and on 2026-11-24 the swap met the rule
+under both rules with no other term changing status; after 2022 it holds in realized NPV under both rules, not on trade day.
+Scripts: one_regression v2.5 (guarded: the top-15 flags rebuilt from draft positions equal who_overpaid's), the replication
+v1.2, findings_numbers v1.4, stata_export_findings v1.4, findings_refresh v1.2 (top10_swap and top10_replication no longer run).

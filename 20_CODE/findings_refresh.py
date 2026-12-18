@@ -22,10 +22,10 @@ THE STEPS (each script's own docstring says what it writes):
     12 25_TESTS/backtest_cuts_more.py
     13 25_TESTS/groups_clustered.py
   The findings scripts, OUTPUT_DIR (each finds _extended_run under it itself):
-    14 groups_any  15 one_regression  16 one_regression_replication  17 top10_swap  18 top10_replication
-    19 clause_disguise  20 trend_both  21 who_overpaid  22 who_overpaid_checks  23 played_out_trades  24 defence_checks
-    25 20_CODE/stata_export_findings.py   (stata/findings_data.csv, which findings_numbers reads)
-    26 25_TESTS/findings_numbers.py       (findings_doc/numbers.json, which findings_doc.js reads)
+    14 groups_any  15 one_regression (v2.5: the former top-10 pick in place of the top-15)  16 one_regression_replication
+    17 clause_disguise  18 trend_both  19 who_overpaid  20 who_overpaid_checks  21 played_out_trades  22 defence_checks
+    23 20_CODE/stata_export_findings.py   (stata/findings_data.csv, which findings_numbers reads)
+    24 25_TESTS/findings_numbers.py       (findings_doc/numbers.json, which findings_doc.js reads)
 
 NOT RUN: dashboard_refresh.py (run it first whenever the contract side changed); the Game Value raw run, the flip-stop and
 original-term sensitivities (no Findings figure reads them); findings_doc.js (Thomas's Findings.docx carries tracked edits:
@@ -47,7 +47,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "findings_refresh.py v1.1 (2026-12-18)"   # v1.1: clause_fill.py before each back-test
+SCRIPT_VERSION = "findings_refresh.py v1.2 (2026-12-18)"   # v1.2: top10_swap and top10_replication dropped (the former top-10 pick is in one_regression v2.5); v1.1: clause_fill.py before each back-test
 REPO = Path(__file__).resolve().parent.parent
 load_dotenv(REPO / ".env")
 LIVE = Path(os.environ["OUTPUT_DIR"]).resolve()
@@ -74,8 +74,6 @@ STEPS = [
     ("groups, any player", "25_TESTS/groups_any.py", [], LIVE, {}),
     ("the regression", "25_TESTS/one_regression.py", [], LIVE, {}),
     ("the regression after March 2022", "25_TESTS/one_regression_replication.py", [], LIVE, {}),
-    ("former top-10 pick", "25_TESTS/top10_swap.py", [], LIVE, {}),
-    ("former top-10 pick, after March 2022", "25_TESTS/top10_replication.py", [], LIVE, {}),
     ("the contract clause", "25_TESTS/clause_disguise.py", [], LIVE, {}),
     ("change over time", "25_TESTS/trend_both.py", [], LIVE, {}),
     ("who overpaid", "25_TESTS/who_overpaid.py", [], LIVE, {}),
