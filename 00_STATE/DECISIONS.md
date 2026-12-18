@@ -4551,3 +4551,6 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DOCS: Thomas's Findings copy with his introduction edits and five comments committed as his. "Findings - suggested edits 4.docx":
   tracked suggestions on the introduction (and the cap* sentence the cut paragraph's dollar figure moves to), roadmap written for
   Section 4 merged into Section 5. findings_doc.js not changed yet. No model change. Session log 2026-12-18.
+- DOCS: Thomas accepted every edit of suggested edits 4; findings_doc.js v6.5 carries them (scratch build identical to his copy).
+  Thomas: "Merge as proposed": Section 4 into Section 5 drafted as "Findings - suggested edits 5.docx" (tracked), with an optional
+  heading change for the contract section. No model change.
