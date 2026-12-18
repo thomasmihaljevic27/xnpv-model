@@ -41,7 +41,8 @@ from dotenv import load_dotenv
 load_dotenv()
 OUT = Path(os.environ["OUTPUT_DIR"])
 EXT = OUT / "_extended_run"
-SCRIPT_VERSION = "findings_numbers.py v1.2 (2026-12-17)"   # v1.2: raw means (N7), Table 4 standard errors, the played-out R-squared   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
+DECLARED_END = "2022-03-28"                                  # v1.3: the declared window's end (Backtest_Protocol.md)
+SCRIPT_VERSION = "findings_numbers.py v1.3 (2026-12-17)"   # v1.3: the draft-pick look-ahead on the current curve, the clause checks' range, the sellers' regression n, A1/A2 R-squared   # v1.2: raw means (N7), Table 4 standard errors, the played-out R-squared   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
 N = {"script": SCRIPT_VERSION}
 
 
@@ -52,6 +53,27 @@ def row(df, **kw):
     r = df[m]
     assert len(r) == 1, (kw, len(r))
     return r.iloc[0]
+
+
+def pick_lookahead():
+    """v1.3 (Thomas, 2026-12-17, accepting the look-ahead sentence in Findings Section 2): pick_lookahead_check.py's parts B
+    and C (2026-10-09) redone on the CURRENT pick curve. For each trade season T, the star value fitted as pick_curve.py
+    fits it (surplus on the star chance, through zero, HC1, deceased draftees out) on the classes drafted in T-9 or earlier;
+    every draft pick traded in the declared window revalued at its trade season's star value. Returns the totals and the change."""
+    d = pd.read_csv(OUT / "pick_curve_players.csv")
+    d = d[~d["excluded_deceased"].astype(bool)]
+    fit = lambda f: float(sm.OLS(f["surplus"].values / 1e6, f[["p_star"]].values).fit(cov_type="HC1").params[0])   # noqa: E731
+    b = fit(d)
+    sc = pd.read_csv(OUT / "pick_curve_scales.csv")
+    assert abs(b - float(sc.loc[sc["scale_kind"] == "main", "scale_M"].iloc[0])) < 1e-9, "GUARD: the pooled star value is pick_curve's"
+    t = pd.read_csv(OUT / "traded_pick_values.csv")
+    t = t[t["trade_date"] <= DECLARED_END]
+    assert np.allclose(t["value_M"], b * t["star_chance"], rtol=1e-6), "GUARD: every traded pick is the star value times its star chance"
+    bT = {int(T): fit(d[d["draftYear"] <= T - 9]) for T in sorted(t["trade_season"].unique())}
+    know = float((t["star_chance"] * t["trade_season"].map(bT)).sum())
+    pooled = float(t["value_M"].sum())
+    print(f"  pick look-ahead: {len(t)} picks, pooled ${pooled:.1f}M, knowable ${know:.1f}M ({100 * (know / pooled - 1):+.1f}%); by season {bT}")
+    return {"n": int(len(t)), "pooled_M": pooled, "knowable_M": know, "change": know / pooled - 1, "star_value_by_season": bT, "star_value": b}
 
 
 def main():
@@ -245,6 +267,37 @@ def main():
             RAW[f"{rule}|{col}"][lab] = [float(v.mean()), float(v.std(ddof=1) / np.sqrt(len(v)))]
         print(f"  raw {rule} {col}: {RAW[f'{rule}|{col}']}")
     N["raw"] = RAW
+
+    # ---- v1.3 (Thomas, 2026-12-17) ------------------------------------------------------------------------------------
+    N["pick_lookahead"] = pick_lookahead()
+    # the clause checks the text says "change neither result": the clause coefficient (main player rule) in each
+    cd = pd.read_csv(OUT / "clause_disguise.csv")
+    CK = {}
+    for lab in ("+ career WAR", "+ best season", "+ career WAR and best season", "without the cap-dump trades"):
+        CK[lab] = {o: [row(cd, part=lab, rule="main player rule", term="clause", outcome=y).estimate,
+                       row(cd, part=lab, rule="main player rule", term="clause", outcome=y).se,
+                       row(cd, part=lab, rule="main player rule", term="clause", outcome=y).p]
+                   for o, y in (("trade-day grade", "net_M"), ("realized value, WAR", "out_net_M"))}
+    N["clause_checks"] = CK
+    # the sellers' regression (who_overpaid.py part A, declared window): its trades
+    wo = pd.read_csv(OUT / "who_overpaid.csv")
+    N["sellers_cap_held_n"] = None
+    if "n" in wo.columns or "n_trades" in wo.columns:
+        k = "n" if "n" in wo.columns else "n_trades"
+        sc_ = wo[(wo["part"] == "A, scope") & (wo["term"] == "futures for players") & (wo["scope"] == "declared window")]
+        N["sellers_cap_held_n"] = int(sc_[k].iloc[0])
+    # Tables A1 and A2's R-squared: one_regression's own fit (no constant, so measured from zero), both rules
+    BELOW, DUP, P5 = OR.BELOW, OR.DUP, OR.P5
+    R2 = {}
+    for rule in P5:
+        cols = [c for c in P5[rule] if c not in DUP[rule] and c != BELOW[rule]] + OR.PC[rule] + ["recv"]
+        fl = set(cols) - {"trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
+        fs, keep = OR.joint(A, B, cols, fl)
+        for o, y in (("trade-day grade", "net_M"), ("realized value, WAR", "out_net_M"), ("realized value, seasons played", "real_net_M")):
+            c0 = {"main player rule": "main_clause", "any player rule": "any_clause"}[rule]
+            assert abs(fs[y].params[c0] - N["reg"][rule][c0][o][0]) < 1e-9, ("GUARD: the fit is the document's", rule, o)
+            R2.setdefault(rule, {})[o] = float(fs[y].rsquared)
+    N["a_r2"] = R2
 
     (OUT / "findings_doc" / "numbers.json").write_text(json.dumps(clean(N), indent=1), encoding="utf-8")
     print(f"  wrote {OUT / 'findings_doc' / 'numbers.json'}")
