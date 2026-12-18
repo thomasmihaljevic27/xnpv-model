@@ -312,7 +312,7 @@ Where a meeting transcript or his own explanation exists, start from it and edit
 - **No first person, singular or plural.** Do not use *"I"*, *"me"*, *"my"*, *"we"*, *"us"*, or *"our"* in academic writing. Use impersonal
   constructions (*"A separate value was chosen..."*, *"The model estimates..."*, *"Each prospect's
   remaining NPV is regressed on..."*).
-- **No personification.** A model, forecast, regression, discount, or price line does not act, know,
+- **No personification.** A model, forecast, regression, discount, or market price does not act, know,
   ask, see, read, learn, or treat. Say what is done to what: *"A cap hit is in fixed dollars, so on the
   cost side discounting is present,"* never *"on the cost side only the discount acts."* A section does not act
   either: the roadmap names each step and puts its section in parentheses (*"First (Section 1), each draft pick

@@ -4557,3 +4557,6 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DECISION (Thomas): "the price line" is retired in Findings; "the market price" in its place. Workflow: tracked edits and
   replies go in Findings.docx itself, not in suggested copies. DOCS: Findings.docx carries this round's tracked edits on his notes.
   No model change.
+- DECISION (Thomas): "the price line" retired in every document and in CLAUDE.md and the writing-style skill; "the market price
+  regression" and "the market price" in its place (code names unchanged). Valuing Players and Valuing Draft Picks carry it as
+  tracked changes; builders follow his acceptance. No model change.

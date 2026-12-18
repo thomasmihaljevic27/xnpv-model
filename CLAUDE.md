@@ -43,7 +43,7 @@ Built 2026-10-14: every age the model reads follows the CBA (September 15; draft
 year they signed), the arbitration price is consistent with the forecast, and the 60/40 checks are retired.
 Built 2026-10-20: every script dates a contract by one rule (`contract_source.contract_terms`: a bought-out deal at its
 own first season, its full signed term counted until the buyout is known); the model charges PuckPedia's cap hit
-(`model_cap_hit`); the price line is re-locked; the back-test's three rules are in (the 2025-26 cap, retained salary
+(`model_cap_hit`); the market price regression is re-locked; the back-test's three rules are in (the 2025-26 cap, retained salary
 charged to the retaining club, the season left on in-season trades).
 Run 2026-10-20: the back-test (`trade_sides.py`, `backtest.py`; protocol `40_DOCS/Backtest_Protocol.md`, committed
 before the run). Its Game Value check was run the same day (9 results hold, 1 not confirmed). LTIR relief (2026-10-20): `ltir.py` reads
@@ -160,7 +160,7 @@ the five checks those scripts guard against: `25_TESTS/draft_window_count.py` be
 `uncovered_assets_audit.py` before the 2017 contracts and again after the 2017 page. It stops at the first step that
 exits with an error, prints a guard failure, prints no version line, or leaves an output unwritten, and records each
 output's hash in `30_OUTPUT/trade_refresh_manifest.json`. `--output-dir DIR` runs it into a copy of 30_OUTPUT. Run
-`dashboard_refresh.py` first whenever the contract side changed (the PuckPedia export, WAR, the ages, the price line or
+`dashboard_refresh.py` first whenever the contract side changed (the PuckPedia export, WAR, the ages, the market price regression or
 any script in its chain): this chain reads its outputs. It fetches no CapWages page (`contracts_2017.py --fetch` stays a
 step run by hand, with Thomas's approval each time); the draft linkage pulls a draft year from records.nhl.com only if
 its cached file in `30_OUTPUT/draft_raw/` is missing.
@@ -202,7 +202,7 @@ them after a run goes in as a dated amendment saying what changed and why.
 
 Stata data (2026-10-23; one command since 2026-11-08): `python 20_CODE/stata_refresh.py`, after the dashboard chain,
 the trade chain and the back-test with its Game Value runs. It runs the three exports in order (`stata_export.py`: the
-pick curve and the prospect model; `stata_export_players.py`: the price lines and the forecast pieces on every page;
+pick curve and the prospect model; `stata_export_players.py`: the market price regressions and the forecast pieces on every page;
 `stata_export_backtest.py`: the back-test and Game Value), each of which refits its regressions from the CSVs as written
 and stops on any difference from the model; then it fills `20_CODE/stata_walkthrough_template.do` with the figure each
 command should print (computed as Stata computes them, `stata_expected.py`) and writes `30_OUTPUT/stata/` with the CSVs
@@ -306,12 +306,12 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   trailing WAR total. Quote the function that assigns the label.
 - **Don't credit a multi-part change to one of its parts.** When a candidate adds more than one
   input or term, score each alone and in combination before saying which one carries the gain. This
-  was corrected twice: the goalie price line credited a level-and-slope pair when the level alone
+  was corrected twice: the goalie market price regression credited a level-and-slope pair when the level alone
   carried it (2026-09-22), and the goalie participation replacement credited contract status when its
   before/after-2018 period indicator carried it (2026-09-23).
 - **Don't compare scores whose targets differ.** Before comparing two forecasts, or two runs of one,
   price both and the outcome on one declared currency and assert that the target is identical. Each
-  run's own price line gives a different realised target (corrected 2026-09-22i and caught again
+  run's own market price regression gives a different realised target (corrected 2026-09-22i and caught again
   2026-09-23 before it was reported).
 - **Don't say "everything downstream was rerun" after changing a shared default until you have
   searched for the old value by name.** A switch variable only moves the consumers that read it; a
@@ -642,7 +642,7 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   then rebuild.
 - **Don't personify the model or its parts.** "On the cost side only the discount acts" drew: "The Discount is not a
   noun and it cannot act. This is a MAJOR tell of AI writing. Do not personify things in the model" (2026-10-21). A
-  discount, forecast, regression or price line does not act, know, ask, see, read or learn; say what is done to what:
+  discount, forecast, regression or market price does not act, know, ask, see, read or learn; say what is done to what:
   "A cap hit is in fixed dollars, so on the cost side discounting is present."
 - **Don't open a document with detail that only a later section explains.** Section 1 of "Valuing Players, Draft
   Picks, and Prospects" gave the realised-career cap formula before picks were introduced: "indecipherable unless
@@ -661,8 +661,8 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
 - **Don't name a data source without saying who it is and why it is credible.** WAR, Patrick Bacon, PuckPedia and
   the trade ledger were named without either (2026-10-21). His notes are in `40_DOCS/Valuing_Players_Feedback.md`.
 - **Don't describe what an earlier version of the model did in a reader-facing document.** v3 of "Valuing Players, Draft
-  Picks, and Prospects" explained the forecast, the chance of playing, the price line, term and the control-season cost
-  against the model's earlier projection, its trailing-WAR price line and the qualifying-offer chain. Thomas: "If you were
+  Picks, and Prospects" explained the forecast, the chance of playing, the market price regression, term and the control-season cost
+  against the model's earlier projection, its trailing-WAR market price regression and the qualifying-offer chain. Thomas: "If you were
   someone reading this paper, would you give a shit what a model that doesn't exist did? No"; "What's important is
   defending the parameters used in the model as it exists and describing how and why they are used" (2026-10-21).
   Defend each choice shortly by why it is right; an alternative tested against the model as it is may stay, briefly; a
@@ -783,9 +783,10 @@ tests pinned to the old prospect rows (`prospect_curve_vs_line.py`, `prospect_pr
   and comments in the main file?" Commit his saved copy first, then put the tracked changes and the replies to his comments in
   the main file itself (the builders' overwrite guard keeps a build from writing over it); carry what he accepts into the
   builder, and check a scratch build against his copy, before the next build.
-- **Don't call the market price "the price line".** Thomas: "'The price line' sucks" (2026-12-18). In documents, a season is
-  valued at its market price, the share of the cap clubs pay in contracts for that performance (Findings so far; the other
-  chapters wait on his say).
+- **Don't call the market price "the price line".** Thomas: "'The price line' sucks" (2026-12-18), and "yes they should all be
+  changed". Everywhere outside code names: the regression is "the market price regression", what it gives "the market price"
+  (a season valued at its market price, the share of the cap clubs pay in contracts for that performance). Code, file and
+  column names keep "price_line" (`xnpv1_price_line.py`, the `price_line` column): a rename there is a code change.
 - **Don't let a document address its own reader.** Anything going to Karl (the `40_DOCS/`
   explainer set, status reports, review write-ups) must not name him, reference "the meeting,"
   or frame itself as a response to specific feedback ("this document answers...," "raised
