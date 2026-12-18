@@ -17,6 +17,30 @@ hierarchy. When rules conflict, the higher item wins:
    smoothly connected.
 6. **AI-pattern removal.** Strip both generic AI clichés and over-corrected, robotic templates.
 
+Each rule appears once in this skill: the non-negotiable rules first, then Pass 1, Pass 2, and the project rules.
+Where a rule is needed in two places, the second place points to the first.
+
+---
+
+## Section Review Procedure
+
+Run this on every section before Thomas reads it: after a draft, after a rewrite, after fixing a list of his notes,
+and before asking him to sign the section off. A section whose listed problems were patched has not been reviewed.
+Review as critically as an outside reviewer would.
+
+1. **Read every paragraph against N1 to N7 and Pass 2**, in order. Say first where a concept or a choice arrives
+   before the problem it solves, or a measure before the section that uses it.
+2. **Grep for leftovers of every structural change** made since the last review (a merge, a cut, a move, a rename),
+   in the builder and in the document's text: old section, table, and figure numbers; *"the rule in Section N"*;
+   *"above"* and *"below"*; the old name of anything renamed; references to cut tables, figures, or terms.
+3. **Check every claim against its table or the code.** Each number against the cell it cites; each mechanism,
+   column label, and date against the script that produces it; each reason against what makes the choice right.
+   Before calling a cut a gap, read what the remaining sentences imply. Check a reviewer's own claims against the
+   code before passing them on.
+4. **List each shortfall** with the sentence it sits in, the rule and the part it fails, and a drop-in fix.
+5. **Fix every item**, run the mechanical check (2.6), then show Thomas what changed and stop until he signs the
+   section off.
+
 ---
 
 ## The Non-Negotiable Rules
@@ -45,14 +69,14 @@ the next. Every part of this rule serves that chain.
 - **Each paragraph names its kind first.** The opening sentence says what kind of paragraph follows and how
   it connects to the one before: a contrast (*"Conversely, ..."*), a limitation (*"Gaps in the data prevent
   ..."*), a set of choices (*"The way prospects develop forces two modelling choices. First, ... Second,
-  ..."*). A paragraph that carries several items counts them before giving them, and each reason comes
+  ..."*). A paragraph that states a modelling choice opens on the situation that calls for it, then the choice
+  (*"Most players spend seasons in junior, college, European, or minor-league hockey before they are prepared for
+  the NHL ... Two additional modelling choices reflect this."*). A paragraph that carries several items counts them before giving them, and each reason comes
   before its rule (*"because a minor-league salary does not count against the salary cap, a season outside
   the NHL is not counted"*).
 - **The verdict after its evidence.** The paragraph that says which specification wins follows the table; the
   paragraph that interprets a figure follows the figure or the sentence that first cites it; a claim sits in
   the paragraph whose evidence shows it, not in a definition paragraph before that evidence.
-- **Limits where the step is made, once it is whole.** A step's limits are stated in its own section after the
-  step has been described (N2): not before the method, and not in a closing list.
 - **Detail that does not move the argument leaves the main text.** A count, an equation a table already
   shows, a robustness figure, a worked season: each goes to a table, a caption or an appendix, or is cut.
   A reviewer's question is answered in the main text only where a reader would stop on it there.
@@ -95,12 +119,14 @@ restriction) is stated in full sentences, in this order:
 
 Where the choice cannot be checked, say in which direction a wrong choice would push the results (*"any
 larger weight on labour would make the fall in strength larger than reported"*). The start and end of
-every period or window are choices too, and each gets its reason. Competing versions of an assumption may
+every sample, period, window, or cutoff are choices too: each end gets its reason, side by side. A start explained
+and an end left bare (*"ends with the 2017 draft"*) draws the reader's first question. Competing versions of an assumption may
 be laid out side by side, each with what it gets right and what makes it hard to believe, and the results
 reported under all of them.
 
-A limitation is part of a choice's cost, so it is stated where the choice is made, with its direction. It is
-never held back for a list at the end of the document; the conclusion recalls only the main ones (N1).
+A limitation is part of a choice's cost, so it is stated where the choice is made, with its direction, in the
+step's own section after the step has been described: not before the method. It is never held back for a list at
+the end of the document; the conclusion recalls only the main ones (N1).
 
 Falls short: a choice stated with only its check ("Any weight from 0.01 to 50 changes no RMSE by more
 than 0.13%"), a choice with no reason, a cost left unsaid, or a limitation first stated in a closing list.
@@ -171,7 +197,8 @@ assertion.
   (*however*, *thus*, *on the other hand*, *therefore*, *as a result*).
 - Figures in the text are rounded and interpreted; the full precision lives in the tables. A p-value is
   reported only where a conclusion turns on it.
-- No paragraph packs several findings, each with its test and p-value, into consecutive short sentences.
+- No paragraph packs several findings, each with its test and p-value, into consecutive short sentences;
+  several tested figures go in a table.
 
 Falls short: a paragraph of short declarative sentences, each carrying its own figure; a paragraph with
 two or more points; a figure with no interpretation.
@@ -210,30 +237,30 @@ before writing.
    - **what else was tried and how much it matters** (the test result and its number);
    - **the take-away** (one sentence the reader should keep).
 4. **The result.** One worked example on a real case, end to end, with numbers the reader can check.
-5. **The limits.** What the method cannot do, and where the work stops. Each limit is stated in the step
-   where it arises, as part of that choice's cost (N2); here the main ones are recalled in a sentence or
-   two, as the conclusion recalls them. A limit is never stated for the first time in a closing list.
+5. **The limits.** What the method cannot do, and where the work stops. Each limit is stated where it arises
+   (N2); here the main ones are recalled in a sentence or two.
 
-**For a judgement call** (a weight, cutoff, or window): state the risk it guards against, the rule, the
-value chosen, what that value means in practice, the sensitivity test (or state that it is untested), and
-the take-away.
+**For a judgement call** (a weight, cutoff, or window): N2's five parts, with the risk it guards against as
+its reason, plus what the value chosen means in practice and the take-away. An untested value is said to be
+untested.
 
 **Write what you say.** Thomas explains a step more clearly aloud than the first drafts did on paper.
 Where a meeting transcript or his own explanation exists, start from it and edit it into prose.
 
 ### 1.2 Paragraph rules
 
-- **One job per paragraph.** The opening sentence states what the paragraph establishes; the rest
-  supports it. If the reader's one-line take-away cannot be written, merge or cut the paragraph.
-- **Reason before mechanism.** State why an adjustment is needed before explaining how it works.
+- **One job per paragraph** (N6). If the reader's one-line take-away cannot be written, merge or cut the
+  paragraph.
 - **Principle before example.** State the general rule first. Keep an example only when it carries
   something the principle cannot (such as a worked number).
 - **Basics before special cases.** Establish the main path before discussing edge cases or exceptions.
 - **Nothing argued before it is introduced.** A reason that rests on a later section is moved after it.
 - **No "mic dropping."** Never end a paragraph with a standalone fact or number without explaining why
   it matters.
-- **Call rejected options rejected first.** Signal that an alternative was tested and rejected *before*
-  describing it, so the reader never mistakes it for part of the adopted model.
+- **Call rejected options rejected first.** Mention a tested alternative only where a reader would wonder about
+  it; the default is to cut it, and a choice whose answer is obvious from the setup is not mentioned. Signal that
+  an alternative was tested and rejected *before* describing it, so the reader never mistakes it for part of the
+  adopted model.
 - **Explicitly introduce uniform examples.** If one case (for example, a D+2 prospect) is the running
   example across tables or text, state that up front.
 - **Anti-template rule.** Never stamp the same sentence frame across consecutive subsections (for
@@ -243,43 +270,40 @@ Where a meeting transcript or his own explanation exists, start from it and edit
 - **Cut repeats.** When two paragraphs say the same thing, keep the shorter one. A cross-reference to another
   model (*"the same WAR used in the player model"*, *"the same approach"*) is made once, where it first matters,
   and not repeated as a reminder.
-- **Context before the choice.** A paragraph that states a modelling choice opens on the situation that
-  calls for it, then the choice: *"Most players spend seasons in junior, college, European, or minor-league
-  hockey before they are prepared for the NHL ... Two additional modelling choices reflect this."*
 - **Each sentence where it does its job.** A sentence that gives the reason for a choice sits in the paragraph
   that makes the choice. *"Club control unfolds over roughly nine seasons, so measuring a draft pick's realized
   value requires drafts whose club control can be observed in full"* is the reason the sample ends in 2017; in
   the data-sources paragraph it explains nothing.
-- **Both ends of every window.** A sample, window, or cutoff gets the reason for its start and the reason for
-  its end, side by side. A start explained and an end left bare (*"ends with the 2017 draft"*) draws the
-  reader's first question.
+- **Each detail where its context is.** An opening section introduces the concept, why it matters, and how it
+  works in general; a detail that only a later section explains goes to that section. A measure, its data
+  source, and its figure go where the variable enters the model, and nothing earlier names them. A data
+  paragraph says what the data tell before naming where they come from.
 
 ### 1.3 Evidence and econometric standards
 
-- **Formulas.** State the formula, define each symbol once ("C is his cap hit", never "and C his cap
-  hit"), and walk one real number through it.
+- **Formulas.** Each symbol is defined once, with *"is"* ("C is his cap hit", never "and C his cap hit"),
+  and one real number is walked through each formula (N3 for a regression's equation).
 - **Write every value formula in full.** Each season's value and cost in that season's dollars, divided
   by (1.03)^k, the same way for each model; then say in one line where cap growth and discounting cancel.
   Never present the cancelled cap-share sum as the formula.
 - **Show the model each time it grows.** Display the updated equation each time a variable or term is
   added, not just once at the end. Every term discussed in the text appears in the equation.
-- **Describe the code that runs.** Never describe an "equivalent" specification; describe the method
-  the code implements.
-- **Explain regressions by what they compare.** State what is compared with what, and what the
-  coefficient means in hockey or economic terms, with one worked number. Where a quadratic term bends a
+- **Explain regressions by what they compare.** State what is compared with what, not the specification
+  (the coefficient's meaning, with one worked number, is N3's walk-through). Where a quadratic term bends a
   curve, state where the curve turns.
 - **Dummy variables and interaction terms.** Name the set of dummy variables and its groups, say that
   exactly one is 1 for each row, and say that interacting it with a term gives that term a separate,
   estimated coefficient in each group.
 - **Statistical significance.** Report p-values cleanly (the test defined once in a table note). Write
-  *"statistically significant at the 5% level (p = 0.03)"*, never *"reliable."* State honestly where
-  terms are not significant. Say what each p-value tests against (no effect, or the current model). An
+  *"statistically significant at the 5% level (p = 0.03)"*, never *"reliable."* A p-value from redraws is
+  reported alone, the redraws defined once in a caption, never beside the redraw count that makes it. Say
+  what each p-value tests against (no effect, or the current model). An
   adopted term with p above 0.05 needs a stated reason or a test of dropping it.
 - **No claim without its proof.** A claim the document does not show (a figure or a table) is cut or
   shown.
 - **Tables and figures.** Bold every tie at the precision shown. Draw cumulative shares as a share of
-  the whole group so the never-reached share is visible. Several tested figures go in a table, not a
-  paragraph.
+  the whole group so the never-reached share is visible. Name a table's baseline by its terms in the title,
+  the row, and the column, never by a shorthand.
 - **References.** Cite peer-reviewed sources for non-standard econometric methods. Never invent a
   citation; write `[ref needed]` if a source must be verified. Name each data source with who it is and
   why it is credible. Cite in the economics form: the author and year in the text (*"Skogstad (2021)"*,
@@ -298,6 +322,8 @@ Where a meeting transcript or his own explanation exists, start from it and edit
 - **Say whether each figure comes from the data or the model.** *"Close to the 5.9% who did"* leaves the reader
   unsure whether 5.9% is observed or predicted; write *"close to the 5.9% observed in the data"*, or *"implied by
   the model"*, wherever the two are compared.
+- **Say what a measure means before how it is built.** Describe a measure first by what it compares in hockey
+  terms, then by its construction.
 - **Say what each transformation does to the number.** A division, a restatement, or a discount is explained by
   its effect, in plain words, before or beside its name: *"Dividing each season by its own salary cap does two
   things: it states the season as a share of the salary cap, and it discounts it at the rate the salary cap
@@ -337,12 +363,7 @@ Do not over-compress prose into telegraphic fragments.
 
 - **Every sentence requires a clear grammatical subject and a main verb.** Never drop subjects or leave
   verbs hanging without a subject.
-- **Connect sentences with transitions.** Use transitional words and phrases to carry the logic from one
-  sentence to the next. Begin a step with the problem the last step left open.
 - **No staccato openers.** Avoid abrupt, choppy, one-clause fragments as opening sentences.
-- **One number-claim per clause.** Do not cram a decision, a p-value, a sample size, and a bootstrap
-  definition into one comma-spliced sentence. Split into two sentences or move the technical definition
-  to a table note.
 - **Active voice where the actor matters.** "The model fits the curve on seasons before the valuation
   date." Use the passive when the actor does not matter, and for the impersonal register in 2.1.
 - **Inanimate possessives.** Prefer a natural noun compound where one exists (*"forecast error"*,
@@ -353,7 +374,9 @@ Do not over-compress prose into telegraphic fragments.
   source and a modelling rule; a setup and its caveat; a cause and its consequence) is split, and the second
   sentence opens on its connector (*"Therefore,"*, *"As a result,"*, *"Accordingly,"*, *"However,"*). A sentence
   whose clauses are chained by *", so"*, a semicolon, or three or more commas is the usual candidate. The
-  mechanical check (2.6) lists every sentence over 30 words; each is split or kept on purpose.
+  mechanical check (2.6) lists every sentence over 30 words; each is split or kept on purpose. Never cram a
+  decision, a p-value, a sample size, and a bootstrap definition into one comma-spliced sentence: split it, or
+  move the technical definition to a table note.
 - **Do not shorten past clarity.** The goal is a sentence the reader cannot misread, not the shortest one.
 
 ### 2.3 Hard bans and mandatory swaps
@@ -382,8 +405,8 @@ The mechanical check (2.6) lists each of these; clear them all before handing a 
 - **No circular reasons.** The reason for a choice is what makes it right, never that the model makes it.
 - **Be exact with numbers and outcomes.** Write *"-0.5 WAR"* instead of *"0.50 below replacement."*
   Distinguish *"counts as zero"* from *"is excluded / not counted."* Avoid vague shorthand like
-  *"zeroing 44% of players."* Name the measure and its unit each time a figure appears, and say what a
-  difference of that size means.
+  *"zeroing 44% of players."* Name the measure and its unit each time a figure appears (its interpretation is
+  N6).
 
 ### 2.4 Verified voice habits
 
@@ -462,17 +485,23 @@ can see structure.
 ## Project-Specific Rules (xNPV Thesis)
 
 - **Read the code first.** Describe each mechanism from the script that runs it, not from memory or old
-  explainers. Label a column or a date by what the code puts there.
+  explainers, and never an "equivalent" specification: the method the code implements. Label a column or a
+  date by what the code puts there.
 - **Reader-facing documents stand alone.** Never mention the supervisor, meetings, or prior feedback
   rounds.
 - **Values.** An asset's value at a valuation date is its expected net present value (xNPV); a drafted
   player's played career is its net present value (NPV), and a prospect's outcome his remaining NPV; one
   season's value less its cost is its net value. Never *"surplus value."* Values are stated as a share of
   the salary cap.
-- **Standard terms:** `D0` (draft season), `D+1`, *draft position* (never *"the slot"*), *star value*,
-  *star probability*, *NHLe*, *terminal value* (the value of the control seasons), *performance* (never
-  *"play"*; a forecast of it is *forecasted performance*), *most recent season* (never *"last"*), and
-  *RMSE*, each the same way every time.
+- **Standard terms** (one term per concept, 2.4): `D0` (draft season), `D+1` (seasons are numbered from the
+  draft, never from zero, and a measure says once which seasons it reads), *draft position* (never *"the
+  slot"*), *star value*, *star probability*, *NHLe*, *terminal value* (the value of the control seasons),
+  *performance* (never *"play"*; a forecast of it is *forecasted performance*), *most recent season* (never
+  *"last"*), the *market price regression* and the *market price* it gives (never *"the price line"*; code
+  names keep `price_line`), and *RMSE*.
+- **Structure from the method flow chart.** Each write-up chunk takes its sections from Thomas's method flow
+  chart (`xNPV_All_Files/0 Method Flow.pdf`): one section per box, titled after it, and a roadmap giving the
+  same steps in the same order.
 - **Hockey sanity check:** verify every number and claim against hockey reality (who reaches the NHL,
   when, and at what age). A figure that looks wrong to Thomas is wrong until shown otherwise.
 - **Recount enumerated lists:** verify that *"four decisions"* lists four items. Count before writing
@@ -480,7 +509,9 @@ can see structure.
 - **Simplified walkthroughs drop no step** of the pipeline; discounting is the step that has gone missing
   before.
 - **Thomas edits the Word file himself.** When a document is built by a script, carry each of his edits
-  into the builder before rebuilding, and keep his commented copy in git.
+  into the builder before rebuilding, and keep his commented copy in git. Tracked changes and replies to his
+  comments go in the main file, never a separate suggested-edits copy. His notes, sorted into themes, are in
+  `40_DOCS/Valuing_Prospects_Feedback.md` (run the checks at its end) and `40_DOCS/Valuing_Players_Feedback.md`.
 - **Fewer moving parts.** An added term, parameter, or version is a decision for Thomas, never a side
   effect of a rewrite.
 - **A note that comes back twice was answered wrongly in kind.** Change the approach, not the wording;
@@ -535,20 +566,16 @@ The rewrite:
    4. Attach the evidence (1.3).
    5. Run the mechanical check (2.6); clear every BAN hit and decide every LOOK hit.
    6. Read the draft back once and fix what still tags it as AI-written, or as not Thomas's.
-   7. Check every section against N1 to N7 and list each shortfall with its rule and part; fix them all.
+   7. Run the section review procedure on every section.
    8. Run the final checklist on every sentence, caption, and table.
+   9. For a rebuilt document, count its words against the last version and justify each addition.
 
 ## Final Pre-Delivery Checklist
 
 - [ ] **Facts match the code** and the records that apply today.
 - [ ] **No first person** (*"I"*, *"me"*, *"my"*, *"we"*, *"us"*, *"our"*) and no personification anywhere in academic text.
-- [ ] **N1 to N7 met in every section** (the non-negotiable rules): the problem before the procedure and a
-      roadmap; each section opening on a hand-off (what is settled, the question left) with no closing
-      bridge repeating it; each paragraph's kind named first; verdicts after their evidence; every choice
-      with its reason, cost, how it was set, and its check; every regression set up, shown, and walked
-      through; the sample built step by step; identification argued; linked prose; the expectation and the
-      raw pattern before the regression; specifications compared with the standard tests; each limitation
-      stated where its choice is made.
+- [ ] **The section review procedure run on every section**, so N1 to N7 are met in each and no leftover of a
+      structural change remains.
 - [ ] **Citations** in the form Author (year), data sources included, with a reference list.
 - [ ] **No deferred explanations** (a later section used to excuse a gap here).
 - [ ] **No dev-log leakage** (zero script filenames, internal audit dates, or data-hygiene trivia) and no
@@ -564,7 +591,7 @@ The rewrite:
 - [ ] **Sentences:** every sentence over 30 words read and split or kept on purpose; one fact per sentence.
 - [ ] **Outside facts cited where stated** (CBA rules with their section, trades, draft positions, data start
       dates, outside models); every term defined at first use, roadmap included; both ends of every window
-      explained; each figure labelled as data or model; each transformation explained by its effect.
+      explained (N2); each figure labelled as data or model; each transformation explained by its effect.
 - [ ] **Tense** present for the method, past for history and sample construction; quantifiers scoped; parallel
       lists numbered as their tables; every reworded sentence's facts rechecked.
 - [ ] **Equations and evidence:** updated equation shown each time a term is added, written in full with
