@@ -4588,3 +4588,5 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   gone, the asset classes as Table 2, Section 5 tightened. Then the rules and style review he asked for, as tracked
   suggestions in the built file; the critical item is "Received any player" meeting the finding rule (net gains on both
   measures), not mentioned since the merge. Waits on his accept/reject.
+- DOCS: Gemini's review added to the Findings review file (three edits taken, two not, with reasons); waits on Thomas with
+  the rules and style review.
