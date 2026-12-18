@@ -4579,3 +4579,8 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   "does not hold under either rule"; every after-2022 claim guarded). Tested on a stand-in row; waits on the laptop's rerun
   from step 16.
 - DOCS: Findings v6.10 built on findings_numbers v1.5 (the any-rule defenceman after 2022 holds on neither measure).
+- DECISION (Thomas, 2026-12-18): the any player rule leaves the findings document entirely, Table A2 included ("idgaf
+  honestly"); the played-out trades become one paragraph (no Table 1 column); "No change over time" stays a subsection;
+  Section 5 tightened as Gemini proposed ("gemini on 3"). DOCS: Findings tracked changes and replies for his 14 notes on
+  v6.10 (not yet built; the builder carries the accepted copy). The 18-groups test proposed cut (its groups predate the
+  regression's variables), Thomas to accept or reject.
