@@ -41,7 +41,7 @@ from dotenv import load_dotenv
 load_dotenv()
 OUT = Path(os.environ["OUTPUT_DIR"])
 EXT = OUT / "_extended_run"
-SCRIPT_VERSION = "findings_numbers.py v1.1 (2026-12-17)"   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
+SCRIPT_VERSION = "findings_numbers.py v1.2 (2026-12-17)"   # v1.2: raw means (N7), Table 4 standard errors, the played-out R-squared   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
 N = {"script": SCRIPT_VERSION}
 
 
@@ -82,7 +82,8 @@ def main():
     S2["r2"] = grab(allb, "R-squared")[0]
     S2["played_out"] = {"n": int(re.search(r"fully played out: (\d+) trades", outb).group(1)),
                         "fav": grab(outb, "favoured club ahead"), "fav_nz": grab(outb, "the same, sides with a result of exactly zero set aside"),
-                        "slope": grab(outb, "slope of result on grade")}
+                        "slope": grab(outb, "slope of result on grade"),
+                        "r2": grab(outb, "R-squared")[0]}                    # v1.2: Table 1's played-out R-squared
     assert abs(S2["war"]["slope"][0] - grab(allb, "slope of result on grade")[0]) < 5e-4      # GUARD: the same test
     N["s2"] = S2
 
@@ -127,6 +128,14 @@ def main():
         REP[f"{rule}|{col}"] = {o: [row(rep, rule=rule, col=col, outcome=o).estimate, row(rep, rule=rule, col=col, outcome=o).p]
                                 for o in OUTC[:2]}
     N["replication"] = REP
+    # v1.2 (Thomas, 2026-12-17: Table 4 in the format of Tables 3 and 5): estimate, standard error, p
+    N["replication_full"] = {k: {o: [row(rep, rule=k.split("|")[0], col=k.split("|")[1], outcome=o).estimate,
+                                     row(rep, rule=k.split("|")[0], col=k.split("|")[1], outcome=o).se,
+                                     row(rep, rule=k.split("|")[0], col=k.split("|")[1], outcome=o).p] for o in OUTC[:2]}
+                             for k in REP}
+    for k in REP:                                                             # GUARD: the same rows as the two-number form
+        for o in OUTC[:2]:
+            assert REP[k][o][0] == N["replication_full"][k][o][0] and REP[k][o][1] == N["replication_full"][k][o][2], (k, o)
     N["replication_n"] = int(rep["n_trades"].iloc[0])
 
     t10 = pd.read_csv(OUT / "top10_swap.csv")
@@ -216,6 +225,27 @@ def main():
         if isinstance(o, (np.integer,)):
             return int(o)
         return o
+    # ---- v1.2: the raw pattern before the regression (N7; Thomas, 2026-12-17) ---------------------------------------------
+    # On the regression's own rows (one_regression.frame(): the two-team trades of the declared window, first and second
+    # club), the trades in which only one club received the characteristic (its difference variable is +1 or -1), and that
+    # club's trade-day grade and realized value on WAR: mean, standard error of the mean, trades. $M at the 2025-26 cap.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("one_regression", Path(__file__).parent / "one_regression.py")
+    OR = importlib.util.module_from_spec(spec); spec.loader.exec_module(OR)
+    A, B = OR.frame()[:2]
+    assert len(A) == len(B) == N["reg_n"], (len(A), len(B), N["reg_n"])        # GUARD: the regression's 556 trades
+    RAW = {}
+    for rule, col in (("main player rule", "main_clause"), ("any player rule", "any_clause"), ("main player rule", "age28"),
+                      ("main player rule", "defence")):
+        d = A[col].astype(float).values - B[col].astype(float).values
+        assert set(np.unique(d)) <= {-1.0, 0.0, 1.0}, (col, np.unique(d))
+        RAW[f"{rule}|{col}"] = {"n": int((d != 0).sum())}
+        for lab, y in (("trade-day grade", "net_M"), ("realized value, WAR", "out_net_M")):
+            v = np.concatenate([A[y].values[d == 1], B[y].values[d == -1]]).astype(float)
+            RAW[f"{rule}|{col}"][lab] = [float(v.mean()), float(v.std(ddof=1) / np.sqrt(len(v)))]
+        print(f"  raw {rule} {col}: {RAW[f'{rule}|{col}']}")
+    N["raw"] = RAW
+
     (OUT / "findings_doc" / "numbers.json").write_text(json.dumps(clean(N), indent=1), encoding="utf-8")
     print(f"  wrote {OUT / 'findings_doc' / 'numbers.json'}")
     print(f"  re-valuation share {N['revalued_share']:.3f}; clubs with two or more players {N['clubs_two_plus']}; "
