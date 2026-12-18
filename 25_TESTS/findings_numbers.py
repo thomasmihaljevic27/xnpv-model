@@ -41,7 +41,7 @@ from dotenv import load_dotenv
 load_dotenv()
 OUT = Path(os.environ["OUTPUT_DIR"])
 EXT = OUT / "_extended_run"
-SCRIPT_VERSION = "findings_numbers.py v1.0 (2026-11-25)"
+SCRIPT_VERSION = "findings_numbers.py v1.1 (2026-12-17)"   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
 N = {"script": SCRIPT_VERSION}
 
 
@@ -179,6 +179,11 @@ def main():
     cps = list(op["c_p"].dropna()) + list(gb["p"].dropna())   # the beyond-its-price p, each group, both rules, WAR and GV
     N["groups_n"] = int(len(set(op["group"]) | set(gb["group"])))
     N["smallest_c_p"] = float(min(cps))
+    # v1.1 (Thomas, 2026-12-17: Game Value removed from the findings document): the same minimum over the WAR rows alone
+    assert set(op["outcome"]) == {"outcome, WAR", "outcome, Game Value"} and set(gb["outcome"]) == {"outcome, WAR", "outcome, Game Value"}, (set(op["outcome"]), set(gb["outcome"]))
+    cpw = list(op.loc[op["outcome"] == "outcome, WAR", "c_p"].dropna()) + list(gb.loc[gb["outcome"] == "outcome, WAR", "p"].dropna())
+    assert 0 < len(cpw) < len(cps), (len(cpw), len(cps))
+    N["smallest_c_p_war"] = float(min(cpw))
     wo = pd.read_csv(OUT / "who_overpaid.csv")
     sc = wo[(wo["part"] == "A, scope") & (wo["term"] == "futures for players") & (wo["scope"] == "declared window")]
     N["sellers_cap_held"] = {r["outcome"]: [r["with"], r["se"], r["p"]] for _, r in sc.iterrows()}

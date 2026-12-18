@@ -4537,3 +4537,11 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DOCS: "Valuing Prospects" v1.31: Tables 2-4 carry each regression's test across all seasons; the three remaining tests in
   table notes, so every p-value in the text is in a table. No model change.
 - DOCS: "Valuing Prospects" v1.32: Thomas's edits on v1.31 carried in; the final writing sweep applied as triaged. No model change.
+
+### Change log, 2026-12-17 (Findings v6.0 builder; Game Value out of the findings)
+
+- DECISION (Thomas, with Karl): Game Value is removed from the findings document; the thesis does not present an expected-goals
+  model. It decided no finding (the finding rule is trade-day xNPV and realized NPV on WAR). Valuing Players and the flow chart
+  still describe it: Thomas to decide.
+- DOCS: findings_doc.js v6.0 restructured to the flow chart (not yet built; numbers.json is on the laptop); findings_numbers.py
+  v1.1 adds the WAR-only smallest group p-value. No model change.
