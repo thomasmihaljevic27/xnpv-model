@@ -38,7 +38,7 @@ from dotenv import load_dotenv
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "20_CODE"))
 load_dotenv()
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
-SCRIPT_VERSION = "backtest_cuts.py v1.6 (2026-11-19)"   # v1.6: the reference check re-pinned to backtest.py v1.8 (sellers for just picks and prospects; clauses filled); v1.5: XNPV_OUTCOME_PART=played, the seasons played only; v1.4: each club side's traits written (backtest_cuts*_sides.csv) for joint_regression.py; v1.3: the reference check skipped, and said so, under the original-term sensitivity; v1.2: the reference check on the back-test after pick_curve v1.12; v1.1: the extended trades (scope), three cap eras, retention by period
+SCRIPT_VERSION = "backtest_cuts.py v1.7 (2026-12-18)"   # v1.7: the reference check compares the extended run's declared window with the declared run beside it, instead of pinned figures; v1.6: the reference check re-pinned to backtest.py v1.8 (sellers for just picks and prospects; clauses filled); v1.5: XNPV_OUTCOME_PART=played, the seasons played only; v1.4: each club side's traits written (backtest_cuts*_sides.csv) for joint_regression.py; v1.3: the reference check skipped, and said so, under the original-term sensitivity; v1.2: the reference check on the back-test after pick_curve v1.12; v1.1: the extended trades (scope), three cap eras, retention by period
 # Which trades (protocol, "The extended trades"): "declared" = 2017-07-01 to 2022-03-28 (the default, and the only scope
 # the live 30_OUTPUT holds); "new" = after 2022-03-28 (the replication); "all". Set XNPV_CUTS_SCOPE; run with OUTPUT_DIR
 # pointing at 30_OUTPUT/_extended_run for "new" and "all".
@@ -192,14 +192,33 @@ def main():
     # outcomes were +0.900 and GV +1.009: C1 275 sides +1.54 / +0.913 / GV +1.022;
     # C2 315 sides -0.57; C6 66 sides -2.95). v1.6 (2026-11-19, protocol: backtest.py v1.8's sellers for just picks and
     # prospects and clauses filled from CapWages): C1 137 sides +1.28 / +0.904 / GV +0.946; C6 88 sides -2.81; C2 unchanged
+    # v1.7 (2026-12-18): the four trades the window had left out are valued (567 trades), which moves the groups on purpose.
+    # The check now asks what it was for: the extended run's declared window must reproduce the declared run itself, run
+    # beside it on the same machine (30_OUTPUT/backtest_sides.csv and its Game Value twin). The figures are logged each run.
+    # Pinned before v1.7: C1 137 sides +1.2813 / +0.9037 / GV +0.9464; C2 315 sides -0.57; C6 88 sides -2.8109.
     if os.environ.get("XNPV_TERM_BASIS", "remaining") == "remaining" and PART == "all":
+        def protocol_groups(fr):
+            c1 = fr[fr["g_futures"]]
+            return {"C1 sides": len(c1), "C1 forecast": c1["net_M"].mean(), "C1 outcome": c1["out_net_M"].mean(),
+                    "C1 GV outcome": c1["gv_net_M"].mean(), "C2 sides": int(fr["g_buyer"].sum()),
+                    "C2 forecast": fr.loc[fr["g_buyer"], "net_M"].mean(), "C6 sides": int(fr["g_clause"].sum()),
+                    "C6 forecast": fr.loc[fr["g_clause"], "net_M"].mean()}
         ref = s[s["trade_date"] <= DECLARED_END]          # the declared window, whatever the scope: it must not have moved
-        c1 = ref[ref["g_futures"]]
-        assert len(c1) == 137 and abs(c1["net_M"].mean() - 1.2813) < 0.0005 and abs(c1["out_net_M"].mean() - 0.9037) < 0.0005
-        assert abs(c1["gv_net_M"].mean() - 0.9464) < 0.0005
-        assert ref["g_buyer"].sum() == 315 and abs(ref.loc[ref["g_buyer"], "net_M"].mean() + 0.57) < 0.005
-        assert ref["g_clause"].sum() == 88 and abs(ref.loc[ref["g_clause"], "net_M"].mean() + 2.8109) < 0.0005
-        log(f"  reference check PASS: the protocol's C1 (137 sides), C2 (315) and C6 (88) reproduce their recorded means")
+        mine = protocol_groups(ref)
+        log("  the protocol's groups in the declared window: " + "; ".join(f"{k} {v:+.4f}" if isinstance(v, float) else f"{k} {v}" for k, v in mine.items()))
+        live = OUTPUT_DIR.parent if OUTPUT_DIR.name == "_extended_run" else None
+        if live is not None and (live / "backtest_sides.csv").exists() and (live / "backtest_sides_gv_adj.csv").exists():
+            d = pd.read_csv(live / "backtest_sides.csv")
+            dg = pd.read_csv(live / "backtest_sides_gv_adj.csv")
+            assert (d[key + ["net_M"]].round(6) == dg[key + ["net_M"]].round(6)).all().all()
+            d["gv_net_M"] = dg["out_net_M"].values
+            d = d[d["complete"] & (d["trade_date"] <= DECLARED_END)]
+            theirs = protocol_groups(d)
+            bad = [k for k in mine if abs(float(mine[k]) - float(theirs[k])) > 1e-6]
+            assert not bad, f"GUARD: the extended run's declared window differs from the declared run in {bad}: {mine} against {theirs}"
+            log(f"  reference check PASS: the extended run's declared window reproduces the declared run ({live})")
+        else:
+            log("  reference check: figures logged; no declared run beside this folder to compare with")
     else:
         log("  reference check NOT RUN: a sensitivity (XNPV_TERM_BASIS or XNPV_OUTCOME_PART), whose group means differ by design")
     if SCOPE == "declared":
