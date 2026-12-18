@@ -4569,3 +4569,8 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   declared run instead of pinned figures. The window has 567 trades; the Findings figures move with the laptop run.
 - DECISION (Thomas, 2026-12-18): the former top-10 pick replaces the former top-15 pick in the main regression under both rules and
   is reported as a regular finding, with no exploratory label and no sentence about the earlier cutoff. Backtest_Protocol amended.
+- RESULT (laptop run, findings_numbers v1.4): with the former top-10 pick in the regression, the defenceman is a finding under
+  the any player rule too (trade day p = 0.048, was 0.066; realized p = 0.003), and the games share is significant in realized
+  NPV alone under the main player rule (p = 0.047, was 0.055). The other findings hold. DOCS: findings_doc.js v6.9 reports both
+  (Section 4's finding list and any-rule paragraph; one games-share sentence under "Other characteristics"), and carries the
+  hyphen in Section 1's three equations from Thomas's saved copy. Built; validation passed; doc_check BAN 0.

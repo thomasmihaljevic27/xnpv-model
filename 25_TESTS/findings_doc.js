@@ -72,6 +72,11 @@
 // regression in place of the former top-15 pick under both rules (one_regression v2.5); the exploratory subsection and its
 // table removed; Tables 3 and 4 carry its rows; its own subsection; the conclusion's four findings. Needs numbers.json from
 // findings_numbers v1.4.
+// v6.9 (2026-12-18): on the laptop's v1.4 numbers the defenceman is a finding under the any player rule too (trade day
+// p = 0.048, realized p = 0.003), so Section 3 names it under both rules and the any-rule paragraph reports both p-values.
+// The games share is significant in realized NPV alone under the main player rule (p = 0.047): one sentence in 'Other
+// characteristics' says so and why it is not a finding.
+// Thomas's saved copy (ee0d8bc) has a hyphen for the minus sign in Section 1's three equations; carried.
 // v6.7 (2026-12-18; his copy ec1b0d6, the rounds of 2026-12-18 afternoon as he left them, and the laptop's numbers.json after
 // the four left-out trades were valued, 567 trades): his Section 1 and Section 3 rewrites; Gemini's points he kept; Section 4
 // rebuilt on his notes (no limitation paragraph; the plain-averages table removed, as he rejected its move); Sections 5-6's
@@ -106,7 +111,7 @@ if (process.env.FINDINGS_NUMBERS && !process.env.DOC_OUT) throw new Error("FINDI
 const N = JSON.parse(fs.readFileSync(process.env.FINDINGS_NUMBERS || path.join(ROOT, "30_OUTPUT", "findings_doc", "numbers.json"), "utf8"));
 if (!N.pick_lookahead) throw new Error("numbers.json has no pick_lookahead: run findings_numbers.py v1.3");
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Findings.docx");   // 2026-11-24: renamed by Thomas
-const VERSION = "findings_doc.js v6.8";
+const VERSION = "findings_doc.js v6.9";
 const TEXT = [];
 // the thesis hook (thesis_doc.js v1.0): when the combined thesis draft requires this file it first sets
 // global.XNPV_THESIS, which renumbers each string for its chapter and sets each heading's level and number. Unset (this
@@ -200,8 +205,8 @@ const r_ = (rule, col, o = 0) => R[rule][col][O[o]];
 const REP = N.replication, S4 = N.s4;
 const isFinding = (rule, col) => { const a = r_(rule, col, 0), b = r_(rule, col, 1); return a[2] < 0.05 && b[2] < 0.05 && Math.sign(a[0]) === Math.sign(b[0]); };
 if (!R[MR].top10 || !R[AR].any_top10) throw new Error("numbers.json has no former top-10 term: run findings_numbers.py v1.4 on one_regression v2.5");
-for (const [rule, col] of [[MR, "main_clause"], [AR, "any_clause"], [MR, "age28"], [MR, "defence"], [MR, "top10"], [AR, "any_top10"]]) if (!isFinding(rule, col)) throw new Error(`${rule} ${col} is no longer a finding: rewrite Section 3`);
-for (const [rule, col] of [[AR, "any_age28"], [AR, "any_defence"], [MR, "goalie"], [MR, "age32"]]) if (isFinding(rule, col)) throw new Error(`${rule} ${col} is now a finding: rewrite Section 3`);
+for (const [rule, col] of [[MR, "main_clause"], [AR, "any_clause"], [MR, "age28"], [MR, "defence"], [AR, "any_defence"], [MR, "top10"], [AR, "any_top10"]]) if (!isFinding(rule, col)) throw new Error(`${rule} ${col} is no longer a finding: rewrite Section 3`);
+for (const [rule, col] of [[AR, "any_age28"], [MR, "goalie"], [MR, "age32"]]) if (isFinding(rule, col)) throw new Error(`${rule} ${col} is now a finding: rewrite Section 3`);
 const reduce = (mc, ac) => O.map((_, i) => 1 - r_(AR, ac, i)[0] / r_(MR, mc, i)[0]);
 const rangePct = (xs) => `${Math.round(100 * Math.min(...xs))}% to ${Math.round(100 * Math.max(...xs))}%`;
 
@@ -242,14 +247,14 @@ add(P(`Because WAR is reported as a full-season total (Bacon, 2026a), NHL game r
 add(H2("Trade-day xNPV"));
 add(P(`First, each trade in the sample period is evaluated on the day it took place. Each asset is valued by either the player, draft pick, or prospect model, and that value is its expected net present value (xNPV). A club's trade-day xNPV is the xNPV of what it received less the xNPV of what it gave up:`));
 // v6.6: a non-breaking hyphen, the run set upright after packing
-add(EQ(["trade\u2011day xNPV = ", ["sum", "a ∈ received", [SUB("xNPV", "a")]], " − ", ["sum", "a ∈ given", [SUB("xNPV", "a")]]]));
+add(EQ(["trade\u2011day xNPV = ", ["sum", "a ∈ received", [SUB("xNPV", "a")]], " - ", ["sum", "a ∈ given", [SUB("xNPV", "a")]]]));
 add(P(`A positive trade-day xNPV means the club received more than it gave up, at the models' prices, while a negative value means it paid too much. Every value lost by one club is gained by the other, so the two clubs' trade-day xNPV always sum to zero.`));
 add(H2("What each asset delivered"));
 add(P(`Second, what each asset delivered after the trade, whichever club held it, is valued at the same market price. A traded draft pick is linked to the player later selected with it, once its draft has been held.`));
 add(P(`Many traded assets are still under contract or club control after 2025-26, so their remaining seasons are re-valued at the 2026-27 valuation season, with the information gained since the trade. These include a contract that runs past 2025-26, the remaining club control of a drafted player, and every season of a draft pick or prospect who has not yet reached the NHL. An asset's net present value (NPV) is:`));
-add(EQ([SUB("NPV", "a"), " = ", ["sum", "s ≤ 2025-26", [["()", [SUB("V", "as"), " − ", SUB("C", "as")]], " × cap*/", SUB("cap", "s")]], " + ", SUB("R", "a")]));
+add(EQ([SUB("NPV", "a"), " = ", ["sum", "s ≤ 2025-26", [["()", [SUB("V", "as"), " - ", SUB("C", "as")]], " × cap*/", SUB("cap", "s")]], " + ", SUB("R", "a")]));
 add(P(`Here V_{as} and C_{as} are season s's value and cost in that season's dollars, cap_{s} is that season's cap, cap* is the 2025-26 cap, and R_{a} is the asset's re-valued xNPV, for its seasons from 2026-27 on, valued at the 2026-27 valuation season. Restating each season at the 2025-26 cap is the models' discount at the cap's actual growth, as for a drafted player. A club's realized NPV is the NPV of what it received less the NPV of what it gave up:`));
-add(EQ(["realized NPV = ", ["sum", "a ∈ received", [SUB("NPV", "a")]], " − ", ["sum", "a ∈ given", [SUB("NPV", "a")]]]));
+add(EQ(["realized NPV = ", ["sum", "a ∈ received", [SUB("NPV", "a")]], " - ", ["sum", "a ∈ given", [SUB("NPV", "a")]]]));
 add(P(`The re-valued portion of NPV, R_{a}, is ${pct(N.revalued_share)} of the clubs' realized NPV, both summed in absolute value, in the regressions below. It arises mostly from draft picks and prospects who have not yet reached the NHL and contracts that run past 2025-26. Only performance in the regular season is valued, so a rental's value to a contender in the playoffs is not counted, which would make the clubs that acquire rentals look worse than they are.`));
 
 // =====================================================================================================================
@@ -334,8 +339,8 @@ add(P(`A finding could still rest on the models' view of seasons not yet played,
 // =====================================================================================================================
 add(H2("Which characteristics meet the rule"));
 // v6.7: the plain-averages paragraph and table removed (Thomas rejected their move after the findings table)
-add(P(`${T("find")} shows the characteristics that meet the rule. A player with a contract clause, a no-trade or no-move clause, and a former top-10 draft pick are findings under both rules. A player aged 28 to 31 and a defenceman are findings under the main player rule. In each case the coefficient is negative, with the club that received such a player behind on trade day, and further behind in realized NPV.`));
-for (const [rule, col] of [[MR, "main_clause"], [AR, "any_clause"], [MR, "age28"], [MR, "defence"], [MR, "top10"], [AR, "any_top10"]]) if (!(r_(rule, col, 1)[0] < r_(rule, col, 0)[0] && r_(rule, col, 0)[0] < 0)) throw new Error(`${col}: not further behind in realized NPV`);
+add(P(`${T("find")} shows the characteristics that meet the rule. A player with a contract clause (a no-trade or no-move clause), a defenceman, and a former top-10 draft pick are findings under both rules. A player aged 28 to 31 is a finding under the main player rule. In each case the coefficient is negative, with the club that received such a player behind on trade day, and further behind in realized NPV.`));
+for (const [rule, col] of [[MR, "main_clause"], [AR, "any_clause"], [MR, "age28"], [MR, "defence"], [AR, "any_defence"], [MR, "top10"], [AR, "any_top10"]]) if (!(r_(rule, col, 1)[0] < r_(rule, col, 0)[0] && r_(rule, col, 0)[0] < 0)) throw new Error(`${col}: not further behind in realized NPV`);
 add(TT("find", "The findings: the club that received the player"));
 const FROW = [["A player with a contract clause", MR, "main_clause"], ["", AR, "any_clause"], ["A player aged 28 to 31", MR, "age28"], ["", AR, "any_age28"], ["A defenceman", MR, "defence"], ["", AR, "any_defence"], ["A former top-10 draft pick", MR, "top10"], ["", AR, "any_top10"]];
 add(TABLE(["Club received", "Rule", "Trade-day xNPV", "Realized NPV", "Realized NPV, seasons played"],
@@ -358,7 +363,9 @@ if (!(r_(MR, "top10", 2)[2] < 0.05 && r_(MR, "top10", 2)[0] < 0)) throw new Erro
 add(H2("Former top-10 draft picks"));
 add(P(`A club that received a main player who was a former top-10 draft pick came out ${sh(-r_(MR, "top10", 0)[0])} of the cap behind on trade day and ${sh(-r_(MR, "top10", 1)[0])} in realized NPV, compared with a player drafted lower or not drafted, and the result holds on the seasons played. Under the any player rule the club came out ${sh(-r_(AR, "any_top10", 0)[0])} and ${sh(-r_(AR, "any_top10", 1)[0])} behind. A top-10 draft position marks a player as one of the most highly regarded of his draft, a reputation that can follow him after his draft years. One reading is that clubs pay for that reputation beyond the performance the models forecast for him.`));
 add(H2("Why the rules may differ"));
-add(P(`Under the any player rule a cheaper second player who is 28 to 31, or a defenceman, puts his club in the group, so the effects are smaller than under the main player rule: by ${rangePct(reduce("age28", "any_age28"))} for age and ${rangePct(reduce("defence", "any_defence"))} for defencemen across the three measures. Cheaper players in a deal, who may be included to ensure salary cap compliance, dilute the effect. Under the any player rule, age 28 to 31 is not statistically significant (p = ${f3(r_(AR, "any_age28", 0)[2])} on trade day and ${f3(r_(AR, "any_age28", 1)[2])} in realized NPV), and for defencemen the trade-day coefficient is not (p = ${f3(r_(AR, "any_defence", 0)[2])}).`));
+add(P(`Under the any player rule a cheaper second player who is 28 to 31, or a defenceman, puts his club in the group, so the effects are smaller than under the main player rule: by ${rangePct(reduce("age28", "any_age28"))} for age and ${rangePct(reduce("defence", "any_defence"))} for defencemen across the three measures. Cheaper players in a deal, who may be included to ensure salary cap compliance, dilute the effect. Under the any player rule, age 28 to 31 is not statistically significant (p = ${f3(r_(AR, "any_age28", 0)[2])} on trade day and ${f3(r_(AR, "any_age28", 1)[2])} in realized NPV). The defenceman coefficients remain statistically significant on both measures (p = ${f3(r_(AR, "any_defence", 0)[2])} on trade day and ${f3(r_(AR, "any_defence", 1)[2])} in realized NPV).`));
+// v6.9: the sentence above says age 28 to 31 is significant on neither measure under the any player rule
+if (!(r_(AR, "any_age28", 0)[2] >= 0.05 && r_(AR, "any_age28", 1)[2] >= 0.05)) throw new Error("any_age28 is now significant on a measure: rewrite the any player rule paragraph");
 add(H2("The trades after March 2022"));
 const rp = (k, o) => REP[k][O[o]];
 add(P(`The same regression on the ${comma(N.replication_n)} two-club trades from June 2022 to March 2026 tests whether the findings hold out of the regression sample (${T("rep")}). Because these trades have had at most four seasons to observe results from, most of their realized NPV is re-valued, so trade-day xNPV is the better measure for them. Age 28 to 31 holds on both. The contract clause holds on trade day under both rules but not in realized NPV. The former top-10 draft pick holds in realized NPV under both rules but not on trade day. The defenceman finding does not hold.`));
@@ -373,10 +380,10 @@ add(CAPTION(`The regression of Section 3 on ${comma(N.replication_n)} two-club t
 add(H2("Other characteristics"));
 const sig = (t) => t[2] < 0.05;
 const classify = (rows, rule) => {
-  const g = { td: [], none: [] };
+  const g = { td: [], real: [], none: [] };
   rows.forEach(([lab, col]) => { const x = R[rule][col];
     if (sig(x[O[0]]) && sig(x[O[1]])) throw new Error(`${col} meets the finding rule: rewrite`);
-    if (sig(x[O[0]])) g.td.push(lab); else if (sig(x[O[1]])) throw new Error(`${col} significant in realized NPV alone: add a sentence`);
+    if (sig(x[O[0]])) g.td.push(lab); else if (sig(x[O[1]])) g.real.push(col);
     else g.none.push(lab); });
   return g; };
 const lc = (s_) => s_.charAt(0).toLowerCase() + s_.slice(1);
@@ -384,15 +391,19 @@ const listAnd = (xs) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).j
 const OCLR = [["A goaltender", "goalie"], ["A player aged 32 or over", "age32"], ["A player with two seasons left", "left2"], ["A player with three or more seasons left", "left3"],
   ["Recent production", "trailing_war"], ["Production above the forecast", "rep_gap"], ["The games share", "gp_share_last"]];
 const OCL = classify(OCLR, MR);
+// v6.9: a characteristic significant in realized NPV alone gets its own sentence; only the games share has one written
+OCL.real.forEach((col) => { if (col !== "gp_share_last") throw new Error(`${col} significant in realized NPV alone: add a sentence`); });
+if (OCL.real.includes("gp_share_last") && !(R[MR].gp_share_last[O[1]][0] < 0)) throw new Error("games share: realized coefficient no longer negative; rewrite");
+const OCLREAL = OCL.real.includes("gp_share_last") ? ` The games share is statistically significant in realized NPV alone (p = ${f3(R[MR].gp_share_last[O[1]][2])}). Players who had played every game of their most recent season left their new clubs ${sh(-R[MR].gp_share_last[O[1]][0])} of the cap behind in realized NPV, compared with players who had played none. By the finding rule, a result on one measure alone cannot be separated from an error in the models or from luck after the trade.` : "";
 OCLR.forEach(([lab, col]) => { const x = R[MR][col][O[0]]; if (x[2] < 0.05 && x[0] > 0) throw new Error(`${col}: a positive trade-day coefficient; the "paid more" sentence is wrong`); });
-add(P(`The other characteristics of the player received are in ${T("A1")}, under the main player rule. None is a finding. ${listAnd(OCL.td.map((x, i) => (i ? lc(x) : x)))} ${OCL.td.length > 1 ? "are" : "is"} statistically significant on trade day but not in realized NPV. Clubs paid more than the models' value for ${OCL.td.length > 1 ? "them" : "it"}, and realized NPV shows no loss, so by the finding rule ${OCL.td.length > 1 ? "these may be errors" : "this may be an error"} of the models rather than of the clubs. ${listAnd(OCL.none.map((x, i) => (i ? lc(x) : x)))} ${OCL.none.length > 1 ? "are" : "is"} not statistically significant in either regression.`));
+add(P(`The other characteristics of the player received are in ${T("A1")}, under the main player rule. None is a finding. ${listAnd(OCL.td.map((x, i) => (i ? lc(x) : x)))} ${OCL.td.length > 1 ? "are" : "is"} statistically significant on trade day but not in realized NPV. Clubs paid more than the models' value for ${OCL.td.length > 1 ? "them" : "it"}, and realized NPV shows no loss, so by the finding rule ${OCL.td.length > 1 ? "these may be errors" : "this may be an error"} of the models rather than of the clubs.${OCLREAL} ${listAnd(OCL.none.map((x, i) => (i ? lc(x) : x)))} ${OCL.none.length > 1 ? "are" : "is"} not statistically significant in either regression.`));
 add(H2("Types of trade"));
 const TCL = classify([["Selling a player for just draft picks and prospects", "t_futures"], ["Buying at the deadline", "t_deadline_buyer"], ["Buying earlier in the season", "t_other_buyer"], ["Receiving a rental", "t_rental"], ["Retaining salary", "m_retained"],
   ["Receiving one asset for two or more", "t_single"], ["Being paid to take on a contract to clear cap", "t_dump"], ["A new general manager selling his predecessor's contract", "t_newgm"], ["Receiving a restricted free agent in his final contract season", "m_rfa"], ["Receiving only picks in rounds 6 and 7", "t_late"]], MR);
 for (const col of ["t_rental", "t_deadline_buyer", "m_retained", "m_rfa", "t_late", "t_newgm"]) if (R[MR][col][O[0]][2] < 0.05 || R[MR][col][O[1]][2] < 0.05) throw new Error(`${col} is significant: the list of trade types is wrong`);
 add(P(`The characteristics of the trade itself are also in ${T("A1")}, and none is a finding. ${listAnd(TCL.td.map((x, i) => (i ? lc(x) : x)))} ${TCL.td.length > 1 ? "are" : "is"} statistically significant on trade day alone, which by the finding rule may be the models' error rather than the clubs'. Rentals, deadline buying, retained salary, restricted free agents, late-round draft picks, and a new general manager selling his predecessor's contracts are not statistically significant in either regression.`));
 if (typeof N.smallest_c_p_war !== "number") throw new Error("numbers.json has no smallest_c_p_war: run findings_numbers.py v1.1");
-add(P(`Nor did any type of trade deliver more or less than its trade-day xNPV predicted. This is tested across ${N.groups_n} groups of trades defined by the characteristics in Tables A1 and A2, under both rules, by regressing each club's realized NPV on its trade-day xNPV and a dummy variable for the group. The smallest p-value on a group's dummy variable is ${f3(N.smallest_c_p_war)}. The groups include the contract clause, age 28 to 31 and defenceman findings, so for them too realized NPV did not differ statistically significantly from what trade-day xNPV predicted. A result that is not statistically significant does not show that the market prices that kind of trade correctly. It shows only that these trades give no statistically significant evidence that it misprices it.`));
+add(P(`Nor did any type of trade deliver more or less than its trade-day xNPV predicted. This is tested across ${N.groups_n} groups of trades defined by the characteristics in Tables A1 and A2, under both rules, by regressing each club's realized NPV on its trade-day xNPV and a dummy variable for the group. The smallest p-value on a group's dummy variable is ${f3(N.smallest_c_p_war)}. The groups include the contract clause, age 28 to 31, and defenceman findings, so for them too realized NPV did not differ statistically significantly from what trade-day xNPV predicted. A result that is not statistically significant does not show that the market prices that kind of trade correctly. It shows only that these trades give no statistically significant evidence that it misprices it.`));
 add(H2("No change over time"));
 const TR = N.trend;
 add(P(`The gap between what clubs paid and the models' value did not change over the period. From 2017-18 to 2021-22 the size of the gap between the two clubs, measured as the larger club's trade-day xNPV, changed by ${sh(TR["trade-day grade"][0], 3)} of the cap a season (standard error ${fx(TR["trade-day grade"][1] * K25, 3)}, p = ${f3(TR["trade-day grade"][2])}), and that of their realized NPV by ${sh(TR["realized value, WAR"][0], 3)} (standard error ${fx(TR["realized value, WAR"][1] * K25, 3)}, p = ${f3(TR["realized value, WAR"][2])}). Neither is statistically significant, which does not show that pricing was stable, only that no change was detected.`));
