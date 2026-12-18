@@ -4560,3 +4560,6 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DECISION (Thomas): "the price line" retired in every document and in CLAUDE.md and the writing-style skill; "the market price
   regression" and "the market price" in its place (code names unchanged). Valuing Players and Valuing Draft Picks carry it as
   tracked changes; builders follow his acceptance. No model change.
+- DECISION (Thomas): the window keeps its July 1, 2017 start, with its true reasons stated (contract records, retained salary,
+  the pick curve's sample). CODE: traded_pick_values v1.3, traded_player_values v1.7, page_2017_values v1.10 value three of the
+  four excluded trades; not yet run live. No model change to any valuation rule.

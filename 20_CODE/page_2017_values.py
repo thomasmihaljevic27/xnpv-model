@@ -48,7 +48,10 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "page_2017_values.py v1.9 (2026-10-21)"   # v1.9: the chance of playing leaves the same contracts out; v1.8: LTIR known at the trade; v1.7: "UFA (No QO)" keeps its UFA year; v1.6: extensions signed on the trade date left out; v1.5: text-only retentions; v1.4: season left, retained salary; v1.3: pages found here
+SCRIPT_VERSION = "page_2017_values.py v1.10 (2026-12-18)"   # v1.10: a hand-verified position where no record gives one; v1.9: the chance of playing leaves the same contracts out; v1.8: LTIR known at the trade; v1.7: "UFA (No QO)" keeps its UFA year; v1.6: extensions signed on the trade date left out; v1.5: text-only retentions; v1.4: season left, retained salary; v1.3: pages found here
+# v1.10 (2026-12-18; Thomas): positions checked by hand where neither PuckPedia nor a WAR row gives one, each with its
+# source. Adam Chapie (Washington, 2018-02-09) never played an NHL game; Elite Prospects lists him as a forward (player 61423).
+POSITION_HAND = {"adam chapie": "F"}
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contract_source as CS                         # noqa: E402
@@ -152,6 +155,8 @@ def main():
             pg = "D" if POS_WAR[nn].startswith("D") else "F"
         elif nn in GOALIE_NAMES:
             pg = "G"
+        elif nn in POSITION_HAND:
+            pg = POSITION_HAND[nn]
         else:
             pg = None
         if pg is None:

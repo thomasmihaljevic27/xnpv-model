@@ -37,7 +37,7 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "traded_player_values.py v1.6 (2026-10-21)"   # v1.6: the chance of playing leaves the same contracts out; v1.5: LTIR known at the trade; v1.4: signed on the trade date left out; v1.3: text-only retentions; v1.2: season left, retained salary; v1.1: rights only
+SCRIPT_VERSION = "traded_player_values.py v1.7 (2026-12-18)"   # v1.7: an NHL id from the PuckPedia export by name where the trade data give none; v1.6: the chance of playing leaves the same contracts out; v1.5: LTIR known at the trade; v1.4: signed on the trade date left out; v1.3: text-only retentions; v1.2: season left, retained salary; v1.1: rights only
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contract_source as CS                         # noqa: E402
@@ -63,6 +63,15 @@ def main():
            if pd.notna(c)}
     pc, _ = CS.load_contracts()
     PPID = {int(b): int(a) for a, b in zip(pc["player_id"], pc["nhl_id"]) if pd.notna(a) and pd.notna(b)}
+    # v1.7 (2026-12-18; Thomas: Mike Sislo "definitely played"): an undrafted veteran whose NHL id neither the prospect
+    # model's bridge nor the draft linkage gives is looked up in the PuckPedia export by full name, accepted only when the
+    # name holds exactly one NHL id (Sislo: 8476209). Names that are ambiguous stay unvalued, never guessed.
+    _full = (pc["first_name"].astype("object").fillna("").map(str).str.strip() + " "
+             + pc["last_name"].astype("object").fillna("").map(str).str.strip()).str.lower()
+    _ids = pd.DataFrame({"name": _full, "nhl_id": pc["nhl_id"]}).dropna().drop_duplicates()
+    _cnt = _ids.groupby("name")["nhl_id"].nunique()
+    ID_BY_NAME = {n: int(i) for n, i in zip(_ids["name"], _ids["nhl_id"]) if _cnt[n] == 1}
+    by_name = []
     eng = CN.NPVEngine()
     # v1.2 (Thomas, 2026-10-19: "Yes, include retained salary"): the retained share of each asset's cap hit;
     # v1.3 (2026-10-20): from trade_page.retention(), the ledger's fields or, for the 15 it left unread, its text
@@ -75,6 +84,10 @@ def main():
         nid = next((int(r[c]) for c in ("nhl_id", "nhl_id_undrafted") if c in r and pd.notna(r[c])), None)
         if nid is None and pd.notna(r.get("draftYear")) and pd.notna(r.get("pick")):
             nid = LID.get((int(r["draftYear"]), int(r["pick"])))
+        if nid is None:
+            nid = ID_BY_NAME.get(str(r["player_name"]).strip().lower())
+            if nid is not None:
+                by_name.append(f"{r['player_name']} ({r['trade_date']}): {nid}")
         rec = {"asset_id": r["asset_id"], "trade_date": r["trade_date"], "trade_season": r["trade_season"],
                "valuation_page": y, "post_season": y != int(r["trade_season"]), "player_name": r["player_name"],
                "acquiring_team": r["acquiring_team"], "nhl_id": nid}
@@ -151,6 +164,7 @@ def main():
             rec["status"] = "no contract at the page"
         rows.append(rec)
     d = pd.DataFrame(rows)
+    log(f"\nNHL ids found by name in the PuckPedia export (v1.7): {len(by_name)}" + "".join(f"\n  {b}" for b in by_name))
     log(f"\nTRADED PLAYERS VALUED AT THEIR TRADE'S PAGE ({FIRST_PAGE}-{str(FIRST_PAGE + 1)[2:]} on): {len(d)} assets")
     log(d["status"].value_counts().to_string())
     ok = d[d["status"] == "ok"]

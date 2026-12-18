@@ -49,7 +49,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "traded_pick_values.py v1.2 (2026-10-09)"
+SCRIPT_VERSION = "traded_pick_values.py v1.3 (2026-12-18)"
 load_dotenv()
 SOURCE_DIR, OUTPUT_DIR = Path(os.environ["SOURCE_DIR"]), Path(os.environ["OUTPUT_DIR"])
 LOG = []
@@ -69,13 +69,21 @@ curve_log = (OUTPUT_DIR / "pick_curve_log.txt").read_text(encoding="utf-8").spli
 log(f"  scales from: {curve_log}")
 
 # ---- drafts: first day and teams per round, from the cached NHL draft records -------------------
-DRAFT_DAY, DRAFT_END, TEAMS = {}, {}, {}
+DRAFT_DAY, DRAFT_END, TEAMS, SLOT_BY_ORIGIN = {}, {}, {}, {}
 for f in sorted((OUTPUT_DIR / "draft_raw").glob("draft_*.json")):
     rows = json.loads(f.read_text(encoding="utf-8"))["data"]
     y = int(f.stem.split("_")[1])
     DRAFT_DAY[y] = pd.Timestamp(min(r["draftDate"] for r in rows))
     DRAFT_END[y] = pd.Timestamp(max(r["draftDate"] for r in rows))
     TEAMS[y] = sum(1 for r in rows if r["roundNumber"] == 1)
+    # v1.3 (2026-12-18; Thomas: "What's the issue with the pick?"): the selection made with each original team's pick,
+    # keyed (draft, round, original team) on the first club in the NHL record's teamPickHistory ("TOR-UTA-TBL-SEA-PHI").
+    # A key held twice (two picks of one origin in one round) is dropped, never guessed.
+    for r in rows:
+        hist = str(r.get("teamPickHistory") or "")
+        k = (y, int(r["roundNumber"]), hist.split("-")[0])
+        if hist:
+            SLOT_BY_ORIGIN[k] = None if k in SLOT_BY_ORIGIN else int(r["overallPickNumber"])
 LAST_KNOWN = max(DRAFT_DAY)
 
 
@@ -92,6 +100,23 @@ def teams(y):
 
 
 bacon = pd.read_csv(F["bacon"]).set_index("draft_pick")["p_star"]
+
+FILLED = []
+
+
+def actual_slot(r):
+    """The selection made with the pick: the ledger's pick_number, or, where the ledger has none and the draft has been
+    held (the ledger is CapFriendly's 2024 archive, so it cannot know the 2025 draft), the NHL draft record's selection
+    for that draft, round and original team. A conditional pick is filled only as conveyed in the ledger's record; each
+    fill is logged for checking against the trade's condition (2022-02-19 ARI-TOR: Arizona kept the 2025 2nd)."""
+    if pd.notna(r.pick_number):
+        return r.pick_number
+    k = (int(r.pick_year), int(r.pick_round), str(r.pick_original_team))
+    slot = SLOT_BY_ORIGIN.get(k)
+    if slot is not None:
+        FILLED.append(f"{r.trade_date} {k[0]} round {k[1]} ({k[2]}): overall {slot}"
+                      + (" [conditional]" if r.is_conditional else ""))
+    return slot
 
 
 def round_average(y, rnd):
@@ -181,10 +206,14 @@ for r in p.itertuples():
                 "trade_season": r.trade_season, "pick_year": y, "pick_round": rnd,
                 "original_team": r.pick_original_team, "conditional": bool(r.is_conditional),
                 "method": method, "standings_place": place, "projected_slot": slot,
-                "actual_slot": r.pick_number, "star_chance": star,
+                "actual_slot": actual_slot(r), "star_chance": star,
                 "value_M": None if star is None else STAR_MAIN * star,
                 "value_sensitivity_M": None if star is None else STAR_SENS * star})
 v = pd.DataFrame(out)
+
+log(f"\nSELECTIONS FILLED FROM THE NHL DRAFT RECORDS (no pick_number in the ledger): {len(FILLED)}")
+for line in FILLED:
+    log("  " + line)
 
 log("\nHOW EACH PICK WAS VALUED")
 g = v.groupby("method").agg(picks=("asset_id", "size"), value_M=("value_M", "sum"),
