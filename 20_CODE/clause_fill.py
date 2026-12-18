@@ -44,7 +44,7 @@ load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contracts_2017 as K                                        # noqa: E402
 
-SCRIPT_VERSION = "clause_fill.py v1.0 (2026-11-19)"
+SCRIPT_VERSION = "clause_fill.py v1.1 (2026-12-18)"   # v1.1: contracts read through contracts_2017.contracts_for (a hand-entered contract where no page lists one)
 # the CapWages page caches always in the repo's own 30_OUTPUT (contracts_2017 builds them from OUTPUT_DIR, which is the
 # extended run's folder when this runs there, and that copy lacks the pages fetched since it was made)
 _ROOT_OUT = Path(__file__).resolve().parent.parent / "30_OUTPUT"
@@ -80,10 +80,9 @@ def clause_set(output_dir):
 
 def page_clause(name, season, date, caps):
     """(clause 1/0 or None, CapWages cell, note) for one player's page season; caps: the cap hits the model holds."""
-    f = K.find_page(name)
-    if f is None:
+    if K.hand_contract(name) is None and K.find_page(name) is None:
         return None, "", "no CapWages page"
-    cons = K.parse_contracts(K.page_lines(f.read_text(encoding="utf-8", errors="ignore")))
+    cons = K.contracts_for(name)                          # a hand-entered contract where no page lists one
     run = [c for c in cons if season in c["seasons"] and pd.notna(c.get("signing_date")) and c["signing_date"] <= date]
     if not run:
         return None, "", "page has no contract covering the season signed by the trade date"

@@ -8,29 +8,31 @@ THE STEPS (each script's own docstring says what it writes):
   Declared window, OUTPUT_DIR (the live folder):
     1  trade_refresh.py                   the draft, prospect and trade-valuation chain (it also builds trades_extended.db)
     2  trade_sides.py                     each club's side of each trade
-    3  backtest.py                        outcomes and the protocol's tests (about 10 minutes)
-    4  backtest.py, Game Value (gv_adj)   still read by groups_clustered, who_overpaid_checks and backtest_cuts_more
+    3  clause_fill.py                     each traded player's clause (the back-test's clause group reads it; v1.1)
+    4  backtest.py                        outcomes and the protocol's tests (about 10 minutes)
+    5  backtest.py, Game Value (gv_adj)   still read by groups_clustered, who_overpaid_checks and backtest_cuts_more
   Extended trades, OUTPUT_DIR/_extended_run, XNPV_TRADES_DB = OUTPUT_DIR/trades_extended.db (CLAUDE.md, "The extended trades"):
-    5  trade_refresh.py --output-dir _extended_run
-    6  trade_sides.py
-    7  backtest.py
-    8  backtest.py, Game Value (gv_adj)
-    9  25_TESTS/backtest_cuts.py, XNPV_CUTS_SCOPE=all   (its reference guard pins the declared window's groups: a change to
+    6  trade_refresh.py --output-dir _extended_run
+    7  trade_sides.py
+    8  clause_fill.py
+    9  backtest.py
+    10 backtest.py, Game Value (gv_adj)
+    11 25_TESTS/backtest_cuts.py, XNPV_CUTS_SCOPE=all   (its reference guard pins the declared window's groups: a change to
                                                           the declared trades stops here until the guard is re-pinned)
-    10 25_TESTS/backtest_cuts_more.py
-    11 25_TESTS/groups_clustered.py
+    12 25_TESTS/backtest_cuts_more.py
+    13 25_TESTS/groups_clustered.py
   The findings scripts, OUTPUT_DIR (each finds _extended_run under it itself):
-    12 groups_any  13 one_regression  14 one_regression_replication  15 top10_swap  16 top10_replication
-    17 clause_disguise  18 trend_both  19 who_overpaid  20 who_overpaid_checks  21 played_out_trades  22 defence_checks
-    23 20_CODE/stata_export_findings.py   (stata/findings_data.csv, which findings_numbers reads)
-    24 25_TESTS/findings_numbers.py       (findings_doc/numbers.json, which findings_doc.js reads)
+    14 groups_any  15 one_regression  16 one_regression_replication  17 top10_swap  18 top10_replication
+    19 clause_disguise  20 trend_both  21 who_overpaid  22 who_overpaid_checks  23 played_out_trades  24 defence_checks
+    25 20_CODE/stata_export_findings.py   (stata/findings_data.csv, which findings_numbers reads)
+    26 25_TESTS/findings_numbers.py       (findings_doc/numbers.json, which findings_doc.js reads)
 
 NOT RUN: dashboard_refresh.py (run it first whenever the contract side changed); the Game Value raw run, the flip-stop and
 original-term sensitivities (no Findings figure reads them); findings_doc.js (Thomas's Findings.docx carries tracked edits:
 the builder is updated from his copy before any build).
 
 Run from the repo root:   python 20_CODE/findings_refresh.py            (about an hour)
-                          python 20_CODE/findings_refresh.py --from 9   (resume at step 9 after fixing what stopped it)
+                          python 20_CODE/findings_refresh.py --from 11  (resume at step 11 after fixing what stopped it)
                           python 20_CODE/findings_refresh.py --list     (print the steps and exit)
 Writes OUTPUT_DIR/findings_refresh_log.txt (each step's version line, time and result; the full output of a failed step).
 """
@@ -45,7 +47,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "findings_refresh.py v1.0 (2026-12-18)"
+SCRIPT_VERSION = "findings_refresh.py v1.1 (2026-12-18)"   # v1.1: clause_fill.py before each back-test
 REPO = Path(__file__).resolve().parent.parent
 load_dotenv(REPO / ".env")
 LIVE = Path(os.environ["OUTPUT_DIR"]).resolve()
@@ -57,11 +59,13 @@ X = {"OUTPUT_DIR": str(EXT), "XNPV_TRADES_DB": str(EXT_DB)}
 STEPS = [
     ("trade chain, declared window", "20_CODE/trade_refresh.py", [], LIVE, {}),
     ("club sides", "20_CODE/trade_sides.py", [], LIVE, {}),
+    ("clauses", "20_CODE/clause_fill.py", [], LIVE, {}),
     ("back-test", "20_CODE/backtest.py", [], LIVE, {}),
     ("back-test, Game Value", "20_CODE/backtest.py", [], LIVE, {"XNPV_OUTCOME_METRIC": "gv_adj"}),
     ("trade chain, extended trades", "20_CODE/trade_refresh.py", ["--output-dir", str(EXT)], LIVE,
      {"XNPV_TRADES_DB": str(EXT_DB)}),
     ("club sides, extended", "20_CODE/trade_sides.py", [], EXT, X),
+    ("clauses, extended", "20_CODE/clause_fill.py", [], EXT, X),
     ("back-test, extended", "20_CODE/backtest.py", [], EXT, X),
     ("back-test, extended, Game Value", "20_CODE/backtest.py", [], EXT, dict(X, XNPV_OUTCOME_METRIC="gv_adj")),
     ("the cuts, all trades", "25_TESTS/backtest_cuts.py", [], EXT, dict(X, XNPV_CUTS_SCOPE="all")),

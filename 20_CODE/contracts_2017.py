@@ -34,7 +34,7 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "contracts_2017.py v1.2 (2026-11-19)"   # v1.2: parse_contracts also keeps each season's Clause cell (clause_fill.py; nothing written here changes); v1.1: a page without contracts counts as missing
+SCRIPT_VERSION = "contracts_2017.py v1.3 (2026-12-18)"   # v1.3: contracts_for(), with a contract entered by hand where no page lists it; v1.2: parse_contracts also keeps each season's Clause cell (clause_fill.py; nothing written here changes); v1.1: a page without contracts counts as missing
 load_dotenv()
 SOURCE_DIR, OUTPUT_DIR = Path(os.environ["SOURCE_DIR"]), Path(os.environ["OUTPUT_DIR"])
 CACHE_FETCH = OUTPUT_DIR / "capwages_2017"
@@ -142,6 +142,32 @@ def find_page(name):
         if parse_contracts(page_lines(f.read_text(encoding="utf-8", errors="ignore"))):
             return f
     return found[0] if found else None
+
+
+# v1.3 (2026-12-18; Thomas): a contract no cached CapWages page lists and the PuckPedia export has no 2017 row for, entered
+# by hand from PuckPedia's player page. Greg McKegg (Carolina, 2018-02-26): signed with Pittsburgh on 2017-07-01, one year,
+# $650,000 (the trade ledger's cap hit agrees). His next signing (Carolina, 2018-07-11) is "RFA" in the PuckPedia export with
+# arbitration_eligible 0, so the deal expired with him restricted, without arbitration rights. The base salary that starts
+# the qualifying-offer chain is the NHL salary, $650,000; no clause. Every reader of the pages goes through contracts_for().
+CONTRACTS_HAND = {"greg mckegg": {"type": "Standard Contract (hand-entered from PuckPedia)", "extension": False,
+                                  "signing_date": pd.Timestamp("2017-07-01"), "length": 1, "expiry_status": "RFA",
+                                  "signing_team": "Pittsburgh Penguins", "seasons": {2017: 650000.0},
+                                  "base": {2017: 650000.0}, "clause": {2017: ""}}}
+
+
+def hand_contract(name):
+    """The hand-entered contract for this player, or None."""
+    return CONTRACTS_HAND.get(str(name).strip().lower())
+
+
+def contracts_for(name):
+    """Every contract of the player as parse_contracts gives it: the hand-entered one where it exists, else his cached
+    CapWages page's (an empty list when there is no page)."""
+    h = hand_contract(name)
+    if h is not None:
+        return [dict(h, seasons=dict(h["seasons"]), base=dict(h["base"]), clause=dict(h["clause"]))]
+    f = find_page(name)
+    return parse_contracts(page_lines(f.read_text(encoding="utf-8", errors="ignore"))) if f is not None else []
 
 
 def has_contracts(f):

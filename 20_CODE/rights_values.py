@@ -48,7 +48,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "rights_values.py v1.6 (2026-10-21)"   # v1.6: goaltenders on contract_npv v3.4 (own line, age term); v1.5: "UFA no QO" only once known at the trade; v1.4: the season left; v1.3: CBA age on the calendar
+SCRIPT_VERSION = "rights_values.py v1.7 (2026-12-18)"   # v1.7: contracts read through contracts_2017.contracts_for; v1.6: goaltenders on contract_npv v3.4 (own line, age term); v1.5: "UFA no QO" only once known at the trade; v1.4: the season left; v1.3: CBA age on the calendar
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contract_npv as CN                                         # noqa: E402
@@ -135,8 +135,7 @@ def main():
                  and pd.notna(sp.signed.get(int(c))) and sp.signed[int(c)] <= date]
         source = "PuckPedia"
         if not cands:                                   # contracts ending 2017-18: CapWages, built as page_2017 does
-            f = K.find_page(r.player_name)
-            cons = K.parse_contracts(K.page_lines(open(f, encoding="utf-8", errors="ignore").read())) if f else []
+            cons = K.contracts_for(r.player_name)           # v1.7: a hand-entered contract where no page lists one
             cw = [c for c in cons if c["seasons"] and max(c["seasons"]) == P - 1 and pd.notna(c.get("signing_date"))
                   and c["signing_date"] <= date]
             if not cw:

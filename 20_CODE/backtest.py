@@ -64,7 +64,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "backtest.py v1.9 (2026-11-24)"   # v1.9: the stop-at-flip sensitivity (XNPV_STOP_AT_FLIP; unset, no change); v1.8: the clause group from clause_fill.clause_set (the spine, then CapWages); the seller group for just picks and prospects (Thomas); v1.7: the prospect model's defenceman x production (prospect_values v1.13); v1.6: goaltenders on contract_npv v3.4 (own line with term, age term, chance of playing by season ahead); v1.5: the Game Value check (XNPV_OUTCOME_METRIC), wins delivered; v1.4: LTIR relief; v1.3: "UFA no QO" known only after the decision; v1.2: seasons after a buyout; v1.1: the ledger's spelling when the spine's has no WAR rows
+SCRIPT_VERSION = "backtest.py v1.10 (2026-12-18)"   # v1.10: contracts read through contracts_2017.contracts_for (a hand-entered contract where no page lists one); v1.9: the stop-at-flip sensitivity (XNPV_STOP_AT_FLIP; unset, no change); v1.8: the clause group from clause_fill.clause_set (the spine, then CapWages); the seller group for just picks and prospects (Thomas); v1.7: the prospect model's defenceman x production (prospect_values v1.13); v1.6: goaltenders on contract_npv v3.4 (own line with term, age term, chance of playing by season ahead); v1.5: the Game Value check (XNPV_OUTCOME_METRIC), wins delivered; v1.4: LTIR relief; v1.3: "UFA no QO" known only after the decision; v1.2: seasons after a buyout; v1.1: the ledger's spelling when the spine's has no WAR rows
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contract_npv as CN                                     # noqa: E402  the engine, goalie line and hazard
@@ -804,8 +804,7 @@ def main():
             ctrl, ch, flag = [], None, None
             term17 = {}
         else:
-            f = K.find_page(r["player_name"])
-            cons = K.parse_contracts(K.page_lines(f.read_text(encoding="utf-8", errors="ignore")))
+            cons = K.contracts_for(r["player_name"])         # v1.10: a hand-entered contract where no page lists one
             run = [x for x in cons if 2017 in x["seasons"] and pd.notna(x.get("signing_date")) and x["signing_date"] <= date]
             c0 = max(run, key=lambda x: x["signing_date"])
             chain = [c0]
