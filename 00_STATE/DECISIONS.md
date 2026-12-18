@@ -4528,3 +4528,8 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 
 - DOCS: "Valuing Prospects" v1.28: Thomas's edits carried in; Tables 2-4's regressions renumbered (1)-(10) without gaps; regression
   (4) adopted on the highest D+2 R-squared with every term significant. No model change. Session log 2026-12-16.
+
+### Change log, 2026-12-17 (Prospects v1.29, his edits and notes)
+
+- DOCS: "Valuing Prospects" v1.29 builder: Thomas's edits on v1.28 carried in; Tables 2-4's note says what the bracketed and the text's
+  p-values test; Figure 4 (the adopted model's curve) cut at his note. No model change. Session log 2026-12-16.

@@ -143,6 +143,10 @@
 // to Section 1's sample paragraph (his comment); the scoring paragraph split; Section 2 without its mini-roadmap; NHL (2026)
 // on the arrival figures; his Table 5 walkthrough with units, guarded, its untested cause cut; the linear-production
 // paragraph shortened; the undrafted paragraph split, "in this currency" cut; his Suzuki walkthrough; Appendix B, a glossary.
+// v1.29 (2026-12-17): his saved edits to v1.28 (commit b910d82) carried in verbatim (the adoption sentence his way, the draft-position
+// paragraph merged with the lead-in to the equation, the age opener rewritten and the collinearity sentences cut, the age worked
+// example cut, the age results and defenceman paragraphs rewritten); his note on Table 4: the table note says the bracketed p-values
+// test the D+2 coefficient alone and the text's test a term's coefficients in several seasons together; his note on Figure 4: cut.
 // v1.28 (2026-12-17): his saved edits to v1.27 (f89c725) carried in (measurement folded into the raw-pattern opener, his paragraph
 // before Table 2, the results paragraph rewritten, (4) labelled adopted, the (6) sentence cut); 50/30/20 and the 10-game reason back;
 // (4) adopted on the highest D+2 R-squared and every term significant (guarded); regressions renumbered (1)-(10) with no gaps, the
@@ -167,7 +171,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.28";
+const VERSION = "prospect_doc.js v1.29";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -254,7 +258,7 @@ const DISC = (i) => [["^", "1.03", i]];
 // tables and figures numbered from one list each
 const TABS = ["pstar", "prod", "age", "def", "adopted", "suzuki", "trade", "sides"];
 const APPX = { fade: "A1", goalie: "A2", undrafted: "A3", prodAll: "A4", ageAll: "A5", defAll: "A6" };   // v1.23: the panels moved here   // v1.22: the build-up table cut (Tables 2-5 show each regression); A2 and A3 for Section 3   // v1.14: the decline shapes moved here from Section 2
-const FIGS = ["arrival", "nhle", "pattern", "prospect", "trade"];   // v1.27: the raw production pattern (Thomas)   // v1.26: the NHLe figure moves to production (Thomas)   // v1.18: the NHLe figure (Thomas)   // v1.14: the figure of the rejected decline shapes cut
+const FIGS = ["arrival", "nhle", "pattern", "trade"];   // v1.29: the adopted model's curve cut (Thomas: the Suzuki section shows it)   // v1.27: the raw production pattern (Thomas)   // v1.26: the NHLe figure moves to production (Thomas)   // v1.18: the NHLe figure (Thomas)   // v1.14: the figure of the rejected decline shapes cut
 const tn = (k) => { if (APPX[k]) return APPX[k]; const i = TABS.indexOf(k); if (i < 0) throw new Error(`table ${k}`); return String(i + 1); };
 const T = (k) => `Table ${tn(k)}`;
 const F = (k) => { const i = FIGS.indexOf(k); if (i < 0) throw new Error(`figure ${k}`); return `Figure ${i + 1}`; };
@@ -368,7 +372,7 @@ if (PP.guard !== "strict" && !(PP_PREVIEW && process.env.DOC_OUT)) throw new Err
 if (PP.n_d2 !== TC.models.slot.rows["1"]) throw new Error(`production_pattern on ${PP.n_d2} D+2 rows, the tables on ${TC.models.slot.rows["1"]}`);
 for (const [rg, q] of Object.entries(PPR)) { const v = ["Bottom", "Second", "Third", "Top"].map((k) => q[k].reached_pct);   // 'rises with each quartile'
   if (!v.every((x, i) => i === 0 || x > v[i - 1])) throw new Error(`the share reaching the NHL does not rise with each quartile in ${rg}`); }
-const D2_NOTE = () => `Prospects in D+2 (${comma(TC.models.slot.rows["1"])} prospect-seasons). Each row is one regression with the full set of interaction terms and no intercept, estimated on all ${comma(PR.rows)} prospect-seasons of the drafted skaters of 2007 to 2017, from D+1 on; its D+2 coefficients are shown. Coefficient (standard error clustered by player) [two-sided p-value], percent of the salary cap; R-squared within D+2, measured from zero.`;
+const D2_NOTE = () => `Prospects in D+2 (${comma(TC.models.slot.rows["1"])} prospect-seasons). Each row is one regression with the full set of interaction terms and no intercept, estimated on all ${comma(PR.rows)} prospect-seasons of the drafted skaters of 2007 to 2017, from D+1 on; its D+2 coefficients are shown. Coefficient (standard error clustered by player) [two-sided p-value], percent of the salary cap; R-squared within D+2, measured from zero. Each bracketed p-value tests one D+2 coefficient; the p-values in the text test a term's coefficients in several seasons together.`;
 const PANEL_NOTE = `Each panel is one regression with the full set of interaction terms and no intercept, on the same ${comma(PR.rows)} prospect-seasons: the drafted skaters of 2007 to 2017, in every season from D+1 on. Dependent variable: remaining NPV, percent of the salary cap; coefficient (standard error clustered by player) [two-sided p-value]; R-squared measured from zero, within each season and over all seasons. A blank cell means the term is not in that season's regression.`;
 
 // the companion hook (vv1.3): each table and figure is tagged as it is made; add() collects a titled table or figure
@@ -459,9 +463,8 @@ add(CAPTION(`${D2_NOTE()} Every season of each regression, with (4) as adopted (
 const P4 = TC.models.slot_linsq, P4P = Object.values(P4.coefs["1"]).map((v) => v.p);
 if (!["slot", "lin_alone", "slot_lin", "s2_sq_alone"].every((nm) => TC.models[nm].season_r2["1"] < P4.season_r2["1"])) throw new Error("(4) is not the highest D+2 R-squared in Table 2");
 if (!P4P.every((x) => x < 0.05)) throw new Error("a term of (4) is not significant in D+2");
-add(P(`When added to the regression, NHLe production is statistically significant across the five seasons together (${pq(PTS.lin_vs_slot.p)}). Because most of a prospect's value comes from the few players who become stars, a squared production term is also included so that each additional NHLe point adds more value at higher scoring levels. This squared term is statistically significant across the five seasons together (${pq(PTS.sq_given_lin.p)}). Regression (4) is adopted because it has the highest R-squared in D+2 (${f3(P4.season_r2["1"])}) and each of its terms is statistically significant at the 5% level.`));
-add(P(`Once production is included in the model, draft position stops carrying information in D+4. Its coefficients in D+4 and from D+5 on are together not statistically significant (p = ${f3(PTS.slot_late.p)}), so draft position is kept from D+1 to D+3 only and dropped from the model afterwards.`));
-add(P("With production added and draft position dropped from D+4 on (β_{4} = β_{5} = 0), the regression becomes:"));
+add(P(`When added to the regression, NHLe production is statistically significant across the five seasons together (${pq(PTS.lin_vs_slot.p)}). Because most of a prospect's value comes from the few players who become stars, a squared production term is also included so that each additional NHLe point adds more value at higher scoring levels. This squared term is statistically significant across the five seasons together (${pq(PTS.sq_given_lin.p)}), and specification 4 is adopted.`));
+add(P(`Once production is included in the model, draft position in D+4 and from D+5 on are together not statistically significant (p = ${f3(PTS.slot_late.p)}), so draft position is kept from D+1 to D+3 only and dropped from the model afterwards. With production added and draft position dropped from D+4 on (β_{4} = β_{5} = 0), the regression becomes:`));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"]]]]], " + ", SUB("ε", "it")]));
 add(P("Here P_{it} is his production level in NHLe points per 82 games in season t, β_{n} is still the star value for season group n, now estimated alongside production, and b_{n} and c_{n} are the coefficients on production and its square."));
 
@@ -469,9 +472,9 @@ add(P("Here P_{it} is his production level in NHLe points per 82 games in season
 // 4. AGE
 // =====================================================================================================================
 add(H2("Age"));
-add(P("The next factor that must be accounted for in the model is age and how age influences production. When unadjusted, equivalent production is valued the same, regardless of the age at which it was scored. An older prospect, however, has had more time to develop his skills and is often physically more mature than the younger players he scores against, so his production is expected to be less impressive than a younger player's equivalent production. This is accounted for by discounting production by a prospect's age."));
+add(P("Although the season-group coefficients already allow draft position and production to vary over time, age must be separated from time since the draft. Older prospects have had more time to develop and are often more physically mature, so equivalent production is expected to be worth less at an older age. This is accounted for by discounting production by a prospect's age."));
 const AR = NPF.age_corr;   // v1.21: age's correlation with the seasons since the draft, and its range in D+1 (prospect_doc_figures)
-add(P(`The dummy variables group prospects by the seasons since their draft. Every prospect in the same group shares the same coefficients, so the prospects of one draft move from one season group to the next together. Since every prospect in a group is the same number of seasons past his draft, their ages differ only by how old each was when drafted. This is also why age and the season dummies are not collinear. Pooled across seasons, a prospect's age has a correlation of ${f2(AR.age_vs_k)} with the seasons since his draft. Within a season group, however, the seasons since the draft are fixed, so the age coefficient in each group is estimated from differences in draft age alone.`));
+add(P(`The regression's dummy variables group prospects by the seasons since their draft. Every prospect in the same group shares the same coefficients, so the prospects of one draft move from one season group to the next together. As a result, when age is included in the regression, their ages differ only by how old each was when drafted.`));
 add(P("Age is measured on September 15 of the valuation season, the date the CBA uses (NHL and NHLPA, 2013). With A_{it} his age in season t, the term d_{n}P_{it}(A_{it} − 18) changes the value of each of his points by d_{n} for each year he is older than 18, the age at which players are first eligible for the draft. A negative d_{n} means the same points are worth less when scored older:"));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"], " + ", SUB("d", "n"), SUB("P", "it"), ["()", [SUB("A", "it"), " - 18"]]]]]], " + ", SUB("ε", "it")]));
 const AROW = [["(6) Plus age as a flat amount, D+1 to D+4", "s3_flat", `vs (4): ${pr(PTS.flat.p)}`],
@@ -479,24 +482,24 @@ const AROW = [["(6) Plus age as a flat amount, D+1 to D+4", "s3_flat", `vs (4): 
   ["(8) Plus both", "s3_both", `vs (7), the flat amount: ${pr(PTS.flat_given_disc.p)}`],
   ["(7), the discount from D+5 on as well", "s3_age_late", `vs (7): ${pr(PTS.age_late.p)}`]];
 const d2_ = PC.s3["1"].A.b;   // v1.24: regression (8)'s D+2 coefficient, as Table 3 shows (Gemini: 0.72% was the adopted model's)
-add(P(`Two forms of age were tested (${T("age")}). Under the discount in regression (7), the older of two prospects in D+2 with 10 points, a year apart in age, is worth ${mil(-10 * d2_)} less. The alternative, age as a flat amount, subtracts the same share of the salary cap for each year of age regardless of the player's scoring, ${mil(-PC.s3_flat["1"].F.b)} a year in D+2.`));
+add(P(`Three forms of the age adjustment are tested in ${T("age")}: a flat penalty per year of age, and an age discount on production, and both together.`));
 add(TT("age", "Each age candidate added to the model with production"));
 add(D2TABLE(AROW.slice(0, 3)));
 add(CAPTION(`As ${T("prod")}. Age is measured from 18. Every season of each regression, with (7) extended to D+5 on: ${T("ageAll")}.`));
-add(P(`Across D+1 to D+4 together, each form is statistically significant on its own (${pq(PTS.disc.p)} for the discount, ${pq(PTS.flat.p)} for the flat amount). With both in the model, the discount stays statistically significant (${pq(PTS.disc_given_flat.p)}) and the flat amount does not (p = ${f3(PTS.flat_given_disc.p)}), so the discount is adopted. From D+5 on the discount is not statistically significant (p = ${f3(PTS.age_late.p)}), so it applies from D+1 to D+4.`));
+add(P(`Across D+1 to D+4, each form is statistically significant on its own (${pq(PTS.flat.p)} for the flat penalty and ${pq(PTS.disc.p)} for the discount). When both are included in regression (8), however, the discount remains statistically significant (${pq(PTS.disc_given_flat.p)}) while the flat penalty does not (p = ${f3(PTS.flat_given_disc.p)}), so regression (7) is adopted. Because the discount is not statistically significant from D+5 on (p = ${f3(PTS.age_late.p)}), it is applied only from D+1 to D+4.`));
 
 // =====================================================================================================================
 // 5. DEFENCEMEN
 // =====================================================================================================================
 add(H2("Defencemen"));
 const MPP = PD.prod_median_pos, EC = PD.econ;
-add(P(`A prospect's position may also change what his production is worth. The model so far values a point the same for every skater, but defencemen typically score less than forwards. For example, among prospects with a production record in D+2, the median defenceman scores ${f1(MPP["1"].D)} NHLe points per 82 games and the median forward scores ${f1(MPP["1"].F)}. Because points are scarcer for defencemen, each point a defenceman scores may reveal comparatively more about his ability, so his points are expected to be worth more. To test this, a defenceman dummy variable Def_{i}, equal to 1 for a defenceman and 0 for a forward, is interacted with production, so Def_{i} × P_{it} enters each season with its own coefficient f_{n} (${T("def")}).`));
+add(P(`The model so far values a point the same for every skater, but a prospect's position may also change what his production is worth. For example, among prospects with a production record in D+2, the median defenceman scores ${f1(MPP["1"].D)} NHLe points per 82 games and the median forward scores ${f1(MPP["1"].F)}. Because points are scarcer for defencemen, each point a defenceman scores may reveal comparatively more about his ability. To test this, a defenceman dummy variable Def_{i}, equal to 1 for a defenceman and 0 for a forward, is interacted with production, so Def_{i} × P_{it} enters each season with its own coefficient f_{n} (${T("def")}).`));
 const DROW = [["(9) Plus defenceman × production (adopted)", "adopted", `vs (7): ${pr(PTS.def.p)}`],
   ["(10) As (9), plus defenceman × production squared", "adopted_dq", `vs (9): ${pr(PTS.dq.p)}`]];
 add(TT("def", "Defenceman terms added to the model with age"));
 add(D2TABLE(DROW));
 add(CAPTION(`As ${T("prod")}; regression (7) is in ${T("age")}. Every season of each regression: ${T("defAll")}.`));
-add(P(`Across the five seasons together, the defenceman term is statistically significant (${pq(PTS.def.p)}), and it is positive in each season. Adding defenceman × production squared (10) is not statistically significant (p = ${f3(PTS.dq.p)}), so it is not adopted.`));
+add(P(`Across the five seasons together, the defenceman term is statistically significant (${pq(PTS.def.p)}), and it is positive in each season. Adding defenceman × production squared (10) is not statistically significant (p = ${f3(PTS.dq.p)}), so regression (9) is adopted.`));
 
 // =====================================================================================================================
 // 6. THE ADOPTED MODEL
@@ -504,15 +507,13 @@ add(P(`Across the five seasons together, the defenceman term is statistically si
 add(H2("The adopted model"));
 add(P("The adopted model values a prospect as follows, with draft position out from D+4 (β_{4} = β_{5} = 0) and the age discount out from D+5 (d_{5} = 0):"));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"], " + ", SUB("d", "n"), SUB("P", "it"), ["()", [SUB("A", "it"), " - 18"]], " + ", SUB("f", "n"), SUB("Def", "i"), SUB("P", "it")]]]], " + ", SUB("ε", "it")]));
-add(P(`${T("adopted")} gives its coefficients in each season, and ${F("prospect")} shows what they imply for a forward drafted 13th overall, in D+2.`));
+add(P(`${T("adopted")} gives its coefficients in each season.`));
 const BROW = [["S", "Star probability (β)", 3], ["P", "Production (b)", 3], ["Q", "Production squared (c)", 4], ["A", "Production × (age − 18) (d)", 3], ["D", "Defenceman × production (f)", 3]];
 add(TT("adopted", "The adopted prospect model, by season"));
 add(TABLE(["Term", ...G5.map((g) => SEAS[g])],
   [...BROW.map(([k, lab, d]) => [lab, ...G5.map((g) => cc(PC.adopted[g][k], d, K25))]), ["Prospect-seasons", ...G5.map((g) => comma(PR.adopted[g].rows))], ["R-squared", ...G5.map((g) => f3(PD.season_r2.adopted[g]))]],
   [2440, 1440, 1440, 1440, 1440, 1440], [1, 2, 3, 4, 5], new Set(), 17, false));   // v1.20: may break across pages, header repeated (rendered)
 add(CAPTION(`Dependent variable: remaining NPV, percent of the salary cap. One regression with a full set of interaction terms and no intercept, drafted skaters 2007-2017; coefficient (standard error clustered by player) [two-sided p-value]; R-squared within each season, measured from zero (${f4(PM.adopted.r2)} over all prospect-seasons). Production squared is in squared points (15 points enter as 225). A blank cell means the term is not in that season's model. The low R-squared reflects how uneven outcomes are, since most prospects deliver no NHL value.`));
-add(FIGURE("prospect", "fig_prospect.png", "A prospect drafted 13th overall, in D+2",
-  `The adopted model's xNPV for a forward against production level, at ages 19, 20, and 21 on September 15 of the valuation season, with Nick Suzuki at the trade. Vertical lines mark the 25th, 50th, 75th, and 90th percentiles of production level among prospects in D+2 with a record. Percent of the salary cap.`));
 const AdS = (g) => PC.adopted[g].S.b * K25, AdQ = (g) => PC.adopted[g].Q.b * K25, AdA = (g) => PC.adopted[g].A.b * K25;
 if (!(AdS("0") > AdS("1") && AdS("1") > AdS("2") && AdQ("0") > AdQ("4+") && AdA("0") < AdA("3") && AdA("3") < 0)) throw new Error("Table 5's walkthrough no longer holds");
 add(P(`Across the five seasons, the adopted coefficients follow the expected pattern as prospects develop (${T("adopted")}). The star value declines steadily from ${f2(AdS("0"))}% of the salary cap in D+1 to ${f2(AdS("2"))}% in D+3 before it is dropped in D+4. The coefficient on squared production declines from ${f4(AdQ("0"))} in D+1 to ${f4(AdQ("4+"))} from D+5 on, in percent of the salary cap per squared point. The age discount narrows from ${f3(AdA("0"))} in D+1 to ${f3(AdA("3"))} in D+4, in percent of the salary cap per point for each year of age.`));
