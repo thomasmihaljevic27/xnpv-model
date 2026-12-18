@@ -66,6 +66,10 @@
 // current pick curve), not the 16.3% of the October check, which was on a superseded curve. FINDINGS_NUMBERS=<file> reads
 // another numbers file, for a scratch build with DOC_OUT only.
 //
+// v6.4 (2026-12-17; Thomas: "Accept all three", on "Findings - suggested edits 3.docx"): the clause checks' range (from
+// N.clause_checks, guarded), the sellers' regression described (who_overpaid.py part A), Tables A1 and A2's R-squared
+// (N.a_r2) in their notes.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/findings_doc.js   (LINT_OUT=<file.md> writes the prose for the linter)
 
 const fs = require("fs");
@@ -80,7 +84,7 @@ if (process.env.FINDINGS_NUMBERS && !process.env.DOC_OUT) throw new Error("FINDI
 const N = JSON.parse(fs.readFileSync(process.env.FINDINGS_NUMBERS || path.join(ROOT, "30_OUTPUT", "findings_doc", "numbers.json"), "utf8"));
 if (!N.pick_lookahead) throw new Error("numbers.json has no pick_lookahead: run findings_numbers.py v1.3");
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Findings.docx");   // 2026-11-24: renamed by Thomas
-const VERSION = "findings_doc.js v6.3";
+const VERSION = "findings_doc.js v6.4";
 const TEXT = [];
 // the thesis hook (thesis_doc.js v1.0): when the combined thesis draft requires this file it first sets
 // global.XNPV_THESIS, which renumbers each string for its chapter and sets each heading's level and number. Unset (this
@@ -311,7 +315,10 @@ add(CAPTION(`Coefficients of the regression in Section 3, as a share of the 2025
 add(H2("Players with a contract clause"));
 const CP = N.clause_profile, CH = N.clause_cap_held;
 add(P(`A club that received a player with a contract clause came out ${sh(-r_(MR, "main_clause", 0)[0])} of the cap behind on trade day and ${sh(-r_(MR, "main_clause", 1)[0])} behind in realized NPV under the main player rule, and the result holds on the seasons played. A contract clause is not bad value in itself. It is negotiated by a player who has earned the leverage to ask for it, since only a player eligible for unrestricted free agency may have one in his contract (NHL and NHLPA, 2013, Article 11.8(a)). The players who carry one are, therefore, established veterans: ${fx(CP.age[0], 1)} years old on average compared with ${fx(CP.age[1], 1)} for other main players, with career WAR of ${fx(CP["career WAR"][0], 1)} compared with ${fx(CP["career WAR"][1], 1)}. One reading is that clubs pay for the reputation such a player has built, and that his performance after the trade falls short of it.`));
-add(P(`A player with a contract clause also costs more, a cap hit of $${fx(CP["cap hit, $M"][0], 2)} million a season on average compared with $${fx(CP["cap hit, $M"][1], 2)} million, so the finding could be the cap hit in disguise. With the main player's cap hit held constant, the trade-day overpay falls from ${sh(-r_(MR, "main_clause", 0)[0])} to ${sh(-CH.net_M[0])} of the cap and is no longer statistically significant (p = ${f3(CH.net_M[2])}), which suggests the overpay is largely the cap hit itself, a cost that clubs under-price, as Section 6 shows. The realized loss remains (${shc(CH.out_net_M[0])}, ${pq(CH.out_net_M[2])}), and holding the player's reputation constant, through his career WAR and his best season, or leaving out the trades that cleared cap, changes neither result. A contract clause also limits where a player can be traded, and some trades may have been forced by it. Neither the clause's own cost nor the trades it forced are separated from the finding.`));
+const CKV = Object.values(N.clause_checks);
+if (CKV.length !== 4 || CKV.some((c) => [O[0], O[1]].some((o) => !(c[o][2] < 0.05 && c[o][0] < 0)))) throw new Error("a clause check is no longer negative and significant: rewrite");
+const CKR = (i) => { const v = CKV.map((c) => c[O[i]][0] * K25); return `${sg(Math.max(...v))}% and ${sg(Math.min(...v))}%`; };
+add(P(`A player with a contract clause also costs more, a cap hit of $${fx(CP["cap hit, $M"][0], 2)} million a season on average compared with $${fx(CP["cap hit, $M"][1], 2)} million, so the finding could be the cap hit in disguise. With the main player's cap hit held constant, the trade-day overpay falls from ${sh(-r_(MR, "main_clause", 0)[0])} to ${sh(-CH.net_M[0])} of the cap and is no longer statistically significant (p = ${f3(CH.net_M[2])}), which suggests the overpay is largely the cap hit itself, a cost that clubs under-price, as Section 6 shows. The realized loss remains (${shc(CH.out_net_M[0])}, ${pq(CH.out_net_M[2])}), and holding the player's reputation constant, through his career WAR and his best season, or leaving out the trades that cleared cap, changes neither result. Across these four checks the clause coefficient stays between ${CKR(0)} of the cap on trade day and between ${CKR(1)} in realized NPV, statistically significant at the 5% level in each. A contract clause also limits where a player can be traded, and some trades may have been forced by it. Neither the clause's own cost nor the trades it forced are separated from the finding.`));
 add(H2("Players aged 28 to 31"));
 add(P(`A club that received a main player aged 28 to 31 came out ${sh(-r_(MR, "age28", 0)[0])} of the cap behind on trade day and ${sh(-r_(MR, "age28", 1)[0])} in realized NPV, compared with a player 27 or under. Clubs know that players decline with age. What they may do less well is predict which players will decline and how quickly. A player aged 32 or over is not a finding (${pq(r_(MR, "age32", 1)[2])} in realized NPV). One reading is that the players still in the league at 32 are those who have shown they age well, so a club acquiring one is less uncertain about the seasons ahead than a club acquiring a 29-year-old.`));
 add(H2("Defencemen"));
@@ -380,7 +387,7 @@ add(CAPTION(`${comma(S4.forecast.n)} clubs, every trade from July 2017 to March 
 add(P(`On the models' forecast the slope is ${f2(S4.forecast.perf[0])}, and on what the contract delivered it is ${f2(S4.played.perf[0])}. Both are far below 1. Corrected for the models' error, the slope rises only to ${f2(S4.iv.perf[0])}, and its 95% interval (${f2(S4.iv.perf_ci[0])} to ${f2(S4.iv.perf_ci[1])}) excludes 1. Clubs pay about 40 cents for each dollar of a contract's performance value, and are paid about ${Math.round(-100 * S4.iv.cost[0])} cents for each dollar of its cap cost. A contract worth 1% of the cap more than another commands about 0.4% of the cap more in return.`));
 add(H2("Clubs selling players for picks and prospects"));
 const SE_ = N.sellers, SCH = N.sellers_cap_held;
-add(P(`This pricing may explain why clubs that sold a player for just picks and prospects came out ahead. In the 2017-22 trades their trade-day xNPV averaged ${shc(SE_.priced[0])} (standard error ${f2(SE_.priced[1] * K25)}) and their realized NPV averaged ${shc(SE_.outcome[0])} (${f2(SE_.outcome[1] * K25)}). With the cap hit of the player sold held constant, the gain disappears, and on trade day it reverses: ${sh(SCH.net_M[0])} of the cap (${pq(SCH.net_M[2])}), which is statistically significant at the 5% level, and ${sh(SCH.out_net_M[0])} in realized NPV (${pq(SCH.out_net_M[2])}), which is not. The sellers' gain, therefore, came from shedding the contract, which the buyer did not discount enough. Once the contract is held constant, sellers received less model value than they gave up, possibly because a club selling for picks and prospects accepts a discount to move the player.`));
+add(P(`This pricing may explain why clubs that sold a player for just picks and prospects came out ahead. In the 2017-22 trades their trade-day xNPV averaged ${shc(SE_.priced[0])} (standard error ${f2(SE_.priced[1] * K25)}) and their realized NPV averaged ${shc(SE_.outcome[0])} (${f2(SE_.outcome[1] * K25)}). With the cap hit of the player sold held constant, in a regression of the first club's value on the characteristics of the trade and the difference between the two main players' cap hits (one row a trade, robust standard errors), the gain disappears, and on trade day it reverses: ${sh(SCH.net_M[0])} of the cap (${pq(SCH.net_M[2])}), which is statistically significant at the 5% level, and ${sh(SCH.out_net_M[0])} in realized NPV (${pq(SCH.out_net_M[2])}), which is not. The sellers' gain, therefore, came from shedding the contract, which the buyer did not discount enough. Once the contract is held constant, sellers received less model value than they gave up, possibly because a club selling for picks and prospects accepts a discount to move the player.`));
 if (!(SCH.net_M[2] < 0.05 && SCH.net_M[0] < 0 && SCH.out_net_M[2] >= 0.05)) throw new Error("the sellers' reversal sentence no longer holds");
 add(H2("Cap dumps"));
 const CS_ = N.cap_space_price, DU = N.dumps;
@@ -420,7 +427,8 @@ for (const [key, rule, ci_] of [["A1", MR, 1], ["A2", AR, 2]]) {
   add(TABLE(["Difference variable", "Trade-day xNPV", "Realized NPV", "Realized NPV, seasons played"],
     [...AROW.map((r) => [r[0], ...O.map((o) => (R[rule][r[ci_]] ? cc(R[rule][r[ci_]][o]) : "–"))]), ["Trades", ...O.map(() => comma(N.reg_n))]],
     [3600, 2000, 2000, 2000], [1, 2, 3], 15));
-  add(CAPTION("Share of the 2025-26 cap (robust standard error) [two-sided p-value]; no constant; one row a trade."));
+  const R2_ = N.a_r2[rule];
+  add(CAPTION(`Share of the 2025-26 cap (robust standard error) [two-sided p-value]; no constant; one row a trade. R-squared, measured from zero since there is no constant: ${f3(R2_[O[0]])} on trade day, ${f3(R2_[O[1]])} in realized NPV, and ${f3(R2_[O[2]])} on the seasons played.`));
 }
 function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
   return s * (1 - t * Math.exp(-x * x) * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))))); }
