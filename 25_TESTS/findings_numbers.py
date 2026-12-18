@@ -42,7 +42,7 @@ load_dotenv()
 OUT = Path(os.environ["OUTPUT_DIR"])
 EXT = OUT / "_extended_run"
 DECLARED_END = "2022-03-28"                                  # v1.3: the declared window's end (Backtest_Protocol.md)
-SCRIPT_VERSION = "findings_numbers.py v1.3 (2026-12-17)"   # v1.3: the draft-pick look-ahead on the current curve, the clause checks' range, the sellers' regression n, A1/A2 R-squared   # v1.2: raw means (N7), Table 4 standard errors, the played-out R-squared   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
+SCRIPT_VERSION = "findings_numbers.py v1.3.1 (2026-12-17)"   # v1.3: the draft-pick look-ahead on the current curve, the clause checks' range, the sellers' regression n, A1/A2 R-squared   # v1.2: raw means (N7), Table 4 standard errors, the played-out R-squared   # v1.1: smallest_c_p_war, the beyond-its-price p on WAR alone (Game Value dropped from the document)
 N = {"script": SCRIPT_VERSION}
 
 
@@ -285,7 +285,8 @@ def main():
     if "n" in wo.columns or "n_trades" in wo.columns:
         k = "n" if "n" in wo.columns else "n_trades"
         sc_ = wo[(wo["part"] == "A, scope") & (wo["term"] == "futures for players") & (wo["scope"] == "declared window")]
-        N["sellers_cap_held_n"] = int(sc_[k].iloc[0])
+        v = sc_[k].iloc[0] if len(sc_) else np.nan
+        N["sellers_cap_held_n"] = None if pd.isna(v) else int(v)   # v1.3.1: who_overpaid.csv leaves it empty for this row
     # Tables A1 and A2's R-squared: one_regression's own fit (no constant, so measured from zero), both rules
     BELOW, DUP, P5 = OR.BELOW, OR.DUP, OR.P5
     R2 = {}
