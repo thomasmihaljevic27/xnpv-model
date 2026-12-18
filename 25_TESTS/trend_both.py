@@ -30,7 +30,7 @@ from dotenv import load_dotenv
 load_dotenv()
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 EXT = OUTPUT_DIR / "_extended_run"
-SCRIPT_VERSION = "trend_both.py v1.1 (2026-11-18)"   # v1.1: also the declared window's seasons, 2017-18 to 2021-22
+SCRIPT_VERSION = "trend_both.py v1.2 (2026-12-18)"   # v1.2: the cut-12 check against backtest_cuts_all.csv, not a pinned slope; v1.1: also the declared window's seasons, 2017-18 to 2021-22
 N_BOOT, SEED = 2000, 20261118
 LOG, OUT = [], []
 
@@ -57,7 +57,10 @@ def main():
           bs = np.array([np.polyfit(*tr.loc[ids[rng.integers(0, len(ids), len(ids))]][["season", "size"]].T.values, 1)[0]
                          for _ in range(N_BOOT)])
           if col == "net_M" and scope == "all trades":
-              assert abs(b + 0.019) < 0.0005, b                                       # GUARD: cut 12
+              # GUARD (v1.2, 2026-12-18): cut 12's slope as backtest_cuts.py wrote it in this run (pinned -0.019 before)
+              c12 = pd.read_csv(EXT / "backtest_cuts_all.csv")
+              c12 = c12[c12["cut"].astype(str).str.startswith("12. trend of |forecast net|")]
+              assert len(c12) == 1 and abs(b - float(c12["forecast_mean"].iloc[0])) < 1e-9, (b, c12["forecast_mean"].tolist())
           means = tr.groupby("season")["size"].mean().round(2).to_dict()
           log(f"  {lab:<22} slope {b:+.3f} $M a season (se {se:.3f}) p = {p:.3f}; resampled [{np.percentile(bs, 2.5):+.3f}, "
               f"{np.percentile(bs, 97.5):+.3f}]; mean size by season {means}")

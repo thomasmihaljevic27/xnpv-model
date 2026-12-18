@@ -52,7 +52,7 @@ from dotenv import load_dotenv
 load_dotenv()
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 EXT = OUTPUT_DIR / "_extended_run"
-SCRIPT_VERSION = "groups_any.py v1.5 (2026-11-19)"   # v1.5: the main player's clause from clause_fill.clause_set (backtest.py v1.8's rule); the sellers for just picks and prospects come from backtest.py v1.8; v1.4: writes each side's flags (groups_any_sides.csv); v1.3: part 6, aged 28 or over in place of the two bands; v1.2: the joint regression on the declared window, the final-season restricted free agent and late picks added; v1.1: retained salary, former top-15 below and the final-season restricted free agent under both rules; late picks; the joint regression with one rule throughout
+SCRIPT_VERSION = "groups_any.py v1.6 (2026-12-18)"   # v1.6: check 1 against groups_clustered.csv, not pinned figures   # v1.5: the main player's clause from clause_fill.clause_set (backtest.py v1.8's rule); the sellers for just picks and prospects come from backtest.py v1.8; v1.4: writes each side's flags (groups_any_sides.csv); v1.3: part 6, aged 28 or over in place of the two bands; v1.2: the joint regression on the declared window, the final-season restricted free agent and late picks added; v1.1: retained salary, former top-15 below and the final-season restricted free agent under both rules; late picks; the joint regression with one rule throughout
 DECLARED_END = "2022-03-28"
 LOG, OUT = [], []
 FIVE = [("rental", "t_rental"), ("aged 28 to 31", "t_age28"), ("aged 32 or over", "t_age32"),
@@ -128,10 +128,17 @@ def main():
     t = GC.sides()
     key = ["trade_id", "club"]
     dec = t["trade_date"] <= DECLARED_END
-    # GUARD 1: groups_clustered's recorded defenceman figures (declared window)
+    # GUARD 1 (v1.6, 2026-12-18): groups_clustered.sides() gives back the defenceman figures groups_clustered.py wrote in
+    # this run (its groups_clustered.csv, declared window, priced), not pinned ones (181 sides, -0.99 before the four trades
+    # the window had left out were valued)
     x = t[dec & t["t_def"]]
-    assert len(x) == 181 and abs(x["net_M"].mean() + 0.99) < 0.005, (len(x), x["net_M"].mean())
-    log("  check 1: groups_clustered.sides() gives its recorded figures back (defenceman, 181 sides, -0.99 priced) (PASS)")
+    gc = pd.read_csv(EXT / "groups_clustered.csv")
+    row = gc[(gc["scope"] == "DECLARED WINDOW") & (gc["part"] == "group mean") & (gc["group"] == "main player a defenceman")
+             & (gc["outcome"] == "priced")]
+    assert len(row) == 1 and int(row["n_sides"].iloc[0]) == len(x) and abs(float(row["estimate"].iloc[0]) - x["net_M"].mean()) < 1e-9, \
+        (len(x), x["net_M"].mean(), row[["n_sides", "estimate"]].to_dict("records"))
+    log(f"  check 1: groups_clustered.sides() gives back groups_clustered.csv's defenceman figures ({len(x)} sides, "
+        f"{x['net_M'].mean():+.2f} priced) (PASS)")
 
     pl = player_rows()
     # in-season: the asset row's own during_regular_season (backtest_assets.csv; the trade's, the same on every row)
