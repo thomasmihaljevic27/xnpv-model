@@ -48,10 +48,19 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "page_2017_values.py v1.10 (2026-12-18)"   # v1.10: a hand-verified position where no record gives one; v1.9: the chance of playing leaves the same contracts out; v1.8: LTIR known at the trade; v1.7: "UFA (No QO)" keeps its UFA year; v1.6: extensions signed on the trade date left out; v1.5: text-only retentions; v1.4: season left, retained salary; v1.3: pages found here
+SCRIPT_VERSION = "page_2017_values.py v1.10 (2026-12-18)"   # v1.10: a hand-verified position or contract where no record gives one; v1.9: the chance of playing leaves the same contracts out; v1.8: LTIR known at the trade; v1.7: "UFA (No QO)" keeps its UFA year; v1.6: extensions signed on the trade date left out; v1.5: text-only retentions; v1.4: season left, retained salary; v1.3: pages found here
 # v1.10 (2026-12-18; Thomas): positions checked by hand where neither PuckPedia nor a WAR row gives one, each with its
 # source. Adam Chapie (Washington, 2018-02-09) never played an NHL game; Elite Prospects lists him as a forward (player 61423).
 POSITION_HAND = {"adam chapie": "F"}
+# v1.10: a contract no cached CapWages page lists and the PuckPedia export has no 2017 row for, entered by hand from
+# PuckPedia's player page (Thomas, 2026-12-18). Greg McKegg (Carolina, 2018-02-26): signed with Pittsburgh on 2017-07-01,
+# one year, $650,000 (the trade ledger's cap hit agrees). His next signing (Carolina, 2018-07-11) is "RFA" in the PuckPedia
+# export with arbitration_eligible 0, so the deal expired with him restricted, without arbitration rights. The base salary
+# that starts the qualifying-offer chain is the NHL salary, $650,000.
+CONTRACTS_HAND = {"greg mckegg": {"type": "Standard Contract (hand-entered from PuckPedia)", "extension": False,
+                                  "signing_date": pd.Timestamp("2017-07-01"), "length": 1, "expiry_status": "RFA",
+                                  "signing_team": "Pittsburgh Penguins", "seasons": {2017: 650000.0},
+                                  "base": {2017: 650000.0}}}
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contract_source as CS                         # noqa: E402
@@ -105,7 +114,8 @@ def main():
     for r in a.itertuples():
         rec = {"asset_id": r.asset_id, "trade_date": r.trade_date, "player_name": r.player_name,
                "acquiring_team": r.acquiring_team, "nhl_id": r.nhl_id}
-        if r.asset_id not in k17.index or k17.loc[r.asset_id, "status"] != "contract found":
+        hand = CONTRACTS_HAND.get(norm_name(r.player_name))
+        if hand is None and (r.asset_id not in k17.index or k17.loc[r.asset_id, "status"] != "contract found"):
             why = k17.loc[r.asset_id, "status"] if r.asset_id in k17.index else "not read"
             # FALLBACK: CapWages shows no contract (an unsigned player's page lists none: Alex Galchenyuk), so the
             # unchanged engine prices PuckPedia's own contract when its spine has a 2017 row for him
@@ -129,9 +139,12 @@ def main():
         date = pd.Timestamp(r.trade_date)
         # v1.3 (2026-10-18): the page is found as contracts_2017.py found it, on this computer; v1.0-v1.2 opened the
         # absolute path stored in contracts_2017.csv, which names the computer that wrote it (another user folder)
-        f = K.find_page(r.player_name)
-        assert f is not None and f.name == Path(str(k17.loc[r.asset_id, "page"])).name, (r.player_name, f)   # GUARD
-        cons = K.parse_contracts(K.page_lines(f.read_text(encoding="utf-8", errors="ignore")))
+        if hand is not None:                             # v1.10: the hand-entered contract in place of a CapWages page
+            cons = [dict(hand, seasons=dict(hand["seasons"]), base=dict(hand["base"]))]
+        else:
+            f = K.find_page(r.player_name)
+            assert f is not None and f.name == Path(str(k17.loc[r.asset_id, "page"])).name, (r.player_name, f)   # GUARD
+            cons = K.parse_contracts(K.page_lines(f.read_text(encoding="utf-8", errors="ignore")))
         run = [c for c in cons if PAGE in c["seasons"] and pd.notna(c.get("signing_date")) and c["signing_date"] <= date]
         c0 = max(run, key=lambda x: x["signing_date"])
         assert c0["signing_date"] < date, (r.player_name, c0["signing_date"])   # GUARD v1.6: no running deal signed that day
