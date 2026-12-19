@@ -4593,3 +4593,4 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DECISION (Thomas, 2026-12-19): "Received any player" reported as a control meeting the finding rule ("Go with a"). DOCS:
   his 23 notes on the Findings review answered as tracked edits and replies; "expected NPV" and "realized NPV" for the paired
   values; one reporting rule for coefficients, averages and standard errors. Waits on his accept/reject, then v6.12.
+- DOCS: Findings v6.12 built (findings_doc.js v6.12) on Thomas's accepted rounds of 2026-12-19.
