@@ -4590,3 +4590,6 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   measures), not mentioned since the merge. Waits on his accept/reject.
 - DOCS: Gemini's review added to the Findings review file (three edits taken, two not, with reasons); waits on Thomas with
   the rules and style review.
+- DECISION (Thomas, 2026-12-19): "Received any player" reported as a control meeting the finding rule ("Go with a"). DOCS:
+  his 23 notes on the Findings review answered as tracked edits and replies; "expected NPV" and "realized NPV" for the paired
+  values; one reporting rule for coefficients, averages and standard errors. Waits on his accept/reject, then v6.12.
