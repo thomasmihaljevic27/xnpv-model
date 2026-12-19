@@ -49,12 +49,11 @@ import delimited using "findings_data.csv", clear
 | `realized_war` | Realized value on WAR: what the assets delivered less what was given up, $M |
 | `realized_gamevalue` | Realized value on Game Value, $M |
 | `realized_war_played_only` | Realized value on WAR, the seasons played through 2025-26 only, $M |
-| `in_2017_22` | 1 for a trade from July 1, 2017 to March 28, 2022 (Sections 2 and 3) |
+| `in_2017_22` | 1 for a trade from July 1, 2017 to March 28, 2022 (Sections 2 to 4) |
 | `favoured_by_grade` | 1 for the club the trade-day grade favoured in its trade |
 | `came_out_ahead_war`, `came_out_ahead_gamevalue` | 1 when the club's realized value is above zero (WAR, Game Value) |
-| `in_main_regression` | 1 for both clubs of the 556 two-team trades in Section 3's regression (the regression reads one of them: `one_row_per_trade == 1`) |
-| `main_` + characteristic | Main player rule (the player with the highest cap hit received): the club's side less the other club's side, what it received less what it sent away. +1, 0 or -1 for a yes/no characteristic; the difference for a measure. Blank outside `in_main_regression` |
-| `any_` + characteristic | The same under the any player rule (any player received) |
+| `in_main_regression` | 1 for both clubs of the 559 two-team trades in the main regression, Sections 3 and 4 (the regression reads one of them: `one_row_per_trade == 1`) |
+| `main_` + characteristic | Taken from the main player (the player with the highest cap hit received): the club's side less the other club's side, what it received less what it sent away. +1, 0 or -1 for a yes/no characteristic; the difference for a measure. Blank outside `in_main_regression` |
 | `..._sold_for_just_picks` | Sold a player for just picks and prospects |
 | `..._deadline_buyer` | Team higher in the standings, last 14 days before the deadline |
 | `..._buyer_earlier_in_season` | Team higher in the standings, earlier in the season |
@@ -77,15 +76,15 @@ import delimited using "findings_data.csv", clear
 | `..._got_a_player` | Received a player at all |
 | `main_cap_hit`, `main_career_war`, `main_best_season_war` | The main player's cap hit ($M), career WAR and best single-season WAR, the club's side less the other's |
 | `trade_had_cap_dump` | 1 when either club in the trade was paid to take on a contract to clear cap for the other |
-| `own_main_player_has_clause`, `own_any_player_has_clause` | 1 for a club that received a player with a clause: its main player, any player (the club's own yes/no, not a difference) |
+| `own_main_player_has_clause` | 1 for a club whose main player has a clause (the club's own yes/no, not a difference) |
 | `own_sold_for_just_picks` | 1 for a club that sold a player for just picks and prospects (its own yes/no) |
-| `in_price_regression` | 1 for the 886 clubs, all trades, whose main player has a model value and a cap cost (Section 4) |
+| `in_price_regression` | 1 for the 888 clubs, all trades, whose main player has a model value and a cap cost (Section 5) |
 | `price_paid_main_player` | The price the club paid for its main player: everything it gave up less everything else it received, $M |
 | `performance_value` | The models' value of the main player's forecasted performance over the rest of his contract (control seasons included), $M |
 | `cap_hit_cost` | The present value of his cap hit over the seasons left, $M |
 | `performance_delivered` | What his performance delivered, the seasons played through 2025-26 only, $M |
 | `one_row_per_trade` | 1 for the first club (alphabetically) of a two-team trade, so each trade appears once |
-| `grp_` + group | On that row: the first club's group less the second's (+1, 0 or -1), for Section 4's sellers regression; `grp_cap_hit` the main players' cap hits, $M; `grp_top15_below_average` a former top-15 pick below the top-15 average |
+| `grp_` + group | On that row: the first club's group less the second's (+1, 0 or -1), for Section 5's sellers regression; `grp_cap_hit` the main players' cap hits, $M; `grp_top15_below_average` a former top-15 pick below the top-15 average |
 
 ### 1. The models predict how trades turn out
 
@@ -101,31 +100,20 @@ regress realized_gamevalue tradeday_grade if in_2017_22 == 1, noconstant
 mean came_out_ahead_war came_out_ahead_gamevalue if in_2017_22 == 1 & favoured_by_grade == 1
 ```
 
-### 2. The one regression, both rules
+### 2. The one regression
 
 Each trade once, the first club's row: its value on what it received less what it sent away in each of the 23
 variables, no constant, robust standard errors. (The other club's row is the same with every sign reversed, so it adds
 nothing; which club is read does not change any estimate.) A finding is a variable statistically significant at the 5%
 level on both `tradeday_grade` and `realized_war`, with the same sign; `realized_gamevalue` and `realized_war_played_only` are the checks.
 
-Equation: `tradeday_grade = sum over k of b_k * main_k + e` (the same for each outcome; `any_k` under the any player rule)
-
-Main player rule:
+Equation: `tradeday_grade = sum over k of b_k * main_k + e` (the same for each outcome)
 
 ```stata
 regress tradeday_grade main_sold_for_just_picks main_deadline_buyer main_buyer_earlier_in_season main_got_rental main_retained_salary main_got_one_for_two_or_more main_took_cap_dump main_new_gm_sold_old_contract main_got_final_year_rfa main_got_only_late_picks main_age_28_31 main_age_32_plus main_defenceman main_clause main_signed_as_ufa main_two_seasons_left main_three_plus_seasons_left main_former_top10_pick main_recent_war main_war_above_forecast main_games_played_share main_goalie main_got_a_player if in_main_regression == 1 & one_row_per_trade == 1, noconstant vce(robust)
 regress realized_war main_sold_for_just_picks main_deadline_buyer main_buyer_earlier_in_season main_got_rental main_retained_salary main_got_one_for_two_or_more main_took_cap_dump main_new_gm_sold_old_contract main_got_final_year_rfa main_got_only_late_picks main_age_28_31 main_age_32_plus main_defenceman main_clause main_signed_as_ufa main_two_seasons_left main_three_plus_seasons_left main_former_top10_pick main_recent_war main_war_above_forecast main_games_played_share main_goalie main_got_a_player if in_main_regression == 1 & one_row_per_trade == 1, noconstant vce(robust)
 regress realized_gamevalue main_sold_for_just_picks main_deadline_buyer main_buyer_earlier_in_season main_got_rental main_retained_salary main_got_one_for_two_or_more main_took_cap_dump main_new_gm_sold_old_contract main_got_final_year_rfa main_got_only_late_picks main_age_28_31 main_age_32_plus main_defenceman main_clause main_signed_as_ufa main_two_seasons_left main_three_plus_seasons_left main_former_top10_pick main_recent_war main_war_above_forecast main_games_played_share main_goalie main_got_a_player if in_main_regression == 1 & one_row_per_trade == 1, noconstant vce(robust)
 regress realized_war_played_only main_sold_for_just_picks main_deadline_buyer main_buyer_earlier_in_season main_got_rental main_retained_salary main_got_one_for_two_or_more main_took_cap_dump main_new_gm_sold_old_contract main_got_final_year_rfa main_got_only_late_picks main_age_28_31 main_age_32_plus main_defenceman main_clause main_signed_as_ufa main_two_seasons_left main_three_plus_seasons_left main_former_top10_pick main_recent_war main_war_above_forecast main_games_played_share main_goalie main_got_a_player if in_main_regression == 1 & one_row_per_trade == 1, noconstant vce(robust)
-```
-
-Any player rule:
-
-```stata
-regress tradeday_grade any_sold_for_just_picks any_deadline_buyer any_buyer_earlier_in_season any_got_rental any_retained_salary any_got_one_for_two_or_more any_took_cap_dump any_new_gm_sold_old_contract any_got_final_year_rfa any_got_only_late_picks any_age_28_31 any_age_32_plus any_defenceman any_clause any_signed_as_ufa any_two_seasons_left any_three_plus_seasons_left any_former_top10_pick any_recent_war any_war_above_forecast any_games_played_share any_goalie any_got_a_player if in_main_regression == 1 & one_row_per_trade == 1, noconstant vce(robust)
-regress realized_war any_sold_for_just_picks any_deadline_buyer any_buyer_earlier_in_season any_got_rental any_retained_salary any_got_one_for_two_or_more any_took_cap_dump any_new_gm_sold_old_contract any_got_final_year_rfa any_got_only_late_picks any_age_28_31 any_age_32_plus any_defenceman any_clause any_signed_as_ufa any_two_seasons_left any_three_plus_seasons_left any_former_top10_pick any_recent_war any_war_above_forecast any_games_played_share any_goalie any_got_a_player if in_main_regression == 1 & one_row_per_trade == 1, noconstant vce(robust)
-regress realized_gamevalue any_sold_for_just_picks any_deadline_buyer any_buyer_earlier_in_season any_got_rental any_retained_salary any_got_one_for_two_or_more any_took_cap_dump any_new_gm_sold_old_contract any_got_final_year_rfa any_got_only_late_picks any_age_28_31 any_age_32_plus any_defenceman any_clause any_signed_as_ufa any_two_seasons_left any_three_plus_seasons_left any_former_top10_pick any_recent_war any_war_above_forecast any_games_played_share any_goalie any_got_a_player if in_main_regression == 1 & one_row_per_trade == 1, noconstant vce(robust)
-regress realized_war_played_only any_sold_for_just_picks any_deadline_buyer any_buyer_earlier_in_season any_got_rental any_retained_salary any_got_one_for_two_or_more any_took_cap_dump any_new_gm_sold_old_contract any_got_final_year_rfa any_got_only_late_picks any_age_28_31 any_age_32_plus any_defenceman any_clause any_signed_as_ufa any_two_seasons_left any_three_plus_seasons_left any_former_top10_pick any_recent_war any_war_above_forecast any_games_played_share any_goalie any_got_a_player if in_main_regression == 1 & one_row_per_trade == 1, noconstant vce(robust)
 ```
 
 ### 3. Is the clause a stand-in for something else?
@@ -148,14 +136,13 @@ regress realized_war main_sold_for_just_picks main_deadline_buyer main_buyer_ear
 ### 4. The averages on their own (Step 4)
 
 The average trade-day grade and realized value of the clubs in a group, the declared window, standard errors clustered
-by trade: clubs that received a player with a clause (main player, then any player), and clubs that sold a player for
+by trade: clubs whose main player has a clause, and clubs that sold a player for
 just picks and prospects. A mean below zero: the group came out behind.
 
 Equation: `tradeday_grade = a + e` over the group's clubs (a is the group's average)
 
 ```stata
 mean tradeday_grade realized_war if in_2017_22 == 1 & own_main_player_has_clause == 1, vce(cluster trade_id)
-mean tradeday_grade realized_war if in_2017_22 == 1 & own_any_player_has_clause == 1, vce(cluster trade_id)
 mean tradeday_grade realized_war if in_2017_22 == 1 & own_sold_for_just_picks == 1, vce(cluster trade_id)
 ```
 

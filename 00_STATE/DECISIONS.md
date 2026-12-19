@@ -4594,3 +4594,5 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   his 23 notes on the Findings review answered as tracked edits and replies; "expected NPV" and "realized NPV" for the paired
   values; one reporting rule for coefficients, averages and standard errors. Waits on his accept/reject, then v6.12.
 - DOCS: Findings v6.12 built (findings_doc.js v6.12) on Thomas's accepted rounds of 2026-12-19.
+- CODE: stata_export_findings.py v1.5 (the any player rule removed; labels as in Findings v6.12). DOCS: the Stata findings
+  guide updated to match (counts 559 and 888). Waits on the laptop's findings_refresh --from 23.

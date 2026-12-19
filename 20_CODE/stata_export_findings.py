@@ -7,24 +7,24 @@ last codebook"; scope: the findings document, one CSV, one row a club side).
 ROWS: one per club side of every complete trade from 2017-07-01 to 2026-03-13 (the extended run's backtest_sides.csv,
 complete == True). Yes/no columns pick out each section's sample:
   declared    the trade is in the declared window (to 2022-03-28): Sections 2 and 3
-  in_reg      the 556 two-team trades of Section 3's regression (one_regression.py's frame): both clubs' rows (v1.2: the
+  in_reg      the 559 two-team trades of the main regression (Sections 3 and 4) (one_regression.py's frame): both clubs' rows (v1.2: the
               regression reads one of them, first_club == 1; the other row is its mirror image)
-  in_price    the 886 club sides with a main player valued by the player model and a cost (Section 4)
+  in_price    the 888 club sides with a main player valued by the player model and a cost (Section 5)
   first_club  1 for the first club (alphabetically) of a two-team trade: who_overpaid.py part A's one row a trade
   in_reg_after  v1.3: the two-team trades after 2022-03-28 of the findings' Table 4 (one_regression_replication.pick):
-              both clubs' rows; m_<term> and a_<term> filled for them as for in_reg
-  m_top10, a_top10  v1.4: the former top-10 pick, a regular term of the main regression (one_regression v2.5), on the in_reg
+              both clubs' rows; m_<term> filled for them as for in_reg
+  m_top10     v1.4: the former top-10 pick, a regular term of the main regression (one_regression v2.5), on the in_reg
               and in_reg_after rows like every other term (v1.3 built it beside the regression for Table 5)
 
 COLUMNS (Stata names; the codebook, 40_DOCS/Stata_Findings_Codebook.md, says what each is):
   outcomes    grade (trade-day grade), real_war, real_gv (realized value on WAR, Game Value), real_played (seasons played)
   Section 2   favoured (the club the trade-day grade favoured: backtest.py's rule), ahead_war, ahead_gv
-  Section 3   m_<term> and a_<term>: the club's side less the other club's side in each of the 23 terms, under the main
-              player and the any player rule (one_regression.py's columns, values A - B on the first club's row and B - A
+  Section 3   m_<term>: the club's side less the other club's side in each of the 23 terms, under the main
+              player rule (v1.5: the any player rule removed) (one_regression.py's columns, values A - B on the first club's row and B - A
               on the second's); blank outside in_reg
               cd_cap, cd_career, cd_best: the main player's cap hit, career WAR and best season, side less other side
               (clause_disguise.py's measures); dump_trade: 1 when either club took a contract to clear cap
-              own_clause_main, own_clause_any, own_seller: the club's OWN yes/no (Step 4's averages)
+              own_clause_main, own_seller: the club's OWN yes/no (Step 4's averages)
   Section 4   price, perf_value, cap_cost, perf_played (who_overpaid.py part B; who_overpaid_checks.py's delivered value)
   part A      j_<group> (the 13 groups less the club that received nothing) and j_cap: the first club's group less the
               second's, on the first club's row (who_overpaid.py part A)
@@ -62,7 +62,7 @@ import stata_expected as SE                                                  # n
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 EXT = OUTPUT_DIR / "_extended_run"
 OUT = OUTPUT_DIR / "stata"
-SCRIPT_VERSION = "stata_export_findings.py v1.4 (2026-12-18)"   # v1.4: the former top-10 pick in the main regression (one_regression v2.5; Thomas: "Upgrade"), Table 5's separate top-10 rows and check 8 removed; v1.3: Findings Tables 4 and 5 (the trades after 2022, the former top-10 pick; Thomas: "Yes"); v1.2: Section 3 on one row a trade (one_row_per_trade == 1), robust errors (Thomas: "Yes, switch"); v1.1: plain variable names (Thomas: "variable names that make sense"); nothing else changes
+SCRIPT_VERSION = "stata_export_findings.py v1.5 (2026-12-19)"   # v1.5: the any player rule removed (findings_doc v6.11, Thomas: "idgaf honestly"; "Yes, update Stata"): no any_ columns, no any-rule regressions or clause average; the do-file's section and table numbers as in Findings v6.12 (the price fits and the sellers in Section 5, the trades after 2022 in Table 5); v1.4: the former top-10 pick in the main regression (one_regression v2.5; Thomas: "Upgrade"), Table 5's separate top-10 rows and check 8 removed; v1.3: Findings Tables 4 and 5 (the trades after 2022, the former top-10 pick; Thomas: "Yes"); v1.2: Section 3 on one row a trade (one_row_per_trade == 1), robust errors (Thomas: "Yes, switch"); v1.1: plain variable names (Thomas: "variable names that make sense"); nothing else changes
 DECLARED_END = "2022-03-28"
 TOL = 1e-9
 LOG, DO = [], []
@@ -97,17 +97,17 @@ NICE = {"grade": "tradeday_grade", "real_war": "realized_war", "real_gv": "reali
         "ahead_war": "came_out_ahead_war", "ahead_gv": "came_out_ahead_gamevalue", "in_reg": "in_main_regression",
         "cd_cap": "main_cap_hit", "cd_career": "main_career_war", "cd_best": "main_best_season_war",
         "dump_trade": "trade_had_cap_dump", "own_clause_main": "own_main_player_has_clause",
-        "own_clause_any": "own_any_player_has_clause", "own_seller": "own_sold_for_just_picks", "in_price": "in_price_regression",
+        "own_seller": "own_sold_for_just_picks", "in_price": "in_price_regression",
         "price": "price_paid_main_player", "perf_value": "performance_value", "cap_cost": "cap_hit_cost",
         "perf_played": "performance_delivered", "first_club": "one_row_per_trade",
-        "in_reg_after": "in_regression_after_2022", "m_top10": "main_former_top10_pick", "a_top10": "any_former_top10_pick",
+        "in_reg_after": "in_regression_after_2022", "m_top10": "main_former_top10_pick",
         "j_sold_picks": "grp_sold_for_just_picks", "j_deadline_buyer": "grp_deadline_buyer",
         "j_earlier_buyer": "grp_buyer_earlier_in_season", "j_rental": "grp_got_rental", "j_retained": "grp_retained_salary",
         "j_age28_31": "grp_age_28_31", "j_age32_plus": "grp_age_32_plus", "j_defence": "grp_defenceman", "j_clause": "grp_clause",
         "j_top15_below": "grp_top15_below_average", "j_one_for_many": "grp_got_one_for_two_or_more",
         "j_took_dump": "grp_took_cap_dump", "j_new_gm": "grp_new_gm_sold_old_contract", "j_cap": "grp_cap_hit"}
 for _k, _v in _TYPE.items():
-    NICE[f"m_{_k}"], NICE[f"a_{_k}"] = f"main_{_v}", f"any_{_v}"
+    NICE[f"m_{_k}"] = f"main_{_v}"   # v1.5: the any player rule removed
 assert all(len(v) <= 32 for v in NICE.values()) and len(set(NICE.values())) == len(NICE), "Stata names: unique, <= 32"
 SHORT = {v: k for k, v in NICE.items()}
 
@@ -175,7 +175,7 @@ def main():
     ref = pd.read_csv(OUTPUT_DIR / "one_regression.csv")
     rows = []
     reg_cols = {}
-    for rule, pre in (("main player rule", "m_"), ("any player rule", "a_")):
+    for rule, pre in (("main player rule", "m_"),):   # v1.5: the any player rule removed
         cols = list(dict.fromkeys(ref.loc[ref["rule"] == rule, "col"]))
         reg_cols[rule] = [(c, pre + STEM[c]) for c in cols]
     for side, sign in ((A, 1.0), (B, -1.0)):
@@ -205,7 +205,7 @@ def main():
     RP.log = (lambda s="": None)
     Aa, Ba, _ = RP.pick(t, key, after=True)
     after_cols = {}
-    for rule, pre in (("main player rule", "m_"), ("any player rule", "a_")):
+    for rule, pre in (("main player rule", "m_"),):   # v1.5: the any player rule removed
         cols = [c for c in OR.P5[rule] if c not in OR.DUP[rule] and c != OR.BELOW[rule]] + OR.PC[rule] + ["recv"]
         _, ka = OR.joint(Aa, Ba, cols, set(cols) - RP.CONT)
         after_cols[rule] = [(c, pre + STEM[c]) for c in ka]
@@ -227,10 +227,10 @@ def main():
     assert int(d["in_reg_after"].sum()) == 2 * len(Aa), "every side after 2022 found among the complete sides"
 
     # own yes/no (groups_any_sides.csv): the clause under each rule, the seller
-    ga = pd.read_csv(OUTPUT_DIR / "groups_any_sides.csv")[key + ["m_clause", "t_clause", "t_futures"]]
-    ga = ga.rename(columns={"m_clause": "own_clause_main", "t_clause": "own_clause_any", "t_futures": "own_seller"})
+    ga = pd.read_csv(OUTPUT_DIR / "groups_any_sides.csv")[key + ["m_clause", "t_futures"]]   # v1.5: the any-player clause dropped
+    ga = ga.rename(columns={"m_clause": "own_clause_main", "t_futures": "own_seller"})
     d = d.merge(ga, on=key, how="left")
-    for c in ("own_clause_main", "own_clause_any", "own_seller"):
+    for c in ("own_clause_main", "own_seller"):
         d[c] = d[c].fillna(False).astype(int)
 
     # ---- Section 4 and part A: who_overpaid.build() ----
@@ -301,7 +301,7 @@ def main():
     R1 = R[R["first_club"] == 1]
     assert len(R1) == len(R) // 2 == R1["trade_id"].nunique(), "one row for each of the regression's trades"
     n_ok = 0
-    for rule, pre in (("main player rule", "m_"), ("any player rule", "a_")):
+    for rule, pre in (("main player rule", "m_"),):   # v1.5: the any player rule removed
         names = [nm for _, nm in reg_cols[rule]]
         for ystata, ylab in zip([y for y, _ in YS], ["trade-day grade", "realized value, WAR", "realized value, Game Value",
                                                        "realized value, seasons played"]):
@@ -313,7 +313,7 @@ def main():
                 n_ok += 1
             figs = "; ".join(f"{nm} {o.coef(nm):+.4f} ({pfmt(o.pval(nm))})" for nm in names if nm.split("_", 1)[1] in
                              ("clause", "age28_31", "defence", "top10"))
-            do(f"2. Section 3, {rule}, {NICE[ystata]}: the first club's side less the other's, one row a trade",
+            do(f"2. Sections 3 and 4, the regression, {NICE[ystata]}: the first club's side less the other's, one row a trade",
                f"regress {ystata} {' '.join(names)} if in_reg == 1 & first_club == 1, noconstant vce(robust)", figs)
     log(f"  check 2: Section 3's regression from the CSV equals one_regression.csv on {n_ok} coefficients and standard errors (PASS)")
 
@@ -339,7 +339,7 @@ def main():
     # 4. Step 4's averages: the clause (each rule) and the sellers, declared window
     gar = pd.read_csv(OUTPUT_DIR / "groups_any.csv")
     gar = gar[(gar["part"] == "v1.1 group mean, declared window") & (gar["group"] == "a clause")]
-    for own, rule in (("own_clause_main", "main player"), ("own_clause_any", "any player")):
+    for own, rule in (("own_clause_main", "main player"),):   # v1.5: the any player rule removed
         cc = D[(D["declared"] == 1) & (D[own] == 1)]
         figs = []
         for ystata, y in (("grade", "priced"), ("real_war", "outcome, WAR")):
@@ -348,7 +348,7 @@ def main():
             eq(o.coef("_cons"), w["estimate"].iloc[0], f"clause alone {rule} {y}")
             eq(o.sei("_cons"), w["se"].iloc[0], f"clause alone {rule} {y} se")
             figs.append(f"{ystata} {o.coef('_cons'):+.4f} (se {o.sei('_cons'):.4f})")
-        do(f"4. the average club acquiring a player with a clause, {rule} rule", f"mean grade real_war if declared == 1 & {own} == 1, vce(cluster trade_id)",
+        do("4. the average club whose main player has a clause", f"mean grade real_war if declared == 1 & {own} == 1, vce(cluster trade_id)",
            "; ".join(figs) + f"; {len(cc)} clubs")
     gcl = pd.read_csv(EXT / "groups_clustered.csv")
     gcl = gcl[(gcl["scope"] == "DECLARED WINDOW") & (gcl["part"] == "group mean") & (gcl["group"] == "futures for players")]
@@ -362,7 +362,7 @@ def main():
         figs.append(f"{ystata} {o.coef('_cons'):+.4f} (se {o.sei('_cons'):.4f})")
     do("4. the average club selling a player for just picks and prospects", "mean grade real_war if declared == 1 & own_seller == 1, vce(cluster trade_id)",
        "; ".join(figs) + f"; {len(cc)} clubs")
-    log("  check 4: the clause and seller averages equal groups_any.csv and groups_clustered.csv (PASS)")
+    log("  check 4: the main-player clause and seller averages equal groups_any.csv and groups_clustered.csv (PASS)")
 
     # 5. the sellers with the cap hit held (who_overpaid part A, declared window, one row a trade, robust)
     wor = pd.read_csv(OUTPUT_DIR / "who_overpaid.csv")
@@ -374,7 +374,7 @@ def main():
         w = wor[(wor["part"] == "A, scope") & (wor["term"] == "futures for players") & (wor["scope"] == "declared window") & (wor["outcome"] == y)]
         eq(o.coef("j_sold_picks"), w["with"].iloc[0], f"sellers with the cap hit {y}")
         eq(o.sei("j_sold_picks"), w["se"].iloc[0], f"sellers with the cap hit {y} se")
-        do(f"5. Section 4: the sellers with the cap hit of the player sold held fixed ({NICE[ystata]})",
+        do(f"5. Section 5: the sellers with the cap hit of the player sold held fixed ({NICE[ystata]})",
            f"regress {ystata} {' '.join(jn)} if first_club == 1 & declared == 1, noconstant vce(robust)",
            f"j_sold_picks {expect(o, 'j_sold_picks')}; j_cap {expect(o, 'j_cap')}")
     log("  check 5: the sellers with the cap hit held equal who_overpaid.csv (PASS)")
@@ -388,14 +388,14 @@ def main():
         eq(o.coef(x), woc.at[lab, "perf"], f"price on {x}")
         eq(o.sei(x), woc.at[lab, "perf_se"], f"price on {x} se")
         eq(o.coef("cap_cost"), woc.at[lab, "cost"], f"price on cost ({x})")
-        do(f"6. Section 4: the price paid on {NICE[x]} and the cap cost", f"regress price {x} cap_cost if in_price == 1, vce(cluster trade_id)",
+        do(f"6. Section 5: the price paid on {NICE[x]} and the cap cost", f"regress price {x} cap_cost if in_price == 1, vce(cluster trade_id)",
            f"{x} {expect(o, x)}; cap_cost {expect(o, 'cap_cost')}")
     first = sm.OLS(P["perf_value"], sm.add_constant(P[["perf_played", "cap_cost"]])).fit()
     second = sm.OLS(P["price"], sm.add_constant(pd.DataFrame({"hat": first.fittedvalues, "cap_cost": P["cap_cost"]}))).fit()
     lab = "two-stage, instrument: seasons played"
     eq(second.params["hat"], woc.at[lab, "perf"], "two-stage perf")
     eq(second.params["cap_cost"], woc.at[lab, "cost"], "two-stage cost")
-    do("6. Section 4: two-stage least squares, the performance value instrumented by what the seasons played delivered",
+    do("6. Section 5: two-stage least squares, the performance value instrumented by what the seasons played delivered",
        "ivregress 2sls price cap_cost (perf_value = perf_played) if in_price == 1, vce(cluster trade_id)",
        f"perf_value {second.params['hat']:+.4f}; cap_cost {second.params['cap_cost']:+.4f} (the document's standard errors are "
        f"from 2,000 resamples of trades: 0.19 and 0.16; Stata's clustered ones differ)")
@@ -414,16 +414,16 @@ def main():
         for (ystata, _), ylab in zip(YS, labs):
             o = SE.OLS(RA1[ystata], RA1[names], names, robust=True)
             rr = rep[(rep["rule"] == rule) & (rep["outcome"] == ylab)].set_index("col")
-            assert sorted(rr.index) == sorted(c for c, _ in after_cols[rule]), f"Table 4 terms, {rule}"
+            assert sorted(rr.index) == sorted(c for c, _ in after_cols[rule]), f"Table 5 terms, {rule}"
             for col, nm in after_cols[rule]:
                 eq(o.coef(nm), rr.at[col, "estimate"], f"after 2022 {rule} {ylab} {nm}")
                 eq(o.sei(nm), rr.at[col, "se"], f"after 2022 {rule} {ylab} {nm} se")
                 n_ok += 1
             figs = "; ".join(f"{nm} {o.coef(nm):+.4f} ({pfmt(o.pval(nm))})" for nm in names
                              if nm.split("_", 1)[1] in ("clause", "age28_31", "defence", "top10"))
-            do(f"7. Table 4, the trades after 2022-03-28, {rule}, {NICE[ystata]}: one row a trade",
+            do(f"7. Table 5, the trades after 2022-03-28, {NICE[ystata]}: one row a trade",
                f"regress {ystata} {' '.join(names)} if in_reg_after == 1 & first_club == 1, noconstant vce(robust)", figs)
-    log(f"  check 7: Table 4's regression from the CSV equals one_regression_replication.csv on {n_ok} coefficients and "
+    log(f"  check 7: Table 5's regression from the CSV equals one_regression_replication.csv on {n_ok} coefficients and "
         f"standard errors (PASS)")
 
     # v1.4: check 8 (Table 5's separate top-10 regressions) removed; the former top-10 pick is checked with every term in checks 2 and 7
