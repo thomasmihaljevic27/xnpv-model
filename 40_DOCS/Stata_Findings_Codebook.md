@@ -13,7 +13,7 @@ cd "C:\Users\thoma\Desktop\xNPV\30_OUTPUT\stata"
 ```
 
 One CSV holds everything: one row for each club in each complete trade, July 2017 to March 2026. Each section picks
-its rows with a yes/no column (`in_2017_22`, `in_main_regression`, `in_price_regression`, `one_row_per_trade`). Above each block: what it does and its
+its rows with a yes/no column (`in_2017_22`, `in_main_regression`, `in_price_regression`, `in_regression_after_2022`, `one_row_per_trade`). Above each block: what it does and its
 equation. Each block is only Stata commands, one per line, so it can be pasted straight into the Command window.
 `30_OUTPUT/stata/findings_walkthrough.do` has the same commands, with the figure each one should print.
 
@@ -53,6 +53,7 @@ import delimited using "findings_data.csv", clear
 | `favoured_by_grade` | 1 for the club the trade-day grade favoured in its trade |
 | `came_out_ahead_war`, `came_out_ahead_gamevalue` | 1 when the club's realized value is above zero (WAR, Game Value) |
 | `in_main_regression` | 1 for both clubs of the 559 two-team trades in the main regression, Sections 3 and 4 (the regression reads one of them: `one_row_per_trade == 1`) |
+| `in_regression_after_2022` | 1 for both clubs of the 357 two-team trades from June 2022 to March 2026 in Table 5's regression (the regression reads one of them: `one_row_per_trade == 1`); `main_` + characteristic is filled for them as for the main regression |
 | `main_` + characteristic | Taken from the main player (the player with the highest cap hit received): the club's side less the other club's side, what it received less what it sent away. +1, 0 or -1 for a yes/no characteristic; the difference for a measure. Blank outside `in_main_regression` |
 | `..._sold_for_just_picks` | Sold a player for just picks and prospects |
 | `..._deadline_buyer` | Team higher in the standings, last 14 days before the deadline |
@@ -176,4 +177,19 @@ regress price_paid_main_player performance_value cap_hit_cost if in_price_regres
 regress price_paid_main_player performance_delivered cap_hit_cost if in_price_regression == 1, vce(cluster trade_id)
 ivregress 2sls price_paid_main_player cap_hit_cost (performance_value = performance_delivered) if in_price_regression == 1, vce(cluster trade_id)
 regress performance_value performance_delivered cap_hit_cost if in_price_regression == 1
+```
+
+### 7. The trades after March 2022
+
+The one regression again, on the two-team trades from June 2022 to March 2026, which it was not estimated on (Table 5).
+Each trade once, the first club's row, the same 23 variables, no constant, robust standard errors. Read `main_clause`,
+`main_age_28_31`, `main_defenceman` and `main_former_top10_pick` on `tradeday_grade` and `realized_war`.
+
+Equation: `tradeday_grade = sum over k of b_k * main_k + e` (the same for each outcome)
+
+```stata
+regress tradeday_grade main_sold_for_just_picks main_deadline_buyer main_buyer_earlier_in_season main_got_rental main_retained_salary main_got_one_for_two_or_more main_took_cap_dump main_new_gm_sold_old_contract main_got_final_year_rfa main_got_only_late_picks main_age_28_31 main_age_32_plus main_defenceman main_clause main_signed_as_ufa main_two_seasons_left main_three_plus_seasons_left main_former_top10_pick main_recent_war main_war_above_forecast main_games_played_share main_goalie main_got_a_player if in_regression_after_2022 == 1 & one_row_per_trade == 1, noconstant vce(robust)
+regress realized_war main_sold_for_just_picks main_deadline_buyer main_buyer_earlier_in_season main_got_rental main_retained_salary main_got_one_for_two_or_more main_took_cap_dump main_new_gm_sold_old_contract main_got_final_year_rfa main_got_only_late_picks main_age_28_31 main_age_32_plus main_defenceman main_clause main_signed_as_ufa main_two_seasons_left main_three_plus_seasons_left main_former_top10_pick main_recent_war main_war_above_forecast main_games_played_share main_goalie main_got_a_player if in_regression_after_2022 == 1 & one_row_per_trade == 1, noconstant vce(robust)
+regress realized_gamevalue main_sold_for_just_picks main_deadline_buyer main_buyer_earlier_in_season main_got_rental main_retained_salary main_got_one_for_two_or_more main_took_cap_dump main_new_gm_sold_old_contract main_got_final_year_rfa main_got_only_late_picks main_age_28_31 main_age_32_plus main_defenceman main_clause main_signed_as_ufa main_two_seasons_left main_three_plus_seasons_left main_former_top10_pick main_recent_war main_war_above_forecast main_games_played_share main_goalie main_got_a_player if in_regression_after_2022 == 1 & one_row_per_trade == 1, noconstant vce(robust)
+regress realized_war_played_only main_sold_for_just_picks main_deadline_buyer main_buyer_earlier_in_season main_got_rental main_retained_salary main_got_one_for_two_or_more main_took_cap_dump main_new_gm_sold_old_contract main_got_final_year_rfa main_got_only_late_picks main_age_28_31 main_age_32_plus main_defenceman main_clause main_signed_as_ufa main_two_seasons_left main_three_plus_seasons_left main_former_top10_pick main_recent_war main_war_above_forecast main_games_played_share main_goalie main_got_a_player if in_regression_after_2022 == 1 & one_row_per_trade == 1, noconstant vce(robust)
 ```
