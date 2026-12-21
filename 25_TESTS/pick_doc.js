@@ -261,6 +261,10 @@
 // paragraph for paragraph. Karl's comments of 2026-12-20 are not acted on here (the roadmap goes to the main file as tracked
 // changes first).
 //
+// v1.46 (2026-12-21): the roadmap as Thomas accepted it (commit f9fca4f), for Karl's comments of 2026-12-20 ("those";
+// why each step is needed): his rewrite with the six fixes he accepted; the section numbers left out of the steps (Thomas:
+// "Yes, keep them out").
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -271,7 +275,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.45";
+const VERSION = "pick_doc.js v1.46";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -451,7 +455,7 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 // OPENING (v1.21: the plan follows the new order; Thomas: "reorder and apply your edits")
 // =====================================================================================================================
 add(P("After players, the second asset class to value is draft picks. A draft pick is a club's right to select an amateur player in a given round of the NHL draft and to hold exclusive rights to him for a defined period (NHL and NHLPA, 2013). Its value is derived from the expected performance of the player selected, net of his expected cost. However, when a draft pick is traded, the identity of that player is unknown, and the draft pick’s overall position is often unknown as well. Therefore, evaluating trades that involve draft picks requires a valuation method that accounts for this uncertainty."));
-add(P("Draft picks are valued using the same approach applied to players under contract. Each draft pick is assigned an expected net present value (xNPV), expressed as a share of the salary cap. A draft pick's value is calculated in four steps, using the outcomes of past draft picks to estimate the value of those traded. First (Section 1), each draft pick made from 2007 to 2017 is linked to the corresponding player, and that player’s net present value (NPV) is calculated over the seasons in which his club controlled his rights. Second (Section 2), NPV is regressed on the probability that a player selected at a draft position becomes a star, a player whose career WAR per 82 games ranks among the league's best by Bacon's (2026b) criteria. The coefficient on that probability is referred to as the star value. Third (Section 3), since draft picks are often traded before their overall position is known, each traded draft pick is assigned a draft position using only information available on the trade date. Fourth (Section 4), each draft pick's xNPV is calculated as the product of the star value and the draft pick’s star probability."));
+add(P("Draft picks are valued using the same approach applied to players under contract. Each draft pick is assigned an expected net present value (xNPV), expressed as a share of the salary cap. A draft pick's xNPV is estimated in four steps using the outcomes of past draft picks. First, the value each draft pick from 2007 to 2017 delivered is measured. Each draft pick made in that time period is linked to its corresponding player, and that player's net present value (NPV) is calculated over the seasons in which his club controlled his rights. Second, those NPVs are used to estimate the expected NPV of each draft position. Small samples make the average NPV fluctuate sharply between adjacent draft positions. NPV is, therefore, regressed on the probability that a player selected at a draft position becomes a star, a player among the league's best by career WAR per 82 games (Bacon, 2026b). The coefficient on that probability, referred to as the star value, is what a draft pick would be worth at a star probability of 100%. Third, each traded draft pick is assigned a draft position. This must be modelled because draft order depends on regular-season standings and playoff results, which are often unknown on the trade date. Because a trade can only be judged on what was known when it was made, the position is set using only the information available on the trade date. Fourth, each traded draft pick's xNPV is calculated as the product of the star value and the star probability of its assigned draft position."));
 add(P(`To illustrate, the 2019 second-round draft pick acquired by the Montreal Canadiens from the Vegas Golden Knights on September 10, 2018 (PuckPedia, 2026) is used as an example. The draft pick originally belonged to the Columbus Blue Jackets. Its overall position was not yet known, but it later became the ${TPK.actual_slot}th overall draft pick in the 2019 draft (NHL, 2026).`));
 
 // =====================================================================================================================

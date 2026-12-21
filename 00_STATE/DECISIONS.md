@@ -4602,3 +4602,5 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DOCS: Karl's 15 comments on Valuing Draft Picks read against Thomas's current save; all stand. Thomas: "Go in order".
   pick_doc.js v1.45 carries Thomas's saved edits; the roadmap rewritten for Karl's two comments as tracked changes in the
   main file. Waits on Thomas's accept/reject and sign-off of the introduction.
+- DECISION (Thomas, 2026-12-21): the roadmap's steps carry no section numbers ("Yes, keep them out"). DOCS: the roadmap
+  accepted with six fixes; pick_doc.js v1.46 carries it.
