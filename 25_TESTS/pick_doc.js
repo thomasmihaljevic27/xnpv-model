@@ -265,6 +265,12 @@
 // why each step is needed): his rewrite with the six fixes he accepted; the section numbers left out of the steps (Thomas:
 // "Yes, keep them out").
 //
+// v1.47 (2026-12-21): Section 1 as Thomas accepted and edited it (commit 0f129ec), for Karl's comments of 2026-12-20: the
+// Figure 1 paragraph in his words (the two components of NPV; why the model's cost is highest at the top of the draft, its
+// season counts computed below; the qualifying-offer gap as the reason the model may overstate); a season outside the NHL
+// zero in both value and cost; "As an example" and the Montreal pick in the Sissons paragraph. "Market price" renamed
+// "market value" throughout (Thomas: "rename the term to market value"), the market value regression included.
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -275,7 +281,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.46";
+const VERSION = "pick_doc.js v1.47";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -462,7 +468,7 @@ add(P(`To illustrate, the 2019 second-round draft pick acquired by the Montreal 
 // 1. DRAFTED PLAYERS' NPV OVER CLUB CONTROL (the pricing, first: every later number rests on it)
 // =====================================================================================================================
 add(H1("1. Drafted Players' NPV over Club Control"));
-add(P("Because a draft pick is a claim on a future player, its expected value must be inferred from what earlier selections at the same draft position delivered. For each drafted player, the value he provides each season is measured as the market price of his performance less his cost."));
+add(P("Because a draft pick is a claim on a future player, its expected value must be inferred from what earlier selections at the same draft position delivered. For each drafted player, the value he provides each season is measured as the market value of his performance less his cost."));
 add(P("An NHL club only receives value from a drafted player while it holds his rights, so the calculation is limited to those seasons. Under the NHL’s Collective Bargaining Agreement (CBA; NHL and NHLPA, 2013), a club may retain a drafted player’s rights until he is eligible to become an unrestricted free agent. A player becomes eligible at age 27 or after seven seasons of 40 or more NHL games (CBA Section 10.1)."));
 add(P("Draft picks are taken from the NHL's draft records (NHL, 2026). Player performance is measured using Bacon's (2026a) WAR. Entry-level contract signing dates and cap hits are obtained from two public salary-cap databases: PuckPedia (2026) and CapWages (2026)."));
 // v1.42: the clubs' control periods past 2025-26 (draft_window_count.csv, 25_TESTS/draft_window_count.py)
@@ -471,33 +477,46 @@ const DWH = DWC[0], dwi = (c) => DWH.indexOf(c);
 const DW17 = DWC.slice(1).filter((r) => r[dwi("draftYear")] === "2017"), DW17past = DW17.filter((r) => r[dwi("past_g3")] === "True").length;
 if (DWC.slice(1).some((r) => Number(r[dwi("draftYear")]) < 2017 && r[dwi("past_g3")] === "True")) throw new Error("a control period before the 2017 draft runs past 2025-26");
 add(P(`Because club control unfolds over roughly nine seasons, measuring a draft pick's realized value completely requires drafts whose club control can be observed in full. The sample includes players selected in the 2007 through 2017 drafts. The sample starts with the 2007 draft because Bacon’s WAR is available only from the 2007-08 season onward (Bacon, 2026a). It ends with 2017 because the 2017 draft is the last whose club control is observed almost in full by 2025-26. Every club control period from the 2007 to 2016 drafts ends by then, while ${DW17past} of the ${DW17.length} from the 2017 draft run one season past it, so their final season is not observed. A total of ${comma(PK.n + DC.n)} players were drafted over this period. ${DC.n === 6 ? "Six" : DC.n} players who died before the end of their club control period were excluded, leaving an estimation sample of ${comma(PK.n)} drafted players.`));
-add(P("The value a drafted player produces in a season is measured by the market price of the WAR he delivered that season. This price is derived from the player model's market price regression, which estimates what clubs pay for a season of WAR. It is calculated at one year of term, with a floor at the league minimum salary. Because the seasons have been played, his delivered WAR is priced, rather than a forecast of it."));
-add(P("The amounts clubs subsequently paid drafted players are not used as the cost in calculating NPV, because those contracts were negotiated years after the draft and many also cover unrestricted free agency seasons. Instead, as with control seasons in the player model, a player's cost is determined by his bargaining rights. His cost is first set at the entry-level maximum for his draft class, for up to three seasons depending on his age at signing. Each season thereafter is charged at a one-year qualifying offer until he is eligible for salary arbitration. From that point, his cost is the higher of his qualifying offer and the market price of his forecasted WAR."));
+add(P("The value a drafted player produces in a season is measured by the market value of the WAR he delivered that season. This price is derived from the player model's market value regression, which estimates what clubs pay for a season of WAR. It is calculated at one year of term, with a floor at the league minimum salary. Because the seasons have been played, his delivered WAR is priced, rather than a forecast of it."));
+add(P("The amounts clubs subsequently paid drafted players are not used as the cost in calculating NPV, because those contracts were negotiated years after the draft and many also cover unrestricted free agency seasons. Instead, as with control seasons in the player model, a player's cost is determined by his bargaining rights. His cost is first set at the entry-level maximum for his draft class, for up to three seasons depending on his age at signing. Each season thereafter is charged at a one-year qualifying offer until he is eligible for salary arbitration. From that point, his cost is the higher of his qualifying offer and the market value of his forecasted WAR."));
 if (!PK.first_round.every((g) => g.cost_actual > g.value)) throw new Error("what clubs paid is not above the value delivered in every first-round group");
-add(P(`${F("pickcost")} compares the model's cost of drafted players with the amounts clubs paid their first-round draft picks in practice. Clubs paid more mostly because many of these players signed long-term contracts that cover unrestricted seasons and carry a term premium, while the model prices each controlled season at one year of term. In addition, gaps in the data prevent salary arbitration eligibility from being fully modelled. The CBA’s arbitration eligibility rules count all professional games, but the data record only NHL games, so some players become eligible later in the model than in practice. Overall, the results suggest the model may overstate the value of draft picks.`));
+// v1.47: NHL seasons within club control, first-round skaters of Figure 1's sample (pick_curve_players.csv nhl_seasons, the
+// route and goaltender filters of model_doc_figures.py), averaged for draft positions 1-10 and 16-32
+const SEAS = (() => {
+  const rows = fs.readFileSync(path.join(ROOT, "30_OUTPUT", "pick_curve_players.csv"), "utf8").trim().split(/\r?\n/).map((l) => l.split(","));
+  const hd = rows.shift(); const c = (k) => hd.indexOf(k);
+  if (rows.some((r) => r.length !== hd.length)) throw new Error("pick_curve_players.csv: a row with a comma in a field");
+  const ok = new Set(["same team", "traded first", "signed by the drafting club"]);
+  const kept = rows.filter((r) => ok.has(r[c("route")]) && +r[c("nhl_seasons")] > 0 && r[c("is_goalie")] !== "True" && +r[c("pick")] <= 32);
+  const avg = (lo, hi) => { const g = kept.filter((r) => +r[c("pick")] >= lo && +r[c("pick")] <= hi); return g.reduce((a, r) => a + +r[c("nhl_seasons")], 0) / g.length; };
+  const n = [[1, 10], [16, 32]].map(([lo, hi]) => kept.filter((r) => +r[c("pick")] >= lo && +r[c("pick")] <= hi).length);
+  if (n[0] !== PK.first_round[0].n || n[1] !== PK.first_round[2].n) throw new Error(`Figure 1's groups: ${n} players, not the figure's`);
+  return [avg(1, 10).toFixed(1), avg(16, 32).toFixed(1)];
+})();
+add(P(`${F("pickcost")} compares the two components of NPV for first-round draft picks, the market value of the performance they delivered and their modelled cost, with the average total clubs paid them. The model's cost is highest near the top of the draft because those players played more NHL seasons within club control (${SEAS[0]} on average for draft positions 1 to 10, compared with ${SEAS[1]} for 16 to 32), and more of those seasons were costed through arbitration. In actuality, clubs paid more than the model's cost mostly because many of these players signed long-term contracts that cover unrestricted seasons and carry a term premium, while the model prices each controlled season at one year of term. In addition, gaps in the data prevent salary arbitration eligibility from being fully modelled. The CBA’s arbitration eligibility rules count all professional games, but the data record only NHL games, so some players become eligible later in the model than in practice. Because more players are costed at their qualifying offer than they should be, compared to their more expensive arbitration cost, the model may overstate the net value of draft picks.`));
 const FIG1_W = 560;   // v1.36: wider, so page 3 fills before Figure 2 (rendered); v1.17 narrowed it to fit with its paragraph
-add(FIGURE("pickcost", "../pick_doc/fig_pick_cost.png", "Market price of performance and two measures of cost, first-round draft picks",
-  `Average per first-round skater who played in the NHL for the club that drafted him (2007-2017 drafts), over the seasons his club held his rights, as a percentage of each season's salary cap: the market price of the performance he delivered, his cost under the adopted rule, and what clubs paid (each season's cap hit; PuckPedia from 2018-19, CapWages before).`, FIG1_W));
-add(P("Most players spend seasons competing in junior, college, or European leagues before they are prepared for the NHL, and many play only a partial season upon entering the league. Two additional modelling choices reflect this development path. First, a season outside the NHL counts as zero, because minor-league salaries do not count against the salary cap. Second, a season of fewer than 10 NHL games counts in proportion to its games out of 82, since a player called up for a few games counts against the cap only for his days on the roster."));
-add(P("Each season's market price and cost are in that season's dollars, stated as a share of that season's salary cap, and the shares are summed as follows:"));
+add(FIGURE("pickcost", "../pick_doc/fig_pick_cost.png", "Market value of performance and two measures of cost, first-round draft picks",
+  `Average per first-round skater who played in the NHL for the club that drafted him (2007-2017 drafts), over the seasons his club held his rights, as a percentage of each season's salary cap: the market value of the performance he delivered, his cost under the adopted rule, and what clubs paid (each season's cap hit; PuckPedia from 2018-19, CapWages before).`, FIG1_W));
+add(P("Most players spend seasons competing in junior, college, or European leagues before they are prepared for the NHL, and many play only a partial season upon entering the league. Two additional modelling choices reflect this development path. First, a season outside the NHL counts as zero in both value and cost, because the club receives no NHL performance from the player and a minor-league salary does not count against the salary cap. Second, a season of fewer than 10 NHL games counts in proportion to its games out of 82, since a player called up for a few games counts against the cap only for his days on the roster."));
+add(P("Each season's market value and cost are in that season's dollars, stated as a share of that season's salary cap, and the shares are summed as follows:"));
 const VC = ["()", [SUB("V", "s"), " - ", SUB("C", "s")]];
 add(EQ(["NPV = ", ["sum", "s = d", [["/", [VC], [SUB("cap", "s")]]], "T"]]));
-add(P("Here d is the player’s draft season, T is his final season within club control, V_{s} and C_{s} are season s's market price and cost expressed in that season's dollars, and cap_{s} is the season's salary cap. Dividing each season by its own salary cap does two things: it states the season as a share of the salary cap, and it discounts the season at the rate the salary cap grew, in place of the player model's assumed 3% annual discount rate. The result is a net present value rather than an expected one."));
+add(P("Here d is the player’s draft season, T is his final season within club control, V_{s} and C_{s} are season s's market value and cost expressed in that season's dollars, and cap_{s} is the season's salary cap. Dividing each season by its own salary cap does two things: it states the season as a share of the salary cap, and it discounts the season at the rate the salary cap grew, in place of the player model's assumed 3% annual discount rate. The result is a net present value rather than an expected one."));
 const WS = PT.seasons.find((x) => x.season === 2015);
 if (!WS || !WS.elc || !CAP["2015"]) throw new Error("the worked season (Sissons, 2015-16)");
 const inS = (x) => x * CAP["2015"] / CAP25;               // $M at the 2025-26 cap -> 2015-16 dollars
 const played_ = PT.seasons.filter((x) => x.gp > 0);
 const NUMW = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-add(P(`${T("sissons")} applies these rules to ${PT.name}, who was selected ${PT.pick}th overall in ${PT.draft} (NHL, 2026), the same draft position the example draft pick became in 2019. He played ${NUMW[played_.length] || played_.length} NHL seasons within club control, with a total NPV of ${mil(PT.surplus)} over that period.`));
+add(P(`As an example, ${T("sissons")} applies these rules to ${PT.name}, who was selected ${PT.pick}th overall in ${PT.draft} (NHL, 2026), the same draft position that the 2019 second-round draft pick acquired by Montreal later became. He played ${NUMW[played_.length] || played_.length} NHL seasons within club control, with a total NPV of ${mil(PT.surplus)} over that period.`));
 add(TT("sissons", `${PT.name} (${PT.draft}, #${PT.pick}), from his draft to the end of club control`));
-add(TABLE(["Season", "NHL games", "Season WAR", "Contract charged", "Market price", "Cost", "Net value"],
+add(TABLE(["Season", "NHL games", "Season WAR", "Contract charged", "Market value", "Cost", "Net value"],
   [...PT.seasons.map((x) => [`${x.season}-${String(x.season + 1).slice(2)}`, String(x.gp), x.gp > 0 ? f2(x.war82) : "", x.gp <= 0 ? "Not in the NHL" : (x.elc ? "Entry-level" : (x.arb ? `Arbitration (${f2(x.arb_war)} WAR)` : "Qualifying offer")), f2(x.value * K25), f2(x.cost * K25), f2(x.surplus * K25)]),
    ["Total", "", "", "", f2(PT.seasons.reduce((a, x) => a + x.value, 0) * K25), f2(PT.seasons.reduce((a, x) => a + x.cost, 0) * K25), `**${f2(PT.surplus * K25)}**`]],
   [1500, 1100, 1200, 2400, 1100, 1100, 1240], [1, 2, 4, 5, 6], new Set(), 16, false));   // v1.27: may break across pages, header repeated (closes the page-2 gap)
 const shown = new Set(PT.seasons.map((x) => x.season));
 const absent = []; for (let y = PT.draft; y < PT.window_end; y++) if (!shown.has(y)) absent.push(`${y}-${String(y + 1).slice(2)}`);
 const floored = PT.seasons.filter((x) => x.gp > 0 && x.war82 < 0).map((x) => `${x.season}-${String(x.season + 1).slice(2)}`);
-add(CAPTION(`Percent of each season's salary cap. He played no NHL game in ${listAnd(absent)}, which ${absent.length === 1 ? "is" : "are"} not shown. In ${listAnd(floored)} his WAR was below zero, so the league minimum salary sets the market price. Arbitration (WAR shown): the season costs the market price of the WAR forecast for him that season, because it exceeds the qualifying offer. Season WAR in the shortened 2019-20 and 2020-21 seasons is scaled to 82 games.`));
+add(CAPTION(`Percent of each season's salary cap. He played no NHL game in ${listAnd(absent)}, which ${absent.length === 1 ? "is" : "are"} not shown. In ${listAnd(floored)} his WAR was below zero, so the league minimum salary sets the market value. Arbitration (WAR shown): the season costs the market value of the WAR forecast for him that season, because it exceeds the qualifying offer. Season WAR in the shortened 2019-20 and 2020-21 seasons is scaled to 82 games.`));
 
 
 // =====================================================================================================================
@@ -628,10 +647,10 @@ add(H1("Appendix A. Glossary"));
  ["Draft position", "A draft pick's overall place in the draft order, 1 for the first overall draft pick."],
  ["Entry-level contract", "The first NHL contract a drafted player signs, at no more than the entry-level maximum for his draft class, for three, two, or one seasons by his age at signing."],
  ["Expected net present value (xNPV)", "An asset's value at a valuation date, as a share of the salary cap. For a draft pick, the star value times the star probability."],
- ["Market price", "What clubs pay for a season of performance: the price of the season's WAR from the player model's market price regression at one year of term, floored at the league minimum salary."],
- ["Net present value (NPV) over club control", "The sum of a drafted player's season market prices less their costs over the seasons his club controlled his rights, each as a share of that season's salary cap."],
- ["Net value", "One season's market price less its cost."],
- ["Market price regression", "The regression that gives the market price of a season's performance, as a share of the salary cap per win of WAR and per year of term, estimated in the player model."],
+ ["Market value", "What clubs pay for a season of performance: the price of the season's WAR from the player model's market value regression at one year of term, floored at the league minimum salary."],
+ ["Net present value (NPV) over club control", "The sum of a drafted player's season market values less their costs over the seasons his club controlled his rights, each as a share of that season's salary cap."],
+ ["Net value", "One season's market value less its cost."],
+ ["Market value regression", "The regression that gives the market value of a season's performance, as a share of the salary cap per win of WAR and per year of term, estimated in the player model."],
  ["Qualifying offer", "The offer a club makes to keep the rights to a player whose contract has expired before he can become an unrestricted free agent; each such season is charged a one-year qualifying offer."],
  ["Star", "A player whose career WAR per 82 games is at least 1.8 for a forward or 1.23 for a defenceman, Bacon's definition."],
  ["Star probability", "Bacon's probability that a player drafted at a given draft position becomes a star."],

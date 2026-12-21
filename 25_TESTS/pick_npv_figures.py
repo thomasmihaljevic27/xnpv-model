@@ -33,7 +33,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_npv_figures.py v1.2 (2026-12-21)"   # v1.2: the cost figure's legend "Market value of performance" (Thomas: "rename the term to market value")
+SCRIPT_VERSION = "pick_npv_figures.py v1.3 (2026-12-21)"   # v1.3: legend "Modelled cost" and "Total clubs paid", in Thomas's words for Figure 1's paragraph; v1.2: the cost figure's legend "Market value of performance" (Thomas: "rename the term to market value")
 load_dotenv(".env")
 OUT = Path(os.environ["OUTPUT_DIR"])
 print(SCRIPT_VERSION)
@@ -85,7 +85,7 @@ fig, ax = plt.subplots(figsize=(6.4, 3.0), dpi=200)
 xg = np.arange(len(fr))
 wbar = 0.26
 for i, (col, c_, lab) in enumerate((("value", A3, "Market value of performance"),
-                                    ("cost_arb", A1, "Cost: adopted rule"), ("cost_actual", A2, "What clubs paid"))):
+                                    ("cost_arb", A1, "Modelled cost"), ("cost_actual", A2, "Total clubs paid"))):
     ax.bar(xg + (i - 1) * wbar, fr[col] * SHR, width=wbar, color=c_, label=lab, zorder=3)
     for x_, v_ in zip(xg + (i - 1) * wbar, fr[col] * SHR):
         ax.text(x_, v_ + 0.4, f"{v_:.1f}", ha="center", va="bottom", fontsize=7.5, color=INK)   # 7.5: at 7, matplotlib 3.11 draws Calibri in the corner
