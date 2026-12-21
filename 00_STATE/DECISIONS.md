@@ -4604,3 +4604,5 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   main file. Waits on Thomas's accept/reject and sign-off of the introduction.
 - DECISION (Thomas, 2026-12-21): the roadmap's steps carry no section numbers ("Yes, keep them out"). DOCS: the roadmap
   accepted with six fixes; pick_doc.js v1.46 carries it.
+- DECISION (Thomas, 2026-12-21): "market price" renamed "market value" in every reader-facing document ("rename the term to
+  market value"); the regression is the market value regression. Tracked in the four main files; builders after acceptance.

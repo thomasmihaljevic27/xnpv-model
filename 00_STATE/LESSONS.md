@@ -519,6 +519,10 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   changed". Everywhere outside code names: the regression is "the market price regression", what it gives "the market price"
   (a season valued at its market price, the share of the cap clubs pay in contracts for that performance). Code, file and
   column names keep "price_line" (`xnpv1_price_line.py`, the `price_line` column): a rename there is a code change.
+- **Don't call it the market price either; it is the market value.** Karl read "Market price" in Table 1 of "Valuing Draft
+  Picks" as what the player was paid, when it is the value his performance would command (2026-12-20). Thomas: "rename the term
+  to market value" (2026-12-21). The regression is "the market value regression", what it gives "the market value"; the verb in
+  "the market prices assets correctly" stays. Code names keep "price_line".
 
 ### Equations, tables and evidence
 

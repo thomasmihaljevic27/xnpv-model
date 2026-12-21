@@ -338,7 +338,7 @@ Where a meeting transcript or his own explanation exists, start from it and edit
 - **No first person, singular or plural.** Do not use *"I"*, *"me"*, *"my"*, *"we"*, *"us"*, or *"our"* in academic writing. Use impersonal
   constructions (*"A separate value was chosen..."*, *"The model estimates..."*, *"Each prospect's
   remaining NPV is regressed on..."*).
-- **No personification.** A model, forecast, regression, discount, or market price does not act, know,
+- **No personification.** A model, forecast, regression, discount, or market value does not act, know,
   ask, see, read, learn, or treat. Say what is done to what: *"A cap hit is in fixed dollars, so on the
   cost side discounting is present,"* never *"on the cost side only the discount acts."* A section does not act
   either: the roadmap names each step and puts its section in parentheses (*"First (Section 1), each draft pick
@@ -497,8 +497,8 @@ can see structure.
   draft, never from zero, and a measure says once which seasons it reads), *draft position* (never *"the
   slot"*), *star value*, *star probability*, *NHLe*, *terminal value* (the value of the control seasons),
   *performance* (never *"play"*; a forecast of it is *forecasted performance*), *most recent season* (never
-  *"last"*), the *market price regression* and the *market price* it gives (never *"the price line"*; code
-  names keep `price_line`), and *RMSE*.
+  *"last"*), the *market value regression* and the *market value* it gives (never *"the price line"* or
+  *"market price"*; code names keep `price_line`), and *RMSE*.
 - **Structure from the method flow chart.** Each write-up chunk takes its sections from Thomas's method flow
   chart (`xNPV_All_Files/0 Method Flow.pdf`): one section per box, titled after it, and a roadmap giving the
   same steps in the same order.

@@ -43,7 +43,7 @@ Built 2026-10-14: every age the model reads follows the CBA (September 15; draft
 year they signed), the arbitration price is consistent with the forecast, and the 60/40 checks are retired.
 Built 2026-10-20: every script dates a contract by one rule (`contract_source.contract_terms`: a bought-out deal at its
 own first season, its full signed term counted until the buyout is known); the model charges PuckPedia's cap hit
-(`model_cap_hit`); the market price regression is re-locked; the back-test's three rules are in (the 2025-26 cap, retained salary
+(`model_cap_hit`); the market value regression is re-locked; the back-test's three rules are in (the 2025-26 cap, retained salary
 charged to the retaining club, the season left on in-season trades).
 Run 2026-10-20: the back-test (`trade_sides.py`, `backtest.py`; protocol `40_DOCS/Backtest_Protocol.md`, committed
 before the run). Its Game Value check was run the same day (9 results hold, 1 not confirmed). LTIR relief (2026-10-20): `ltir.py` reads
@@ -161,7 +161,7 @@ the five checks those scripts guard against: `25_TESTS/draft_window_count.py` be
 `uncovered_assets_audit.py` before the 2017 contracts and again after the 2017 page. It stops at the first step that
 exits with an error, prints a guard failure, prints no version line, or leaves an output unwritten, and records each
 output's hash in `30_OUTPUT/trade_refresh_manifest.json`. `--output-dir DIR` runs it into a copy of 30_OUTPUT. Run
-`dashboard_refresh.py` first whenever the contract side changed (the PuckPedia export, WAR, the ages, the market price regression or
+`dashboard_refresh.py` first whenever the contract side changed (the PuckPedia export, WAR, the ages, the market value regression or
 any script in its chain): this chain reads its outputs. It fetches no CapWages page (`contracts_2017.py --fetch` stays a
 step run by hand, with Thomas's approval each time); the draft linkage pulls a draft year from records.nhl.com only if
 its cached file in `30_OUTPUT/draft_raw/` is missing.
@@ -203,7 +203,7 @@ them after a run goes in as a dated amendment saying what changed and why.
 
 Stata data (2026-10-23; one command since 2026-11-08): `python 20_CODE/stata_refresh.py`, after the dashboard chain,
 the trade chain and the back-test with its Game Value runs. It runs the three exports in order (`stata_export.py`: the
-pick curve and the prospect model; `stata_export_players.py`: the market price regressions and the forecast pieces on every page;
+pick curve and the prospect model; `stata_export_players.py`: the market value regressions and the forecast pieces on every page;
 `stata_export_backtest.py`: the back-test and Game Value), each of which refits its regressions from the CSVs as written
 and stops on any difference from the model; then it fills `20_CODE/stata_walkthrough_template.do` with the figure each
 command should print (computed as Stata computes them, `stata_expected.py`) and writes `30_OUTPUT/stata/` with the CSVs

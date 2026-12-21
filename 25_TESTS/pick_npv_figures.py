@@ -33,7 +33,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_npv_figures.py v1.1 (2026-12-16)"
+SCRIPT_VERSION = "pick_npv_figures.py v1.2 (2026-12-21)"   # v1.2: the cost figure's legend "Market value of performance" (Thomas: "rename the term to market value")
 load_dotenv(".env")
 OUT = Path(os.environ["OUTPUT_DIR"])
 print(SCRIPT_VERSION)
@@ -84,7 +84,7 @@ fr = pd.DataFrame(PK["first_round"])
 fig, ax = plt.subplots(figsize=(6.4, 3.0), dpi=200)
 xg = np.arange(len(fr))
 wbar = 0.26
-for i, (col, c_, lab) in enumerate((("value", A3, "Market price of performance"),
+for i, (col, c_, lab) in enumerate((("value", A3, "Market value of performance"),
                                     ("cost_arb", A1, "Cost: adopted rule"), ("cost_actual", A2, "What clubs paid"))):
     ax.bar(xg + (i - 1) * wbar, fr[col] * SHR, width=wbar, color=c_, label=lab, zorder=3)
     for x_, v_ in zip(xg + (i - 1) * wbar, fr[col] * SHR):
