@@ -155,6 +155,8 @@
 // D+5 on (0.137) in Table 5's, extending the discount to D+5 on (0.079) in Table 3's; tables of three rows or fewer kept on one page.
 // v1.30 (2026-12-17): four wording fixes Thomas approved: "regression (4)" for "specification 4"; "the draft position
 // coefficients ... are"; one "and" dropped from the age-forms list; "flat penalty" in Table 3 and its appendix panel, as in the text.
+// v1.33 (2026-12-21): "market price" renamed "market value" as Thomas accepted it (his copies, 65fc5ae).
+//
 // v1.29 (2026-12-17): his saved edits to v1.28 (commit b910d82) carried in verbatim (the adoption sentence his way, the draft-position
 // paragraph merged with the lead-in to the equation, the age opener rewritten and the collinearity sentences cut, the age worked
 // example cut, the age results and defenceman paragraphs rewritten); his note on Table 4: the table note says the bracketed p-values
@@ -183,7 +185,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.32";
+const VERSION = "prospect_doc.js v1.33";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -422,7 +424,7 @@ add(H1("1. Remaining NPV"));
 add(P("As with a draft pick, a club controls a prospect's rights only for the period the CBA sets, until he can become an unrestricted free agent (NHL and NHLPA, 2013; CBA Section 10.1). When a club acquires a prospect, it acquires his rights for the seasons of club control he has left, and with them whatever he goes on to deliver in those seasons. Unlike a draft pick traded before its draft, which has all of its seasons of control ahead of it, a prospect is already part of the way through that period. How much of that period is left differs from one prospect to the next; therefore, a prospect's value depends on that remaining stretch of control."));
 add(P("The outcome to be predicted is a prospect's remaining NPV, the net present value he delivered from a given season to the end of club control. It is measured for each drafted player in each season in which he was a prospect:"));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "s ≥ t", [["/", [["()", [SUB("V", "s"), " - ", SUB("C", "s")]]], [SUB("cap", "s")]]]]]));
-add(P("Here t is the valuation season, V_{s} and C_{s} are season s's market price and cost in that season's dollars, priced as for a drafted player in Valuing Draft Picks, and cap_{s} is that season's salary cap. As with draft picks, dividing each season by its own salary cap states the season as a share of the salary cap, and it discounts the season at the rate the salary cap grew. Seasons are named from the draft: D0 is the season of the player’s draft, D+1 the season starting after it, and so on."));
+add(P("Here t is the valuation season, V_{s} and C_{s} are season s's market value and cost in that season's dollars, priced as for a drafted player in Valuing Draft Picks, and cap_{s} is that season's salary cap. As with draft picks, dividing each season by its own salary cap states the season as a share of the salary cap, and it discounts the season at the rate the salary cap grew. Seasons are named from the draft: D0 is the season of the player’s draft, D+1 the season starting after it, and so on."));
 add(P(`The model is estimated on the ${comma(PK.n)} players drafted from 2007 to 2017 that the draft pick model uses, the drafts whose club control is observed almost in full. Each player is observed in every season from D+1 on in which he was still a prospect and his club still controlled his rights, totalling ${comma(FS.separate.rows)} prospect-seasons. A drafted player is valued as a prospect until he has an NHL season of 10 or more games in the three seasons before the valuation season, or, for a goaltender, an NHL game in the six seasons before it. Those are the seasons the player model's forecasts are built from, so each drafted or NHL-contracted player is valued by exactly one model at a given valuation date.`));
 const TR_ = PR.traded;
 

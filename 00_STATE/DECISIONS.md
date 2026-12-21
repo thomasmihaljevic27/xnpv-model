@@ -4612,3 +4612,5 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DECISION (Thomas, 2026-12-21): Valuing Draft Picks states no look-ahead sentence for the star value ("Leave it out"), as the
   Findings since 2026-12-19; the 18.3% figure stays in the record (findings_numbers.py v1.3).
 - DOCS: Valuing Draft Picks sent to Karl (2026-12-21) as tracked changes, with an email on circularity. Findings next.
+- DECISION (Thomas, 2026-12-21): circularity is not addressed in the Findings unless Karl asks for it. CODE: findings_doc.js
+  v6.13 and prospect_doc.js v1.33 carry the "market value" rename.
