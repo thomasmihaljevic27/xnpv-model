@@ -33,7 +33,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_npv_figures.py v1.3 (2026-12-21)"   # v1.3: legend "Modelled cost" and "Total clubs paid", in Thomas's words for Figure 1's paragraph; v1.2: the cost figure's legend "Market value of performance" (Thomas: "rename the term to market value")
+SCRIPT_VERSION = "pick_npv_figures.py v1.4 (2026-12-21)"   # v1.4: Figure 3's points "Average at each draft position" (no more than eleven players at a position: 207 of 217 have eleven); v1.3: legend "Modelled cost" and "Total clubs paid", in Thomas's words for Figure 1's paragraph; v1.2: the cost figure's legend "Market value of performance" (Thomas: "rename the term to market value")
 load_dotenv(".env")
 OUT = Path(os.environ["OUTPUT_DIR"])
 print(SCRIPT_VERSION)
@@ -57,7 +57,7 @@ YLIM = (-3 * SHR, max(16, np.nanmax(avg[:5]) + 1) * SHR)
 
 
 def base(ax):
-    ax.scatter(xs, avg * SHR, s=7, color=MUTED, alpha=0.7, lw=0, zorder=2, label="Average of the 11 players taken")
+    ax.scatter(xs, avg * SHR, s=7, color=MUTED, alpha=0.7, lw=0, zorder=2, label="Average at each draft position")
     ax.axhline(0, color=MUTED, lw=0.6)
     ax.set_xlabel("Draft position")
     ax.set_ylabel("NPV over club control (% of the salary cap)")
