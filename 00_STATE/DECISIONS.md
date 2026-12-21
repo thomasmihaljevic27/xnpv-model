@@ -4616,3 +4616,5 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   v6.13 and prospect_doc.js v1.33 carry the "market value" rename.
 - DECISION (Thomas, 2026-12-21): a traded player's season WAR stays divided by games played, not Game Value ("Keep games
   played"). Closes the Game Value split that had been on hold since 2026-10-04 (WORK_QUEUE 4a-ii).
+- DECISION (Thomas, 2026-12-21): Findings, the "Clubs selling players" and "Cap dumps" passages cut (neither meets the finding
+  rule); retained salary is not listed as an assumption. CODE: findings_doc.js v6.14 carries his round.
