@@ -265,6 +265,11 @@
 // why each step is needed): his rewrite with the six fixes he accepted; the section numbers left out of the steps (Thomas:
 // "Yes, keep them out").
 //
+// v1.52 (2026-12-21): Section 4 signed off (Thomas: "Signed off"; his copy 74fd4b4): the first overall pick's worked number
+// at four digits so it multiplies out as printed (0.7475 x 19.15% = 14.31%; 0.748 gave 14.32%); "an xNPV" in the closing
+// sentence; Section 3's lottery clause without the repeated "of the first round". No look-ahead sentence (Thomas: "Leave it
+// out"). Every section signed off on Karl's round of 2026-12-20.
+//
 // v1.51 (2026-12-21): Section 3 signed off (Thomas: "Signed off"; his copy 4534523), for Karl's comments: the opening in
 // two paragraphs, how draft order is set (NHL, 2025; Kimelman, 2026; ESPN, 2026; his wording of the lottery clause) and why a
 // traded draft pick is an uncertain position within a round; "only a moderate predictor"; the conditions cited to
@@ -301,7 +306,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.51";
+const VERSION = "pick_doc.js v1.52";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -617,7 +622,7 @@ add(H1("3. A Traded Draft Pick's Draft Position"));
 const M_ = PK.traded.methods;
 const nRound = M_["round average (before the season's first game)"] + M_["round average (a later draft)"];
 if (M_["actual slot (traded during the draft)"] + M_["slot on the trade date"] + nRound !== PK.traded.n) throw new Error("traded pick methods do not add up");
-add(P(`With the star value estimated, the next step is to assign a draft position to each traded draft pick. A draft pick is a selection in a given round, and its position within that round depends on how the club that originally held it finishes the season. Clubs that miss the playoffs select first in each round, in reverse order of regular-season points, except in the first round where a lottery reassigns the first two or three selections of the first round (NHL, 2025). Clubs that make the playoffs follow, broadly in reverse order of regular-season points, with the clubs that reach the conference finals and the Stanley Cup Final selecting last (Kimelman, 2026). Later rounds follow that same order without the lottery (ESPN, 2026).`));
+add(P(`With the star value estimated, the next step is to assign a draft position to each traded draft pick. A draft pick is a selection in a given round, and its position within that round depends on how the club that originally held it finishes the season. Clubs that miss the playoffs select first in each round, in reverse order of regular-season points, except in the first round, where a lottery reassigns the first two or three selections (NHL, 2025). Clubs that make the playoffs follow, broadly in reverse order of regular-season points, with the clubs that reach the conference finals and the Stanley Cup Final selecting last (Kimelman, 2026). Later rounds follow that same order without the lottery (ESPN, 2026).`));
 add(P(`Because the standings and playoff results are often unknown on the trade date, a traded draft pick is a position within a round that is still uncertain when it changes hands. It must, therefore, be assigned a draft position using only the information available when the trade occurred. Across the ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022 (PuckPedia, 2026), each draft pick's draft position is determined in one of three ways depending on when the trade took place (${T("methods")}).`));
 add(TT("methods", "How a traded draft pick's draft position is determined"));
 add(TABLE(["When the draft pick was traded", "Draft picks", "Draft position used"],
@@ -638,7 +643,7 @@ add(P("With each traded draft pick assigned a draft position, its xNPV is the st
 add(EQ(["draft pick xNPV = star value × star probability"]));
 const PSK = ["1", "2", "5", "10", "13", "20", "32", "50", "64", "100", "150", "200"];
 if (!(STAR.b * PS["50"] * K25 < 1)) throw new Error("the 50th pick is no longer under 1% of the salary cap");
-add(P(`At the star value of ${mil(STAR.b)}, the first overall draft pick, with a star probability of ${pct(PS["1"])}, is worth ${f3(PS["1"])} × ${money(STAR.b)} = ${mil(STAR.b * PS["1"])}. ${T("pickvals")} gives the xNPV at selected draft positions.`));
+add(P(`At the star value of ${mil(STAR.b)}, the first overall draft pick, with a star probability of ${pct(PS["1"], 2)}, is worth ${PS["1"].toFixed(4)} × ${money(STAR.b)} = ${mil(STAR.b * PS["1"])}. ${T("pickvals")} gives the xNPV at selected draft positions.`));
 add(TT("pickvals", "The xNPV of a draft pick at selected draft positions"));
 add(TABLE(["Draft position", ...PSK],
   [["Star probability", ...PSK.map((k) => pct(PS[k]))], ["xNPV", ...PSK.map((k) => f2(STAR.b * PS[k] * K25))]],
@@ -648,7 +653,7 @@ add(CAPTION("xNPV: the star value times the star probability, in percent of the 
 const EX = N3.example;
 add(P(`The 2019 second-round draft pick Montreal received was traded before the 2018-19 season began, so it is given the average star probability over round 2's draft positions. That average, ${pct(TPK.star_chance, 2)}, is the star probability of about the ${EX.pick_nearest_avg}th overall draft pick, worth ${mil(TPK.value)}. The draft pick would later become the ${TPK.actual_slot}th overall draft pick. At that position its star probability is ${pct(EX.p_at_50, 2)} and its xNPV is ${mil(EX.value_at_50_M)}.`));
 if (TPK.actual_slot - EX.middle !== 3) throw new Error("the example pick's place in its round");
-add(P("Every traded draft pick now has a value, as a share of the salary cap, on the same scale as players under contract."));
+add(P("Every traded draft pick now has an xNPV, as a share of the salary cap, on the same scale as players under contract."));
 
 add(H1("References"));
 ["Bacon, P. (2026a). WAR methodology. HockeyStats.com. https://hockeystats.com/methodology/war",
