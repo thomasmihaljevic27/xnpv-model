@@ -4606,3 +4606,6 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   accepted with six fixes; pick_doc.js v1.46 carries it.
 - DECISION (Thomas, 2026-12-21): "market price" renamed "market value" in every reader-facing document ("rename the term to
   market value"); the regression is the market value regression. Tracked in the four main files; builders after acceptance.
+- DECISION (Thomas, 2026-12-21): Karl's round is worked in Thomas's main copy as tracked changes; when the whole document is
+  agreed, the changes and the replies go into Karl's commented copy and back to him. The circularity is answered in a reply
+  with the Game Value check, not argued in the document.
