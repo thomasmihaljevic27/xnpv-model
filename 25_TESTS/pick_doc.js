@@ -255,6 +255,12 @@
 // serves; Table 5's examples cut); "Excluding those drafts" given its comma and Table 2's third header put in order. His three
 // comments (the star definition, Table 3, the lottery paragraph) are not acted on here.
 //
+// v1.45 (2026-12-21): Thomas's saved edits since v1.44 (commits 99806e3, ebe7823, ec1b0d6) carried in verbatim: "an amateur
+// player"; the value sentence of Section 1's opening; the market price regression for the price line (Section 1 and the
+// glossary); "playoff results" and "assigned a draft position" in Section 3's opening. A scratch build matches his saved copy
+// paragraph for paragraph. Karl's comments of 2026-12-20 are not acted on here (the roadmap goes to the main file as tracked
+// changes first).
+//
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/pick_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
 const fs = require("fs");
@@ -265,7 +271,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.44";
+const VERSION = "pick_doc.js v1.45";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -444,7 +450,7 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 // =====================================================================================================================
 // OPENING (v1.21: the plan follows the new order; Thomas: "reorder and apply your edits")
 // =====================================================================================================================
-add(P("After players, the second asset class to value is draft picks. A draft pick is a club's right to select a player in a given round of the NHL draft and to hold exclusive rights to him for a defined period (NHL and NHLPA, 2013). Its value is derived from the expected performance of the player selected, net of his expected cost. However, when a draft pick is traded, the identity of that player is unknown, and the draft pick’s overall position is often unknown as well. Therefore, evaluating trades that involve draft picks requires a valuation method that accounts for this uncertainty."));
+add(P("After players, the second asset class to value is draft picks. A draft pick is a club's right to select an amateur player in a given round of the NHL draft and to hold exclusive rights to him for a defined period (NHL and NHLPA, 2013). Its value is derived from the expected performance of the player selected, net of his expected cost. However, when a draft pick is traded, the identity of that player is unknown, and the draft pick’s overall position is often unknown as well. Therefore, evaluating trades that involve draft picks requires a valuation method that accounts for this uncertainty."));
 add(P("Draft picks are valued using the same approach applied to players under contract. Each draft pick is assigned an expected net present value (xNPV), expressed as a share of the salary cap. A draft pick's value is calculated in four steps, using the outcomes of past draft picks to estimate the value of those traded. First (Section 1), each draft pick made from 2007 to 2017 is linked to the corresponding player, and that player’s net present value (NPV) is calculated over the seasons in which his club controlled his rights. Second (Section 2), NPV is regressed on the probability that a player selected at a draft position becomes a star, a player whose career WAR per 82 games ranks among the league's best by Bacon's (2026b) criteria. The coefficient on that probability is referred to as the star value. Third (Section 3), since draft picks are often traded before their overall position is known, each traded draft pick is assigned a draft position using only information available on the trade date. Fourth (Section 4), each draft pick's xNPV is calculated as the product of the star value and the draft pick’s star probability."));
 add(P(`To illustrate, the 2019 second-round draft pick acquired by the Montreal Canadiens from the Vegas Golden Knights on September 10, 2018 (PuckPedia, 2026) is used as an example. The draft pick originally belonged to the Columbus Blue Jackets. Its overall position was not yet known, but it later became the ${TPK.actual_slot}th overall draft pick in the 2019 draft (NHL, 2026).`));
 
@@ -452,7 +458,7 @@ add(P(`To illustrate, the 2019 second-round draft pick acquired by the Montreal 
 // 1. DRAFTED PLAYERS' NPV OVER CLUB CONTROL (the pricing, first: every later number rests on it)
 // =====================================================================================================================
 add(H1("1. Drafted Players' NPV over Club Control"));
-add(P("Because a draft pick is a claim on a future player, its expected value must be inferred from what earlier selections at the same draft position delivered. The value each drafted player provided to the club that held his rights is measured for each season in which it controlled them, as the market price of his performance less his cost."));
+add(P("Because a draft pick is a claim on a future player, its expected value must be inferred from what earlier selections at the same draft position delivered. For each drafted player, the value he provides each season is measured as the market price of his performance less his cost."));
 add(P("An NHL club only receives value from a drafted player while it holds his rights, so the calculation is limited to those seasons. Under the NHL’s Collective Bargaining Agreement (CBA; NHL and NHLPA, 2013), a club may retain a drafted player’s rights until he is eligible to become an unrestricted free agent. A player becomes eligible at age 27 or after seven seasons of 40 or more NHL games (CBA Section 10.1)."));
 add(P("Draft picks are taken from the NHL's draft records (NHL, 2026). Player performance is measured using Bacon's (2026a) WAR. Entry-level contract signing dates and cap hits are obtained from two public salary-cap databases: PuckPedia (2026) and CapWages (2026)."));
 // v1.42: the clubs' control periods past 2025-26 (draft_window_count.csv, 25_TESTS/draft_window_count.py)
@@ -461,7 +467,7 @@ const DWH = DWC[0], dwi = (c) => DWH.indexOf(c);
 const DW17 = DWC.slice(1).filter((r) => r[dwi("draftYear")] === "2017"), DW17past = DW17.filter((r) => r[dwi("past_g3")] === "True").length;
 if (DWC.slice(1).some((r) => Number(r[dwi("draftYear")]) < 2017 && r[dwi("past_g3")] === "True")) throw new Error("a control period before the 2017 draft runs past 2025-26");
 add(P(`Because club control unfolds over roughly nine seasons, measuring a draft pick's realized value completely requires drafts whose club control can be observed in full. The sample includes players selected in the 2007 through 2017 drafts. The sample starts with the 2007 draft because Bacon’s WAR is available only from the 2007-08 season onward (Bacon, 2026a). It ends with 2017 because the 2017 draft is the last whose club control is observed almost in full by 2025-26. Every club control period from the 2007 to 2016 drafts ends by then, while ${DW17past} of the ${DW17.length} from the 2017 draft run one season past it, so their final season is not observed. A total of ${comma(PK.n + DC.n)} players were drafted over this period. ${DC.n === 6 ? "Six" : DC.n} players who died before the end of their club control period were excluded, leaving an estimation sample of ${comma(PK.n)} drafted players.`));
-add(P("The value a drafted player produces in a season is measured by the market price of the WAR he delivered that season. This price is derived from the player model's price line that estimates what clubs pay for a season of WAR. It is calculated at one year of term, with a floor at the league minimum salary. Because the seasons have been played, his delivered WAR is priced, rather than a forecast of it."));
+add(P("The value a drafted player produces in a season is measured by the market price of the WAR he delivered that season. This price is derived from the player model's market price regression, which estimates what clubs pay for a season of WAR. It is calculated at one year of term, with a floor at the league minimum salary. Because the seasons have been played, his delivered WAR is priced, rather than a forecast of it."));
 add(P("The amounts clubs subsequently paid drafted players are not used as the cost in calculating NPV, because those contracts were negotiated years after the draft and many also cover unrestricted free agency seasons. Instead, as with control seasons in the player model, a player's cost is determined by his bargaining rights. His cost is first set at the entry-level maximum for his draft class, for up to three seasons depending on his age at signing. Each season thereafter is charged at a one-year qualifying offer until he is eligible for salary arbitration. From that point, his cost is the higher of his qualifying offer and the market price of his forecasted WAR."));
 if (!PK.first_round.every((g) => g.cost_actual > g.value)) throw new Error("what clubs paid is not above the value delivered in every first-round group");
 add(P(`${F("pickcost")} compares the model's cost of drafted players with the amounts clubs paid their first-round draft picks in practice. Clubs paid more mostly because many of these players signed long-term contracts that cover unrestricted seasons and carry a term premium, while the model prices each controlled season at one year of term. In addition, gaps in the data prevent salary arbitration eligibility from being fully modelled. The CBA’s arbitration eligibility rules count all professional games, but the data record only NHL games, so some players become eligible later in the model than in practice. Overall, the results suggest the model may overstate the value of draft picks.`));
@@ -568,7 +574,7 @@ add(H1("3. A Traded Draft Pick's Draft Position"));
 const M_ = PK.traded.methods;
 const nRound = M_["round average (before the season's first game)"] + M_["round average (a later draft)"];
 if (M_["actual slot (traded during the draft)"] + M_["slot on the trade date"] + nRound !== PK.traded.n) throw new Error("traded pick methods do not add up");
-add(P(`With the star value estimated, the next step is to determine how to assign a draft position to each traded draft pick. NHL draft order depends on regular-season standings and playoff finishes [ref needed], which are often unknown on the trade date. A traded draft pick must, therefore, be valued using only the information available when the trade occurred. Across the ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022 (PuckPedia, 2026), each draft pick's draft position is determined in one of three ways depending on when the trade took place (${T("methods")}).`));
+add(P(`With the star value estimated, the next step is to determine how to assign a draft position to each traded draft pick. NHL draft order depends on regular-season standings and playoff results [ref needed], which are often unknown on the trade date. A traded draft pick must, therefore, be assigned a draft position using only the information available when the trade occurred. Across the ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022 (PuckPedia, 2026), each draft pick's draft position is determined in one of three ways depending on when the trade took place (${T("methods")}).`));
 add(TT("methods", "How a traded draft pick's draft position is determined"));
 add(TABLE(["When the draft pick was traded", "Draft picks", "Draft position used"],
   [["During its own draft", comma(M_["actual slot (traded during the draft)"]), "Its actual draft position"],
@@ -618,10 +624,10 @@ add(H1("Appendix A. Glossary"));
  ["Draft position", "A draft pick's overall place in the draft order, 1 for the first overall draft pick."],
  ["Entry-level contract", "The first NHL contract a drafted player signs, at no more than the entry-level maximum for his draft class, for three, two, or one seasons by his age at signing."],
  ["Expected net present value (xNPV)", "An asset's value at a valuation date, as a share of the salary cap. For a draft pick, the star value times the star probability."],
- ["Market price", "What clubs pay for a season of performance: the price of the season's WAR on the player model's price line at one year of term, floored at the league minimum salary."],
+ ["Market price", "What clubs pay for a season of performance: the price of the season's WAR from the player model's market price regression at one year of term, floored at the league minimum salary."],
  ["Net present value (NPV) over club control", "The sum of a drafted player's season market prices less their costs over the seasons his club controlled his rights, each as a share of that season's salary cap."],
  ["Net value", "One season's market price less its cost."],
- ["Price line", "The market price of a season's performance, as a share of the salary cap per win of WAR and per year of term, estimated in the player model."],
+ ["Market price regression", "The regression that gives the market price of a season's performance, as a share of the salary cap per win of WAR and per year of term, estimated in the player model."],
  ["Qualifying offer", "The offer a club makes to keep the rights to a player whose contract has expired before he can become an unrestricted free agent; each such season is charged a one-year qualifying offer."],
  ["Star", "A player whose career WAR per 82 games is at least 1.8 for a forward or 1.23 for a defenceman, Bacon's definition."],
  ["Star probability", "Bacon's probability that a player drafted at a given draft position becomes a star."],
