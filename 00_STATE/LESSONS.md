@@ -387,6 +387,12 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   the main file itself (the builders' overwrite guard keeps a build from writing over it); carry what he accepts into the
   builder, and check a scratch build against his copy, before the next build.
 
+- **Don't tell Thomas a figure is changed until the file he reads shows it.** On 2026-12-21 Figure 1 of "Valuing Draft Picks"
+  was redrawn in 30_OUTPUT and reported as "redrawn", while the document he had open still held the old image (a figure enters
+  only at a build, and a tracked change cannot carry one). Thomas: "im literally looking at figure one and it says the green
+  line is 'market price of performance'". When a figure changes between builds, put the new image into the main file (same
+  size, text unchanged, validated) and say so; otherwise say plainly that it appears at the next build.
+
 ### Reviews and sign-off
 
 - **Don't move to the next section until Thomas signs off on this one.** In the section-by-section edit of "Valuing Draft

@@ -291,6 +291,7 @@ writing-style skill, not here.
   his copy as his and carry every edit (deletions included) into the builder before any build. Tracked changes and
   replies go in the main file, never a separate copy; every builder that writes a file he edits carries the overwrite
   guard. (Documents and writing)
+- **Don't tell Thomas a figure is changed until the file he reads shows it.** (Documents and writing)
 - **Don't move to the next section until Thomas signs off on this one,** and ask for sign-off only after the full
   review, never after a patch. (Documents and writing)
 - **Don't queue updates to the supervisor documents** in `40_DOCS/Supervisor_Drafts/`: they are point-in-time
