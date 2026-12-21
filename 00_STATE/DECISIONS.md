@@ -4611,3 +4611,4 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   with the Game Value check, not argued in the document.
 - DECISION (Thomas, 2026-12-21): Valuing Draft Picks states no look-ahead sentence for the star value ("Leave it out"), as the
   Findings since 2026-12-19; the 18.3% figure stays in the record (findings_numbers.py v1.3).
+- DOCS: Valuing Draft Picks sent to Karl (2026-12-21) as tracked changes, with an email on circularity. Findings next.
