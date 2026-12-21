@@ -4614,3 +4614,5 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - DOCS: Valuing Draft Picks sent to Karl (2026-12-21) as tracked changes, with an email on circularity. Findings next.
 - DECISION (Thomas, 2026-12-21): circularity is not addressed in the Findings unless Karl asks for it. CODE: findings_doc.js
   v6.13 and prospect_doc.js v1.33 carry the "market value" rename.
+- DECISION (Thomas, 2026-12-21): a traded player's season WAR stays divided by games played, not Game Value ("Keep games
+  played"). Closes the Game Value split that had been on hold since 2026-10-04 (WORK_QUEUE 4a-ii).
