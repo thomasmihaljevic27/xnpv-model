@@ -265,6 +265,11 @@
 // why each step is needed): his rewrite with the six fixes he accepted; the section numbers left out of the steps (Thomas:
 // "Yes, keep them out").
 //
+// v1.51 (2026-12-21): Section 3 signed off (Thomas: "Signed off"; his copy 4534523), for Karl's comments: the opening in
+// two paragraphs, how draft order is set (NHL, 2025; Kimelman, 2026; ESPN, 2026; his wording of the lottery clause) and why a
+// traded draft pick is an uncertain position within a round; "only a moderate predictor"; the conditions cited to
+// PuckPedia; three references added.
+//
 // v1.50 (2026-12-21): Section 2 signed off (Thomas: "Signed off"; his copy fb8edd6). The review's four fixes: the opening
 // without "This section examines"; the 2007-2015 drafts' reason (his placement, the paragraph's last sentence); Table 3's
 // introduction in three sentences; the trend in the star value and its cost.
@@ -296,7 +301,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.50";
+const VERSION = "pick_doc.js v1.51";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -612,7 +617,8 @@ add(H1("3. A Traded Draft Pick's Draft Position"));
 const M_ = PK.traded.methods;
 const nRound = M_["round average (before the season's first game)"] + M_["round average (a later draft)"];
 if (M_["actual slot (traded during the draft)"] + M_["slot on the trade date"] + nRound !== PK.traded.n) throw new Error("traded pick methods do not add up");
-add(P(`With the star value estimated, the next step is to determine how to assign a draft position to each traded draft pick. NHL draft order depends on regular-season standings and playoff results [ref needed], which are often unknown on the trade date. A traded draft pick must, therefore, be assigned a draft position using only the information available when the trade occurred. Across the ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022 (PuckPedia, 2026), each draft pick's draft position is determined in one of three ways depending on when the trade took place (${T("methods")}).`));
+add(P(`With the star value estimated, the next step is to assign a draft position to each traded draft pick. A draft pick is a selection in a given round, and its position within that round depends on how the club that originally held it finishes the season. Clubs that miss the playoffs select first in each round, in reverse order of regular-season points, except in the first round where a lottery reassigns the first two or three selections of the first round (NHL, 2025). Clubs that make the playoffs follow, broadly in reverse order of regular-season points, with the clubs that reach the conference finals and the Stanley Cup Final selecting last (Kimelman, 2026). Later rounds follow that same order without the lottery (ESPN, 2026).`));
+add(P(`Because the standings and playoff results are often unknown on the trade date, a traded draft pick is a position within a round that is still uncertain when it changes hands. It must, therefore, be assigned a draft position using only the information available when the trade occurred. Across the ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022 (PuckPedia, 2026), each draft pick's draft position is determined in one of three ways depending on when the trade took place (${T("methods")}).`));
 add(TT("methods", "How a traded draft pick's draft position is determined"));
 add(TABLE(["When the draft pick was traded", "Draft picks", "Draft position used"],
   [["During its own draft", comma(M_["actual slot (traded during the draft)"]), "Its actual draft position"],
@@ -621,8 +627,8 @@ add(TABLE(["When the draft pick was traded", "Draft picks", "Draft position used
   [3200, 900, 5500], [1], new Set(), 16, false));
 add(CAPTION(`The ${comma(PK.traded.n)} draft picks traded from July 2017 to March 2022.`));
 add(P("A draft pick traded once its season's regular season has started is given the draft position implied by its original club's place in the standings on the trade date. Clubs are ranked by points percentage, points earned divided by points available, because on any given date clubs have played different numbers of games. The standings on each trade date are computed from the NHL's game results (NHL, 2026)."));
-add(P(`For draft picks traded before the season starts or for a later draft, the round average is used because a club's draft position is a weak predictor of its position year over year. Across the 2005 to 2026 drafts (NHL, 2026), a club's own first-round position has a correlation of ${f2(LIN.corr1)} with its position in the next draft and ${f2(LIN.corr2)} with its position two drafts later. However, draft position is not purely random from year to year. Rebuilding clubs may be expected to have more valuable draft picks than clubs expected to contend for the Stanley Cup, so the round average loses some information. The round average is kept for its simplicity.`));
-add(P("Three features of draft-order determination are left out of this assignment: the draft lottery, the reordering of playoff clubs by their playoff results, and draft pick conditions [ref needed]. Leaving out the lottery overstates the value of the worst clubs' draft picks and understates that of the clubs just above them. A conditional draft pick is valued as the draft pick listed in the trade, ignoring its condition."));
+add(P(`For draft picks traded before the season starts or for a later draft, the round average is used because a club's draft position is only a moderate predictor of its position year over year. Across the 2005 to 2026 drafts (NHL, 2026), a club's own first-round position has a correlation of ${f2(LIN.corr1)} with its position in the next draft and ${f2(LIN.corr2)} with its position two drafts later. However, draft position is not purely random from year to year. Rebuilding clubs may be expected to have more valuable draft picks than clubs expected to contend for the Stanley Cup, so the round average loses some information. The round average is kept for its simplicity.`));
+add(P("Three features of draft-order determination are left out of this assignment: the draft lottery, the reordering of playoff clubs by their playoff results, and the conditions attached to some traded draft picks (PuckPedia, 2026). Leaving out the lottery overstates the value of the worst clubs' draft picks and understates that of the clubs just above them. A conditional draft pick is valued as the draft pick listed in the trade, ignoring its condition."));
 
 // =====================================================================================================================
 // 4. DRAFT PICK xNPV (the flow chart's last box: the star value times the star probability assigned)
@@ -648,6 +654,9 @@ add(H1("References"));
 ["Bacon, P. (2026a). WAR methodology. HockeyStats.com. https://hockeystats.com/methodology/war",
  "Bacon, P. (2026b). NHL prospect projection explainer. HockeyStats.com. https://hockeystats.com/draft/guide",
  "CapWages (2026). NHL salary cap and contract database. https://capwages.com",
+ "ESPN (2026). How does the NHL draft lottery work? What you need to know. https://www.espn.com/nhl/story/_/id/37555787",
+ "Kimelman, A. (2026). 2026 NHL Draft order set through 1st 27 picks. NHL.com. https://www.nhl.com/news/topic/nhl-draft/2026-nhl-draft-1st-round-set-through-pick-no-27",
+ "NHL (2025). 2025 NHL Draft Lottery information guide. https://media.nhl.com/site/asset/public/ext/2024-25/2025DraftLotteryGuide.pdf",
  "NHL (2026). NHL Records: draft history; game results. https://records.nhl.com",
  "NHL and NHLPA (2013). Collective Bargaining Agreement between the National Hockey League and the National Hockey League Players' Association.",
  "PuckPedia (2026). NHL contracts and trades. https://puckpedia.com"].forEach((r) => add(P(r)));
