@@ -4620,3 +4620,5 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   rule); retained salary is not listed as an assumption. CODE: findings_doc.js v6.14 carries his round.
 - DOCS (2026-12-21): Thomas's new draft of the Findings is the working chapter; findings_doc.js v6.14 holds the previous one
   until he has gone through the tracked fixes.
+- DECISION (Thomas, 2026-12-21): the Findings chapter signed off ("Signed off"). DOCS/CODE: `40_DOCS/Findings.docx` clean;
+  findings_doc.js v6.15 matches it.
