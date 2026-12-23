@@ -875,3 +875,9 @@ cutoff was suggested after the top-15 term met the rule on trade day only (2026-
 under both rules with no other term changing status; after 2022 it holds in realized NPV under both rules, not on trade day.
 Scripts: one_regression v2.5 (guarded: the top-15 flags rebuilt from draft positions equal who_overpaid's), the replication
 v1.2, findings_numbers v1.4, stata_export_findings v1.4, findings_refresh v1.2 (top10_swap and top10_replication no longer run).
+
+## Sensitivity, 2026-12-23: the 2012-13 lockout season on its 48-game schedule (Thomas: "Yes, test it")
+
+Report only; not declared before it was run. The player forecast rescales the two shortened Covid seasons but counts 2012-13's 48
+games as 82. The whole chain was re-run with that season rescaled and the market value regressions re-estimated; no group, test or
+rule changed. The four findings hold. Results: `STANDING_FLAGS.md`, "The lockout season".

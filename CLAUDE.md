@@ -195,6 +195,12 @@ overwriting it (`XNPV_TRADES_DB` set, `OUTPUT_DIR` on `_extended_run`). Then `py
 `OUTPUT_DIR`) for its guards and Section 3's regression refitted. Unset, nothing changes. Rules: `40_DOCS/Backtest_Protocol.md`,
 "Realized value stopped when the club trades the asset on".
 
+The lockout sensitivity (2026-12-23): with `XNPV_LOCKOUT_SCHEDULE=48` the player forecast puts 2012-13 on its 48-game schedule and
+prices on the rates re-estimated with it; it writes only to a folder with `_lockout` in its name. `python
+25_TESTS/lockout_sensitivity_run.py off` and `on`, then `lockout_sensitivity_compare.py`. Unset, nothing changes. Result:
+`STANDING_FLAGS.md`, "The lockout season". The desktop lacks five CapWages pages the laptop has (`capwages_2017/`: Hossa, Berglund,
+Schlemko, Cole Schneider, Oleksy), so a Findings run there misreads two clauses.
+
 The Findings figures in one command (2026-12-18): `python 20_CODE/findings_refresh.py` runs the 24 steps behind
 `30_OUTPUT/findings_doc/numbers.json` in order (both ledgers' trade chains and back-tests, the regressions and checks, the Stata
 export); `--from N` resumes at a step, `--list` prints them. It needs the laptop's `_extended_run/`.

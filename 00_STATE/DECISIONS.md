@@ -4662,3 +4662,9 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 Thomas: "I've decided against Boqvist's inclusion"; "we can just safely ignore RFA examples". The chapter's one example is
 Pacioretty and Tatar. The new opening is in `Valuing Players.docx` as tracked changes; Valuing Prospects' trade citation is now
 CapFriendly (2024). No model code or figure changed.
+
+### Change log, 2026-12-23e (the lockout correction tested on the Findings; no decision yet)
+
+Thomas: "Yes, test it". The four findings hold with 2012-13 on 48 games; the star value falls 6%. Figures in STANDING_FLAGS, "The
+lockout season". The model is unchanged: the switch `XNPV_LOCKOUT_SCHEDULE` is off unless set to 48, and then writes only to a
+`_lockout` folder. D20 stands until Thomas decides between correcting it and disclosing it.

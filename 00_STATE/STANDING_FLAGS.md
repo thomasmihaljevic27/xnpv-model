@@ -1524,6 +1524,21 @@ and 2020-21 only (D20). 2012-13 was 48 games, so its average games share reads 0
 regressions carry it: the seasons-since-debut coefficient four seasons ahead in the 2018-19 estimation is 0.0526, 0.0069 without that
 season; 19.5% of skaters are forecast at a full 82 games there, 0.3% without it. The draft side has used 82/48 since 2026-10-09.
 Sized in memory (`25_TESTS/lockout_season_sizing.py`; its assumptions are in its docstring): traded players' contracts move by
--0.008% of the cap on average, 0.030% in average size, 0.064% at the 90th percentile, 0.84% at most (Ryan Ellis, 2021). Not run: the
-market value regression re-estimated, the pick curve and prospect model (they read the skater forecast), the back-test, the
-Findings, goaltenders. No record says 2012-13 was left out on purpose. Correcting it touches D20 and moves every chapter's figures.
+-0.008% of the cap on average, 0.030% in average size, 0.064% at the 90th percentile, 0.84% at most (Ryan Ellis, 2021). That sizing left out control
+seasons and what the correction does to the other models; the run below has both. No record says 2012-13 was left out on purpose. Correcting it touches D20 and moves every chapter's figures.
+
+**Run on the whole chain, 2026-12-23** (Thomas: "Yes, test it"), 2012-13 on its 48-game schedule beside the model as it stands
+(`25_TESTS/lockout_sensitivity_run.py`, compared by `lockout_sensitivity_compare.py`; `XNPV_LOCKOUT_SCHEDULE=48`):
+- Baseline check: the model as it stands, rebuilt on the desktop, gives all 844 figures of the Findings file back within 0.0005.
+- The four findings hold, none moving by more than 0.02% of the cap. Nothing in the main regression gains or loses finding status.
+  Two coefficients cross 5% in one measure only: goaltenders, realized (p 0.055 to 0.050, main player rule); defencemen, trade day
+  (p 0.048 to 0.051, any player rule).
+- The star value falls 6%, $18.29M to $17.20M (19.15% to 18.01% of the 2025-26 cap; its standard error is $1.74M). Nearly all of it
+  comes through the forecast-consistent arbitration cost of control seasons. By season since the draft: 18.16 to 17.22, 16.53 to 15.69, 9.65 to
+  9.30, 2.68 to 2.66. The star value knowable at each trade moves more: from 18% to 25% less for the picks than the pooled one.
+- Traded players: mean -0.02% of the cap, mean size 0.03%, 90th percentile 0.07%. Largest: Ryan Ellis -2.11, Ryan O'Reilly -1.64,
+  Patrik Berglund -1.08. Pacioretty -0.05, Tatar -0.17, Suzuki -0.20.
+- Trade-day value as a predictor: slope 0.749 to 0.750, favoured side right 56.9% to 56.6%, R-squared 0.309 both ways.
+- Market value regressions re-estimated: skaters 1.751% to 1.744% of the cap a win; goaltenders 2.138% to 2.157%. The goaltender pull
+  toward the league average would be re-estimated at 60%; 65% was held, so adopting the correction carries that decision too.
+- 365 of the Findings file's 818 decimal figures differ at two decimals.

@@ -28,8 +28,9 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    fine-tune. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
    rewrite; the flow chart is redrawn last.
 4a. Decide (Thomas), before the games-share and chance-of-playing passages: the 2012-13 lockout season counted as 82 games in the
-   player forecast (STANDING_FLAGS, "The lockout season"). Run the correction as a sensitivity on the laptop first, or leave the
-   model and state it as a limitation.
+   player forecast (STANDING_FLAGS, "The lockout season"). Tested 2026-12-23: the four findings hold, the star value falls 6%.
+   Either leave the model and state it in Valuing Players, Section 1 (the recommendation), or correct it: a laptop run, then the
+   figures redone in Picks (with Karl), Prospects and Findings, and the goaltender pull (65% or 60%) decided.
 
 **Decide (Thomas).**
 5. Whether to count AHL games toward arbitration eligibility in the pick curve, as his reply to Karl offered to look into. Sized

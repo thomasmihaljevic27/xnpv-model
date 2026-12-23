@@ -214,6 +214,8 @@ STALE_MAXBACK = 3
 # skater_value_engine.PRORATION; duplicated here with an import guard so
 # this file also runs standalone -- the assert keeps the two in sync).
 PRORATION = {2019: 82 / 70, 2020: 82 / 56}
+if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48":   # sensitivity, off by default: skater_value_engine.LOCKOUT_SCHEDULE
+    PRORATION[2012] = 82 / 48
 try:
     from skater_value_engine import PRORATION as _SK_PRORATION
     assert _SK_PRORATION == PRORATION, "PRORATION drifted between engines"
@@ -754,6 +756,10 @@ def stage_lambda_and_v2(rate_out):
             # v1.2: contract_npv applies LAMBDA_G = 0.65 to the same goaltenders, so a
             # search that leaves it would price one goalie two ways. Stop and say so: a
             # moved lambda is a decision for Thomas, not a side effect of the 62.5/37.5.
+            if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48" and abs(lam_new - LAMBDA_LIVE) > 1e-9:
+                # SENSITIVITY ONLY (2026-12-23): Thomas's 0.65 is held, so the run changes one thing, the 2012-13 schedule
+                log(f"    lockout sensitivity: the search picks {lam_new:.2f}; {LAMBDA_LIVE} is held (contract_npv.LAMBDA_G)")
+                lam_new = LAMBDA_LIVE
             if abs(lam_new - LAMBDA_LIVE) > 1e-9:
                 log(f"    STOP: the prorated lambda search picked {lam_new:.2f}, not {LAMBDA_LIVE} "
                     "(contract_npv.LAMBDA_G). Nothing written; a decision for Thomas.")

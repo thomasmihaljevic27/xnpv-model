@@ -288,6 +288,13 @@ GOALIE_RATE_TERM_FREE = dict(alpha=-0.0418477388, beta=0.0362527068, gamma_term=
                              rows_fingerprint="079356e187fe")
 GOALIE_LEAGUE_AVG = 2.189172466   # goalie_value_engine.LEAGUE_AVG, the 65% pull's target (was recovered from the spine)
 ALPHA_G = BETA_G = GAMMA_G = None
+# SENSITIVITY ONLY, never the lock: the same regression re-estimated by goalie_value_engine.py with 2012-13 on its 48-game
+# schedule (2026-12-23; skater_value_engine.LOCKOUT_SCHEDULE). Read only with XNPV_LOCKOUT_SCHEDULE=48.
+if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48":
+    GOALIE_RATE = dict(alpha=-0.0318401615, beta=0.0215686621, gamma_term=0.0079997358, n=333, sigma=0.01269347,
+                       rows_fingerprint="079356e187fe")
+    GOALIE_RATE_TERM_FREE = dict(alpha=-0.0419232285, beta=0.0362521968, gamma_term=0.0, n=333, sigma=0.01675749,
+                                 rows_fingerprint="079356e187fe")
 if GOALIE_RATE is not None:
     ALPHA_G, BETA_G, GAMMA_G = GOALIE_RATE["alpha"], GOALIE_RATE["beta"], GOALIE_RATE["gamma_term"]
 

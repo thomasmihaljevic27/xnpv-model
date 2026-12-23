@@ -218,7 +218,11 @@ def main():
         r = row(wm, model=model)
         S4[key] = {"perf": [r.perf, r.perf_se, r.perf_p], "cost": [r.cost, r.cost_se, r.cost_p], "n": int(r.n),
                    "first": [r.first_stage, r.first_t], "perf_ci": [r.perf_lo, r.perf_hi]}
-    assert [round(S4[k]["perf"][0], 2) for k in ("forecast", "played", "iv")] == [0.26, 0.18, 0.39], S4   # GUARD
+    s4 = [round(S4[k]["perf"][0], 2) for k in ("forecast", "played", "iv")]                              # GUARD: the chapter's
+    if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48":   # SENSITIVITY ONLY (2026-12-23): its figures are meant to move
+        print("lockout sensitivity: Section 4's performance coefficients", s4, "where the chapter has [0.26, 0.18, 0.39]")
+    else:
+        assert s4 == [0.26, 0.18, 0.39], S4
     N["s4"] = S4
 
     md = json.loads((OUT / "model_doc" / "numbers.json").read_text(encoding="utf-8"))

@@ -107,6 +107,12 @@ PRORATION = {2019: 82 / 70, 2020: 82 / 56}
 SEASON_LEN = {2019: 70, 2020: 56}
 FULL_SEASON = 82
 
+# SENSITIVITY SWITCH, off unless XNPV_LOCKOUT_SCHEDULE=48 (skater_value_engine.LOCKOUT_SCHEDULE says what it is): 2012-13 on
+# its real 48 games, in both the D20 total correction and the games share.
+if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48":
+    assert "_lockout" in str(OUT_DIR), "XNPV_LOCKOUT_SCHEDULE=48 writes only to a _lockout folder"
+    PRORATION[2012], SEASON_LEN[2012] = 82 / 48, 48
+
 # Two different humans merged under one row-name in WAR.csv.
 MERGED_WAR_NAMES = {"ryan johnson", "nathan smith"}
 

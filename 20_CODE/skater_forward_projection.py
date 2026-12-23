@@ -218,6 +218,14 @@ XNPV1_RATE = dict(alpha=-0.0043092485, beta=0.0175092736, beta_d_add=0.004076491
 XNPV1_RATE_TERM_FREE = dict(alpha=0.0081682729, beta=0.0311829464, beta_d_add=0.0143706284,
                             gamma_term=0.0, n=2336, sigma=0.02182557, rows_fingerprint="d9d1d82777bf")
 
+# SENSITIVITY ONLY, never the lock: the same regression re-estimated by xnpv1_price_line.py v2.3 on the forecast with 2012-13 on
+# its 48-game schedule (2026-12-23; skater_value_engine.LOCKOUT_SCHEDULE). Read only with XNPV_LOCKOUT_SCHEDULE=48.
+if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48":
+    XNPV1_RATE = dict(alpha=-0.0042814257, beta=0.0174410994, beta_d_add=0.0040337623,
+                      gamma_term=0.0089007667, n=2336, sigma=0.01560396, rows_fingerprint="d9d1d82777bf")
+    XNPV1_RATE_TERM_FREE = dict(alpha=0.0081673125, beta=0.0310930653, beta_d_add=0.0142852887,
+                                gamma_term=0.0, n=2336, sigma=0.02180818, rows_fingerprint="d9d1d82777bf")
+
 
 # SENSITIVITY SWITCH (2026-11-12, Thomas: "Yes, run it"; STANDING_FLAGS "The remaining-term rule"). Unset or "remaining":
 # the model as decided (directive 4), every contract season priced on the term LEFT at the valuation date. "original":
