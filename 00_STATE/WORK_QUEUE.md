@@ -12,13 +12,17 @@ Each item below was checked against the session logs to 2026-12-23. "Item N" poi
 which is kept as written. Deadline: end of December, with Thomas's review, the changes and his sign-off inside it.
 
 **Now, the four chapters.**
-1. Do (Thomas): send the Findings to Karl. Signed off 2026-12-23. The clause check was read the same day
-   (`clause_disguise.csv`): with the cap hit, career WAR and best season held constant the realized loss remains (-2.27% of the
-   cap, p = 0.010), as the chapter says; no sentence needed.
+1. Settle, then do (Thomas): send the Findings to Karl. Signed off 2026-12-23, then edited by Thomas (his copy of 11:47). Decide:
+   Section 2's new "second source" for the draft picks' shortfall (a pick does not perform itself, its value comes from the
+   player): that is how a pick is valued on both measures, so it does not explain a gap between them. Then carry his four edited
+   paragraphs into `findings_doc.js`. The clause check was read the same day (`clause_disguise.csv`): with the cap hit, career
+   WAR and best season held constant the realized loss remains (-2.27% of the cap, p = 0.010); no sentence needed.
 2. Wait: Karl's reply on Valuing Draft Picks (sent 2026-12-21).
-3. Do (Thomas): send Valuing Prospects to Karl, or say it has gone. The record has it signed off (2026-12-16) and edited since,
-   not sent in its rewritten form. Do (Claude), before its next build: carry the 6 paragraphs where `prospect_doc.js` v1.33
-   differs from his copy.
+3. Decide, then do (Thomas): send Valuing Prospects to Karl (not sent as of 2026-12-23). Found before sending, not changed:
+   (a) the trade's citation, "(Capfriendly, 2026)", has no entry in the references, and the Findings cite the same source as
+   CapFriendly (2024); (b) "star" and "star probability" are used without a definition outside the glossary; (c) "no intercept"
+   is not explained, which Karl asked about in the draft pick chapter; (d) the roadmap says what the first two steps do and not
+   why, his comment on the draft pick chapter's roadmap; (e) "negative xNPV value" says value twice.
 4. Do, together: Valuing Players, a section at a time against N1 to N7 and Karl's 45 comments on v1.5 (item 0l); Thomas drafts,
    then fine-tune. First: Thomas accepts or rejects the tracked "market value" changes waiting in the file. With it: Game Value
    out of the chapter (8 mentions) and the flow chart, parked until Picks, Prospects and Findings are with Karl (the

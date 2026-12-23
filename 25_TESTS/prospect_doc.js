@@ -174,6 +174,7 @@
 // outside the NHL, Elite Prospects, NHLe and their figure move from Section 1 to the production subsection, where production
 // is introduced (the known-player paragraph's one new point joins "Higher production is expected..."); Section 1's sample
 // paragraph no longer names NHLe before it is defined; figures renumbered in order (arrival 1, NHLe 2).
+// v1.34 (2026-12-23): six paragraphs from his saved copy of 2026-12-21 carried in, as he has them.
 //
 // Run:  NODE_PATH=<folder with docx> node 25_TESTS/prospect_doc.js   (DOC_OUT=<file> to write elsewhere; LINT_OUT=<file.md>)
 
@@ -185,7 +186,7 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.33";
+const VERSION = "prospect_doc.js v1.34";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -412,10 +413,10 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 // =====================================================================================================================
 // OPENING AND DATA
 // =====================================================================================================================
-add(P("After players and draft picks, prospects are the final asset class to value. A prospect is a player whose NHL rights a club holds but who has not yet established himself in the NHL. Prospects are valuable because they may become NHL players. A club that trades a prospect gives up that upside before he has shown whether he will reach the league. A prospect's value must, therefore, be inferred from what earlier prospects with similar traits went on to deliver."));
+add(P("After players and draft picks, prospects are the final asset class to value. A prospect is a player whose NHL rights a club holds but who has not yet established himself in the NHL. Prospects are valuable because they may become NHL players. A club that trades a prospect gives up that potential before he has shown whether he will reach the league. A prospect's value must, therefore, be inferred from what earlier prospects with similar traits went on to deliver."));
 add(P("Draft picks and prospects are both claims on future NHL players, but a draft pick traded before its draft is valued only on its draft position, whereas a prospect is a known player. How many seasons have passed since his draft, how old he is, and how he has performed outside the NHL all add information beyond his draft position. Each of these changes from season to season, so a prospect's value changes as he develops."));
 add(P("As with players and draft picks, a prospect is valued as his expected net present value (xNPV), stated as a share of the salary cap. A prospect's value is calculated in three steps. First (Section 1), each drafted player's remaining net present value (NPV) is calculated for every season in which he was a prospect. Second (Section 2), that remaining NPV is regressed on his draft position, his production outside the NHL, his age, and his position, with separate coefficients for each season since the draft. A prospect's xNPV is the remaining NPV the regression predicts for him. Third (Section 3), goaltenders, whose performance scoring does not measure, and undrafted players, who have no draft position, are valued."));
-add(P("The adopted regression is then worked through for one prospect, Nick Suzuki (Section 4), drafted 13th overall by the Vegas Golden Knights (NHL, 2026) and traded to Montreal in September 2018 with Tomas Tatar and a 2019 second-round draft pick for Max Pacioretty. Finally, all assets of that trade are added on one scale (Section 5). Suzuki was traded in his D+2 season, the second season after his draft, so where a table compares regressions, it shows their D+2 results. Appendix A gives regression results for every season."));
+add(P("The adopted regression is then worked through for one prospect, Nick Suzuki (Section 4), drafted 13th overall by the Vegas Golden Knights (NHL, 2026) and traded to Montreal in September 2018 with Tomas Tatar and a 2019 second-round draft pick for Max Pacioretty (Capfriendly, 2026). Finally, all assets of that trade are added on one scale (Section 5). Suzuki was traded in his D+2 season, the second season after his draft, so when a table compares regressions, it shows their D+2 results. Appendix A gives regression results for every season."));
 
 // =====================================================================================================================
 // 1. REMAINING NPV (the flow chart's first box)
@@ -465,7 +466,7 @@ add(FIGURE("nhle", "../prospect_doc/fig_nhle.png", "NHLe factors over time for t
   "Bacon's NHLe factor for each league and season (NHL points per point scored in the league). Leagues are the ten in which the most 2007-2017 draftees played their draft season, by games played; the count of draftees is in the legend. The Ontario Hockey League (OHL) is drawn thicker.", 520));
 // v1.27: the raw pattern before the regression (Thomas's paragraph, his placeholders filled from
 // prospect_production_pattern.py; the 'generating' clause split, since the mean is the whole quartile's, not only theirs who reached)
-add(P(`Each prospect's production is measured as his NHLe points per 82 games over his prior three seasons, weighted 50/30/20 from the most recent season (counting seasons of 10 or more games). On this measure, the data confirm that higher non-NHL production is associated with stronger NHL outcomes (${F("pattern")}). Among D+2 skaters with a production record, ${f1(PPQ.Top.reached_pct)}% of those in the top quartile of NHLe production reached the NHL, compared with ${f1(PPQ.Bottom.reached_pct)}% of those in the bottom quartile. The top quartile's average remaining NPV was ${f2(PPQ.Top.rem_pct_cap)}% of the salary cap, compared with ${f2(PPQ.Bottom.rem_pct_cap)}% for the bottom quartile. Within each round group, the share reaching the NHL rises with each production quartile.`));
+add(P(`Each prospect's production is measured as his NHLe points per 82 games over his prior three seasons, weighted as the player model does (50/30/20, minimum 10 games). On this measure, the data confirm that higher non-NHL production is associated with stronger NHL outcomes (${F("pattern")}). Among D+2 skaters with a production record, ${f1(PPQ.Top.reached_pct)}% of those in the top quartile of NHLe production reached the NHL, compared with ${f1(PPQ.Bottom.reached_pct)}% of those in the bottom quartile. The top quartile's average remaining NPV was ${f2(PPQ.Top.rem_pct_cap)}% of the salary cap, compared with ${f2(PPQ.Bottom.rem_pct_cap)}% for the bottom quartile. Within each round group, the share reaching the NHL rises with each production quartile.`));
 add(FIGURE("pattern", "../prospect_doc/fig_production_pattern.png", "Reaching the NHL and remaining NPV by production quartile, D+2 skaters",
   `Data. The ${comma(PP.n_record)} of ${comma(PP.n_d2)} D+2 skater prospects with a production record, grouped by quartile of production (NHLe points per 82 games, weighted 50/30/20 over the three seasons before D+2). Left: the share who reached the NHL, with a season of 10 or more NHL games before club control ended. Right: mean remaining NPV, in percent of the salary cap. One line per draft round group; the dashed line is all rounds together. Vertical bars are 95% confidence intervals; the round 1 bottom quartile holds ${PPR["Round 1"].Bottom.n} prospects.`, 560));
 const PROW = [["(1) Draft position alone", "slot", "-"], ["(2) Linear production alone", "lin_alone", "-"],
@@ -493,7 +494,7 @@ add(P("Here P_{it} is his production level in NHLe points per 82 games in season
 // 4. AGE
 // =====================================================================================================================
 add(H2("Age"));
-add(P("Although the season-group coefficients already allow draft position and production to vary over time, age must be separated from time since the draft. Older prospects have had more time to develop and are often more physically mature, so equivalent production is expected to be worth less at an older age. One way to account for this is to discount production by a prospect's age."));
+add(P("Although the season-group coefficients already allow draft position and production to vary over time, age must be separated from time since the draft. Older prospects have had more time to develop and are often more physically mature, so equivalent production is expected to be worth less towards NPV at an older age. One way to account for this is to discount production by a prospect's age."));
 const AR = NPF.age_corr;   // v1.21: age's correlation with the seasons since the draft, and its range in D+1 (prospect_doc_figures)
 add(P(`The regression's dummy variables group prospects by the seasons since their draft. Every prospect in the same group shares the same coefficients, so the prospects of one draft move from one season group to the next together. Within a season group, every prospect is the same number of seasons past his draft, so ages differ only by how old each was when drafted. The age coefficients are, therefore, estimated from differences in draft age, which keeps age separate from the time since the draft.`));
 add(P("Age is measured on September 15 of the valuation season, the date the CBA uses (NHL and NHLPA, 2013). With A_{it} his age in season t, the term d_{n}P_{it}(A_{it} − 18) changes the value of each of his points by d_{n} for each year he is older than 18, the age at which players are first eligible for the draft. A negative d_{n} means the same points are worth less when scored older:"));
@@ -526,7 +527,7 @@ add(P(`Across the five seasons together, the defenceman term is statistically si
 // 6. THE ADOPTED MODEL
 // =====================================================================================================================
 add(H2("The adopted model"));
-add(P(`The adopted model values a prospect as follows, with draft position out from D+4 (β_{4} = β_{5} = 0) and the age discount out from D+5 (d_{5} = 0); ${T("adopted")} gives its coefficients in each season:`));
+add(P(`The adopted model values a prospect as follows, with draft position out from D+4 (β_{4} = β_{5} = 0) and the age discount out from D+5 (d_{5} = 0). ${T("adopted")} gives its coefficients in each season:`));
 add(EQ([SUB("remaining NPV", "it"), " = ", ["sum", "n", [SUB("I", "nt"), ["()", [SUB("β", "n"), SUB("S", "i"), " + ", SUB("b", "n"), SUB("P", "it"), " + ", SUB("c", "n"), ["^", SUB("P", "it"), "2"], " + ", SUB("d", "n"), SUB("P", "it"), ["()", [SUB("A", "it"), " - 18"]], " + ", SUB("f", "n"), SUB("Def", "i"), SUB("P", "it")]]]], " + ", SUB("ε", "it")]));
 const BROW = [["S", "Star probability (β)", 3], ["P", "Production (b)", 3], ["Q", "Production squared (c)", 4], ["A", "Production × (age − 18) (d)", 3], ["D", "Defenceman × production (f)", 3]];
 add(TT("adopted", "The adopted prospect model, by season"));
@@ -581,7 +582,7 @@ add(TABLE(["Asset", "Traded by", "Received by", "Valued by", "Value to the recei
 add(CAPTION("xNPV in percent of the salary cap. Pacioretty's and Tatar's values are shares of the 2018-19 salary cap; the draft pick's and Suzuki's are expected sums of shares of each season's salary cap, as in Section 1; the retained share is a cost to the club that kept it. Cap hits from PuckPedia (2026)."));
 const side = (c) => SD_[c];
 add(FIGURE("trade", "fig_trade.png", "The trade on one scale", "Each club's net position at the trade date, in percent of the salary cap: what it received, what it gave up, and the difference."));
-add(P(`At the trade date both players carried contracts priced above their forecasted performance, so each club took on a player with a negative xNPV. Montreal absorbed a larger negative player value through Tatar's three seasons and the retained share of Pacioretty's cap hit, but Suzuki and the draft pick more than offset that difference. Montreal's net position is ${money(side("MTL").net_M)} of the salary cap, and Vegas's is ${money(side("VGK").net_M)}.`));
+add(P(`At the trade date both players carried contracts priced above their forecasted performance, so each club took on a player with a negative xNPV. Montreal absorbed a larger negative xNPV value through Tatar's three seasons and the retained share of Pacioretty's cap hit, but Suzuki and the draft pick more than offset that difference. Montreal's net position is ${money(side("MTL").net_M)} of the salary cap, and Vegas's is ${money(side("VGK").net_M)}.`));
 if (!(side("MTL").net_M > 0 && A_[1].value - RET["Max Pacioretty"].pv_2025 < side("MTL").given_M && A_[0].value < 0 && A_[1].value < 0)) throw new Error("the trade paragraph's claims no longer hold");
 if (A_.map((a) => a.asset).join("|") !== "Max Pacioretty|Tomas Tatar|Nick Suzuki|2019 second-round pick") throw new Error(`trade assets ${A_.map((a) => a.asset)}`);
 

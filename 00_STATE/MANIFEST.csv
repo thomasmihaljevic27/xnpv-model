@@ -589,7 +589,7 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 25_TESTS,price_line_spec_tests.py,player,hashable,2026-11-25,7165fa24aaae51c65f13eb27c317c7580ebfd387,28342,2026-11-25,yes,git,refresh 2026-12-23: current blob
 25_TESTS,prospect_age_correlation.py,tests,hashable,2026-10-15,385725e0c9ed170caba31ef21cf66fd2eca637cc,6082,2026-10-15,yes,git,refresh 2026-12-23: new since the last row
 25_TESTS,prospect_curve_vs_line.py,tests,hashable,2026-10-22,d3b258552498347cb3abb2ae8235427b8da8bbce,14986,2026-10-22,yes,git,refresh 2026-12-23: new since the last row
-25_TESTS,prospect_doc.js,docs,hashable,2026-12-21,ca9f6724c44ea54b1f681b75bdccd9e8d8ca4f27,85087,2026-12-21,yes,git,refresh 2026-12-23: current blob
+25_TESTS,prospect_doc.js,docs,hashable,2026-12-23,736d80087b03742d34f366e4af7e139118511077,85197,2026-12-23,yes,git,refresh 2026-12-23: current blob
 25_TESTS,prospect_fade_rules.py,tests,hashable,2026-10-16,7ef189c37ce9d2321b530bbf89bfbfd63cbd69a5,12324,2026-10-16,yes,git,refresh 2026-12-23: new since the last row
 25_TESTS,prospect_production_form.py,tests,hashable,2026-10-22,aa56fcb7445578b89acda3c6b745074414497715,17364,2026-10-22,yes,git,refresh 2026-12-23: new since the last row
 25_TESTS,prospect_production_pattern.py,tests,hashable,2026-12-17,7925cc263c9dacabe3f07fef2dbe1a9e85d9f556,12412,2026-12-17,yes,git,refresh 2026-12-23: new since the last row
@@ -610,7 +610,7 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 40_DOCS,Findings - suggested edits 4.docx,docs,rendition,2026-12-18,5344aa55d709319531ea9d9044a6ccafe9e9191b,54930,2026-12-18,yes,git,refresh 2026-12-23: new since the last row
 40_DOCS,Findings - suggested edits 5.docx,docs,rendition,2026-12-18,c7b198f216f58fa8d0fef835ec6b458bd74c7fa9,54661,2026-12-18,yes,git,refresh 2026-12-23: new since the last row
 40_DOCS,Findings - suggested edits.docx,docs,rendition,2026-12-17,4767dba8337b994c9c8fec46c996cb8cf03e18a2,56738,2026-12-17,yes,git,refresh 2026-12-23: new since the last row
-40_DOCS,Findings.docx,docs,rendition,2026-12-23,55fb0e40e5c3f51d5f07d20f000b0e26f89b0421,42547,2026-12-23,yes,git,refresh 2026-12-23: current blob
+40_DOCS,Findings.docx,docs,rendition,2026-12-23,b5699e3c7c4d5690df00f589cf45dd4c8d11c08c,43618,2026-12-23,yes,git,refresh 2026-12-23: current blob
 40_DOCS,Stata_Data_Codebook.md,model,hashable,2026-11-18,06bd2fd986cbd7b12db2ded026ee7f10657f5fd4,44867,2026-11-18,yes,git,refresh 2026-12-23: current blob
 40_DOCS,Stata_Findings_Codebook.md,docs,hashable,2026-12-23,9b4c16024656008a5c881f43ba27e500ca0a9a88,20844,2026-12-23,yes,git,refresh 2026-12-23: current blob
 40_DOCS,Stata_Karl_Comments.md,docs,hashable,2026-12-14,2cacf76d2df2db7917a5e76477dff40bc2a30952,23549,2026-12-14,yes,git,refresh 2026-12-23: new since the last row

@@ -75,9 +75,9 @@ The model is built and has not changed since 2026-11-24. The work is the write-u
 
 | Chapter | Where it stands | Next |
 |---|---|---|
-| Findings (`40_DOCS/Findings.docx`) | Signed off 2026-12-23, clean; `findings_doc.js` v6.17 matches it | Thomas sends it to Karl |
+| Findings (`40_DOCS/Findings.docx`) | Signed off 2026-12-23; edited by Thomas since (his copy of 11:47, committed). `findings_doc.js` v6.17 is behind it in 4 paragraphs | One new passage to settle (WORK_QUEUE 1), then Thomas sends it to Karl |
 | Valuing Draft Picks | Signed off and sent to Karl 2026-12-21, his 15 comments answered as tracked changes; `pick_doc.js` v1.52 | Karl's reply |
-| Valuing Prospects | Every section signed off 2026-12-16, Thomas's later edits in his saved copy (2026-12-21), nothing pending. `prospect_doc.js` v1.33 is behind that copy in 6 paragraphs. The record does not say the rewritten version went to Karl | Thomas sends it, or says it was sent |
+| Valuing Prospects | Signed off 2026-12-16 and edited since; `prospect_doc.js` v1.34 matches Thomas's copy. Not yet sent to Karl (Thomas, 2026-12-23) | Decide the five fixes found before sending (WORK_QUEUE 3), then Thomas sends it |
 | Valuing Players | Not yet rewritten to Karl's 45 comments on v1.5. Tracked wording changes ("market value") wait in the file; Game Value is still in it (8 mentions) | The section-by-section review (WORK_QUEUE), after the other three go to Karl |
 | Thesis Draft, the companion, the flow chart | Built 2026-11-26 to 2026-11-29, before the rewrites | Nothing until the chapters are signed off (Thomas, 2026-12-23) |
 
@@ -141,7 +141,7 @@ figures in one command (`--from N` resumes, `--list` prints them). Changed: `bac
 `who_overpaid_checks.py` v1.3, `played_out_trades.py` v1.0, `defence_checks.py` v1.1, `findings_numbers.py` v1.5. Sizing only,
 no model change: `arb_ahl_sizing.py` v1.0.
 
-**The documents.** Builders `findings_doc.js` v6.17, `pick_doc.js` v1.52, `prospect_doc.js` v1.33, `player_doc.js` v1.7,
+**The documents.** Builders `findings_doc.js` v6.17, `pick_doc.js` v1.52, `prospect_doc.js` v1.34, `player_doc.js` v1.7,
 `companion_doc.js` v1.1, `thesis_doc.js` v1.0; `doc_check.py` v1.3 runs on the builds; `reviewer_copy_port.py` carries agreed
 changes into a commented copy. Karl's number questions on Valuing Players: `40_DOCS/Stata_Karl_Comments.md`.
 
