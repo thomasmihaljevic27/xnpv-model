@@ -625,3 +625,7 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 25_TESTS,forecast_standard_regressions.py,players,hashable,2026-12-23,f1cb5d38be3317961f1fc0b49a006b54d32eab9c,11088,2026-12-23,yes,git,new
 25_TESTS,lockout_season_sizing.py,players,hashable,2026-12-23,01c9a1af52e6834ce26a06fe9d9239f5ae817468,3783,2026-12-23,yes,git,new
 40_DOCS,Valuing_Players_Rewrite_Plan.md,docs,hashable,2026-12-23,42d91d85152f137212d47c9472af4e4b246e31eb,10794,2026-12-23,yes,git,new
+40_DOCS,Valuing Players.docx,docs,rendition,2026-12-23,60c3aa0c5e88bb8c813dac4c6a94ad51dd18ee93,299900,2026-12-23,yes,git,"opening written in as tracked changes (2026-12-23); awaiting Thomas"
+40_DOCS,Valuing Prospects.docx,docs,rendition,2026-12-23,5ed5ea0aaffbb5ae462dc96a54a038ed9b65bedd,390428,2026-12-23,yes,git,"CapFriendly citation and reference, tracked (2026-12-23)"
+25_TESTS,prospect_doc.js,docs,hashable,2026-12-23,5359a0f34b16df319f3c094894ab0105a4eb7091,85486,2026-12-23,yes,git,"v1.35: CapFriendly (2024) citation and reference"
+40_DOCS,Valuing_Players_Rewrite_Plan.md,docs,hashable,2026-12-23,831460fb222ce67de7c006de45ab6fcd255f4915,13145,2026-12-23,yes,git,"opening set out; Boqvist dropped"

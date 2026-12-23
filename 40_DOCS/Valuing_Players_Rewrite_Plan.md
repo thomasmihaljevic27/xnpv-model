@@ -21,7 +21,7 @@ together; a section is finished when he signs it off. Karl's commented copy (v1.
 | 2. The Market Value of a Season | The build-up table, the scatter, contract length as a graph | Other forms (old Table 12) to a short appendix table; the floor's formula to the appendix, two sentences in the text |
 | 3. Contract Value and the Terminal Value | The xNPV formula, 3% and its reason, the cost of a control season, the weights table explained | Qualifying-offer bands, eligibility checks, rejected rules; injured reserve (it is in Findings, Appendix B) |
 | 4. Goaltenders | One page on what differs | Karl's three regressions (age, chance of playing, market value) to one appendix table |
-| 5. Player xNPV | One table: Pacioretty, Tatar, and Adam Boqvist (control seasons) | |
+| 5. Player xNPV | One table: Pacioretty and Tatar | Adam Boqvist, dropped 2026-12-23 |
 | Appendices | A: supporting regressions (old A1, A2). B: glossary | Old A3 (terms that are not statistically significant) |
 
 Each limitation is stated where its choice is made; there is no limitations section. The flow chart is redrawn to match, last.
@@ -30,9 +30,9 @@ Each limitation is stated where its choice is made; there is no limitations sect
 forecast below replacement fits better (likelihood ratio 42.5, p < 0.001; lower AIC and BIC) and moves the average contract by
 0.10% of the cap.
 
-**Boqvist** (Chicago to Columbus, July 23, 2021): 2.17% of the 2021-22 cap, of which 1.10% is his last contract season and 1.07%
-five control seasons, the first at the qualifying offer and the next four at the arbitration cost. From this desktop's October
-files: take the figures from the laptop before they are printed.
+**No restricted free agent example** (Thomas, 2026-12-23: "I've decided against Boqvist's inclusion ... we can just safely
+ignore RFA examples"; open to it only if one trade met every criterion). The control seasons of Section 3 are therefore
+explained without a worked case.
 
 ## To settle before the games-share and chance-of-playing passages are drafted
 
@@ -47,6 +47,32 @@ players matched by name, the league-minimum floor and the control seasons left o
 cap, the average size of a move is 0.03%, and nine in ten move by 0.06% or less. Contracts with four or more seasons left move most: Ryan
 Ellis -0.84%, Jack Eichel -0.71%, Patrik Berglund -0.56%, Nino Niederreiter -0.50%. Tatar moves -0.10%, Pacioretty -0.04%. Its
 effect on the Findings has not been run. Goaltenders have the same gap and have not been sized.
+
+## The opening, paragraph by paragraph
+
+Written into `Valuing Players.docx` as tracked changes on 2026-12-23 (Thomas: "start with the beginning of the players doc");
+awaiting his read. From here each section goes into the main document as tracked edits or comments.
+
+Set out 2026-12-23 for Thomas to draft. Four paragraphs, about 400 words, no heading: the length and order of the Picks and
+Prospects openings. No equation, no data sources, no results.
+
+1. *What the asset is, and where the chapter sits* (about 80 words). A trade exchanges players, draft picks and prospects, so all
+   three need one scale; players come first because the other two are valued through them. Define a player under contract: a signed
+   NHL contract, and at least one NHL season of 10 or more games in the last three. A player in the minors with a contract and no
+   such season is a prospect. (The goaltender version of the rule goes in the glossary.)
+2. *Why his value cannot be read off* (about 100 words). The club gets his performance and owes his cap hit. The cap hit is known
+   but was agreed when he signed, on an earlier view of him; what he will do from the trade on is not known by anyone. So the
+   chapter has two things to find: how he will perform, and what clubs pay for that performance.
+3. *The scale, then the steps* (about 160 words). xNPV in words, first use spelled out: the market value of his forecasted
+   performance less his cap hit, over the seasons his club controls. As a share of the cap, with why: $5 million was 6.3% of the
+   2018-19 cap and is 5.2% of the 2025-26 cap. Then one sentence a section, each named by what it finds: how he will perform
+   (Section 1), what clubs pay for that (Section 2), his contract and the control seasons after it added up (Section 3), what
+   differs for goaltenders (Section 4), the values of three traded players (Section 5).
+4. *The example* (about 60 words). September 10, 2018: Pacioretty to Vegas for Tatar, Nick Suzuki and a 2019 second-round draft
+   pick. His cap hit makes paragraph 2 concrete: $4.5 million, 5.66% of the 2018-19 cap, on a six-season contract that began in
+   2013-14, so its price was set at least five seasons before the trade. He is worked through in every section. Section 5 adds Tatar.
+
+Sources: PuckPedia's contract record (start, length, cap hit); `prospect_values.is_prospect` (the player and prospect rule).
 
 ## Section 1, paragraph by paragraph
 

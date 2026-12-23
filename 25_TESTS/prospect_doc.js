@@ -143,6 +143,8 @@
 // to Section 1's sample paragraph (his comment); the scoring paragraph split; Section 2 without its mini-roadmap; NHL (2026)
 // on the arrival figures; his Table 5 walkthrough with units, guarded, its untested cause cut; the linear-production
 // paragraph shortened; the undrafted paragraph split, "in this currency" cut; his Suzuki walkthrough; Appendix B, a glossary.
+// v1.35 (2026-12-23; Thomas: "fix the CapFriendly citation"): the trade cited as CapFriendly (2024), as Findings, with its
+// reference; in his copy as tracked changes.
 // v1.32 (2026-12-17): his saved edits on v1.31 (commit 1e9786c) carried in (the adopted-model paragraphs merged, Section 3's
 // paragraphs and Section 4's opener tightened, Section 5's cap subsection, its retained-salary sentence and Table 8 cut, the
 // appendix lead-ins cut), then the final sweep as triaged: where production starts to raise value (guarded); Table A1's tests and
@@ -416,7 +418,7 @@ add(tag(new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "
 add(P("After players and draft picks, prospects are the final asset class to value. A prospect is a player whose NHL rights a club holds but who has not yet established himself in the NHL. Prospects are valuable because they may become NHL players. A club that trades a prospect gives up that potential before he has shown whether he will reach the league. A prospect's value must, therefore, be inferred from what earlier prospects with similar traits went on to deliver."));
 add(P("Draft picks and prospects are both claims on future NHL players, but a draft pick traded before its draft is valued only on its draft position, whereas a prospect is a known player. How many seasons have passed since his draft, how old he is, and how he has performed outside the NHL all add information beyond his draft position. Each of these changes from season to season, so a prospect's value changes as he develops."));
 add(P("As with players and draft picks, a prospect is valued as his expected net present value (xNPV), stated as a share of the salary cap. A prospect's value is calculated in three steps. First (Section 1), each drafted player's remaining net present value (NPV) is calculated for every season in which he was a prospect. Second (Section 2), that remaining NPV is regressed on his draft position, his production outside the NHL, his age, and his position, with separate coefficients for each season since the draft. A prospect's xNPV is the remaining NPV the regression predicts for him. Third (Section 3), goaltenders, whose performance scoring does not measure, and undrafted players, who have no draft position, are valued."));
-add(P("The adopted regression is then worked through for one prospect, Nick Suzuki (Section 4), drafted 13th overall by the Vegas Golden Knights (NHL, 2026) and traded to Montreal in September 2018 with Tomas Tatar and a 2019 second-round draft pick for Max Pacioretty (Capfriendly, 2026). Finally, all assets of that trade are added on one scale (Section 5). Suzuki was traded in his D+2 season, the second season after his draft, so when a table compares regressions, it shows their D+2 results. Appendix A gives regression results for every season."));
+add(P("The adopted regression is then worked through for one prospect, Nick Suzuki (Section 4), drafted 13th overall by the Vegas Golden Knights (NHL, 2026) and traded to Montreal in September 2018 with Tomas Tatar and a 2019 second-round draft pick for Max Pacioretty (CapFriendly, 2024). Finally, all assets of that trade are added on one scale (Section 5). Suzuki was traded in his D+2 season, the second season after his draft, so when a table compares regressions, it shows their D+2 results. Appendix A gives regression results for every season."));
 
 // =====================================================================================================================
 // 1. REMAINING NPV (the flow chart's first box)
@@ -588,6 +590,7 @@ if (A_.map((a) => a.asset).join("|") !== "Max Pacioretty|Tomas Tatar|Nick Suzuki
 
 add(H1("References"));   // v1.24: as Valuing Draft Picks (Bacon's NHLe method is on the same page as his draft model)
 ["Bacon, P. (2026b). NHL prospect projection explainer. HockeyStats.com. https://hockeystats.com/draft/guide",
+ "CapFriendly (2024). NHL trade tracker, retrieved in 2026 through the Internet Archive. https://www.capfriendly.com",
  "Elite Prospects (2026). Player statistics by league and season. https://www.eliteprospects.com",
  "NHL (2026). NHL Records: draft history; game results. https://records.nhl.com",
  "NHL and NHLPA (2013). Collective Bargaining Agreement between the National Hockey League and the National Hockey League Players' Association.",

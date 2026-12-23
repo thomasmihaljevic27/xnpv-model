@@ -4656,3 +4656,9 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - CODE (tests only): `25_TESTS/forecast_standard_regressions.py`, `25_TESTS/lockout_season_sizing.py`. No model change.
 - FLAG: 2012-13 is counted as 82 games in the player forecast (STANDING_FLAGS, new section). Touches D20 if corrected; not corrected.
 - STATE: PROJECT_STATE (the chapter's row), WORK_QUEUE (items 4, 4a, 0l), STANDING_FLAGS, the inspection ledger, MANIFEST.
+
+### Change log, 2026-12-23d (Valuing Players: no restricted free agent example; the opening written in)
+
+Thomas: "I've decided against Boqvist's inclusion"; "we can just safely ignore RFA examples". The chapter's one example is
+Pacioretty and Tatar. The new opening is in `Valuing Players.docx` as tracked changes; Valuing Prospects' trade citation is now
+CapFriendly (2024). No model code or figure changed.
