@@ -8,7 +8,7 @@ returns them with each missing fact filled, every known fact left as it was:
   name        backtest_assets' war_spelling, else page_2017_values' war_name, else the asset's name
   NHL id      prospect_values (f's), else traded_player_values, else page_2017_values
   birthdate   by NHL id (contract_level_spine, WAR_with_age, goalie_birthdates), else by name (WAR_with_age, goalie
-              birthdates), one value required
+              birthdates), one value required, else BIRTHDATE_HAND (v1.3)
   recent WAR  backtest.trailing_total on backtest.seasons_for(name) (goalies: the goalie WAR table); none: 0
   forecast    skaters, the player model's h = 0 forecast at the page (xnpv1_forecasts.csv, and page 2017 fitted here by
               skater_forecast.ContractForecaster into xnpv1_forecasts_2017.csv); goalies, goalie_value_spine_v2's
@@ -31,7 +31,13 @@ load_dotenv()
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 EXT = OUTPUT_DIR / "_extended_run"
 ROOT = Path(__file__).resolve().parent.parent
-FILL_VERSION = "facts_fill.py v1.2 (2026-11-19)"   # v1.2: missing positions filled, a goalie flag; v1.1: games share by recovered NHL id; goalies from the goalie table
+FILL_VERSION = "facts_fill.py v1.3 (2026-12-23)"   # v1.3: a birthdate no file holds, entered by hand (Adam Chapie); v1.2: missing positions filled, a goalie flag; v1.1: games share by recovered NHL id; goalies from the goalie table
+
+
+# v1.3: birthdates no source file holds, keyed by PV.norm of the name. Used last, only where the files give none (guarded
+# below). Adam Chapie (trade 1420, NYR-WSH, 2018-02-09), from Thomas, 2026-12-23: the one two-team trade in the declared
+# window still left out of one_regression.py, only because his age was unknown. His position is in page_2017_values.POSITION_HAND.
+BIRTHDATE_HAND = {"adam chapie": "1991-07-06"}
 
 
 def forecasts(CC, log):
@@ -119,6 +125,13 @@ def fill(t, f, WO, CC, log):
         by_name[gk] = {n: v[0] for n, v in u.items() if len(v) == 1}            # one value required
     bd = [bd_id.get(int(i)) if pd.notna(i) else None for i in p["nid"]]
     bd = [b if b is not None else by_name[gk].get(PV.norm(s)) for b, gk, s in zip(bd, p["gk"], p["spell"])]
+    norms = [PV.norm(s) for s in p["spell"]]
+    # GUARD: a hand birthdate is used only for a player no file has, so it can never replace a sourced one
+    assert not any(b is not None and n in BIRTHDATE_HAND for b, n in zip(bd, norms)), "a file now holds a hand birthdate"
+    hand = [n for b, n in zip(bd, norms) if b is None and n in BIRTHDATE_HAND]
+    bd = [BIRTHDATE_HAND.get(n) if b is None else b for b, n in zip(bd, norms)]
+    log(f"  fill: birthdates entered by hand {len(hand)} {sorted(set(hand))}; still missing "
+        f"{sorted({n for b, n in zip(bd, norms) if b is None})}")
     # dates are written "YYYY-MM-DD" or "YYYY-MM-DD 00:00:00" (WAR_with_age); the first ten characters are the date
     bds = pd.Series([None if b is None else str(b)[:10] for b in bd], index=p.index)
     p["age"] = (date - pd.to_datetime(bds, format="%Y-%m-%d")).dt.days / 365.25

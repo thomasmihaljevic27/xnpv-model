@@ -658,6 +658,10 @@ in the fits run so far (their recent WAR was blank), but under the any player ru
 pulled the club's cap-weighted games share down. facts_fill.py v1.1: a goalie's games share is read from the goalie WAR
 table, by name, the same season and rule, replacing the 0; a skater's missing games share is read by NHL id where one was
 recovered (who_overpaid's rule), and by name only where none was.
+Amendment, 2026-12-23, before the regression was rerun with it: one of the 560 two-team trades in the declared window was
+still left out (trade 1420, NYR-WSH, 2018-02-09: Adam Chapie for John Albert), because no file holds Chapie's birthdate.
+Thomas supplied it (July 6, 1991); facts_fill.py v1.3 enters it by hand, used only where the files give none. The other
+fill rules are unchanged. Expected: 560 trades in the regression, with only the 7 three-team trades left out.
 
 ## Is the clause finding another finding in disguise? (declared 2026-11-19, before it was built; Thomas: "What are the chances that the clause finding is a different finding in disguise? ... clause players are players who are of a higher reputation in the league, they may carry higher cap hits, they may be more likely to become cap dumps")
 
