@@ -1516,3 +1516,14 @@ a tenth to a fifth of the premium is quality the forecast misses. The remaining-
 the original-term sensitivity overstates mid-contract players. Still Thomas's choice.
 Decided 2026-11-15 (Thomas: "Keep term left"): the model keeps the remaining-term rule; the original-term run is reported
 as a sensitivity (an upper bound). Closed.
+
+## The lockout season counted as 82 games in the player forecast (found 2026-12-23; open for Thomas)
+
+`forecast_config.PRORATION` and `SEASON_LEN` (and `skater_value_engine.PRORATION`, `goalie_value_engine.PRORATION`) rescale 2019-20
+and 2020-21 only (D20). 2012-13 was 48 games, so its average games share reads 0.421 (about 0.71 around it), and the games-share
+regressions carry it: the seasons-since-debut coefficient four seasons ahead in the 2018-19 estimation is 0.0526, 0.0069 without that
+season; 19.5% of skaters are forecast at a full 82 games there, 0.3% without it. The draft side has used 82/48 since 2026-10-09.
+Sized in memory (`25_TESTS/lockout_season_sizing.py`; its assumptions are in its docstring): traded players' contracts move by
+-0.008% of the cap on average, 0.030% in average size, 0.064% at the 90th percentile, 0.84% at most (Ryan Ellis, 2021). Not run: the
+market value regression re-estimated, the pick curve and prospect model (they read the skater forecast), the back-test, the
+Findings, goaltenders. No record says 2012-13 was left out on purpose. Correcting it touches D20 and moves every chapter's figures.

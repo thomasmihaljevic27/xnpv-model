@@ -4647,3 +4647,12 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
 - RESULT: the clause check with the cap hit, career WAR and best season all held constant (`clause_disguise.csv`): trade day
   -0.73% of the cap (p = 0.106), realized -2.27% (p = 0.010). The Findings chapter stands as signed off.
 - DECISION (Thomas, 2026-12-23): `Thesis Draft.docx` is left alone until the chapters are signed off.
+
+### Change log, 2026-12-23c (Valuing Players: structure and contents agreed)
+
+- DECISION (Thomas, 2026-12-23): the chapter's five-section structure ("yes use that structure") and its contents ("Yes, go ahead"):
+  out-of-sample RMSE replaced by in-sample regressions; Game Value out; the departures rule and the market value regression kept as
+  they are; Adam Boqvist added as an example; five take-aways. Record: `40_DOCS/Valuing_Players_Rewrite_Plan.md`.
+- CODE (tests only): `25_TESTS/forecast_standard_regressions.py`, `25_TESTS/lockout_season_sizing.py`. No model change.
+- FLAG: 2012-13 is counted as 82 games in the player forecast (STANDING_FLAGS, new section). Touches D20 if corrected; not corrected.
+- STATE: PROJECT_STATE (the chapter's row), WORK_QUEUE (items 4, 4a, 0l), STANDING_FLAGS, the inspection ledger, MANIFEST.

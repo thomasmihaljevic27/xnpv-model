@@ -23,10 +23,13 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    CapFriendly (2024); (b) "star" and "star probability" are used without a definition outside the glossary; (c) "no intercept"
    is not explained, which Karl asked about in the draft pick chapter; (d) the roadmap says what the first two steps do and not
    why, his comment on the draft pick chapter's roadmap; (e) "negative xNPV value" says value twice.
-4. Do, together: Valuing Players, a section at a time against N1 to N7 and Karl's 45 comments on v1.5 (item 0l); Thomas drafts,
-   then fine-tune. First: Thomas accepts or rejects the tracked "market value" changes waiting in the file. With it: Game Value
-   out of the chapter (8 mentions) and the flow chart, parked until Picks, Prospects and Findings are with Karl (the
-   2026-12-17 note below).
+4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);
+   the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. Next: Thomas drafts the opening and Section 1 to the end of aging, then
+   fine-tune. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
+   rewrite; the flow chart is redrawn last.
+4a. Decide (Thomas), before the games-share and chance-of-playing passages: the 2012-13 lockout season counted as 82 games in the
+   player forecast (STANDING_FLAGS, "The lockout season"). Run the correction as a sensitivity on the laptop first, or leave the
+   model and state it as a limitation.
 
 **Decide (Thomas).**
 5. Whether to count AHL games toward arbitration eligibility in the pick curve, as his reply to Karl offered to look into. Sized
@@ -132,7 +135,8 @@ Order (Thomas, 2026-11-24): the items that need Thomas first, then 0g, then the 
    can fine tune them together"): go through "Valuing Players" section by section against the non-negotiable rules N1 to
    N7 of the writing-style skill v2.1 (`40_DOCS/writing-style/SKILL.md`, built 2026-12-14 from Karl's papers and his 45
    comments on v1.5), list each shortfall with its rule; Thomas drafts the fixed passages; then fine-tune them together.
-   Karl's commented copy: `C:\Users\thoma\Downloads\Valuing Players.docx` (v1.5). The Stata pack for his number
+   Karl's commented copy: `C:\Users\thoma\Downloads\Valuing Players.docx` (v1.5). (Corrected 2026-12-23: it is in git,
+   `8a56c1c:40_DOCS/Valuing Players - Karls Comments.docx`, with 49 comments of his.) The Stata pack for his number
    questions: `40_DOCS/Stata_Karl_Comments.md`, `30_OUTPUT/stata_karl_comments/` (session 2026-12-14).
 0m. Do, together (Thomas, 2026-12-15: "edit the remaining three documents Karl didn't send feedback on"; "start with Picks
    today. Let's use the files we sent to Karl"): the same review as 0l for "Valuing Draft Picks", "Valuing Prospects" and

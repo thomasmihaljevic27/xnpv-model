@@ -622,3 +622,6 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 40_DOCS,Valuing_Draft_Picks_Rewrite_Review.md,docs,hashable,2026-12-15,3cc257498e1698ec416f0c90e8f6b45d7a5f9258,19582,2026-12-15,yes,git,refresh 2026-12-23: new since the last row
 40_DOCS,Valuing_Players_Feedback.md,doc,hashable,2026-10-21,895cb3c917824ad1f5ffb7a909ba8145065fd9c0,19775,2026-10-21,yes,git,refresh 2026-12-23: current blob
 40_DOCS,Valuing_Prospects_Feedback.md,docs,hashable,2026-10-16,d300f49e4f035dc71e4b839aed9808c3a4d1f46e,13334,2026-10-16,yes,git,refresh 2026-12-23: new since the last row
+25_TESTS,forecast_standard_regressions.py,players,hashable,2026-12-23,f1cb5d38be3317961f1fc0b49a006b54d32eab9c,11088,2026-12-23,yes,git,new
+25_TESTS,lockout_season_sizing.py,players,hashable,2026-12-23,01c9a1af52e6834ce26a06fe9d9239f5ae817468,3783,2026-12-23,yes,git,new
+40_DOCS,Valuing_Players_Rewrite_Plan.md,docs,hashable,2026-12-23,42d91d85152f137212d47c9472af4e4b246e31eb,10794,2026-12-23,yes,git,new
