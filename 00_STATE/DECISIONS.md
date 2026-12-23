@@ -4622,3 +4622,17 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   until he has gone through the tracked fixes.
 - DECISION (Thomas, 2026-12-21): the Findings chapter signed off ("Signed off"). DOCS/CODE: `40_DOCS/Findings.docx` clean;
   findings_doc.js v6.15 matches it.
+
+### Change log, 2026-12-23 (Findings signed off; the regression on 560 trades)
+
+- DECISION (Thomas, 2026-12-23): the Findings chapter signed off ("Signed off"), after a friend's comments and an outside
+  review. DOCS/CODE: `40_DOCS/Findings.docx` clean; findings_doc.js v6.16 matches it in all 427 paragraphs with text.
+- DATA (Thomas, 2026-12-23): Adam Chapie's birthdate, July 6, 1991, entered by hand (facts_fill.py v1.3; protocol amended before
+  the rerun). The one two-club trade left out of the regression (1420, NYR-WSH, 2018-02-09) enters it: 559 trades to 560. The
+  same four findings hold; aged 28 to 31 moves most (-1.19% to -1.17% of the cap on trade day, -1.76% to -1.73% realized).
+- CORRECTION: the chapter said 8 three-club trades were left out; the window has 7. The builder had counted the missing two-club
+  trade as one; it now stops unless exactly 7 are left out.
+- DECISION (Thomas, 2026-12-23): no sentence on the imprecision of the 32-or-over estimate, and "the most robust" stays ("Yes, but
+  not the age one"). The realized NPV worked example is not added ("Skip that").
+- STATE: PROJECT_STATE (the Findings row and script versions), WORK_QUEUE (what is left), the Stata findings guide (560 trades).
+  No locked decision touched: a birthdate and wording only. PROJECT_STATE's weekly refresh is overdue (due 2026-12-01).

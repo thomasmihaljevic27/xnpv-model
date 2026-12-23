@@ -68,7 +68,7 @@ The model is built; the work now is the write-up for Karl (deadline end of Decem
 | Prospects | Unchanged since 2026-10-24. Its defenceman guard runs again (2026-11-24): the finished tests it reads were rebuilt on today's model | `prospect_values.py` v1.13 |
 | Trades | Unchanged since 2026-11-11 (two ledgers); clause records filled from CapWages where PuckPedia has none (2026-11-19) | `trade_ledger_extend.py` v1.0, `trade_refresh.py` v1.1, `clause_fill.py` v1.0 |
 | Back-test | Re-run 2026-11-19 (v1.8: the clause fill; sellers for just picks and prospects); headline figures unchanged. A stop-at-flip switch added 2026-11-24 (v1.9, a sensitivity) | `backtest.py` v1.9, `trade_sides.py` v1.0 |
-| Findings | `40_DOCS/Findings.docx` (renamed by Thomas, 2026-11-24), `findings_doc.js` v3.14: one regression, one row a trade, robust standard errors; Section 4's price regressions; an appendix of full tables | `25_TESTS/one_regression.py` v2.4, `who_overpaid_checks.py` v1.3 |
+| Findings | `40_DOCS/Findings.docx`, signed off by Thomas 2026-12-23, `findings_doc.js` v6.16: one regression on the 560 two-club trades of the declared window (567 with the 7 three-club trades), the main player rule, robust standard errors; four findings (a contract clause, aged 28 to 31, a defenceman, a former top-10 pick); the trades after March 2022; the contract price regression | `25_TESTS/one_regression.py` v2.5, `facts_fill.py` v1.3, `findings_numbers.py` v1.5 |
 | Stata | Pillar exports rebuilt 2026-11-24 with all 24 checks against the documents' recorded figures passing; the findings export (2026-11-21) separate. Thomas has run some of the commands, not all | `stata_refresh.py` v1.2, `stata_export_findings.py` v1.2 |
 
 **The findings (the document; sessions 2026-11-17 to 2026-11-21).**
@@ -138,9 +138,9 @@ The retention rule's change took effect September 16, 2026 (Thomas), after the l
 stop-at-flip switch); `clause_fill.py` v1.0 (new); `stata_export_findings.py` v1.2 (new 2026-11-19: `findings_data.csv`,
 `findings_walkthrough.do`, guide `40_DOCS/Stata_Findings_Codebook.md`).
 
-**Findings and checks (`25_TESTS/`).** `one_regression.py` v2.4, `facts_fill.py` v1.2, `clause_disguise.py` v1.2,
+**Findings and checks (`25_TESTS/`).** `one_regression.py` v2.5, `facts_fill.py` v1.3, `clause_disguise.py` v1.2,
 `findings_checks.py` v1.1, `one_regression_replication.py` v1.1, `one_row_pcheck.py`, `who_overpaid_checks.py` v1.3,
-`defence_gap_split.py` v1.0, `findings_doc.js` v3.14 (writes `40_DOCS/Findings.docx`); 2026-11-23/24:
+`defence_gap_split.py` v1.0, `findings_doc.js` v6.16 (writes `40_DOCS/Findings.docx`); 2026-11-23/24:
 `repeat_traded_players.py` v1.0, `flip_stop_check.py` v1.0, `top10_swap.py` v1.0, `top10_replication.py` v1.0. Rebuilt on
 today's model (2026-11-24): `prospect_age_form_look.py` v1.2, `prospect_pooled_terms_look.py` v1.1, `defence_terms_look.py`
 v1.1, `prospect_age_discount_look.py` v1.2; the documents' `numbers.json` (`model_doc_figures.py`, `prospect_doc_figures.py`).

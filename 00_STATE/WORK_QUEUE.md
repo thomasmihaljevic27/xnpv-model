@@ -16,6 +16,11 @@ Stata codebook's Game Value sections. Reason: "it's way too much for this paper 
 model and have it featured so prominently" (agreed with Karl); an outside measure (Natural Stat Trick or similar) may replace
 it later.
 
+**Findings, 2026-12-23: signed off by Thomas** (`40_DOCS/Findings.docx`, clean; `findings_doc.js` v6.16 matches it). Left:
+(1) read the clause check with the cap hit, career WAR and best season all held constant (`30_OUTPUT/clause_disguise.csv` on the
+laptop, row "+ career, best season and cap hit"; not in numbers.json's values): if the realized loss does not survive it, the
+clause passage needs a sentence before Karl reads it; (2) Thomas sends the chapter to Karl. Superseded: the 2026-12-17 note below.
+
 **Findings, 2026-12-17:** v6.0 restructure signed off. `40_DOCS/Findings - suggested edits.docx` holds the merged critique
 (Claude's and Gemini's) as tracked changes with a comment each; Thomas accepts and rejects, then works section by section.
 Carry his accepted copy into `findings_doc.js` before any rebuild. Laptop runs some edits need: the raw-pattern table (N7),

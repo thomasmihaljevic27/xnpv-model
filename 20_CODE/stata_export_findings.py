@@ -7,7 +7,7 @@ last codebook"; scope: the findings document, one CSV, one row a club side).
 ROWS: one per club side of every complete trade from 2017-07-01 to 2026-03-13 (the extended run's backtest_sides.csv,
 complete == True). Yes/no columns pick out each section's sample:
   declared    the trade is in the declared window (to 2022-03-28): Sections 2 and 3
-  in_reg      the 559 two-team trades of the main regression (Sections 3 and 4) (one_regression.py's frame): both clubs' rows (v1.2: the
+  in_reg      the 560 two-team trades of the main regression (Sections 3 and 4) (one_regression.py's frame): both clubs' rows (v1.2: the
               regression reads one of them, first_club == 1; the other row is its mirror image)
   in_price    the 888 club sides with a main player valued by the player model and a cost (Section 5)
   first_club  1 for the first club (alphabetically) of a two-team trade: who_overpaid.py part A's one row a trade

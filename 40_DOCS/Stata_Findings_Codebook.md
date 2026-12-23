@@ -52,7 +52,7 @@ import delimited using "findings_data.csv", clear
 | `in_2017_22` | 1 for a trade from July 1, 2017 to March 28, 2022 (Sections 2 to 4) |
 | `favoured_by_grade` | 1 for the club the trade-day grade favoured in its trade |
 | `came_out_ahead_war`, `came_out_ahead_gamevalue` | 1 when the club's realized value is above zero (WAR, Game Value) |
-| `in_main_regression` | 1 for both clubs of the 559 two-team trades in the main regression, Sections 3 and 4 (the regression reads one of them: `one_row_per_trade == 1`) |
+| `in_main_regression` | 1 for both clubs of the 560 two-team trades in the main regression, Sections 3 and 4 (the regression reads one of them: `one_row_per_trade == 1`) |
 | `in_regression_after_2022` | 1 for both clubs of the 357 two-team trades from June 2022 to March 2026 in Table 5's regression (the regression reads one of them: `one_row_per_trade == 1`); `main_` + characteristic is filled for them as for the main regression |
 | `main_` + characteristic | Taken from the main player (the player with the highest cap hit received): the club's side less the other club's side, what it received less what it sent away. +1, 0 or -1 for a yes/no characteristic; the difference for a measure. Blank outside `in_main_regression` |
 | `..._sold_for_just_picks` | Sold a player for just picks and prospects |
