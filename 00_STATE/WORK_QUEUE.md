@@ -1,12 +1,48 @@
 # WORK QUEUE — NHL Trade Market Efficiency
 
 <!-- The list of yet-to-do work. Changes almost every session. The live list is the first section;
-     audited 2026-10-14 (session 2026-10-14): each earlier entry was checked against the session logs and
+     audited 2026-12-23; before that 2026-10-14 (session 2026-10-14): each earlier entry was checked against the session logs and
      the state files, and the overtaken ones moved, unchanged, under "Earlier entries" below. The draft and
      prospect specification lives in MODEL_DIRECTIVES.md directive 6 (the old sequence docs were archived
      2026-10-09). -->
 
-## Live (audited 2026-11-15)
+## Live (audited 2026-12-23)
+
+Each item below was checked against the session logs to 2026-12-23. "Item N" points at the earlier live list that follows,
+which is kept as written. Deadline: end of December, with Thomas's review, the changes and his sign-off inside it.
+
+**Now, the four chapters.**
+1. Do (Thomas): send the Findings to Karl. Signed off 2026-12-23. The clause check was read the same day
+   (`clause_disguise.csv`): with the cap hit, career WAR and best season held constant the realized loss remains (-2.27% of the
+   cap, p = 0.010), as the chapter says; no sentence needed.
+2. Wait: Karl's reply on Valuing Draft Picks (sent 2026-12-21).
+3. Do (Thomas): send Valuing Prospects to Karl, or say it has gone. The record has it signed off (2026-12-16) and edited since,
+   not sent in its rewritten form. Do (Claude), before its next build: carry the 6 paragraphs where `prospect_doc.js` v1.33
+   differs from his copy.
+4. Do, together: Valuing Players, a section at a time against N1 to N7 and Karl's 45 comments on v1.5 (item 0l); Thomas drafts,
+   then fine-tune. First: Thomas accepts or rejects the tracked "market value" changes waiting in the file. With it: Game Value
+   out of the chapter (8 mentions) and the flow chart, parked until Picks, Prospects and Findings are with Karl (the
+   2026-12-17 note below).
+
+**Decide (Thomas).**
+5. Whether to count AHL games toward arbitration eligibility in the pick curve, as his reply to Karl offered to look into. Sized
+   2026-12-21 (`25_TESTS/arb_ahl_sizing.py`): 614 of the 1,170 seasons charged at the qualifying offer would be
+   arbitration-eligible, and the star value would fall about 3.5% (19.14% to 18.46% of the cap, a rough figure). Adopting it moves
+   the pick curve, the prospect model, the traded picks, the back-test and the Findings; a sensitivity run would move none.
+
+**After the chapters are signed off.**
+6. `Thesis Draft.docx`: nothing until then (Thomas, 2026-12-23: "no sense is doing anything with it until these are signed
+   off"). Then rebuild it from the final chapters, and decide the outline's "Decide first" items and the parts still to write
+   (item 0k).
+7. Rebuild what still describes the November chapters: the companion (`Figures and Regression Results.docx`), the four-document
+   Stata codebook (`Stata_Codebook.md`; its pick-shape block prints Stata's uncentred R-squared) and the flow chart.
+8. For the final paper: the cap-floor note in the discussion (item 1b); the limitations (item 8); the trade on one scale as its
+   own section; clubs valuing a win differently (raised 2026-12-04, parked until Karl's feedback).
+9. Do (Thomas): run the Stata guide's remaining commands (item 5).
+
+**Small, on this desktop.** `findings_doc.js` needs the `fflate` module in `C:/Users/Thomas/node_docx` before it can build here.
+
+## Earlier live list (audited 2026-11-15, items to 2026-12-23), kept as written
 
 **Parked 2026-12-17 (Thomas): Game Value out of Valuing Players and the flow chart.** Thomas signed off removing Game Value from
 the player document and the flow charts, but parked it: Picks, Prospects and Findings go to Karl first, and Valuing Players

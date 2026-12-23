@@ -4636,3 +4636,14 @@ D28 (signed extensions are part of the asset) is a player-model decision and is 
   not the age one"). The realized NPV worked example is not added ("Skip that").
 - STATE: PROJECT_STATE (the Findings row and script versions), WORK_QUEUE (what is left), the Stata findings guide (560 trades).
   No locked decision touched: a birthdate and wording only. PROJECT_STATE's weekly refresh is overdue (due 2026-12-01).
+
+### Change log, 2026-12-23b (PROJECT_STATE refresh, v3.8)
+
+- REFRESH (Thomas: "Do a project state refresh"): PROJECT_STATE v3.8, next due 2026-12-30. Session logs 2026-11-24 to 2026-12-23
+  read against the commits; the current state, figures in force and inventory rewritten; the write-up's status by chapter added;
+  the 2026-11-24 sections in History unchanged. WORK_QUEUE's live list re-audited (nine items; the old list kept below it).
+  STANDING_FLAGS: a status block. MANIFEST rows for the files changed since 2026-11-29. CLAUDE.md's and README's state lines.
+  No model change; no locked decision touched.
+- RESULT: the clause check with the cap hit, career WAR and best season all held constant (`clause_disguise.csv`): trade day
+  -0.73% of the cap (p = 0.106), realized -2.27% (p = 0.010). The Findings chapter stands as signed off.
+- DECISION (Thomas, 2026-12-23): `Thesis Draft.docx` is left alone until the chapters are signed off.

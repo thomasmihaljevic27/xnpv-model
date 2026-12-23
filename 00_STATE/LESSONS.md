@@ -249,6 +249,10 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   prospects without production, a reply offered draft position alone as significant there ($2.01M, p = 0.002). That
   star value pools skaters and goaltenders: skaters alone give $0.16M (p = 0.64), goaltenders $19.35M (2026-10-16).
   Before quoting a fit's estimate for a group, check it was fitted on that group's rows.
+- **Don't name what a leftover is without listing it.** The Findings chapter said 8 three-club trades were left out of the
+  regression; the window has 7. The builder had subtracted the regression's trades from the window's and called the difference
+  three-club trades, and the eighth was a two-club trade dropped for a missing birthdate (2026-12-23; Thomas: "hold on which two
+  team trade is excluded"). List the rows behind a count got by subtraction before saying what they are.
 - **Don't call an alternative the better or best model without its test against the current one.** Discounted points
   was reported as fitting better with its discount "statistically significant in every season"; Thomas took it as a
   significant improvement on the adopted model, which it was not (held-out p = 0.40; the forms are not nested, so no test
@@ -419,6 +423,10 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Structure and flow
 
+- **Don't define a term far from the finding that uses it, or load a section's opening with its details.** In the Findings
+  (2026-12-23) Thomas replaced the proposed opening sentence with his own, said Section 3's introduction had too much detail (it
+  should give the flow, the main player and the variables, and point to the table), and moved the definition of a contract
+  clause to the finding about clauses.
 - **Don't argue from a part of the model the reader has not reached.** Section 2 rejected production squared alone
   on how age is centred, before Section 3 introduces age; Thomas: "Why are we talking about age here at all?"
   (2026-10-15). Give the reason that stands where it is, or move the argument after what it rests on.

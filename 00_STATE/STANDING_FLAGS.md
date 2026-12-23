@@ -4,6 +4,21 @@
 (directive 6); flags below about the yield curve, Rule A/B, bands and pick conventions describe retired
 work. Flags about the data (linkage cases, birthdates, id conflicts) still apply.
 
+**Status 2026-12-23 (refresh).** What moved since 2026-11-24; the flags below are as written.
+- **Circularity (one WAR source on both sides).** Karl raised it on Valuing Draft Picks; answered by email with the Game Value
+  check (2026-12-21), not argued in the document. The Findings chapter does not raise it (Thomas, 2026-12-21: "if Karl has the
+  same concerns about circularity then we'll add that at his request"). Ready if he asks: on Game Value the clause (p = 0.005),
+  aged 28 to 31 (0.014) and the defenceman (0.001) hold in realized NPV, the former top-10 pick does not (0.064).
+- **The star value uses later drafts (look-ahead), on today's model:** the 634 traded picks are worth $407.1M on the pooled star
+  value and $332.8M (-18.3%) on the one knowable at each trade (`findings_numbers.py`). Stated in neither chapter (Thomas,
+  2026-12-19 and 2026-12-21: "Leave it out").
+- **Arbitration eligibility misses AHL games on the pick side.** Sized 2026-12-21 (`25_TESTS/arb_ahl_sizing.py`): 614 of 1,170
+  seasons charged at the qualifying offer would be eligible; the star value about 3.5% lower. Open for Thomas (WORK_QUEUE 5).
+- **The clause finding and the cap hit.** With the cap hit held constant the trade-day loss is not significant and the realized
+  loss is, also with career WAR and best season held constant (2026-12-23). Stated in the chapter.
+- **The former top-10 pick was tried after the top-15 fell short.** Reported as a regular finding with no such note (Thomas,
+  2026-12-18: "something specific that Carl asked me to investigate"); after March 2022 it holds in realized NPV only.
+
 **FIXED 2026-11-19 (Thomas: "This has to be fixed"; `clause_fill.py` v1.0, `backtest.py` v1.8): gaps filled from CapWages pages; 6 NHL players still unknown, named in clause_fill_log.txt. Kept as a record.** **The clause flag reads a missing clause record as no clause (found 2026-11-19, building a worked example).** In the
 findings regression (`one_regression.py` v2.2, 556 trades), 103 of the 577 main players have no clause record at their
 page and are counted as no clause: 71 have no contract-spine row (65 of them on the 2017 page, whose contracts come from

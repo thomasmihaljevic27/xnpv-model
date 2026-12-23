@@ -27,8 +27,8 @@ Active build. No manuscript exists yet, and none is written until the model is f
   closed with three independent validators agreeing in a 0.56 to 0.61 band. Mid-season
   allocation application still open.
 
-`00_STATE/PROJECT_STATE.md` carries the full picture. It is current to 2026-07-30 and its
-refresh is the first open task in this repo.
+`00_STATE/PROJECT_STATE.md` carries the full picture, with the date it was last refreshed
+at its top.
 
 ## Structure
 
@@ -72,7 +72,7 @@ Carried over from the transfer into Claude Code. Not yet done:
 
 - [ ] Extract hardcoded absolute paths from scripts into `.env` (blocking, repo is public)
 - [ ] Scrub any personal email from scraper user-agent strings (blocking)
-- [ ] Refresh `PROJECT_STATE.md`, stale since 2026-07-30
+- [x] Refresh `PROJECT_STATE.md` (weekly since; last 2026-12-23)
 - [ ] Regenerate downstream spines after the 2026-07-28 rebuild
 - [ ] Resolve `uncertainty_correction.py` against `uncertainty_correction_v2.py`, the version
       suffix breaks the naming rule and one of them belongs in `90_ARCHIVE/`
