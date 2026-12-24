@@ -1,4 +1,4 @@
-"""lockout_sensitivity_compare.py v1.0 (2026-12-23) -- reads the two runs of lockout_sensitivity_run.py and prints what moved.
+"""lockout_sensitivity_compare.py v1.1 (2026-12-23) -- the old model (_lockout_off) beside the corrected one (_lockout_corrected): what moved.
 GUARD: the run with the switch off must give the Findings' own figures back (30_OUTPUT/findings_doc/numbers.json, the laptop's
 560-trade run); the largest gap is printed and a gap above 0.005 (the chapter prints two decimals) is listed.
 A FINDING is significant at 5% with the same sign on trade day and on realized value (WAR), the main player rule (PROJECT_STATE).
@@ -10,7 +10,7 @@ R = Path(__file__).resolve().parents[1] / "30_OUTPUT"
 CAP = 95.5
 ld = lambda p: json.loads(p.read_text(encoding="utf-8"))
 ref = ld(R / "findings_doc" / "numbers.json")
-off, on = (ld(R / f"_lockout_{k}" / "findings_doc" / "numbers.json") for k in ("off", "on"))
+off, on = (ld(R / f"_lockout_{k}" / "findings_doc" / "numbers.json") for k in ("off", "corrected"))
 
 
 def flat(x, p=""):
@@ -64,7 +64,7 @@ for k in ("s2",):
         if isinstance(fo[q], (int, float)):
             print(f"  {q:<34}{fo[q]:>10.4f} {fn[q]:>10.4f}")
 K = ["asset_id", "asset_type", "name", "trade_date", "value_2025_cap_M"]
-A, B = (pd.read_csv(R / f"_lockout_{k}" / "trade_asset_values.csv")[K] for k in ("off", "on"))
+A, B = (pd.read_csv(R / f"_lockout_{k}" / "trade_asset_values.csv")[K] for k in ("off", "corrected"))
 # a retained-salary row shares its asset_id with the traded player: asset type and name are part of the key
 X = A.merge(B, on=K[:-1], suffixes=("", "_on"), how="outer", indicator=True, validate="1:1")
 assert (X._merge == "both").all(), "the two runs value different assets"

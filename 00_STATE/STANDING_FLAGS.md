@@ -1517,7 +1517,31 @@ the original-term sensitivity overstates mid-contract players. Still Thomas's ch
 Decided 2026-11-15 (Thomas: "Keep term left"): the model keeps the remaining-term rule; the original-term run is reported
 as a sensitivity (an upper bound). Closed.
 
-## The lockout season counted as 82 games in the player forecast (found 2026-12-23; open for Thomas)
+## The lockout season counted as 82 games in the player forecast (found and corrected 2026-12-23)
+
+**Corrected, 2026-12-23** (Thomas: "just use the correct model ... just use the correct numbers"). 2012-13 is on its 48-game schedule
+in every live script (82/48; 48 games for shares); the switch `XNPV_LOCKOUT_SCHEDULE` is gone. Two things came with it:
+- **The goaltender pull toward the league average is 60% (was 65%)**: the model's rule is the lowest cross-validated error, and on the
+  corrected data that is 60%, barely (RMSE 2.7550 against 2.7554). A goaltender WAR is priced at 1.887% of the cap (2.138% before).
+- **A goaltender's share of games the season before**, in his chance of playing, was divided by 82 in all three shortened seasons
+  (`contract_npv.py`, found when Thomas asked "everywhere?"). It now uses each season's schedule (`GoalieProjector.games_share`).
+Whole chain re-run on this desktop into `30_OUTPUT/_lockout_corrected` (`python 25_TESTS/lockout_sensitivity_run.py corrected
+--restore-clauses`; the two clauses whose CapWages pages are only on the laptop restored from the record), compared with the old model
+by `lockout_sensitivity_compare.py`. The old model rebuilt here still gives all 844 Findings figures back within 0.0005. Results:
+- The four findings hold (trade-day xNPV, realized NPV, % of the cap): clause -1.76, -2.73; aged 28 to 31 -1.18, -1.73; defenceman
+  -0.79, -1.58; former top-10 pick -2.07, -2.54. All hold on the seasons played; after March 2022 the same pattern as before.
+- Crossing 5% in one measure, so not findings: goaltender, realized (-1.45, p 0.055 to 0.038); two seasons left, trade day (p 0.052 to
+  0.0496). Any player rule: defenceman, trade day (p 0.048 to 0.051). Six characteristics, not four, are significant on one value only.
+- Star value $18.29M to $17.10M (19.15% to 17.90% of the 2025-26 cap). Its rise across drafts no longer rests on 2015 and 2016 alone:
+  1.68% of the cap a draft (p = 0.003), 1.12% without them (p = 0.0505; was 0.83%, p = 0.155). Paragraph reworded; Thomas to accept.
+- Pacioretty -3.03 to -3.08, Tatar -6.93 to -7.10, Suzuki 4.34 to 4.14, the pick 1.01 to 0.95 (% of the cap).
+- Forecast errors: start 1.1506 and one to five ahead 1.3569 unchanged; games share 0.2652 to 0.2597; season WAR 0.8054 to 0.8068;
+  chance of playing (log loss) 0.4000 to 0.4058. The last comes from 2015-16 valuations of players who left after 2012-13: their games
+  share used to read low, which happened to suit players about to leave.
+- OPEN for Valuing Players, Section 1: seasons since debut is no longer significant in the games-share regression in 10 of 13 seasons
+  ahead (3 of 13 before). Not changed.
+
+**The test before the decision, kept as run** (the pull held at 65%, the goaltender games share not yet fixed):
 
 `forecast_config.PRORATION` and `SEASON_LEN` (and `skater_value_engine.PRORATION`, `goalie_value_engine.PRORATION`) rescale 2019-20
 and 2020-21 only (D20). 2012-13 was 48 games, so its average games share reads 0.421 (about 0.71 around it), and the games-share

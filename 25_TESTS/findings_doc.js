@@ -142,7 +142,9 @@ const N = JSON.parse(fs.readFileSync(process.env.FINDINGS_NUMBERS || path.join(R
 if (!N.pick_lookahead) throw new Error("numbers.json has no pick_lookahead: run findings_numbers.py v1.3");
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Findings.docx");   // 2026-11-24: renamed by Thomas
 // v6.17 (2026-12-23): two rewordings from Thomas's copy saved after his sign-off (the roadmap's fourth step, Section 1's opening).
-const VERSION = "findings_doc.js v6.17";
+// v6.18 (2026-12-23): the corrected model's figures; "six" characteristics significant on one value only (two seasons left and
+// goaltender join). Thomas's four edited paragraphs of 11:47 are still in his file only.
+const VERSION = "findings_doc.js v6.18";
 const TEXT = [];
 // the thesis hook (thesis_doc.js v1.0): when the combined thesis draft requires this file it first sets
 // global.XNPV_THESIS, which renumbers each string for its chapter and sets each heading's level and number. Unset (this
@@ -161,8 +163,10 @@ const K25 = 100 / CAP25M;                                 // $M at the 2025-26 c
 const sg = (x, d = 2) => `${x < 0 ? "-" : "+"}${fx(Math.abs(x), d)}`;
 const sh = (x, d = 2) => `${x < 0 ? "-" : ""}${fx(Math.abs(x * K25), d)}%`;          // a $M value as a share, "1.69%"
 const shc = (x, d = 2) => `${sh(x, d)} of the cap`;
-const pq = (p) => (p < 0.0005 ? "p < 0.001" : `p = ${p < 0.01 ? fx(p, 3) : fx(p, 3)}`);
-const pv = (p) => (p < 0.0005 ? "<0.001" : fx(p, 3));
+// a p-value that rounds to 0.050 is printed to four decimals, so the reader sees its side of the 5% line (2026-12-23)
+const p3 = (p) => fx(p, p >= 0.0495 && p < 0.0505 + 1e-9 ? 4 : 3);
+const pq = (p) => (p < 0.0005 ? "p < 0.001" : `p = ${p3(p)}`);
+const pv = (p) => (p < 0.0005 ? "<0.001" : p3(p));
 const pct = (x, d = 1) => `${fx(100 * x, d)}%`;
 const ci = (lo, hi, k = K25) => `[${sg(lo * k)}, ${sg(hi * k)}]`;
 // a coefficient cell: share of the cap (standard error) [p]
@@ -430,13 +434,13 @@ const OTHER = ["goalie", "age32", "ufa", "left2", "left3", "trailing_war", "rep_
 if (!(sig(R[MR].recv[O[0]]) && sig(R[MR].recv[O[1]]))) throw new Error("recv no longer significant on both: the scoping note on it is stale");
 const TDONLY = OTHER.filter((c) => sig(R[MR][c][O[0]]) && !sig(R[MR][c][O[1]])), REONLY = OTHER.filter((c) => !sig(R[MR][c][O[0]]) && sig(R[MR][c][O[1]]));
 OTHER.forEach((c) => { if (sig(R[MR][c][O[0]]) && sig(R[MR][c][O[1]])) throw new Error(`${c} meets the finding rule: rewrite`); });
-// the paragraph names exactly these: three on trade day alone, the games share in realized NPV alone (a loss), rentals on neither
-if (TDONLY.join() !== "left3,t_single,t_dump") throw new Error(`trade day alone is now ${TDONLY}: rewrite the paragraph`);
-if (REONLY.join() !== "gp_share_last" || !(R[MR].gp_share_last[O[1]][0] < 0)) throw new Error(`realized NPV alone is now ${REONLY}: rewrite the paragraph`);
+// exactly these six since 2026-12-23 (2012-13 at 48 games): four on trade day alone, goaltender and the games share in realized NPV alone
+if (TDONLY.join() !== "left2,left3,t_single,t_dump") throw new Error(`trade day alone is now ${TDONLY}: rewrite the paragraph`);
+if (REONLY.join() !== "goalie,gp_share_last" || !(R[MR].gp_share_last[O[1]][0] < 0)) throw new Error(`realized NPV alone is now ${REONLY}: rewrite the paragraph`);
 const RV_ = R[MR].recv;
 if (!(RV_[O[0]][0] > 0 && RV_[O[1]][0] > 0)) throw new Error("received any player: no longer a net gain on both measures; rewrite");
-if (TDONLY.length + REONLY.length !== 4) throw new Error('"four" characteristics significant on one value only: rewrite');
-add(P(`With the four findings examined, the other variables in the regression remain. One of them, a control, also meets the finding rule. A club that received any player, rather than only draft picks and prospects, had a net gain of ${sh(RV_[O[0]][0])} of the cap in trade-day xNPV and ${sh(RV_[O[1]][0])} in realized NPV. The variable was included because a club receiving no player has every player characteristic at 0, not because it was expected to be mispriced. Its realized gain is consistent with the draft picks' shortfall in Section 2, while its trade-day gain has no tested explanation. None of the remaining characteristics meets the rule, and four are statistically significant in only one of the two regressions (${T("A1")}).`));
+if (TDONLY.length + REONLY.length !== 6) throw new Error('"six" characteristics significant on one value only: rewrite');
+add(P(`With the four findings examined, the other variables in the regression remain. One of them, a control, also meets the finding rule. A club that received any player, rather than only draft picks and prospects, had a net gain of ${sh(RV_[O[0]][0])} of the cap in trade-day xNPV and ${sh(RV_[O[1]][0])} in realized NPV. The variable was included because a club receiving no player has every player characteristic at 0, not because it was expected to be mispriced. Its realized gain is consistent with the draft picks' shortfall in Section 2, while its trade-day gain has no tested explanation. None of the remaining characteristics meets the rule, and six are statistically significant in only one of the two regressions (${T("A1")}).`));
 add(H2("No change over time"));
 const TR = N.trend;
 add(P(`The findings average over five seasons, which raises the question of whether pricing changed during that time. To test this, the size of the gap between the two clubs in a trade is compared across seasons. The gap is one club's net gain, which equals the other club's net loss. From 2017-18 to 2021-22, the gap in trade-day xNPV changed by ${sh(TR["trade-day grade"][0], 3)} of the cap a season (p = ${f3(TR["trade-day grade"][2])}), and the gap in realized NPV by ${sh(TR["realized value, WAR"][0], 3)} (p = ${f3(TR["realized value, WAR"][2])}). Neither change is statistically significant. This result does not show that pricing was stable, only that no change was detected.`));

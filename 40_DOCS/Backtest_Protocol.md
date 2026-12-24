@@ -881,3 +881,9 @@ v1.2, findings_numbers v1.4, stata_export_findings v1.4, findings_refresh v1.2 (
 Report only; not declared before it was run. The player forecast rescales the two shortened Covid seasons but counts 2012-13's 48
 games as 82. The whole chain was re-run with that season rescaled and the market value regressions re-estimated; no group, test or
 rule changed. The four findings hold. Results: `STANDING_FLAGS.md`, "The lockout season".
+
+## Amendment, 2026-12-23: the corrected player model (Thomas: "just use the correct model")
+
+Made after the results were known. 2012-13 counts as 48 games in the player forecast, which is what it was; the goaltender pull toward
+the league average is re-estimated by its own rule (60%, 65% before); a goaltender's games share uses each season's schedule. No
+group, test, window or rule changed. The corrected run replaces the earlier figures in every chapter. The four findings hold.

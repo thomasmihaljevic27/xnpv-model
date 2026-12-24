@@ -86,7 +86,7 @@ import forecast_config as C
 
 SCRIPT_VERSION = "1.2"   # 1.2 (2026-11-25, Thomas: "All five now"): run on today's lock; the October figures reported beside
 CAP = None                          # 2025-26 ceiling, set in main()
-PRORATION = {2019: 82 / 70, 2020: 82 / 56}   # July's D20 proration of the two short seasons
+PRORATION = {2012: 82 / 48, 2019: 82 / 70, 2020: 82 / 56}   # D20's proration of the short seasons (2012-13 added 2026-12-23)
 GOALS_PER_WIN = 5.903
 K_MAIN, K_LEGS = 3, (2, 4)
 LAST_SEASON = 2025                   # last season with an outcome (Game Value and WAR)

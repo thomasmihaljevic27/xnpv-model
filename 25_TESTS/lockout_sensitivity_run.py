@@ -1,4 +1,8 @@
-"""lockout_sensitivity_run.py v1.1 (2026-12-23) -- the whole chain behind the Findings with 2012-13 on its 48-game schedule,
+"""v2.0 (2026-12-23, Thomas: "just use the correct model"): the correction is the model, so the switch is gone. This now runs the
+chain as the model stands into OUTPUT_DIR/_lockout_corrected (argument: corrected; with --restore-clauses the clauses are restored
+between steps 10 and 11). "off" and "on", the two runs described below, reproduce from git ffe3c34.
+
+lockout_sensitivity_run.py v1.1 (2026-12-23) -- the whole chain behind the Findings with 2012-13 on its 48-game schedule,
 beside the same chain as the model stands, on the same machine and inputs.
 
 WHY (Thomas, 2026-12-23: "Yes, test it"). The player forecast counts the 48-game 2012-13 season as 82 games (STANDING_FLAGS,
@@ -25,13 +29,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 which = sys.argv[1]
-assert which in ("off", "on"), which
+assert which == "corrected", "off and on reproduce from git ffe3c34"
 start = int(sys.argv[sys.argv.index("--from") + 1]) if "--from" in sys.argv else 1
 LIVE = REPO / "30_OUTPUT" / f"_lockout_{which}"
 os.environ["OUTPUT_DIR"] = str(LIVE)                 # before findings_refresh reads it; load_dotenv does not override it
 os.environ.pop("XNPV_LOCKOUT_SCHEDULE", None)
-if which == "on":
-    os.environ["XNPV_LOCKOUT_SCHEDULE"] = "48"
 sys.path.insert(0, str(REPO / "20_CODE"))
 import findings_refresh as FR                        # noqa: E402
 assert FR.LIVE == LIVE.resolve(), (FR.LIVE, LIVE)
@@ -90,13 +92,7 @@ def restore_clauses(folder):
 
 
 if __name__ == "__main__":
-    say(f"lockout_sensitivity_run.py v1.1, {which}, XNPV_LOCKOUT_SCHEDULE={os.environ.get('XNPV_LOCKOUT_SCHEDULE', 'unset')}")
-    if "--restore-clauses" in sys.argv:
-        assert start == 11, "use with --from 11"
-        done = LIVE / "findings_doc" / "numbers.json"
-        done.replace(done.with_name("numbers_five_pages_missing.json"))   # the run as made, kept
-        for fo in (LIVE, LIVE / "_extended_run"):
-            restore_clauses(fo)
+    say(f"lockout_sensitivity_run.py v2.0, {which}, from step {start}")
     if start == 1:
         dash = ("contract side", "20_CODE/dashboard_refresh.py", ["--no-open", "--allow-behind"], LIVE, {})
         if not run(0, dash) or not lane([1]):
@@ -104,6 +100,9 @@ if __name__ == "__main__":
         with ThreadPoolExecutor(2) as ex:
             if not all(list(ex.map(lane, [range(2, 6), range(6, 11)]))):
                 sys.exit(1)
+        if "--restore-clauses" in sys.argv:
+            for fo in (LIVE, LIVE / "_extended_run"):
+                restore_clauses(fo)
     if not lane(range(max(start, 11), len(FR.STEPS) + 1)):
         sys.exit(1)
     say(f"[{which}] all steps passed in {(time.time() - T0) / 60:.1f} min")

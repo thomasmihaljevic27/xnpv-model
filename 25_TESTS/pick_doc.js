@@ -306,7 +306,9 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "pick_doc.js v1.52";
+// v1.53 (2026-12-23): the corrected model's figures (2012-13 on its 48-game schedule); the star value trend's paragraph reworded,
+// since the rise no longer rests on the 2015 and 2016 drafts alone (without them 1.12% a draft, p = 0.0505). Awaiting Thomas.
+const VERSION = "pick_doc.js v1.53";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -329,8 +331,10 @@ const fx = (x, d) => Number(x).toFixed(d);
 const f0 = (x) => fx(x, 0), f1 = (x) => fx(x, 1), f2 = (x) => fx(x, 2), f3 = (x) => fx(x, 3), f4 = (x) => fx(x, 4);
 const comma = (x) => Number(x).toLocaleString("en-US");
 const shareOf = (x, capM, d = 2) => `${x < 0 ? "-" : ""}${fx(Math.abs(100 * x / capM), d)}%`;
-const pfmt = (p) => (p === null || p === undefined || Number.isNaN(p) ? "–" : (p < 0.001 ? "<0.001" : f3(p)));
-const pq = (p) => (p < 0.0005 ? "p < 0.001" : `p = ${p < 0.01 ? f4(p) : f3(p)}`);
+const pfmt = (p) => (p === null || p === undefined || Number.isNaN(p) ? "–" : (p < 0.001 ? "<0.001" : p >= 0.0495 && p < 0.0505 + 1e-9 ? f4(p) : f3(p)));
+// a p-value that rounds to 0.050 is printed to four decimals, so the reader sees its side of the 5% line (2026-12-23)
+const near5 = (p) => p >= 0.0495 && p < 0.0505 + 1e-9;
+const pq = (p) => (p < 0.0005 ? "p < 0.001" : `p = ${p < 0.01 || near5(p) ? f4(p) : f3(p)}`);
 const pr = (p) => (p < 0.0005 ? "<0.001" : (p < 0.01 ? f4(p) : f3(p)));
 const z = (x, d) => (Math.abs(x) < 0.5 * 10 ** -d ? (0).toFixed(d) : Number(x).toFixed(d));
 const pct = (x, d = 1) => `${fx(100 * x, d)}%`;
@@ -614,7 +618,10 @@ add(P(`Of the three added terms, only the intercepts for each draft are statisti
 
 const TYR = N3.traded_draft_years;
 if (!TYR || TYR.lo !== 2018) throw new Error("the drafts of the traded draft picks (pick_doc_figures.py v1.4)");
-add(P(`Finally, the star value is tested for stability across drafts. A drift in the star value over time would misprice every traded draft pick in the same direction. Such a drift could arise if, for example, clubs improved at drafting over the decade. A linear trend in the star value gives a rise of ${mil(PK.trend.all.b)} per draft (${pq(PK.trend.all.p)}), but the rise rests on 2015 and 2016 alone. Excluding those drafts, the trend is ${money(PK.trend.without_2015_2016.b)} and not statistically significant (${pq(PK.trend.without_2015_2016.p)}), so one star value is used for every draft. If the rise is real, a single star value understates the value of draft picks from recent drafts.`));
+add(P(`Finally, the star value is tested for stability across drafts. A drift in the star value over time would misprice every traded draft pick in the same direction. Such a drift could arise if, for example, clubs improved at drafting over the decade. A linear trend in the star value gives a rise of ${mil(PK.trend.all.b)} per draft (${pq(PK.trend.all.p)}). Excluding the 2015 and 2016 drafts, the two with the highest star values, the trend is ${mil(PK.trend.without_2015_2016.b)} and narrowly misses statistical significance at the 5% level (${pq(PK.trend.without_2015_2016.p)}). One star value is, nevertheless, used for every draft. The traded draft picks belong to later drafts than those in the sample, so applying the trend would require assuming that the rise continued. If it did, a single star value understates the value of those draft picks.`));
+// GUARD (2026-12-23): the paragraph says the trend without 2015-16 only just misses 5%, and that those two drafts have the highest star values
+{ const tw = PK.trend.without_2015_2016.p, top2 = [...PK.per_draft].sort((a, b) => b.star - a.star).slice(0, 2).map((d) => d.draft).sort().join();
+  if (!(tw >= 0.05 && tw < 0.06) || top2 !== "2015,2016" || !(PK.trend.all.p < 0.05)) throw new Error(`star value trend: p ${tw}, highest drafts ${top2}: rewrite the paragraph`); }
 // =====================================================================================================================
 // 3. A TRADED DRAFT PICK'S DRAFT POSITION
 // =====================================================================================================================

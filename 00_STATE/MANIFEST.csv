@@ -638,3 +638,35 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 40_DOCS,Backtest_Protocol.md,backtest,hashable,2026-12-23,23bd62ce74a8c78992fa73e75e7fed2c9568272f,85263,2026-12-23,yes,git,"lockout sensitivity noted"
 25_TESTS,lockout_sensitivity_run.py,trade,hashable,2026-12-23,84ea9d0fe03ea10d3fce5edbda740a9c7acc191c,6171,2026-12-23,yes,git,"new, v1.1"
 25_TESTS,lockout_sensitivity_compare.py,trade,hashable,2026-12-23,e5432ca06847c9200bc46805581fd39cd8dfc4bf,5590,2026-12-23,yes,git,"new, v1.0"
+00_STATE,DECISIONS.md,state,hashable,2026-12-23,733805f64c11e6857779e3e0ab000761c01e3c79,525067,2026-12-24,yes,git,lockout correction recorded
+00_STATE,LESSONS.md,state,hashable,2026-12-23,2d2bd70d3b2fc099cc5b0a45744c11eadd171873,63494,2026-12-24,yes,git,lockout correction recorded
+00_STATE,MODEL_DIRECTIVES.md,state,hashable,2026-12-23,573ae42059c34de0f4361e5e959440710459959f,132262,2026-12-24,yes,git,lockout correction recorded
+00_STATE,PROJECT_STATE.md,state,hashable,2026-12-23,795dfb92e0180ad61c32bd636ff61b502afd96ae,265546,2026-12-24,yes,git,lockout correction recorded
+00_STATE,STANDING_FLAGS.md,state,hashable,2026-12-23,91e5b4c0365213c36c3d5f162eeee94c3bed6aab,162870,2026-12-24,yes,git,lockout correction recorded
+00_STATE,WORK_QUEUE.md,state,hashable,2026-12-23,dd07470cbb1559cb26b032233f35b845651cfde1,235598,2026-12-24,yes,git,lockout correction recorded
+00_STATE,inspection_ledger.csv,state,hashable,2026-12-23,247f9f361dbc302ed71cc4a77003d37cf22f89ee,60616,2026-12-24,yes,git,lockout correction recorded
+00_STATE/sessions,2026-12-23.md,state,hashable,2026-12-23,82885193f213ac529d9b4fd9f7d92499fefc0ab5,9407,2026-12-24,yes,git,lockout correction recorded
+20_CODE,contract_npv.py,player,hashable,2026-12-23,5400fecac930ee206bef24d65adf12f6315ac3c1,69923,2026-12-24,yes,git,lockout correction (2012-13 at 48 games)
+20_CODE,exit_hazard.py,player,hashable,2026-12-23,b4e24650e21426cfdfe15e0efdc61f945b6eab6c,27925,2026-12-24,yes,git,lockout correction (2012-13 at 48 games)
+20_CODE,forecast_config.py,player,hashable,2026-12-23,9279bdf3f2f8a06cc55754d90476fb6b0acf24ca,19584,2026-12-24,yes,git,lockout correction (2012-13 at 48 games)
+20_CODE,goalie_value_engine.py,player,hashable,2026-12-23,abc879abf0700554bfa4d2ddc76fc744335c2d48,48001,2026-12-24,yes,git,lockout correction (2012-13 at 48 games)
+20_CODE,skater_forward_projection.py,player,hashable,2026-12-23,9c164287d00b065520508505464c0f55861c6d5e,44902,2026-12-24,yes,git,lockout correction (2012-13 at 48 games)
+20_CODE,skater_value_engine.py,player,hashable,2026-12-23,14086d59f4c2f696f94120d662622faca91044c1,13955,2026-12-24,yes,git,lockout correction (2012-13 at 48 games)
+20_CODE,stata_export_players.py,player,hashable,2026-12-23,e23b4781f4c0ca2d59e5a14fe35323a37f2e84f8,39152,2026-12-24,yes,git,lockout correction (2012-13 at 48 games)
+25_TESTS,chapter_figures_run.py,trade,hashable,2026-12-23,5055d155844939f222824794bbafe0b9d5ee6677,3793,2026-12-24,yes,git,lockout correction
+25_TESTS,companion_figures.py,trade,hashable,2026-12-23,f24faa2bf79648e29e91b8c394eb3ad3ca9f4808,12789,2026-12-24,yes,git,lockout correction
+25_TESTS,findings_doc.js,trade,hashable,2026-12-23,8ffc3dc53adf062bae604d9907355895a843cfe2,81145,2026-12-24,yes,git,lockout correction
+25_TESTS,findings_numbers.py,trade,hashable,2026-12-23,c274cbaaf5d4a7288c033c6d466a10b53ba9b027,20400,2026-12-24,yes,git,lockout correction
+25_TESTS,lockout_own_share_check.py,trade,hashable,2026-12-23,390efad3f16f77e3380b6a862c72e7b95977eee2,3494,2026-12-24,yes,git,lockout correction
+25_TESTS,lockout_sensitivity_compare.py,trade,hashable,2026-12-23,17ad78ef4b0e9280e0f0f21a52ba8c238de31149,5530,2026-12-24,yes,git,lockout correction
+25_TESTS,lockout_sensitivity_run.py,trade,hashable,2026-12-23,7461ae2a0849156768d55044a06b0643853a74f7,6361,2026-12-24,yes,git,lockout correction
+25_TESTS,model_choices_current.py,trade,hashable,2026-12-23,a597789f8438309c11580fb37f2db88c3d553a1c,32933,2026-12-24,yes,git,lockout correction
+25_TESTS,pick_doc.js,trade,hashable,2026-12-23,010570ed16a3170e45284849dc7b3249e6f5dd72,83987,2026-12-24,yes,git,lockout correction
+25_TESTS,player_doc.js,trade,hashable,2026-12-23,7bf05eecc19b113647bda527a0d2544542ed96af,99352,2026-12-24,yes,git,lockout correction
+25_TESTS,player_doc_figures.py,trade,hashable,2026-12-23,f776ab7d7fe1e62fd0ee9c27deb8eabae0d0c148,13570,2026-12-24,yes,git,lockout correction
+25_TESTS,price_line_spec_tests.py,trade,hashable,2026-12-23,86722c16200a35dc33f457c69bda9a9879b2f4f6,28831,2026-12-24,yes,git,lockout correction
+25_TESTS,prospect_doc.js,trade,hashable,2026-12-23,ad83484972184622eb106a0c305f989b764d9cd1,85787,2026-12-24,yes,git,lockout correction
+40_DOCS,Backtest_Protocol.md,documents,hashable,2026-12-23,7e661212ee3cbf452149cd093806f57ed4df368a,85753,2026-12-24,yes,git,corrected figures as tracked changes
+40_DOCS,Findings.docx,documents,hashable,2026-12-23,8941e7266a4e004d3f61e3217846ea5e757e1c58,44331,2026-12-24,yes,git,corrected figures as tracked changes
+40_DOCS,Valuing Draft Picks.docx,documents,hashable,2026-12-23,f74d50014bdabbbb049cdee4e1acf4d54b036b74,357425,2026-12-24,yes,git,corrected figures as tracked changes
+40_DOCS,Valuing Prospects.docx,documents,hashable,2026-12-23,b55146017355b115ee317f86d4b7cb49953309ff,542782,2026-12-24,yes,git,corrected figures as tracked changes

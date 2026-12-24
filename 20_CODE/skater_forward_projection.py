@@ -213,18 +213,14 @@ def skater_rate_cap_pct(war, posgrp):
 # term (unchanged to the thousand). Pricing on the forecast over the contract's term was tested first and not adopted
 # (25_TESTS/term_average_price_line.py v1.0). The 2026-10-20 lock (alpha -0.0043026112, beta 0.0175297693, beta_d_add
 # 0.0039447231, gamma_term 0.0089105379; term-free 0.0081818739 / 0.0312216498 / 0.0140759564) is in git before this.
-XNPV1_RATE = dict(alpha=-0.0043092485, beta=0.0175092736, beta_d_add=0.0040764912,
-                  gamma_term=0.0089103033, n=2336, sigma=0.01558828, rows_fingerprint="d9d1d82777bf")
-XNPV1_RATE_TERM_FREE = dict(alpha=0.0081682729, beta=0.0311829464, beta_d_add=0.0143706284,
-                            gamma_term=0.0, n=2336, sigma=0.02182557, rows_fingerprint="d9d1d82777bf")
-
-# SENSITIVITY ONLY, never the lock: the same regression re-estimated by xnpv1_price_line.py v2.3 on the forecast with 2012-13 on
-# its 48-game schedule (2026-12-23; skater_value_engine.LOCKOUT_SCHEDULE). Read only with XNPV_LOCKOUT_SCHEDULE=48.
-if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48":
-    XNPV1_RATE = dict(alpha=-0.0042814257, beta=0.0174410994, beta_d_add=0.0040337623,
-                      gamma_term=0.0089007667, n=2336, sigma=0.01560396, rows_fingerprint="d9d1d82777bf")
-    XNPV1_RATE_TERM_FREE = dict(alpha=0.0081673125, beta=0.0310930653, beta_d_add=0.0142852887,
-                                gamma_term=0.0, n=2336, sigma=0.02180818, rows_fingerprint="d9d1d82777bf")
+# RE-LOCKED 2026-12-23 (Thomas: "just use the correct model"), from xnpv1_price_line.py v2.3 with 2012-13 on its 48-game
+# schedule in the forecast (forecast_config.PRORATION, SEASON_LEN). Same 2,336 contracts and fingerprint; 1.744% of the cap per
+# forecast win for forwards (was 1.751%). The 2026-10-21 lock (alpha -0.0043092485, beta 0.0175092736, beta_d_add 0.0040764912,
+# gamma_term 0.0089103033; term-free 0.0081682729 / 0.0311829464 / 0.0143706284) is in git at ffe3c34.
+XNPV1_RATE = dict(alpha=-0.0042814257, beta=0.0174410994, beta_d_add=0.0040337623,
+                  gamma_term=0.0089007667, n=2336, sigma=0.01560396, rows_fingerprint="d9d1d82777bf")
+XNPV1_RATE_TERM_FREE = dict(alpha=0.0081673125, beta=0.0310930653, beta_d_add=0.0142852887,
+                            gamma_term=0.0, n=2336, sigma=0.02180818, rows_fingerprint="d9d1d82777bf")
 
 
 # SENSITIVITY SWITCH (2026-11-12, Thomas: "Yes, run it"; STANDING_FLAGS "The remaining-term rule"). Unset or "remaining":

@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
 OUT = Path(os.environ["OUTPUT_DIR"])
 SCRIPT_VERSION = "player_doc_figures.py v1.0 (2026-11-25)"
-BASE = {"start": 1.1506, "whole": 1.3569, "war": 0.8054}      # forecast_term_audit.py on today's model
+BASE = {"start": 1.1506, "whole": 1.3569, "war": 0.8068}   # 0.8054 until 2026-12-23 (2012-13 at 48 games);      # forecast_term_audit.py on today's model
 
 
 def one(pattern, text, what, flags=0):

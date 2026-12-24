@@ -524,7 +524,8 @@ Thomas the same day. Each item may change only by Thomas's decision.
   hit counted all year. The 10-game cut is carried from the archived curve (and is the CBA's 9.1(d)
   slide line). Effect on the first look: mean surplus a pick $1.50M -> $1.68M (655 picks change).
 - *2012-13 WAR is scaled to 82 games (x82/48) (Thomas, 2026-10-09),* extending D20 (82/70, 82/56) to
-  the lockout season.
+  the lockout season. In the player forecast too since 2026-12-23 (Thomas: "just use the correct model"); the goaltender pull is 60%
+  with it, the lowest cross-validated error on the corrected data.
 - *Classes whose window runs past 2025-26:* count the players affected first, then decide between
   dropping the class and cutting the window at 2025-26.
   - **Count (2026-10-09, `25_TESTS/draft_window_count.py` v1.0):** CBA Group 3 (Section 10.1(a): seven

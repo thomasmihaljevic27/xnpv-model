@@ -99,7 +99,7 @@ for tp in range(GP.PLAY_FIRST_PAGE, PAGE):
         if pd.isna(tr) or a is None:
             continue
         pw = (1 - LAM) * tr + LAM * AVG
-        gs = GP._gp(n, tp - 1) / 82.0
+        gs = GP.games_share(n, tp - 1)
         for h in range(0, PAGE - tp):
             rows.append((n, h, a + 1 + h - FC.AGE_CENTRE, pw, gs, float(GP._gp(n, tp + h) >= FC.PARTICIPATION_GP)))
 R = pd.DataFrame(rows, columns=["g", "h", "age_c", "fc", "gs", "played"])

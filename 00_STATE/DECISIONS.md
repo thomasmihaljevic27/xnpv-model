@@ -4668,3 +4668,16 @@ CapFriendly (2024). No model code or figure changed.
 Thomas: "Yes, test it". The four findings hold with 2012-13 on 48 games; the star value falls 6%. Figures in STANDING_FLAGS, "The
 lockout season". The model is unchanged: the switch `XNPV_LOCKOUT_SCHEDULE` is off unless set to 48, and then writes only to a
 `_lockout` folder. D20 stands until Thomas decides between correcting it and disclosing it.
+
+### Change log, 2026-12-23f (the lockout season corrected in the player model)
+
+Thomas: "just use the correct model we're in the middle of writing the paper ... just use the correct numbers".
+- DECIDED: D20 (short seasons rescaled) covers 2012-13 in the player forecast as it already did in the draft model. The goaltender pull
+  (D19) follows its own rule, the lowest cross-validated error, to 60% (65% before). Both market value regressions re-locked
+  (`XNPV1_RATE`, `GOALIE_RATE`; same contracts and fingerprints). The skaters' 65% own-record share was re-tested and stays.
+- FOUND, FIXED: a goaltender's prior-season games share was divided by 82 in every shortened season (Thomas: "everywhere?").
+- RESULT: the four findings hold; the star value is 17.90% of the cap (19.15%). STANDING_FLAGS, "The lockout season".
+- DOCUMENTS: every changed figure and chart entered in Picks, Prospects and Findings as tracked changes. Two sentences changed in
+  meaning: Findings, "six" characteristics significant on one value only (four before); Picks, the star value trend (Thomas to accept).
+- CODE: `XNPV_LOCKOUT_SCHEDULE` removed (its off/on runs reproduce from ffe3c34); new `25_TESTS/chapter_figures_run.py`,
+  `lockout_own_share_check.py`.

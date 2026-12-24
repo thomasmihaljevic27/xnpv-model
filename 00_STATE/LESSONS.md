@@ -61,6 +61,11 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Changing the model and what reads it
 
+- **Don't say a correction is made "everywhere" before searching for every place that does the same arithmetic.** (2026-12-23)
+  Claude put 2012-13 on 48 games in the four season-length tables and told Thomas it "counts as 48 games everywhere". He asked
+  "everywhere?". A goaltender's games share in `contract_npv.py` still divided by a written-out 82, in all three shortened seasons.
+  Search for the literal number (82) as well as the constant's name, before the run and before the claim. The same day a pin was set
+  from an earlier test's figure instead of the run's own, and stopped the last step.
 - **Don't blend a second value provider.** Single-provider discipline holds for all player-value
   inputs. MoneyPuck has been used once as a validation benchmark only. Any exception must be
   scoped and documented before it ships.

@@ -347,7 +347,7 @@ def goalie_pieces(CN, GP):
             if pd.isna(tr) or a is None:
                 continue
             pw = (1 - lam) * tr + lam * avg
-            gs = GP._gp(n, tp - 1) / 82.0
+            gs = GP.games_share(n, tp - 1)
             for h in range(0, top - tp):
                 play.append({"player_key": n, "page_season": tp, "h": h, "season": tp + h,
                              "age_c": a + 1 + h - C.AGE_CENTRE, "pulled": pw, "gp_share_last": gs,

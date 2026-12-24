@@ -188,13 +188,14 @@ const {
   MathFraction, MathSum, MathRoundBrackets,
 } = require("docx");
 
-const VERSION = "prospect_doc.js v1.34";
+// v1.35 (2026-12-23): the corrected model's figures (2012-13 on its 48-game schedule); no wording changed.
+const VERSION = "prospect_doc.js v1.35";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
 // v1.18: the leagues and NHLe factors behind the NHLe figure (prospect_doc_figures.py, which also drew fig_nhle.png)
 const NPF = JSON.parse(fs.readFileSync(path.join(ROOT, "30_OUTPUT", "prospect_doc", "numbers.json"), "utf8"));
-if (!String(NPF.script).startsWith("prospect_doc_figures.py v3.")) throw new Error(`prospect figures from ${NPF.script}`);
+if (!String(NPF.script).startsWith("prospect_doc_figures.py v4.")) throw new Error(`prospect figures from ${NPF.script}`);
 const LG = (lg) => NPF.leagues.find((r) => r.league === lg);
 if (!/^model_doc_figures\.py v4\.([5-9]|\d\d)/.test(String(N.script))) throw new Error(`model_doc numbers from ${N.script}`);
 const OUTFILE = process.env.DOC_OUT || path.join(ROOT, "40_DOCS", "Valuing Prospects.docx");
@@ -212,7 +213,9 @@ const fx = (x, d) => Number(x).toFixed(d);
 const f0 = (x) => fx(x, 0), f1 = (x) => fx(x, 1), f2 = (x) => fx(x, 2), f3 = (x) => fx(x, 3), f4 = (x) => fx(x, 4);
 const comma = (x) => Number(x).toLocaleString("en-US");
 const shareOf = (x, capM, d = 2) => `${x < 0 ? "-" : ""}${fx(Math.abs(100 * x / capM), d)}%`;
-const pfmt = (p) => (p === null || p === undefined || Number.isNaN(p) ? "–" : (p < 0.001 ? "<0.001" : f3(p)));
+// a p-value that rounds to 0.050 is printed to four decimals, so the reader sees its side of the 5% line (2026-12-23)
+const near5 = (p) => p >= 0.0495 && p < 0.0505 + 1e-9;
+const pfmt = (p) => (p === null || p === undefined || Number.isNaN(p) ? "–" : (p < 0.001 ? "<0.001" : near5(p) ? f4(p) : f3(p)));
 const pq = (p) => (p < 0.0005 ? "p < 0.001" : `p = ${p < 0.01 ? f4(p) : f3(p)}`);
 const pr = (p) => (p < 0.0005 ? "<0.001" : (p < 0.01 ? f4(p) : f3(p)));
 const z = (x, d) => (Math.abs(x) < 0.5 * 10 ** -d ? (0).toFixed(d) : Number(x).toFixed(d));

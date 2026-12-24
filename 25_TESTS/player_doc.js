@@ -209,7 +209,7 @@ const CH = N2.choices, BASE = CH.base;
 const AU = Object.fromEntries(N.audit.all.map((r) => [r.version, r]));
 const AUC = Object.fromEntries(N.audit.common.map((r) => [r.version, r]));
 const R1 = AU["R1 no games weighting"], R2 = AU["R2 counting season at 5 games"], R3 = AUC["R3 counting season at 20 games"], B0c = AUC.base;
-for (const [k, v] of [["start", 1.1506], ["whole", 1.3569], ["war", 0.8054]]) {
+for (const [k, v] of [["start", 1.1506], ["whole", 1.3569], ["war", 0.8068]]) {
   if (f4(BASE[k]) !== f4(v) || f4(AU.base[k]) !== f4(v)) throw new Error(`the build's ${k} is not ${v}`);
 }
 // p of a comparison: that the adopted model's error is not lower; a dagger marks a version with the lower RMSE, and

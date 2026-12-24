@@ -633,3 +633,4 @@ utc,runner,kind,keys,reserved_keys,reason
 2026-11-26T02:08:03Z,model_choices_current.py,pages,2015 2016 2017 2018 2019 2020 2021,,the forecast's tested choices on today's model (Thomas 2026-11-25: All five now)
 2026-12-23T21:17:02Z,"scratch run, later 25_TESTS/forecast_standard_regressions.py",forecast page,2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024,2022 2023 2024,"exploratory in-sample regressions on the locked weights and the departure rule; reserved 2022-2024 pooled in by mistake, outside the harness; nothing chosen on them (session 2026-12-23b)"
 2026-12-23T21:17:31Z,forecast_standard_regressions.py,forecast page,2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021,,in-sample regressions on the locked forecast weights (Thomas 2026-12-23)
+2026-12-24T04:11:28Z,forecast_term_audit.py,pages,2015 2016 2017 2018 2019 2020 2021,,terms not statistically significant; games weighting; counting threshold (Thomas 2026-10-21)

@@ -10,7 +10,7 @@
  v2.7 (2026-10-14, Thomas): goalie control seasons follow rfa_terminal_value v2.5. The arbitration
  price's WAR is the goalie forecast's construction rebuilt at each control season
  (GoalieProjector.arbitration_war: 50/30/20 over the three seasons before it, observed before the
- page and the flat projection from it, 62.5/37.5 with two, t-1 alone; shrunk 65% toward the league
+ page and the flat projection from it, 62.5/37.5 with two, t-1 alone; shrunk 60% toward the league
  average); the CBA need reads his age in the year he signed his entry-level contract.
  v2.6 (2026-10-14): validate() takes its sample rows from the contract-season spine; the 60/40
  skater_value_spine.csv is retired (skater_value_engine v2.0). Prices unchanged.
@@ -208,7 +208,7 @@
  goalie projection from a valuation season is therefore:
    trailing WAR (50/30/20 cascade over t-1/t-2/t-3, with the 62.5/37.5
    (v2.3; 60/40 until then) and t-1-only fallbacks) -> shrunk toward the league-average
-   goalie (lambda = 0.65, target 2.19) -> HELD FLAT over the horizon.
+   goalie (lambda = 0.60, target 2.19) -> HELD FLAT over the horizon.
  Holding flat is the natural zero-information extension: the shrinkage
  IS the mean-reversion device for goalies. [D19, flagged for the batch]
  Goalie value = (1.398% + 1.097% x shrunk WAR) x ceiling, D10-floored.
@@ -270,7 +270,7 @@ OUT_LOG = OUTPUT_DIR / "contract_npv_run_log.txt"
 SCRIPT_VERSION = "3.4"   # 3.4 (Thomas, 2026-10-21): goaltenders priced on their own locked line (pulled forecast, censored, term), an age term, a chance of playing by season ahead; 3.3: goalie ages from the NHL's birthdates (goalie_birthdates.py), PuckPedia's beside; 3.2: "UFA no QO" read only once known (rfa_terminal_value.expiry_known); 3.1: a trade's season left and retained share; 3.0: PuckPedia's cap hit, the chain as known on the date. Printed first in the run log (25_TESTS/xnpv0_removal_check.py reads it)
 
 # ---- the goaltender price line (v3.4; Thomas, 2026-10-21, on 25_TESTS/goalie_review.py v1.0) ----------------------
-# Cap share = alpha + beta x his track-record forecast WAR (kept 35%, pulled toward the league average, before the age
+# Cap share = alpha + beta x his track-record forecast WAR (kept 40%, pulled toward the league average, before the age
 # term), dated at the contract's signing, + gamma x years of term, left-censored at the league minimum: the skater price
 # line's form. Values apply it to the forecast WITH the age term (Thomas, 2026-10-21, option 1: clubs' pay follows the
 # record, 25_TESTS/goalie_line_check.py; the age term predicts performance better, goalie_review.py Part B).
@@ -282,19 +282,16 @@ SCRIPT_VERSION = "3.4"   # 3.4 (Thomas, 2026-10-21): goaltenders priced on their
 # LOCKED 2026-10-21 (Thomas: "go with your recommendation", option 1), from goalie_value_engine.py v2.0 Stage G: 333
 # goaltender contracts starting 2015-2025 (57 at the league minimum). At the 2025-26 ceiling: -$3.03M + $2.042M per
 # forecast WAR + $0.775M a season per year of term; without term -$4.00M + $3.462M per WAR.
-GOALIE_RATE = dict(alpha=-0.0317074413, beta=0.0213830910, gamma_term=0.0081170278, n=333, sigma=0.01277566,
+# RE-LOCKED 2026-12-23 (Thomas: "just use the correct model"), from the same Stage G with 2012-13 on its 48-game schedule and the
+# pull at 60% (LAMBDA_G below). Same 333 contracts and fingerprint. The 2026-10-21 lock (alpha -0.0317074413, beta 0.0213830910,
+# gamma_term 0.0081170278; term-free -0.0418477388 / 0.0362527068), at a 65% pull, is in git at ffe3c34. The rate per WAR falls
+# mostly because the forecast now keeps more of the record: a contract's price moves little, a delivered goaltender WAR's by 12%.
+GOALIE_RATE = dict(alpha=-0.0259379714, beta=0.0188725795, gamma_term=0.0079997357, n=333, sigma=0.01269347,
                    rows_fingerprint="079356e187fe")
-GOALIE_RATE_TERM_FREE = dict(alpha=-0.0418477388, beta=0.0362527068, gamma_term=0.0, n=333, sigma=0.01696536,
+GOALIE_RATE_TERM_FREE = dict(alpha=-0.0320029403, beta=0.0317206724, gamma_term=0.0, n=333, sigma=0.01675748,
                              rows_fingerprint="079356e187fe")
-GOALIE_LEAGUE_AVG = 2.189172466   # goalie_value_engine.LEAGUE_AVG, the 65% pull's target (was recovered from the spine)
+GOALIE_LEAGUE_AVG = 2.189172466   # goalie_value_engine.LEAGUE_AVG, the pull's target (was recovered from the spine)
 ALPHA_G = BETA_G = GAMMA_G = None
-# SENSITIVITY ONLY, never the lock: the same regression re-estimated by goalie_value_engine.py with 2012-13 on its 48-game
-# schedule (2026-12-23; skater_value_engine.LOCKOUT_SCHEDULE). Read only with XNPV_LOCKOUT_SCHEDULE=48.
-if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48":
-    GOALIE_RATE = dict(alpha=-0.0318401615, beta=0.0215686621, gamma_term=0.0079997358, n=333, sigma=0.01269347,
-                       rows_fingerprint="079356e187fe")
-    GOALIE_RATE_TERM_FREE = dict(alpha=-0.0419232285, beta=0.0362521968, gamma_term=0.0, n=333, sigma=0.01675749,
-                                 rows_fingerprint="079356e187fe")
 if GOALIE_RATE is not None:
     ALPHA_G, BETA_G, GAMMA_G = GOALIE_RATE["alpha"], GOALIE_RATE["beta"], GOALIE_RATE["gamma_term"]
 
@@ -307,7 +304,7 @@ def goalie_line(w, term=1, term_free=False):
     return r["alpha"] + r["beta"] * w + r.get("gamma_term", 0.0) * (0 if term_free else term)
 
 
-LAMBDA_G = 0.65          # weight on the LEAGUE AVERAGE (kept-trailing = 0.35;
+LAMBDA_G = 0.60          # weight on the LEAGUE AVERAGE (kept-trailing = 0.40; 0.65 until 2026-12-23, goalie_value_engine.LAMBDA_LIVE;
                          # see the convention-correction note below)
 G = CAP_GROWTH           # D17: one constant, two uses (D11 ceilings + here)
 
@@ -358,7 +355,7 @@ class GoalieProjector:
         try:
             from skater_value_engine import PRORATION as _PR
         except ImportError:
-            _PR = {2019: 82 / 70, 2020: 82 / 56}
+            _PR = {2012: 82 / 48, 2019: 82 / 70, 2020: 82 / 56}
         gw["WAR"] = gw["WAR"] * gw["syr"].map(_PR).fillna(1.0)
         gw["nname"] = gw["Goalie"].map(norm_name)
         self.lut = gw.set_index(["nname", "syr"])["WAR"].sort_index()
@@ -376,7 +373,7 @@ class GoalieProjector:
         self._age_fit, self._play_fit = {}, {}
 
     # ---- v3.4 (Thomas, 2026-10-21, on 25_TESTS/goalie_review.py and goalie_play_spec.py) -----------------------------
-    AGE_MIN_GP = 20            # the targets the 35% pull was chosen on (goalie_value_engine.estimate_lambda)
+    AGE_MIN_GP = 20            # the targets the pull was chosen on (goalie_value_engine.estimate_lambda)
     PLAY_MIN_ROWS = 200        # a season ahead is fitted with at least this many rows (as forecast_config.MIN_HORIZON_PAIRS)
     PLAY_FIRST_PAGE = 2008     # the first page with a season before it in Goalies_WAR.csv
 
@@ -394,6 +391,13 @@ class GoalieProjector:
         v = float(v.sum()) if isinstance(v, pd.Series) else float(v)
         return v if np.isfinite(v) else 0.0
 
+    def games_share(self, nname, syr):
+        """His games in season syr as a share of that season's schedule, capped at 1 as the skaters' is
+        (player_season_table). Until 2026-12-23 every season was divided by 82, so a goaltender's share read low in the three
+        shortened seasons (forecast_config.SEASON_LEN: 48 games in 2012-13, 70 in 2019-20, 56 in 2020-21)."""
+        import forecast_config as _FC
+        return min(self._gp(nname, syr) / float(_FC.SEASON_LEN.get(int(syr), _FC.FULL_SEASON)), 1.0)
+
     def _trail(self, nname, t0):
         """The 50/30/20 trailing WAR (62.5/37.5 with two seasons, the most recent alone with one), t-1 required."""
         w1, w2, w3 = (self._get(nname, t0 - k) for k in (1, 2, 3))
@@ -405,7 +409,7 @@ class GoalieProjector:
 
     def age_coef(self, t0):
         """(c0, c1, n): the age term, a straight line in age (centred at forecast_config.AGE_CENTRE) fitted by least
-        squares on the forecast's error, WAR - (0.35 x trailing + 0.65 x league average), over the goaltender-seasons of
+        squares on the forecast's error, WAR - (0.40 x trailing + 0.60 x league average), over the goaltender-seasons of
         20+ games before page t0 with a trailing value and an age (Thomas, 2026-10-21: "add a straight-line age term";
         held out -1.67%, p = 0.022). Fitted once per page."""
         import forecast_config as _FC
@@ -426,8 +430,8 @@ class GoalieProjector:
 
     def play_models(self, t0):
         """{h: (coefficients, share who played)}: one logistic regression for each season ahead h on his age in that
-        season (centred at AGE_CENTRE), his forecast (0.35 x trailing + 0.65 x league average) and last season's games
-        share (games / 82), fitted on every page t' whose outcome season t' + h was over before page t0 (Thomas,
+        season (centred at AGE_CENTRE), his forecast (0.40 x trailing + 0.60 x league average) and last season's games
+        share (games_share), fitted on every page t' whose outcome season t' + h was over before page t0 (Thomas,
         2026-10-21: "replace the exit chain with a chance of playing by season ahead"; age squared dropped under the
         significance rule, 25_TESTS/goalie_play_spec.py). The event is one NHL game or more. A season ahead with fewer
         than PLAY_MIN_ROWS rows is not fitted; past the last fitted one the last fitted model is used, his age moving on."""
@@ -446,7 +450,7 @@ class GoalieProjector:
                 if pd.isna(tr) or a is None:
                     continue
                 pw = (1 - LAMBDA_G) * tr + LAMBDA_G * GOALIE_LEAGUE_AVG
-                gs = self._gp(n, tp - 1) / 82.0
+                gs = self.games_share(n, tp - 1)
                 for h in range(0, t0 - tp):
                     rows.append((h, a + 1 + h - _FC.AGE_CENTRE, pw, gs,
                                  float(self._gp(n, tp + h) >= _FC.PARTICIPATION_GP)))
@@ -478,7 +482,7 @@ class GoalieProjector:
             b = self.bd_name.get(nname)
             age0 = None if b is None or pd.isna(b) else int(t0) - b.year - ((9, 15) < (b.month, b.day))
         c0, c1, _n = self.age_coef(t0)
-        gs = self._gp(nname, t0 - 1) / 82.0
+        gs = self.games_share(nname, t0 - 1)
         models = self.play_models(t0)
         last_h = max(models)
         out = []
@@ -524,7 +528,7 @@ class GoalieProjector:
     def arbitration_war(self, nname, t0, season, pw):
         """v2.7: the goalie forecast's construction rebuilt at `season` (>= t0): the cascade over
         the three seasons before it (observed, D20-prorated, before the page t0; the flat
-        projection pw from t0 on), then shrunk 65% toward the league average. None without a t-1
+        projection pw from t0 on), then shrunk 60% toward the league average. None without a t-1
         season. No stale-anchor walk: a control season always follows a played contract."""
         def w(z):
             return pw if z >= t0 else self._get(nname, z)
@@ -542,7 +546,7 @@ class GoalieProjector:
     def shrunk_projection(self, nname, t0):
         """Cascade: 50/30/20 with three priors, 62.5/37.5 with two (v2.3; 60/40 until then),
         t-1 alone with one (low-confidence). Then shrink toward the league
-        average, KEEPING 35% of trailing (= shrinking 65% toward 2.19).
+        average, KEEPING 40% of trailing (= shrinking 60% toward 2.19; 35% and 65% until 2026-12-23, which the note below describes).
 
         CONVENTION CORRECTION (2026-07-05, for the doc batch): the locked
         lambda = 0.65 is the weight on the LEAGUE AVERAGE, not on trailing.
@@ -591,7 +595,7 @@ class GoalieProjector:
                 # Genuinely no reachable history within the bound. Unchanged
                 # behaviour: prospect-pillar territory, not priced here.
                 return np.nan, "no_history_unpriced"
-        KEPT = 1 - LAMBDA_G          # = 0.35, see convention note above
+        KEPT = 1 - LAMBDA_G          # = 0.40, see convention note above
         # A2 (2026-07-29): route the shrinkage target by population. A stale-
         # anchor goaltender shrinks toward the conditional mean of goaltenders
         # who came back, not toward the league average.

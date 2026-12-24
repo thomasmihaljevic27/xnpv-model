@@ -98,20 +98,15 @@ F_TRADES_CSV = SOURCE_DIR / "PuckPedia_Trades_Contract_Export_May_22_2026__CONFI
 
 # D20 schedule proration. WAR is a season TOTAL, so the two shortened
 # seasons mechanically deflate any anchor drawn from them.
-PRORATION = {2019: 82 / 70, 2020: 82 / 56}
+# 2012-13 added 2026-12-23 (Thomas: "just use the correct model"): the lockout season was 48 games.
+PRORATION = {2012: 82 / 48, 2019: 82 / 70, 2020: 82 / 56}
 
 # Team games actually played, by season start year. Used for the games
 # SHARE (availability), which is a different quantity from the D20 total
 # correction above: proration fixes the league-wide schedule, the share
 # measures what fraction of his team's season the player was available for.
-SEASON_LEN = {2019: 70, 2020: 56}
+SEASON_LEN = {2012: 48, 2019: 70, 2020: 56}
 FULL_SEASON = 82
-
-# SENSITIVITY SWITCH, off unless XNPV_LOCKOUT_SCHEDULE=48 (skater_value_engine.LOCKOUT_SCHEDULE says what it is): 2012-13 on
-# its real 48 games, in both the D20 total correction and the games share.
-if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48":
-    assert "_lockout" in str(OUT_DIR), "XNPV_LOCKOUT_SCHEDULE=48 writes only to a _lockout folder"
-    PRORATION[2012], SEASON_LEN[2012] = 82 / 48, 48
 
 # Two different humans merged under one row-name in WAR.csv.
 MERGED_WAR_NAMES = {"ryan johnson", "nathan smith"}

@@ -185,7 +185,7 @@ def build_transitions(war_path, age_path, name_col="Player",
     try:
         from skater_value_engine import PRORATION as _PR
     except ImportError:
-        _PR = {2019: 82 / 70, 2020: 82 / 56}
+        _PR = {2012: 82 / 48, 2019: 82 / 70, 2020: 82 / 56}
     war["WAR"] = war["WAR"] * war["syr"].map(_PR).fillna(1.0)
     present = set(zip(war[name_col], war["syr"]))
     age_map = {}

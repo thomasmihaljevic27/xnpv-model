@@ -27,10 +27,15 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. Next: Thomas drafts the opening and Section 1 to the end of aging, then
    fine-tune. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
    rewrite; the flow chart is redrawn last.
-4a. Decide (Thomas), before the games-share and chance-of-playing passages: the 2012-13 lockout season counted as 82 games in the
-   player forecast (STANDING_FLAGS, "The lockout season"). Tested 2026-12-23: the four findings hold, the star value falls 6%.
-   Either leave the model and state it in Valuing Players, Section 1 (the recommendation), or correct it: a laptop run, then the
-   figures redone in Picks (with Karl), Prospects and Findings, and the goaltender pull (65% or 60%) decided.
+4a. Done 2026-12-23: 2012-13 counts as 48 games (Thomas: "just use the correct model"); the goaltender pull is 60%. The new figures
+   are tracked changes in Picks, Prospects and Findings. Left:
+   - Accept or change (Thomas): the star value trend's new paragraph in Valuing Draft Picks, end of Section 2.
+   - Send (Thomas): the corrected Valuing Draft Picks to Karl; the copy he has carries the old figures.
+   - Do, on the laptop: pull, then the dashboard chain, `trade_refresh.py`, `findings_refresh.py` and
+     `25_TESTS/chapter_figures_run.py`, so its live `30_OUTPUT` is the corrected model. This desktop's live `30_OUTPUT` is still the
+     old model; the corrected outputs are in `30_OUTPUT/_lockout_corrected`.
+   - Do, with Valuing Players: the goaltender share kept is 40%, not 35%, with its errors; seasons since debut in the games share; the
+     two goaltender tests on the old season lengths (`goalie_play_spec.py`, `goalie_review.py`) re-run if their figures stay.
 
 **Decide (Thomas).**
 5. Whether to count AHL games toward arbitration eligibility in the pick curve, as his reply to Karl offered to look into. Sized

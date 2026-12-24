@@ -49,7 +49,7 @@ five ahead in WAR per 82 (games-weighted, seasons he played), season WAR in wins
 rows unanswered (60/40 over two seasons) is scored on the rows it answers, beside the build on the same rows.
 Breakdowns for the curve versions: one to five ahead by age at the valuation season (under 22, 22-34, 35 and over).
 GUARD: the build reproduces forecast_term_audit.py's figures on today's model (run 2026-11-25): start 1.1506, one to five
-ahead 1.3569, season WAR 0.8054, 40,510 rows; this script's own rebuild of the start (K and the step) equals production's
+ahead 1.3569, season WAR 0.8068, 40,510 rows; this script's own rebuild of the start (K and the step) equals production's
 rate to 1e-12; the departure-curve builder with the build's settings equals skater_forecast.imputed_aging_model on every
 page; the yardstick recomputed with self-pairs in equals production's.
 CAVEAT for a write-up: the development pages have been examined by many variants; these results choose between versions,
@@ -82,7 +82,7 @@ import games_and_playing_de as GPD       # the fractional logit fit and the cont
 SCRIPT_VERSION = "model_choices_current.py v1.0 (2026-11-25)"
 PAGES = C.DEV_PAGES
 HS = FTA.HS
-RECORDED = {"start": 1.1506, "whole": 1.3569, "war": 0.8054, "rows": 40510}   # forecast_term_audit.py, 2026-11-25
+RECORDED = {"start": 1.1506, "whole": 1.3569, "war": 0.8068, "rows": 40510}   # forecast_term_audit.py, 2026-12-23; season WAR was 0.8054 before 2012-13 went to 48 games
 WEIGHTS = {"33/33/33": (1 / 3, 1 / 3, 1 / 3), "40/35/25": (0.40, 0.35, 0.25), "40/40/20": (0.40, 0.40, 0.20),
            "50/25/25": (0.50, 0.25, 0.25), "50/35/15": (0.50, 0.35, 0.15), "60/25/15": (0.60, 0.25, 0.15),
            "60/30/10": (0.60, 0.30, 0.10), "70/20/10": (0.70, 0.20, 0.10), "60/40 over two seasons": (0.60, 0.40, 0.0)}

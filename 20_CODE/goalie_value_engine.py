@@ -6,7 +6,7 @@
  WHAT CHANGED IN v2.0 (Thomas, 2026-10-21, on 25_TESTS/goalie_review.py v1.0)
  ---------------------------------------------------------------------------
  STAGE G fits the goaltender price line the valuation engine locks (contract_npv.GOALIE_RATE): cap share on the
- goaltender's track-record forecast -- kept 35%, pulled toward the league average, WITHOUT the age term (Thomas,
+ goaltender's track-record forecast -- kept 40%, pulled toward the league average, WITHOUT the age term (Thomas,
  2026-10-21, option 1: clubs' pay follows the record; fitted on the forecast with its age term the line predicts cap hits
  worse, $1.273M against $1.119M a contract held out, 25_TESTS/goalie_line_check.py) -- dated at the contract's signing (xnpv1_price_line.signing_page; the season h = start - page ahead), left-censored
  at the league minimum, with a term for contract length (and the same fit without term, the sensitivity). Sample:
@@ -21,7 +21,7 @@
  The RAW (un-prorated, 60/40) regime is removed: Stage P (the rebuild of the locked July spine
  to the cent), the raw rate guard in Stage G and the raw lambda check in Stage L. Each proved
  the code still reproduced a July figure; none priced anything. The live regime is unchanged
- (prorated D20 inputs, 50/30/20 with 62.5/37.5 for two seasons, lambda 0.65), so
+ (prorated D20 inputs, 50/30/20 with 62.5/37.5 for two seasons, lambda 0.60), so
  goalie_value_spine_v2.csv is identical (checked against the file before the change). The
  descriptions of Stage P and the raw guards below are the record of what v1.2 ran; a v1.2 run
  needs git at the commit before this one.
@@ -34,7 +34,7 @@
  60/40. The RAW regime keeps 60/40, because it must rebuild the locked spine to the cent
  (Stage P) and reproduce the locked rate and lambda (the raw guards). Through the cascade the
  change reaches the prorated rate fit, the prorated lambda search and the v2 spine; Stage L
- now stops if the prorated lambda leaves 0.65, the value contract_npv.LAMBDA_G applies.
+ now stops if the prorated lambda leaves 0.60, the value contract_npv.LAMBDA_G applies.
  contract_npv.py's own goalie cascade changes with it (v2.3).
 
  WHAT CHANGED IN v1.1 (review item 1.1 -- flat carry into out-years)
@@ -129,8 +129,8 @@
    mandate. The GP>=20 filter applies only inside the lambda CV, exactly
    as in the original estimation.
  * Shrinkage: shrunk = (1 - LAMBDA) * trailing + LAMBDA * LEAGUE_AVG.
-   LAMBDA is the weight on the LEAGUE AVERAGE (0.65 locked -- a goalie
-   keeps only 0.35 of his trailing signal). This direction was flipped
+   LAMBDA is the weight on the LEAGUE AVERAGE (0.60 locked, 0.65 until 2026-12-23 -- a goalie
+   keeps only 0.40 of his trailing signal). This direction was flipped
    once in old documentation; the spine itself was always correct and
    this file matches the spine.
  * LEAGUE_AVG = 2.189172466: recovered from the locked spine's no-history
@@ -187,7 +187,9 @@ OUT_LOG      = OUTPUT_DIR / "goalie_value_engine_run_log.txt"
 # ---------------------------------------------------------------------------
 # The two-season fallback's weights (t-1, t-2): 50/30 rescaled (Thomas, 2026-10-05).
 TWO_SEASON = (0.625, 0.375)
-LAMBDA_LIVE = 0.65            # contract_npv.LAMBDA_G; Stage L stops if the search leaves it
+# 0.60 since 2026-12-23 (0.65 before): the search's own pick once 2012-13 is on its 48-game schedule (CV MSE 7.5902 at 0.60,
+# 7.5919 at 0.65), with Thomas's "just use the correct model"
+LAMBDA_LIVE = 0.60            # contract_npv.LAMBDA_G; Stage L stops if the search leaves it
 LEAGUE_AVG  = 2.189172466     # shrinkage target (recovered constant, see header)
 # ---- A1/A2 stale-anchor constants (2026-07-29) ---------------------------
 # A goaltender with no t-1 season but a usable t-2 or t-3 is a real player
@@ -213,9 +215,7 @@ STALE_MAXBACK = 3
 # D20 schedule-proration factors (single source of truth is
 # skater_value_engine.PRORATION; duplicated here with an import guard so
 # this file also runs standalone -- the assert keeps the two in sync).
-PRORATION = {2019: 82 / 70, 2020: 82 / 56}
-if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48":   # sensitivity, off by default: skater_value_engine.LOCKOUT_SCHEDULE
-    PRORATION[2012] = 82 / 48
+PRORATION = {2012: 82 / 48, 2019: 82 / 70, 2020: 82 / 56}
 try:
     from skater_value_engine import PRORATION as _SK_PRORATION
     assert _SK_PRORATION == PRORATION, "PRORATION drifted between engines"
@@ -553,7 +553,7 @@ def stage_rate():
     import xnpv1_price_line as XPL
     from skater_forward_projection import league_min_path
     log("=" * 74)
-    log("STAGE G: the goaltender price line (v2.0: the track-record forecast, kept 35% and pulled toward the league "
+    log("STAGE G: the goaltender price line (v2.0: the track-record forecast, pulled toward the league "
         "average, dated at the signing, censored at the league minimum, with term)")
     log("=" * 74)
     CN, GP, _nn = _projector()
@@ -744,7 +744,7 @@ def stage_lambda_and_v2(rate_out):
     log("=" * 74)
     log("STAGE L: lambda re-estimation + goalie_value_spine_v2.csv")
     log("=" * 74)
-    # v1.3: the raw procedure check against the locked 0.65 is retired
+    # v1.3: the raw procedure check against the locked value is retired
     for label, prorate in [("PRORATED", True)]:
         best, mse, n, npl = estimate_lambda(prorate)
         near = {l: round(mse[l], 6) for l in
@@ -753,13 +753,9 @@ def stage_lambda_and_v2(rate_out):
             f"(n={n} season-targets, {npl} goalies)  MSE near optimum: {near}")
         if True:
             lam_new = best
-            # v1.2: contract_npv applies LAMBDA_G = 0.65 to the same goaltenders, so a
+            # v1.2: contract_npv applies LAMBDA_G to the same goaltenders, so a
             # search that leaves it would price one goalie two ways. Stop and say so: a
             # moved lambda is a decision for Thomas, not a side effect of the 62.5/37.5.
-            if os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82") == "48" and abs(lam_new - LAMBDA_LIVE) > 1e-9:
-                # SENSITIVITY ONLY (2026-12-23): Thomas's 0.65 is held, so the run changes one thing, the 2012-13 schedule
-                log(f"    lockout sensitivity: the search picks {lam_new:.2f}; {LAMBDA_LIVE} is held (contract_npv.LAMBDA_G)")
-                lam_new = LAMBDA_LIVE
             if abs(lam_new - LAMBDA_LIVE) > 1e-9:
                 log(f"    STOP: the prorated lambda search picked {lam_new:.2f}, not {LAMBDA_LIVE} "
                     "(contract_npv.LAMBDA_G). Nothing written; a decision for Thomas.")

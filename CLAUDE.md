@@ -33,7 +33,7 @@ contracts are priced on xNPV 1 with the five player directives built; the draft 
 values are built, with the arbitration cost for control seasons adopted on both sides (2026-10-13); the
 prospect model is built (2026-10-14: slot, production adjusted to NHL terms and age, undrafted players on NHL
 contracts with the slot at zero, `prospect_values.py`), each addition Thomas's. As of the 2026-12-23 refresh (PROJECT_STATE
-v3.8): the model is built and unchanged since 2026-11-24; the work is the write-up in four chapters for the end-of-December
+v3.8): the model is built, its one change since 2026-11-24 being the lockout correction (2026-12-23, below); the work is the write-up in four chapters for the end-of-December
 deadline. Findings is signed off (2026-12-23), Valuing Draft Picks is with Karl (2026-12-21), Valuing Prospects is signed off
 but not yet sent,
 and Valuing Players is still to be rewritten to his comments; each chapter's status is in PROJECT_STATE's "Current state" and
@@ -195,10 +195,10 @@ overwriting it (`XNPV_TRADES_DB` set, `OUTPUT_DIR` on `_extended_run`). Then `py
 `OUTPUT_DIR`) for its guards and Section 3's regression refitted. Unset, nothing changes. Rules: `40_DOCS/Backtest_Protocol.md`,
 "Realized value stopped when the club trades the asset on".
 
-The lockout sensitivity (2026-12-23): with `XNPV_LOCKOUT_SCHEDULE=48` the player forecast puts 2012-13 on its 48-game schedule and
-prices on the rates re-estimated with it; it writes only to a folder with `_lockout` in its name. `python
-25_TESTS/lockout_sensitivity_run.py off` and `on`, then `lockout_sensitivity_compare.py`. Unset, nothing changes. Result:
-`STANDING_FLAGS.md`, "The lockout season". The desktop lacks five CapWages pages the laptop has (`capwages_2017/`: Hossa, Berglund,
+The lockout season (corrected 2026-12-23): 2012-13 counts as 48 games everywhere, the goaltender pull is 60%, and there is no switch.
+`python 25_TESTS/lockout_sensitivity_run.py corrected --restore-clauses` rebuilt the whole chain into `30_OUTPUT/_lockout_corrected`, which
+is where this desktop's corrected outputs are (its live `30_OUTPUT` is the old model); then `python 25_TESTS/chapter_figures_run.py
+_lockout_corrected` rebuilds the figures behind Picks and Prospects. Result: `STANDING_FLAGS.md`, "The lockout season". The desktop lacks five CapWages pages the laptop has (`capwages_2017/`: Hossa, Berglund,
 Schlemko, Cole Schneider, Oleksy), so a Findings run there misreads two clauses.
 
 The Findings figures in one command (2026-12-18): `python 20_CODE/findings_refresh.py` runs the 24 steps behind

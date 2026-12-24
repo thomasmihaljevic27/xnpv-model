@@ -153,17 +153,8 @@ MIN_GP = 10          # a prior season needs >= 10 GP to count as a WAR signal
 # factor is a documented simplification (within +/-2% of exact).
 # THIS DICT IS THE SINGLE SOURCE OF TRUTH -- the projection module and the
 # goalie engine import it (or assert equality against their local copy).
-PRORATION = {2019: 82 / 70, 2020: 82 / 56}
-
-# SENSITIVITY SWITCH (2026-12-23, Thomas: "Yes, test it"; STANDING_FLAGS "The lockout season"). Unset or "82": the model as
-# locked, 2012-13 counted as an 82-game season. "48": 2012-13 is put on its real 48-game schedule, as D20 does for 2019-20
-# and 2020-21. With it on, every script refuses an output folder whose path does not hold "_lockout", so the live files
-# cannot be overwritten. forecast_config and goalie_value_engine carry the same switch beside their own copies of the dict.
-LOCKOUT_SCHEDULE = os.environ.get("XNPV_LOCKOUT_SCHEDULE", "82")
-assert LOCKOUT_SCHEDULE in ("82", "48"), LOCKOUT_SCHEDULE
-if LOCKOUT_SCHEDULE == "48":
-    assert "_lockout" in os.environ.get("OUTPUT_DIR", ""), "XNPV_LOCKOUT_SCHEDULE=48 writes only to a _lockout folder"
-    PRORATION[2012] = 82 / 48
+# 2012-13 added 2026-12-23 (Thomas: "just use the correct model"): the lockout season was 48 games.
+PRORATION = {2012: 82 / 48, 2019: 82 / 70, 2020: 82 / 56}
 
 # Names known to be TWO different humans merged under one row-name in
 # WAR.csv (locked age-join decision: leave unmatched). Excluded + flagged.
