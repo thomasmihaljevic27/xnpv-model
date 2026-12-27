@@ -29,7 +29,7 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    rewrite; the flow chart is redrawn last.
 4a. Done 2026-12-23: 2012-13 counts as 48 games (Thomas: "just use the correct model"); the goaltender pull is 60%. The new figures
    are tracked changes in Picks, Prospects and Findings. Left:
-   - Accept or change (Thomas): the star value trend's new paragraph in Valuing Draft Picks, end of Section 2.
+   - Done 2026-12-27: the star value trend's new paragraph in Valuing Draft Picks, end of Section 2, stays (Thomas: "Keep it").
    - Send (Thomas): the corrected Valuing Draft Picks to Karl; the copy he has carries the old figures.
    - Do, on the laptop: pull, then the dashboard chain, `trade_refresh.py`, `findings_refresh.py` and
      `25_TESTS/chapter_figures_run.py`, so its live `30_OUTPUT` is the corrected model. This desktop's live `30_OUTPUT` is still the

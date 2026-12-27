@@ -4681,3 +4681,8 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   meaning: Findings, "six" characteristics significant on one value only (four before); Picks, the star value trend (Thomas to accept).
 - CODE: `XNPV_LOCKOUT_SCHEDULE` removed (its off/on runs reproduce from ffe3c34); new `25_TESTS/chapter_figures_run.py`,
   `lockout_own_share_check.py`.
+
+### Change log, 2026-12-27 (the star value trend's paragraph)
+
+- DECIDED (Thomas: "Keep it"): Valuing Draft Picks, end of Section 2, keeps the new paragraph. One star value is used for every draft
+  because the traded picks belong to later drafts than the sample's, so a trend would assume the rise continued.
