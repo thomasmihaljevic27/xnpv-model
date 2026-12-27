@@ -18,11 +18,12 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    paragraphs into `findings_doc.js`. The clause check was read the same day (`clause_disguise.csv`): with the cap hit, career
    WAR and best season held constant the realized loss remains (-2.27% of the cap, p = 0.010); no sentence needed.
 2. Wait: Karl's reply on Valuing Draft Picks (sent 2026-12-21).
-3. Decide, then do (Thomas): send Valuing Prospects to Karl (not sent as of 2026-12-23). Found before sending, not changed:
-   (a) the trade's citation, "(Capfriendly, 2026)", has no entry in the references, and the Findings cite the same source as
-   CapFriendly (2024); (b) "star" and "star probability" are used without a definition outside the glossary; (c) "no intercept"
-   is not explained, which Karl asked about in the draft pick chapter; (d) the roadmap says what the first two steps do and not
-   why, his comment on the draft pick chapter's roadmap; (e) "negative xNPV value" says value twice.
+3. Do, together: Valuing Prospects, Karl's comments (back 2026-12-26 on the 2026-12-17 copy: 13 comments, 7 tracked edits; session
+   2026-12-27). First Thomas accepts the tracked figures of 4a in his main copy. Then the changes go in there as tracked changes,
+   section by section, and into Karl's copy once all is agreed. Decide: keep the regressions without an intercept
+   (`prospect_intercept_check.py`: the adopted model's five intercepts together p = 0.652). Found before he replied and still open:
+   "star" undefined outside the glossary; "no intercept" not explained; the roadmap says what the first two steps do and not why;
+   "negative xNPV value" says value twice.
 4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);
    the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. Next: Thomas drafts the opening and Section 1 to the end of aging, then
    fine-tune. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the

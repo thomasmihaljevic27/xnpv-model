@@ -4686,3 +4686,8 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 
 - DECIDED (Thomas: "Keep it"): Valuing Draft Picks, end of Section 2, keeps the new paragraph. One star value is used for every draft
   because the traded picks belong to later drafts than the sample's, so a trend would assume the rise continued.
+
+### Change log, 2026-12-27 (Karl's comments on Valuing Prospects read)
+
+- WORK_QUEUE item 3 replaced: the chapter is back from Karl. No decision made and no model change; an intercept in the prospect
+  regressions was measured for his comment (`25_TESTS/prospect_intercept_check.py`) and is put to Thomas.
