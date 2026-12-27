@@ -20,8 +20,8 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
 2. Wait: Karl's reply on Valuing Draft Picks (sent 2026-12-21).
 3. Do, together: Valuing Prospects, Karl's comments (back 2026-12-26 on the 2026-12-17 copy: 13 comments, 7 tracked edits; session
    2026-12-27). First Thomas accepts the tracked figures of 4a in his main copy. Then the changes go in there as tracked changes,
-   section by section, and into Karl's copy once all is agreed. Decide: keep the regressions without an intercept
-   (`prospect_intercept_check.py`: the adopted model's five intercepts together p = 0.652). Found before he replied and still open:
+   section by section, and into Karl's copy once all is agreed. The introduction and Section 1 are in as tracked changes
+   (2026-12-27), waiting on Thomas's sign-off; Section 2 next. No intercept, with the test reported (Thomas, 2026-12-27). Found before he replied and still open:
    "star" undefined outside the glossary; "no intercept" not explained; the roadmap says what the first two steps do and not why;
    "negative xNPV value" says value twice.
 4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);

@@ -4691,3 +4691,8 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 
 - WORK_QUEUE item 3 replaced: the chapter is back from Karl. No decision made and no model change; an intercept in the prospect
   regressions was measured for his comment (`25_TESTS/prospect_intercept_check.py`) and is put to Thomas.
+
+### Change log, 2026-12-27 (no intercept in the prospect regressions, kept)
+
+- DECIDED (Thomas: "keep, report test"): the prospect regressions stay without an intercept (as decided 2026-10-16), and Valuing
+  Prospects reports the test: the adopted model's five season intercepts together p = 0.652.
