@@ -493,7 +493,7 @@ can see structure.
   player's played career is its net present value (NPV), and a prospect's outcome his remaining NPV; one
   season's value less its cost is its net value. Never *"surplus value."* Values are stated as a share of
   the salary cap.
-- **Standard terms** (one term per concept, 2.4): `D0` (draft season), `D+1` (seasons are numbered from the
+- **Standard terms** (one term per concept, 2.4): `D` (draft season), `D+1` (seasons are numbered from the
   draft, never from zero, and a measure says once which seasons it reads), *draft position* (never *"the
   slot"*), *star value*, *star probability*, *NHLe*, *terminal value* (the value of the control seasons),
   *performance* (never *"play"*; a forecast of it is *forecasted performance*), *most recent season* (never

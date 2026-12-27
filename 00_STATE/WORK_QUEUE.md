@@ -19,11 +19,11 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    WAR and best season held constant the realized loss remains (-2.27% of the cap, p = 0.010); no sentence needed.
 2. Wait: Karl's reply on Valuing Draft Picks (sent 2026-12-21).
 3. Do, together: Valuing Prospects, Karl's comments (back 2026-12-26 on the 2026-12-17 copy: 13 comments, 7 tracked edits; session
-   2026-12-27). First Thomas accepts the tracked figures of 4a in his main copy. Then the changes go in there as tracked changes,
-   section by section, and into Karl's copy once all is agreed. The introduction and Section 1 are in as tracked changes
-   (2026-12-27), waiting on Thomas's sign-off; Section 2 next. No intercept, with the test reported (Thomas, 2026-12-27). Found before he replied and still open:
-   "star" undefined outside the glossary; "no intercept" not explained; the roadmap says what the first two steps do and not why;
-   "negative xNPV value" says value twice.
+   2026-12-27). The changes go into Thomas's main copy as tracked changes, section by section, and into Karl's copy, with
+   replies, once all is agreed. The introduction and Section 1 are signed off (2026-12-27). Next: Thomas accepts or rejects Section
+   2's tracked changes (they reach the table notes of Appendix A and one glossary entry, for the same notation) and signs it off;
+   then `prospect_doc.js` takes them, and Sections 3 to 5 follow. No intercept, with the test reported (Thomas, 2026-12-27). Found
+   before he replied and still open: "negative xNPV value" says value twice.
 4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);
    the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. Next: Thomas drafts the opening and Section 1 to the end of aging, then
    fine-tune. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the

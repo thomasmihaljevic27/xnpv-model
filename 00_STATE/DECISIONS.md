@@ -4696,3 +4696,10 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 
 - DECIDED (Thomas: "keep, report test"): the prospect regressions stay without an intercept (as decided 2026-10-16), and Valuing
   Prospects reports the test: the adopted model's five season intercepts together p = 0.652.
+
+### Change log, 2026-12-27 (Valuing Prospects: Section 1 signed off, Section 2 on Karl's comments)
+
+- DECIDED (Thomas: "Signed off"): the introduction and Section 1 of Valuing Prospects. The draft season is written D, not D0; the
+  writing-style skill (both copies) and LESSONS follow.
+- PROPOSED, as tracked changes for Thomas: the prospect regressions' coefficients written as numbered betas, one per term, each with
+  its season group n (Karl's comment). Notation only; no model change and no figure changed.

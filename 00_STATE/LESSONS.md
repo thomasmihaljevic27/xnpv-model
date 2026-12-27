@@ -497,10 +497,10 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   season by (1.03)^k. Simplify the wording, not the pipeline: walk the summation in the
   implementing script and check each operation has a place in the text.
 
-- **Don't number seasons after the draft from zero in anything Thomas reads.** Hockey names them from the draft: D0
-  is the draft season, D+1 the season after it. "Valuing Prospects" called the season after the draft "season 0", and
+- **Don't number seasons after the draft from zero in anything Thomas reads.** Hockey names them from the draft: D
+  (written D0 until 2026-12-27) is the draft season, D+1 the season after it. "Valuing Prospects" called the season after the draft "season 0", and
   Thomas had to translate it (2026-10-15). The code's k = 0 can stay; in prose, tables and figures write D+(k+1), and
-  say once which seasons a measure reads (a prospect valued in D+1 is measured on D0, D-1 and D-2).
+  say once which seasons a measure reads (a prospect valued in D+1 is measured on D, D-1 and D-2).
 - **Don't name a model version by its shape; name it by its terms.** "The curve" and "the full curve" in "Valuing
   Prospects" left Thomas asking how they differed: "The whole thing is a curve" (2026-10-15). Write "linear production",
   "linear and squared production", "production squared alone", and use the same name for one version everywhere.
