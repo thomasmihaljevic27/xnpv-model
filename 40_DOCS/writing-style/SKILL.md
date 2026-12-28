@@ -136,6 +136,10 @@ A limitation is part of a choice's cost, so it is stated where the choice is mad
 step's own section after the step has been described: not before the method. It is never held back for a list at
 the end of the document; the conclusion recalls only the main ones (N1).
 
+A cutoff or minimum is the exception to the order: the problem it solves comes before the number (*"WAR per 82 games calculated
+from only a few games says little about a player's ability ... A season, therefore, counts only if he played 10 or more games in it"*).
+Where two cutoffs differ (10 games here, 20 there), the text says why.
+
 Falls short: a choice stated with only its check ("Any weight from 0.01 to 50 changes no RMSE by more
 than 0.13%"), a choice with no reason, a cost left unsaid, or a limitation first stated in a closing list.
 
@@ -155,6 +159,10 @@ Each regression is presented in this order:
    percentage points higher plays about 5.5 more games"*; games, wins, dollars, percent of the cap, a
    change in a probability).
 7. **What holds across the columns**, and which specification is kept and why.
+
+A regression that only checks settings the model already uses is kept short: the equations with each symbol defined once, the
+sample in a sentence or two, the table, one paragraph on what is supported, and one on what is not and the caveat. Counts and
+the clustering go in the table note.
 
 Each table has a note saying what it shows and how to read it, so a reader who turns to it knows what to
 look for. A variable the reader would expect but does not find is named and its absence explained. A
@@ -367,6 +375,7 @@ Where a meeting transcript or his own explanation exists, start from it and edit
     RMSE**, used only as N3 allows. Never *"held-out error."*
   - Name variables accurately (for example, *"year-over-year change"*, not *"trend"*, if it only
     measures two consecutive seasons).
+  - Write **z-score**, never only the arithmetic behind it. *"Equal weight"* says in what (*"in the distance between two players"*).
   - Name a coined label by its technical name (a kernel's **bandwidth**, not *"yardstick"*).
 
 ### 2.2 Full-sentence flow (anti-"caveman talk")
@@ -415,6 +424,8 @@ The mechanical check (2.6) lists each of these; clear them all before handing a 
   when a period is cleaner. Use *"X, which is Y"* for inline definitions. A colon still introduces a list.
 - **Zero em dashes.** Use commas, periods, or parentheses instead.
 - **No circular reasons.** The reason for a choice is what makes it right, never that the model makes it.
+- **No circular definitions.** A definition states the rule and never repeats the term's own words (*"the valuation season, the season
+  in which he is valued"* defines nothing; the dates that decide which season it is do).
 - **Be exact with numbers and outcomes.** Write *"-0.5 WAR"* instead of *"0.50 below replacement."*
   Distinguish *"counts as zero"* from *"is excluded / not counted."* Avoid vague shorthand like
   *"zeroing 44% of players."* Name the measure and its unit each time a figure appears (its interpretation is

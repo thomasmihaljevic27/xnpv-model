@@ -441,6 +441,10 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   without any explanation"). The reason given for a step was a puzzle about units ("This shit makes no sense"): a reason is the plain
   aim of the step. Before showing a section, read each sentence as a reader with only the sentences before it, and test each
   definition on a restricted free agent.
+  His 8 comments on Section 1 (2026-12-28; the same file, Round 4), after a review that had passed it: a term defined by its own words
+  ("Circular definition"), a cutoff stated before the problem it solves ("Abrupt"), a measure without its source, five paragraphs to
+  check two settings ("This is extremely long"), and a rule explained by a phrase only its author understands ("Just awful
+  explanation"). The review checked facts and banned words more closely than whether a first-time reader could follow each sentence.
 - **Don't define a term far from the finding that uses it, or load a section's opening with its details.** In the Findings
   (2026-12-23) Thomas replaced the proposed opening sentence with his own, said Section 3's introduction had too much detail (it
   should give the flow, the main player and the variables, and point to the table), and moved the definition of a contract

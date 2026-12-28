@@ -206,3 +206,22 @@ As written, by paragraph; his text edits are in the file (commit d6be334).
 Themes, for every section of this chapter: open each paragraph on what it follows from (1, 3); check every sentence against a restricted
 free agent (2, 5); call an estimate an estimate (4); give each step its purpose, its data, its procedure and its output, in that order
 (7 to 10); formal verbs (6, 11, 12). He also removed the section numbers from the roadmap; they stay out.
+
+# Round 4: 8 comments and his edits on Section 1 to the end of aging (2026-12-28)
+
+1. "the valuation season, the season in which he is valued": "Circular definition"
+2. "A season counts only if he played 10 or more games in it": "Abrupt, need to say why the cutoff seeks to accomplish"
+3. The five shares of WAR (the first attribute): "No mention of where this comes from"
+4. "standardized within position, by subtracting its mean ...": "Isn't this just z scores"
+5. "are given equal weight": "Equal weight in what"
+6. The aging term in the starting level: "Would it make sense to drop this because aging hasn't been introduced at all? Or just say "the next section
+   will explain aging"?"
+7. From the two sets of weights to regression (4): "This is extremely long. There has to be a way to condense this"
+8. "The comparable players are chosen once ... a version of him that exists only in the forecast": "Just awful explanation."
+
+He cut: Bacon's note on forwards who make dangerous passes; the league averages by age in the text (the figure shows them); the
+sentences on Pacioretty's later seasons being an illustration; the limitation on skaters under 28.
+
+Themes: a definition states a rule (1); a cutoff opens on the problem it solves (2); a measure names its source where it is used (3); the standard
+name for a standard step (4); say what a weight applies to (5); a term in an equation is explained where it appears, briefly (6); a
+regression that only checks settings is short (7); a fixed choice is explained by what would go wrong otherwise, in plain steps (8).
