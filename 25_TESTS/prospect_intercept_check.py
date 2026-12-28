@@ -1,5 +1,5 @@
 """
-prospect_intercept_check.py v1.0 (2026-12-27) -- what an intercept would do to the prospect regressions.
+prospect_intercept_check.py v1.1 (2026-12-28) -- what an intercept would do to the prospect regressions.
 
 Karl's comment on Table 5 of "Valuing Prospects" (2026-12-26): "Running regressions without intercepts can lead to issues. It
 is better to include an intercept, and just have a base draft season to which the others are compared."
@@ -10,7 +10,9 @@ Changes no model output. Reads OUTPUT_DIR; run it on the lockout-corrected outpu
 His form: an intercept, a dummy for each season group but the first, and every term beside its difference from the first
 group. An intercept for each season group is the same regression written another way (checked below: same fitted values), so
 the group form is used for reading. "None" is the adopted model.
+v1.1: also writes prospect_doc/intercept_check.json in OUTPUT_DIR, the figures prospect_doc.js quotes.
 """
+import json
 import os
 import sys
 from pathlib import Path
@@ -66,7 +68,7 @@ def karl_form(d, cols_by):
 
 def report(title, d, cols_by, traded, value_cols):
     print(f"\n==== {title}: {len(d):,} prospect-seasons")
-    base = None
+    base, keep = None, {"rows": int(len(d))}
     for form in ("none", "one", "group"):
         X, names = design(d, cols_by, form)
         m = ols(d, X)
@@ -78,6 +80,8 @@ def report(title, d, cols_by, traded, value_cols):
         if form == "one":
             print(f"  constant {m.params[0]:.4f} ({m.bse[0]:.4f}) p={m.pvalues[0]:.4f}")
         if form == "group":
+            keep["p_joint"] = joint(m, names, lambda n: n[1] == "const")
+            keep["p_by_season"] = {g: float(m.pvalues[names.index((g, "const"))]) for g in G}
             print(f"  the five intercepts together: p = {joint(m, names, lambda n: n[1] == 'const'):.4f}")
             print(f"  largest gap in fitted value from Karl's form (base season D+1): "
                   f"{np.abs(ols(d, karl_form(d, cols_by)).fittedvalues - m.fittedvalues).max():.1e}")
@@ -86,9 +90,12 @@ def report(title, d, cols_by, traded, value_cols):
                          + sum(b[(r["k_group"], c)] * r[c] for c in cols_by[r["k_group"]]), axis=1)
         if form == "none":
             base = v
+            keep["r2_none"] = 1 - rss / float((d["y"] ** 2).sum())
             gap = float((v - traded[value_cols]).abs().max())
             print(f"  GUARD: the traded prospects' values equal the model's, largest gap {gap:.1e}")
             assert gap < 1e-6, gap
+        if form == "group":
+            keep["traded"], keep["mean_abs_change_pct_cap"] = int(len(v)), float(np.abs(v - base).mean())
         out = [("all", v.index == v.index)] + [(n, traded["drafted"] == t) for n, t in (("drafted", True), ("undrafted", False))]
         for n, on in out:
             if on.any():
@@ -97,6 +104,7 @@ def report(title, d, cols_by, traded, value_cols):
                       f"{np.abs(v[on] - base[on]).max():.3f}")
         suz = traded["player_name"].eq("Nick Suzuki")
         print(f"  Nick Suzuki: {v[suz].iloc[0]:.2f}%")
+    return keep
 
 
 def main():
@@ -110,13 +118,16 @@ def main():
     t["drafted"] = t["draftYear"].notna() & t["pick"].notna()
     slot = t[t["value_slot_only_M"].notna() & t["drafted"] & t["star_value_M"].notna()].copy()
     slot["v"] = slot["value_slot_only_M"] / CAP_M * 100
-    report("Draft position alone (Table 1)", pr, {g: ["p_star"] for g in G}, slot, "v")
+    slot_out = report("Draft position alone (Table 1)", pr, {g: ["p_star"] for g in G}, slot, "v")
     t = t[t["nhle82"].notna() & t["value_M"].notna()].copy()
     t["p_star"] = t["p_star"].fillna(0.0)
     t["nhle82_sq"], t["prod_x_age"] = t["nhle82"] ** 2, t["nhle82"] * t["past_elig"]
     t["d_x_prod"] = t["nhle82"] * t["is_d_model"].astype(float)
     t["v"] = t["value_M"] / CAP_M * 100
-    report("The adopted model (Table 5), skaters", d, {g: PV.cols_for(g, "main") for g in G}, t, "v")
+    adopted_out = report("The adopted model (Table 5), skaters", d, {g: PV.cols_for(g, "main") for g in G}, t, "v")
+    out = PV.OUTPUT_DIR / "prospect_doc" / "intercept_check.json"
+    out.write_text(json.dumps({"script": "prospect_intercept_check.py v1.1", "slot": slot_out, "adopted": adopted_out}, indent=1), encoding="utf-8")
+    print("wrote", out)
 
 
 if __name__ == "__main__":

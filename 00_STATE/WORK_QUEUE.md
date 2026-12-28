@@ -20,10 +20,11 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
 2. Wait: Karl's reply on Valuing Draft Picks (sent 2026-12-21).
 3. Do, together: Valuing Prospects, Karl's comments (back 2026-12-26 on the 2026-12-17 copy: 13 comments, 7 tracked edits; session
    2026-12-27). The changes go into Thomas's main copy as tracked changes, section by section, and into Karl's copy, with
-   replies, once all is agreed. The introduction and Section 1 are signed off (2026-12-27). Next: Thomas accepts or rejects Section
-   2's tracked changes (they reach the table notes of Appendix A and one glossary entry, for the same notation) and signs it off;
-   then `prospect_doc.js` takes them, and Sections 3 to 5 follow. No intercept, with the test reported (Thomas, 2026-12-27). Found
-   before he replied and still open: "negative xNPV value" says value twice.
+   replies, once all is agreed. The introduction, Section 1 (2026-12-27) and Section 2 (2026-12-28) are signed off. Karl has no comment on
+   Sections 3 to 5; one word there is a tracked change ("negative xNPV value" to "negative xNPV", Section 5). Next: Thomas signs off
+   Sections 3 to 5; then the port into Karl's copy (`25_TESTS/reviewer_copy_port.py`, which does not yet handle equations), with
+   replies on the star value, the intercept and the net present value wording, and a note that the figures moved with the lockout
+   correction. No intercept, with the test reported (Thomas, 2026-12-27).
 4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);
    the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. Next: Thomas drafts the opening and Section 1 to the end of aging, then
    fine-tune. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
