@@ -1,4 +1,4 @@
-"""player_section1_figures.py v1.0 (2026-12-28) -- the figures in Section 1 of "Valuing Players" (his own rate to aging).
+"""player_section1_figures.py v1.1 (2026-12-28) -- the figures in Section 1 of "Valuing Players" (his own rate to aging).
 
 WHY. Section 1 is rewritten (Thomas, 2026-12-28: "Start Section 1") on the corrected model (2012-13 counts as 48 games). The
 worked example, the raw pattern and the aging figure came from October to December runs of the model before the correction.
@@ -20,7 +20,7 @@ import forecast_config as C
 import skater_forecast as SF
 
 OUT = Path(os.environ["OUTPUT_DIR"]); (OUT / "player_doc").mkdir(exist_ok=True)
-print("player_section1_figures.py v1.0 (2026-12-28) reads", OUT)
+print("player_section1_figures.py v1.1 (2026-12-28) reads", OUT)
 with contextlib.redirect_stdout(io.StringIO()):
     fc = SF.ContractForecaster()
     m, iset, p, a = fc.page(2018)
@@ -53,6 +53,23 @@ for lab, mm in (("2018-19", m), ("2025-26", m25)):
     R["curve " + lab] = dict(careers=len(c.players), departures=int(c.n_imputed), bandwidth={k: round(float(v), 3) for k, v in c.h_by_pos.items()},
         **{q: {int(k[1]) + 1: round(float(v), 3) for k, v in sorted(c.gdelta.items()) if k[0] == q and 19 <= k[1] <= 37} for q in "FD"})
     print("\ncurve", lab, R["curve " + lab])
+# leaving the NHL (v1.1): the level and the next change of the players who left and of those who stayed, 2025-26 estimation.
+# "level" and "change" are the curve's own: 50/30/20 averages of WAR per 82, seasons of 20+ games; a departure's next season is 0 WAR.
+L = []
+for ck, P in m25.curve_.players.items():
+    ss = P["seasons"]
+    for i, s in enumerate(ss):
+        g = s["age"]
+        if i + 1 < len(ss) and ss[i + 1]["age"] - g == 1:
+            L.append((P["pos"], g + 1, "stayed", P["sm"][g], P["sm"][g + 1] - P["sm"][g]))
+        elif (ck, g) in m25.curve_.imputed_:
+            L.append((P["pos"], g + 1, "left", P["sm"][g], m25.curve_.imputed_[(ck, g)]))
+L = pd.DataFrame(L, columns=["pos", "age", "what", "level", "change"]); left = L[L.what == "left"]
+R["leaving"] = dict(left=len(left), left_level=float(left.level.mean()), stayed_level=float(L[L.what == "stayed"].level.mean()))
+for lab, lo, hi in (("to 27", 0, 27), ("28 to 32", 28, 32), ("33 and over", 33, 60)):
+    q = L[L.age.between(lo, hi)]
+    R["leaving"][lab] = dict(with_departures=float(q.change.mean()), stayed_only=float(q[q.what == "stayed"].change.mean()), left=int((q.what == "left").sum()), n=len(q))
+print("\nleaving", R["leaving"])
 # the raw pattern: next to what they had done, by own rate (games-weighted, seasons played)
 d = pd.read_csv(OUT / "forecast_standard_regressions_rows.csv").dropna(subset=["war82_0", "own_rate", "comps_level"])
 av = lambda q, c: float(np.average(q[c], weights=q.gp_0))

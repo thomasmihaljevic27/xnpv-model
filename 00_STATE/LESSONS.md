@@ -419,6 +419,12 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   cut the single intercept's p-value and reason from "Valuing Draft Picks", and I said Table 3's column was left unexplained;
   the sentence he kept, "only the intercepts for each draft are statistically significant at the 5% level", already says the
   single intercept is not (2026-12-16). Before calling a cut a gap, read what the remaining text says by implication.
+- **Check what Thomas has already cut before adding from a review.** Applying the merged review of "Valuing Players", I put back the point that
+  fewer comparable players remain at older ages, a sentence he had cut when he signed off Aging the same day (2026-12-28; caught before he
+  read it). Before a review's addition goes in, search the session log and his last copy for a cut of the same point.
+- **Don't state a bias's direction without computing it.** The aging section said an average of only the players who stayed "would understate the
+  decline with age". It is the standard survivorship argument, and the data show the reverse from 28 on, because the players who left were already near
+  replacement level. The same paragraph's own errors pointed that way, and two reviews missed it (2026-12-28).
 - **Don't ask Thomas to sign off a section you have only patched.** After fixing the review's list for Section 2 of "Valuing
   Prospects", I asked whether it was signed off; his note landed on its first paragraph, and a full re-read then found a claim
   Table 1 contradicts, a symbol renamed without a word, the estimator never stated, and subsections opening on facts instead of
