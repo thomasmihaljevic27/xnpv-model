@@ -22,9 +22,8 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    `40_DOCS/Valuing Prospects - Changes.docx` tracks this round's changes from Thomas's copy before the round, not from the copy Karl
    commented on, so the lockout figures are already in it and unmarked. Thomas writes the comments himself.
 4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);
-   the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. The opening is signed off (2026-12-28).
-   Section 1 is signed off to the end of aging (2026-12-28); its last two parts, games share and chance of playing, are in the file as
-   tracked changes for him to read. Next: pricing a season. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
+   the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. The opening and Section 1 are signed
+   off (2026-12-28). Next: pricing a season; its figures are ready (`player_pricing_figures.py`), and it waits on item 4c. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
    rewrite; the flow chart is redrawn last.
 4a. Done 2026-12-23: 2012-13 counts as 48 games (Thomas: "just use the correct model"); the goaltender pull is 60%. The new figures
    are tracked changes in Picks, Prospects and Findings. Left:
@@ -37,9 +36,11 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
      two goaltender tests on the old season lengths (`goalie_play_spec.py`, `goalie_review.py`) re-run if their figures stay.
 
 **Decide (Thomas).**
-4b. Whether seasons since debut stays in the games-share regression. By the 2026-10-21 rule it goes: not significant in 10 of 13 seasons
-   ahead, and the forecast is slightly better without it (`25_TESTS/games_share_debut_test.py`: 0.002 wins a season on average). Dropping
-   it means re-running every chapter's figures.
+4b. Decided 2026-12-28 (Thomas: "Drop it"): seasons since debut leaves the games-share regression. The rebuild into
+   `30_OUTPUT/_model_2026-12-28` is running; then compare, and carry the changed figures into Picks, Prospects and Findings.
+4c. Whether defencemen are paid a flat amount more (an intercept) or more per win (as locked). `25_TESTS/defence_price_test.py`: the intercept fits
+   better by every standard test with the same number of terms. Adopting it means one re-lock and one more rebuild, and a dated amendment to
+   the back-test protocol. This is the test parked on 2026-10-02 ("where does the defence premium come from?").
 5. Whether to count AHL games toward arbitration eligibility in the pick curve, as his reply to Karl offered to look into. Sized
    2026-12-21 (`25_TESTS/arb_ahl_sizing.py`): 614 of the 1,170 seasons charged at the qualifying offer would be
    arbitration-eligible, and the star value would fall about 3.5% (19.14% to 18.46% of the cap, a rough figure). Adopting it moves
