@@ -18,14 +18,9 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    paragraphs into `findings_doc.js`. The clause check was read the same day (`clause_disguise.csv`): with the cap hit, career
    WAR and best season held constant the realized loss remains (-2.27% of the cap, p = 0.010); no sentence needed.
 2. Wait: Karl's reply on Valuing Draft Picks (sent 2026-12-21).
-3. Do, together: Valuing Prospects, Karl's comments (back 2026-12-26 on the 2026-12-17 copy: 13 comments, 7 tracked edits; session
-   2026-12-27). The changes go into Thomas's main copy as tracked changes, section by section, and into Karl's copy, with
-   replies, once all is agreed. The introduction, Section 1 (2026-12-27) and Section 2 (2026-12-28) are signed off. Karl has no comment on
-   Sections 3 to 5; the one word changed there is accepted. An outside review's points (2026-12-28) are in as tracked changes:
-   shorter notes under Tables 1, 2, 5, A1, and A4, and two sentences in Section 2. Next: Thomas accepts or rejects them and signs off
-   the chapter; `prospect_doc.js` takes them; then the port into Karl's copy (`25_TESTS/reviewer_copy_port.py`, which does not yet handle equations), with
-   replies on the star value, the intercept and the net present value wording, and a note that the figures moved with the lockout
-   correction. No intercept, with the test reported (Thomas, 2026-12-27).
+3. Send (Thomas): Valuing Prospects back to Karl. The chapter is signed off on his comments (2026-12-28).
+   `40_DOCS/Valuing Prospects - Changes.docx` tracks this round's changes from Thomas's copy before the round, not from the copy Karl
+   commented on, so the lockout figures are already in it and unmarked. Thomas writes the comments himself.
 4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);
    the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. Next: Thomas drafts the opening and Section 1 to the end of aging, then
    fine-tune. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the

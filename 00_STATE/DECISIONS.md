@@ -4708,3 +4708,9 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 
 - DECIDED (Thomas: "Signed off"): Section 2 of Valuing Prospects, with the prospect regressions' coefficients written as numbered
   betas, one per term, each with its season group. Notation only; no model change.
+
+### Change log, 2026-12-28 (Valuing Prospects: the chapter signed off)
+
+- DECIDED (Thomas: "signing off"): the whole of Valuing Prospects, on Karl's comments. No model change.
+- DECIDED (Thomas): what goes to Karl is a new document with this round's changes tracked from Thomas's copy before the round, not a
+  port into Karl's commented copy; Thomas writes the comments himself.
