@@ -704,3 +704,7 @@ skill instead. Kept verbatim for its history (the skill holds each rule it names
   (2026-12-14). The problem was structural, and part of its cause was our own writing-style skill, which banned the
   roadmaps and section openings Karl asks for. End a turn on the decision that matters most to what was just found, and
   when a rule we wrote causes the problem, say that first.
+- **2026-12-28: the wrong next section.** With Section 1 of Valuing Players signed off, Section 2 was next, but it was held back for a modelling decision
+  and Sections 3 to 5 were reviewed instead. Thomas: "my bad man we need to start section 2. surprised you didn't catch that". The next unwritten section is
+  the next task. When a decision affects part of it, draft it on the model as locked, keep the affected sentences separable, and say so; if Thomas asks for
+  something further ahead, say what is next before starting it.

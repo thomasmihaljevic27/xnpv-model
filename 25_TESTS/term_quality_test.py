@@ -104,8 +104,8 @@ def main():
     r = pd.read_csv(OUTPUT_DIR / "term_average_price_line_rows.csv")
     st = pd.read_csv(OUTPUT_DIR / "stata" / "price_line_skaters.csv")
     assert len(r) == len(st) and (r["start_yr"].values == st["first_season"].values).all() \
-        and (r["length"].values == st["term"].values).all() and (r["is_d"].values == st["defence"].values).all()   # GUARD: same rows, same order
-    r["rfa"] = st["rfa"].values
+        and (r["length"].values == st["term_years"].values).all() and (r["is_d"].values == st["is_d"].values).all()   # GUARD: same rows, same order
+    r["rfa"] = st["is_rfa"].values
     # birthdates by the contract's player key (xnpv1_birthdates.csv, the forecast's own; the Stata file's player_id is a
     # renumbered cluster id, not PuckPedia's, so it cannot be joined to the spine)
     bdt = pd.read_csv(OUTPUT_DIR / "xnpv1_birthdates.csv").drop_duplicates("pkey").set_index("pkey")["birthdate"]

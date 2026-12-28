@@ -1,4 +1,7 @@
-"""player_pricing_figures.py v1.0 (2026-12-28) -- the figures in Section 2 of "Valuing Players" (pricing a season).
+"""player_pricing_figures.py v1.1 (2026-12-28) -- the figures in Section 2 of "Valuing Players" (the market value of a season).
+
+v1.1: reads which form is locked and measures everything on it: a defenceman's own price per win (beta_d_add), or, where
+skater_forward_projection.XNPV1_RATE carries alpha_d_add, a flat amount for a defenceman. The figure's lines stop at the data.
 
 WHY. Section 2 is rewritten on Karl's comments: why the first season's forecast and not every season's, why contract length is in the
 regression, what sigma is, a graph in place of the contract-length table, and the profession's own model comparisons (AIC, BIC and a
@@ -24,7 +27,7 @@ import skater_value_engine as SVE
 import xnpv1_price_line as XPL
 
 OUT = Path(os.environ["OUTPUT_DIR"]); DOC = OUT / "player_doc"; DOC.mkdir(exist_ok=True)
-print("player_pricing_figures.py v1.0 (2026-12-28) reads", OUT, "| skater_forecast", SF.SCRIPT_VERSION)
+print("player_pricing_figures.py v1.1 (2026-12-28) reads", OUT, "| skater_forecast", SF.SCRIPT_VERSION)
 R = {}
 # ---------------------------------------------------------------- the sample, step by step (stage3_sample's own screens, in order)
 raw = pd.read_excel(SVE.F_CONTRACT_XLSX)
@@ -70,24 +73,27 @@ cell = lambda f, j: [float(f["b"][j]), float(f["V"][j, j] ** .5), float(2 * stat
 pack = lambda f, names: dict({n: cell(f, j) for j, n in enumerate(["intercept"] + names)}, sigma=f["sigma"], ll=f["ll"], aic=f["aic"], bic=f["bic"], n=f["n"])
 fit = lambda *cols: tobit(d.cap_pct, d.floor_pct, np.column_stack(cols), d.nk)
 # ---------------------------------------------------------------- the build-up
-N = ["forecast", "forecast x defence", "years"]
-M1, M2, M3 = fit(w), fit(w, D * w), fit(w, D * w, T); R["build-up"] = {"1": pack(M1, N[:1]), "2": pack(M2, N[:2]), "3": pack(M3, N)}
-gap = max(abs(M3["b"][j] / 100 - SFP.XNPV1_RATE[n]) for j, n in enumerate(("alpha", "beta", "beta_d_add", "gamma_term")))
+FLAT = abs(SFP.XNPV1_RATE.get("alpha_d_add", 0.0)) > 0; R["form"] = "a flat amount for a defenceman" if FLAT else "a price per win for a defenceman"
+DV = (lambda x: D) if FLAT else (lambda x: D * x)
+N = ["forecast", "defenceman" if FLAT else "forecast x defence", "years"]
+M1, M2, M3 = fit(w), fit(w, DV(w)), fit(w, DV(w), T); R["build-up"] = {"1": pack(M1, N[:1]), "2": pack(M2, N[:2]), "3": pack(M3, N)}
+R["both defence terms"] = pack(fit(w, D, D * w, T), ["forecast", "defenceman", "forecast x defence", "years"])
+gap = max(abs(M3["b"][j] / 100 - SFP.XNPV1_RATE[n]) for j, n in enumerate(("alpha", "beta", "alpha_d_add" if FLAT else "beta_d_add", "gamma_term")))
 assert gap <= SVE.TOL_NEW_COEF, f"GUARD: the adopted regression is not the locked one ({gap:.1e})"; R["gap to the lock"] = gap
 # ---------------------------------------------------------------- the alternatives, by the standard tests
 below, rfa, late = (w < 0) * 1.0, (d.signing_status.astype(str) == "RFA").to_numpy(float), (d.start_yr >= 2022).to_numpy(float)
 R["alternatives"] = {}
 for nm, ex in (("own premium below replacement", [T * below]), ("premium x forecast", [T * w]), ("squared forecast", [w * w]), ("bend at one win", [np.maximum(w - 1, 0)]),
-               ("defenceman dummy", [D]), ("restricted free agents apart", [rfa, rfa * w, rfa * D * w, rfa * T]), ("2022-23 on apart", [late, late * w, late * D * w, late * T])):
-    f = fit(w, D * w, T, *ex); j = np.arange(4, 4 + len(ex)); b = f["b"][j]; W = float(b @ np.linalg.solve(f["V"][np.ix_(j, j)], b))
+               (("price per win for a defenceman", [D * w]) if FLAT else ("defenceman dummy", [D])), ("restricted free agents apart", [rfa, rfa * w, rfa * DV(w), rfa * T]), ("2022-23 on apart", [late, late * w, late * DV(w), late * T])):
+    f = fit(w, DV(w), T, *ex); j = np.arange(4, 4 + len(ex)); b = f["b"][j]; W = float(b @ np.linalg.solve(f["V"][np.ix_(j, j)], b))
     R["alternatives"][nm] = dict(terms=len(ex), added=[cell(f, x) for x in j], wald_p=float(stats.chi2.sf(W, len(ex))), lr=2 * (f["ll"] - M3["ll"]), lr_p=float(stats.chi2.sf(2 * (f["ll"] - M3["ll"]), len(ex))),
                                  d_aic=f["aic"] - M3["aic"], d_bic=f["bic"] - M3["bic"], coef=[float(x) for x in f["b"]], sigma=f["sigma"])
 for nm, x in (("average over the contract", A), ("average x chance of playing", AP)):
-    f = fit(x, D * x, T); R["alternatives"][nm] = dict(pack(f, N), d_aic=f["aic"] - M3["aic"], d_bic=f["bic"] - M3["bic"])
-f = tobit(S.y, S.lo, np.column_stack([S.w, S.D * S.w, S["T"]]), S.nk, S.cens.to_numpy()); R["every season, cap +3%"] = pack(f, N)
+    f = fit(x, DV(x), T); R["alternatives"][nm] = dict(pack(f, N), d_aic=f["aic"] - M3["aic"], d_bic=f["bic"] - M3["bic"])
+f = tobit(S.y, S.lo, np.column_stack([S.w, S.D if FLAT else S.D * S.w, S["T"]]), S.nk, S.cens.to_numpy()); R["every season, cap +3%"] = pack(f, N)
 one = R["alternatives"]["own premium below replacement"]; c1 = np.array(one["coef"])
 e3 = lambda b, X, s: (lambda m, l: l * stats.norm.cdf((l - m) / s) + m * stats.norm.sf((l - m) / s) + s * stats.norm.pdf((l - m) / s))(X @ b, 100 * d.floor_pct.to_numpy())
-X3 = np.column_stack([np.ones(len(d)), w, D * w, T]); p3 = e3(M3["b"], X3, M3["sigma"]); p1 = e3(c1, np.column_stack([X3, T * below]), one["sigma"])
+X3 = np.column_stack([np.ones(len(d)), w, DV(w), T]); p3 = e3(M3["b"], X3, M3["sigma"]); p1 = e3(c1, np.column_stack([X3, T * below]), one["sigma"])
 R["own premium: mean move of a contract"] = float(np.abs(p1 - p3).mean())
 # ---------------------------------------------------------------- raw patterns
 d["grp"] = pd.cut(d.xwar_signed, [-99, 0, .5, 1, 2, 99], right=False, labels=["below 0", "0 to 0.5", "0.5 to 1", "1 to 2", "2 or more"])
@@ -95,6 +101,7 @@ d["len"] = pd.cut(d.length, [0, 2, 5, 9], labels=["1-2", "3-5", "6-8"]); d["pct"
 R["by forecast"] = {str(g): [len(x), float(x.pct.mean()), float(x.fit3.mean())] for g, x in d.groupby("grp", observed=True)}
 R["by forecast and length"] = {f"{g} | {l}": [len(x), float(x.pct.mean())] for (g, l), x in d.groupby(["grp", "len"], observed=True)}
 R["by length"] = {int(t): [len(x), float(x.pct.mean()), float(x.fit2.mean()), float(x.fit3.mean()), float(x.xwar_signed.mean())] for t, x in d.groupby("length")}
+R["by forecast and position"] = {f"{g} | {'defence' if k else 'forward'}": [len(x), float(x.pct.mean()), float(x.length.mean())] for (g, k), x in d.groupby(["grp", "is_d"], observed=True)}
 R["1 to 2 wins by position"] = {("defence" if k else "forward"): [len(x), float(x.pct.mean())] for k, x in d[d.grp == "1 to 2"].groupby("is_d")}
 # ---------------------------------------------------------------- Pacioretty at the trade (1.24 WAR, one season left, 2018-19)
 m, iset, p, a = fc.page(2018); ck = [k for k in a.index if str(k).startswith("max pacioretty")][0]; x = float(p.loc[(ck, 0), "war_if_plays"])
@@ -102,17 +109,19 @@ rt = SFP.XNPV1_RATE; mu = 100 * (rt["alpha"] + rt["beta"] * x + rt["gamma_term"]
 R["Pacioretty"] = dict(war=x, market_value=mu, with_floor=SFP.expected_floored_value(mu, sd, lo), minimum=lo, cap=cap, cap_hit=100 * 4.5e6 / cap)
 R["floor examples"] = {f"{v:g} WAR, 1 year": [100 * (rt["alpha"] + rt["beta"] * v + rt["gamma_term"]), float(SFP.expected_floored_value(100 * (rt["alpha"] + rt["beta"] * v + rt["gamma_term"]), sd, lo))] for v in (-.5, 0, .5, 1, 2)}
 R["mae"] = SF.WAR_IF_PLAYS_MAE
+# why the contracts with no forecast at the signing have none: the seasons of 10+ games completed by then
+gone = sk[~sk.set_index(["nk", "start_yr", "cap_pct"]).index.isin(d.set_index(["nk", "start_yr", "cap_pct"]).index)].copy(); print("\nno forecast at the signing:", len(gone)); print(gone[[c for c in ("nk", "start_yr", "signing_date", "length", "signing_status") if c in gone]].head(12).to_string(index=False))
 d.drop(columns=["why"]).to_csv(DOC / "pricing_rows.csv", index=False); (DOC / "pricing.json").write_text(json.dumps(R, indent=1, default=float), encoding="utf-8")
 for k, v in R.items(): print("\n" + k); [print("   ", a_, b_) for a_, b_ in v.items()] if isinstance(v, dict) else print("   ", v)
 # ---------------------------------------------------------------- the two figures
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "Calibri", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 BL, OR, GR = "#1f6fc0", "#e08a1e", "#555555"
-fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.1), dpi=220, sharey=True); g_ = np.linspace(-1.2, 5, 200); lo25 = 100 * SVE.LEAGUE_MIN_SALARY[2025] / SFP.CAP_CEILING[2025]
+fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.1), dpi=220, sharey=True, sharex=True); g_ = np.linspace(-1.2, 5, 200); lo25 = 100 * SVE.LEAGUE_MIN_SALARY[2025] / SFP.CAP_CEILING[2025]
 for x_, isd, t_ in ((ax[0], 0, "Forwards"), (ax[1], 1, "Defencemen")):
-    q = d[d.is_d == isd]; x_.scatter(q.xwar_signed, q.pct, s=6, color="#9aa5b1", alpha=.45, lw=0)
+    q = d[d.is_d == isd]; g_ = np.linspace(q.xwar_signed.min(), q.xwar_signed.max(), 200); x_.scatter(q.xwar_signed, q.pct, s=6, color="#9aa5b1", alpha=.45, lw=0)
     for L_, col in ((1, BL), (3, OR), (6, "#2b2b2b")):
-        y_ = np.maximum(M3["b"][0] + (M3["b"][1] + M3["b"][2] * isd) * g_ + M3["b"][3] * L_, lo25); x_.plot(g_, y_, color=col, lw=1.6, label=f"{L_} year" + ("s" if L_ > 1 else ""))
+        y_ = np.maximum(M3["b"][0] + M3["b"][1] * g_ + M3["b"][2] * isd * (1 if FLAT else g_) + M3["b"][3] * L_, lo25); x_.plot(g_, y_, color=col, lw=1.6, label=f"{L_} year" + ("s" if L_ > 1 else ""))
     x_.set_title(t_, loc="left", fontsize=10); x_.set_xlabel("Forecasted WAR in the contract's first season")
 ax[0].set_ylabel("Cap hit (% of the salary cap)"); ax[0].legend(frameon=False, title="Contract length", fontsize=9, title_fontsize=9); ax[0].set_ylim(0, 17); fig.tight_layout(); fig.savefig(DOC / "fig_market_value.png"); plt.close(fig)
 fig, ax = plt.subplots(figsize=(5.6, 3.0), dpi=220); L = R["by length"]; k = list(L)
