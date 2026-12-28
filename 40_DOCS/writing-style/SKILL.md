@@ -80,6 +80,12 @@ the next. Every part of this rule serves that chain.
 - **Detail that does not move the argument leaves the main text.** A count, an equation a table already
   shows, a robustness figure, a worked season: each goes to a table, a caption or an appendix, or is cut.
   A reviewer's question is answered in the main text only where a reader would stop on it there.
+- **A chapter's opening** has the shape of the ones Thomas has signed off: about 450 words, no heading, one job a
+  paragraph. (1) What the asset is, what the club gets and owes, and the obstacle to reading off its value (*"However, when a
+  draft pick is traded, the identity of that player is unknown"*), ending on what the method must do because of it. (2) The
+  approach, then the steps, each with the problem that makes it necessary beside it; a step given only as what is done
+  leaves the reader without a reason for it. (3) The running example, with at most one fact, the one that shows the
+  obstacle. Eligibility rules, worked numbers and side conditions go to the section that uses them.
 - **The conclusion**, where a document has one, restates the findings in plain words with their key numbers,
   then what they imply, then the main caveats and what remains open.
 

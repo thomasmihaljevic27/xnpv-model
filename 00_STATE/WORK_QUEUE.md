@@ -22,7 +22,8 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    `40_DOCS/Valuing Prospects - Changes.docx` tracks this round's changes from Thomas's copy before the round, not from the copy Karl
    commented on, so the lockout figures are already in it and unmarked. Thomas writes the comments himself.
 4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);
-   the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. Next: Thomas drafts the opening and Section 1 to the end of aging, then
+   the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. The opening was rewritten 2026-12-28 and is in
+   the file as tracked changes for him to read. Next: Section 1 to the end of aging, then
    fine-tune. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
    rewrite; the flow chart is redrawn last.
 4a. Done 2026-12-23: 2012-13 counts as 48 games (Thomas: "just use the correct model"); the goaltender pull is 60%. The new figures

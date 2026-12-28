@@ -428,6 +428,13 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Structure and flow
 
+- **Don't write a chapter's opening from a list of what it must contain; write it from the openings already signed off.** The
+  first opening of "Valuing Players" (2026-12-23) followed a paragraph list and met it: definition, eligibility rule, scale, cap
+  example, steps, trade. Thomas: "Something when I read it is very off. It doesn't feel like there's a flow and it doesn't do as
+  good a job explaining what the process is going to be or why" (2026-12-28). Its first paragraph made four points before the
+  problem, its steps said what is done and not why (Karl's note on the Picks opening, already answered there), and a cap-growth
+  example split the approach from the steps. Lay the draft beside the signed-off openings, job by job and word count by word
+  count, before showing it.
 - **Don't define a term far from the finding that uses it, or load a section's opening with its details.** In the Findings
   (2026-12-23) Thomas replaced the proposed opening sentence with his own, said Section 3's introduction had too much detail (it
   should give the flow, the main player and the variables, and point to the table), and moved the definition of a contract
