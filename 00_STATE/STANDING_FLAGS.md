@@ -1539,7 +1539,9 @@ by `lockout_sensitivity_compare.py`. The old model rebuilt here still gives all 
   chance of playing (log loss) 0.4000 to 0.4058. The last comes from 2015-16 valuations of players who left after 2012-13: their games
   share used to read low, which happened to suit players about to leave.
 - OPEN for Valuing Players, Section 1: seasons since debut is no longer significant in the games-share regression in 10 of 13 seasons
-  ahead (3 of 13 before). Not changed.
+  ahead (3 of 13 before). Tested 2026-12-28 (`25_TESTS/games_share_debut_test.py`): without it the season WAR error is 0.8065, compared with
+  0.8068, and no worse in 99.95% of redraws, so the 2026-10-21 rule would drop it. The mean change is 0.002 wins a season. Not changed;
+  Thomas decides.
 
 **The test before the decision, kept as run** (the pull held at 65%, the goaltender games share not yet fixed):
 

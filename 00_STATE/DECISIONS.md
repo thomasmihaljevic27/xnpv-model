@@ -4720,3 +4720,9 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 - DECIDED (Thomas: "Start Section 1"): the opening of Valuing Players. No model change.
 - DECIDED (Thomas, by cutting it from the text): the forecast's error for skaters under 28 (0.106 WAR per 82 games too low) is not in the
   chapter. No model change.
+
+### Change log, 2026-12-28 (Valuing Players: Section 1 signed off to the end of aging)
+
+- DECIDED (Thomas: "Signed off"): Section 1 of Valuing Players from its opening to the end of Aging. No model change.
+- PROPOSED, as tracked changes for Thomas: games share and chance of playing. No model change. Open for him: whether seasons since debut stays in
+  the games-share regression (tested the same day; WORK_QUEUE 4b).
