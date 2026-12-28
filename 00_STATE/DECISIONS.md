@@ -4714,3 +4714,8 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 - DECIDED (Thomas: "signing off"): the whole of Valuing Prospects, on Karl's comments. No model change.
 - DECIDED (Thomas): what goes to Karl is a new document with this round's changes tracked from Thomas's copy before the round, not a
   port into Karl's commented copy; Thomas writes the comments himself.
+
+### Change log, 2026-12-28 (Valuing Players: the opening signed off)
+
+- DECIDED (Thomas: "Start Section 1"): the opening of Valuing Players. No model change.
+- For Thomas: whether the forecast's error for skaters under 28 (0.106 WAR per 82 games too low) stays in the text as a limitation.
