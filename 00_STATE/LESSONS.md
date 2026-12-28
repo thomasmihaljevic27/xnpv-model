@@ -435,6 +435,12 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   problem, its steps said what is done and not why (Karl's note on the Picks opening, already answered there), and a cap-growth
   example split the approach from the steps. Lay the draft beside the signed-off openings, job by job and word count by word
   count, before showing it.
+  His 12 notes on the rewrite (2026-12-28; `40_DOCS/Valuing_Players_Feedback.md`, Round 3): the shape was right and the links were not.
+  Two paragraphs still opened "abrupt"; the definitions left out restricted free agents; a step named its inputs and not its result
+  ("crucially doesn't say what the end product of this information is"); a regression arrived with no purpose ("Introducing things
+  without any explanation"). The reason given for a step was a puzzle about units ("This shit makes no sense"): a reason is the plain
+  aim of the step. Before showing a section, read each sentence as a reader with only the sentences before it, and test each
+  definition on a restricted free agent.
 - **Don't define a term far from the finding that uses it, or load a section's opening with its details.** In the Findings
   (2026-12-23) Thomas replaced the proposed opening sentence with his own, said Section 3's introduction had too much detail (it
   should give the flow, the main player and the variables, and point to the table), and moved the definition of a contract

@@ -55,7 +55,7 @@ is going to be or why"), from the signed-off openings of Picks and Prospects, Ka
 paragraphs: the asset and why its cap hit does not give its value; xNPV, market value, and the scale; four steps, each with the problem that makes it
 necessary (goaltenders are the fourth, as in Prospects); the trade. Out of the opening: the 10-game and one-game rule (Section 1
 and the glossary), the $5 million cap example (Section 3, with discounting), Pacioretty's cap hit in figures (Section 3). In the
-main file as tracked changes, awaiting his read. The list below is the superseded version.
+main file as tracked changes, revised the same day to his 12 notes (`Valuing_Players_Feedback.md`, Round 3), awaiting his read. The list below is the superseded version.
 
 Written into `Valuing Players.docx` as tracked changes on 2026-12-23 (Thomas: "start with the beginning of the players doc");
 awaiting his read. From here each section goes into the main document as tracked edits or comments.

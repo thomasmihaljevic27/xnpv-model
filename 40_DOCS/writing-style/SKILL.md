@@ -80,11 +80,13 @@ the next. Every part of this rule serves that chain.
 - **Detail that does not move the argument leaves the main text.** A count, an equation a table already
   shows, a robustness figure, a worked season: each goes to a table, a caption or an appendix, or is cut.
   A reviewer's question is answered in the main text only where a reader would stop on it there.
-- **A chapter's opening** has the shape of the ones Thomas has signed off: about 450 words, no heading, one job a
-  paragraph. (1) What the asset is, what the club gets and owes, and the obstacle to reading off its value (*"However, when a
+- **A chapter's opening** has the shape of the ones Thomas has signed off: no heading, one job a
+  paragraph, about 450 words (more only where the chapter introduces a concept the others use). (1) The thesis's goal and why this
+  asset comes at this point, then what the asset is, what the club gets and owes, and the obstacle to reading off its value (*"However, when a
   draft pick is traded, the identity of that player is unknown"*), ending on what the method must do because of it. (2) The
-  approach, then the steps, each with the problem that makes it necessary beside it; a step given only as what is done
-  leaves the reader without a reason for it. (3) The running example, with at most one fact, the one that shows the
+  approach, opened by the problem it answers (*"To measure the difference between ..."*), then the steps. Each step has four
+  parts in this order: its purpose, what is collected or used, what is done with it, and what comes out. The purpose is the
+  plain aim (*"to estimate how the market values performance"*), not a puzzle about units. (3) The running example, with at most one fact, the one that shows the
   obstacle. Eligibility rules, worked numbers and side conditions go to the section that uses them.
 - **The conclusion**, where a document has one, restates the findings in plain words with their key numbers,
   then what they imply, then the main caveats and what remains open.
@@ -325,6 +327,10 @@ Where a meeting transcript or his own explanation exists, start from it and edit
   reader who skips ahead; it never excuses an undefined term in the text. A coined term is announced as a name:
   *"The probability that a draft position produces a star is referred to as its star probability."* A pointer
   to a definition that is not there (*"as the league's rules define them"*) is cut or replaced by the rule.
+- **A definition covers every case the document values.** Test each definition, and each step of a roadmap, on the least
+  typical case before keeping it: *"the seasons left on his contract"* leaves out restricted free agents, whose clubs hold
+  their rights afterwards; *"the seasons in which a club holds his rights"* covers both. An estimated quantity is called
+  an estimate where it is defined (*"an estimate of what clubs would pay"*, not *"what clubs pay"*).
 - **Say whether each figure comes from the data or the model.** *"Close to the 5.9% who did"* leaves the reader
   unsure whether 5.9% is observed or predicted; write *"close to the 5.9% observed in the data"*, or *"implied by
   the model"*, wherever the two are compared.
@@ -440,7 +446,7 @@ The mechanical check (2.6) lists each of these; clear them all before handing a 
   (*"the full curve"*). Where a claim covers a subgroup, use the subgroup's term (*"skaters"*, when goaltenders
   are left out), even beside sentences about all *"players"*.
 - **The precise verb over the spoken one.** *"Selected"* (not *"taken"*), *"declines"* (not *"falls"*),
-  *"distributed"* (not *"spread"*), *"summed"* (not *"added up"*), *"accounted for"* or *"generated"* (not
+  *"distributed"* (not *"spread"*), *"held constant"* (not *"carried forward"*), *"has the option to retain"* (not *"can keep"*), *"summed"* (not *"added up"*), *"accounted for"* or *"generated"* (not
   *"delivered"*, when it repeats), *"the amounts clubs paid"* (not *"what clubs paid"*), *"are taken from"* or *"are
   obtained from"* (not *"come from"*) for data. Precise is not longer: *"prior to"*, *"utilize"*, and *"in order
   to"* stay out, and the AI checklist (2.5) still applies.

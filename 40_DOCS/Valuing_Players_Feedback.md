@@ -181,3 +181,28 @@ Found by a paragraph-by-paragraph diff of his copy against the v3 he was sent (c
   fits and predicts better than the term average and the term average with the chance of playing (held out, beaten in
   none of 20 repeats); the term premium rises on the averages, so it is not paying for later performance. Section 3,
   as a tested alternative, without describing any earlier version of the price line.
+
+# Round 3: 12 comments on the rewritten opening (2026-12-28)
+
+As written, by paragraph; his text edits are in the file (commit d6be334).
+
+1. P1, first sentence: "Starts abruptly. Something closer to 'To begin putting players, draft picks, prospects, on a comparable scale,
+   we start with players…'"
+2. P1, "receives his performance in the seasons left on his contract": "Leaves out RFAs"
+3. P2, first sentence: "Again, abrupt"
+4. P2, "The market value is what clubs pay": "The market value is an estimation/predicted value..."
+5. P3, "left on his contract": "You need to use RFA inclusive language."
+6. P3, "carried forward": "Held constant"
+7. P3, the forecast's inputs: "Okay but this sentence crucially doesn't say what the end product of this information is."
+8. P3, "Performance is measured in wins and a cap hit in dollars ...": "This shit makes no sense. Just say we have to convert a
+   players performance into what the market pays for that performance. Something like that"
+9. P3, "The cap hits of signed contracts are": "Introducing things without any explanation. We take a sample of signed contracts and
+   run a regression. ... This sentence needs to be 'to learn how the market prices performance… we gather a sample… we run a
+   regression…'"
+10. P3, "Third, each season's cap hit is subtracted": "Third, to get a final value for a players xNPV..."
+11. P3, "can": "Has the option. Informal langauge."
+12. P3, "keep": "Retain. Informal language"
+
+Themes, for every section of this chapter: open each paragraph on what it follows from (1, 3); check every sentence against a restricted
+free agent (2, 5); call an estimate an estimate (4); give each step its purpose, its data, its procedure and its output, in that order
+(7 to 10); formal verbs (6, 11, 12). He also removed the section numbers from the roadmap; they stay out.
