@@ -125,7 +125,7 @@ RULES = [
     # v1.3: sentence length (writing-style 2.2, "One fact per sentence, and rarely more than 30 words")
     # v1.4 (2026-12-29; Thomas: "You didn't say what this percentage is"): a percentage with no "of ..." after it
     ("bare_percent", "LOOK", r"\d%(?! (?:of|level|chance|a year|annual|confidence|discount|per|to \d)\b)",
-     "A percentage must say what it is a percentage of, every time: \"7.1% of the salary cap\"."),
+     'Say what a percentage is of once a sentence; a second figure in the same comparison may leave it out.'),
     ("long_sentence", "LOOK", r"(?:^|(?<=[.!?] ))(?:\S*[^\s.!?]\s+){30,}\S+",
      "Over 30 words: split where it joins two separate facts, or keep it on purpose."),
 ]
