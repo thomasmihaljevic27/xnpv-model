@@ -441,6 +441,12 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Structure and flow
 
+- **State a modelling rule as the rule and its reason in one sentence, and check its boundary against the code.** Section 3
+  of "Valuing Players" said contracts signed "on or before the trade date" are valued, while its own trade rules (and the
+  code) leave out a contract signed that day. Thomas: "incorrect". The sentence on the chance of playing argued from the
+  cap to the rule: "Horrible flow. Just say the chance of playing is applied only to the value side, but not the cost side
+  because the club is charged that regardless" (2026-12-29).
+
 - **Open a section by laying out where its quantities come from, not the running order of what follows.** Section 3 of
   "Valuing Players" opened on what had been settled, the two kinds of season, and then the order they would be valued in.
   Thomas: "I just think the flow and ordering is strange here. It really should just layout the two places where
