@@ -456,6 +456,9 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   in the same unit") as the reason for the section, the reason he had rejected in the same chapter's opening a day before ("This shit makes no sense"). It also
   reported a check before the regression it checks, put contract length in the regression with no expectation, and set three robustness paragraphs between the
   result and its use. Before saying a section is ready, search it for each reason and phrase his recorded notes on that document already rejected.
+- **Don't report a statistic Thomas has not learned.** On Table 6 and Table B1 of "Valuing Players" (2026-12-29): "I never learned AIC or BIC so these need to be removed." They had been put in as "the profession's own model comparisons" in answer to Karl's
+  comment on out-of-sample RMSE, without asking whether Thomas knew them; he has to defend every figure. Removed. A choice that rested on them now rests on a test of the added terms, the size of the change in market value, or the standard deviation of the error.
+  A rule in the writing-style skill (N3) and a banned pattern in `doc_check.py`.
 - **Don't drop nouns to make a sentence shorter.** Thomas on Section 2 of "Valuing Players" (2026-12-29), at "defencemen average 4.6% and forwards 2.8%" and
   "7.1%, compared with 2.3%": the writing "just decides that simple grammatical concepts like nouns are useless", and "You didn't say what this percentage is so I'm
   going to have to ... guess". The rule to name each figure's unit was already in the skill and was broken in a draft that had just been cut for length. Now a rule in the skill

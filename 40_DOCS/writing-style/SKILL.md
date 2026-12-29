@@ -174,8 +174,9 @@ their table goes to an appendix. A result that is implausible is called implausi
 coefficient that is not statistically significant is said to be so.
 
 Specifications are compared with the tests standard in economics, on the same sample: a t-test or F-test
-on the added terms (or a likelihood-ratio test) when one specification nests the other, and AIC and BIC
-when neither nests the other. Out-of-sample comparison (RMSE on observations the estimation did not use)
+on the added terms (or a likelihood-ratio test) when one specification nests the other. When neither
+nests the other (one variable replaces another), the standard deviation of the error is compared, with the same
+number of coefficients in each. AIC and BIC are never used, in any document: Thomas has not learned them. Out-of-sample comparison (RMSE on observations the estimation did not use)
 is not standard in the discipline. It appears only beside the standard tests, with a stated reason why
 they do not settle the question, and never as the only basis for choosing a specification.
 

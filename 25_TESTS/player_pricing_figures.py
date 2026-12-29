@@ -1,4 +1,6 @@
-"""player_pricing_figures.py v1.1 (2026-12-28) -- the figures in Section 2 of "Valuing Players" (the market value of a season).
+"""player_pricing_figures.py v1.2 (2026-12-29)
+v1.2: adds the tests the document reports in place of AIC and BIC (see the note above them in the code).
+player_pricing_figures.py v1.1 (2026-12-28) -- the figures in Section 2 of "Valuing Players" (the market value of a season).
 
 v1.1: reads which form is locked and measures everything on it: a defenceman's own price per win (beta_d_add), or, where
 skater_forward_projection.XNPV1_RATE carries alpha_d_add, a flat amount for a defenceman. The figure's lines stop at the data.
@@ -27,7 +29,7 @@ import skater_value_engine as SVE
 import xnpv1_price_line as XPL
 
 OUT = Path(os.environ["OUTPUT_DIR"]); DOC = OUT / "player_doc"; DOC.mkdir(exist_ok=True)
-print("player_pricing_figures.py v1.1 (2026-12-28) reads", OUT, "| skater_forecast", SF.SCRIPT_VERSION)
+print("player_pricing_figures.py v1.2 (2026-12-29) reads", OUT, "| skater_forecast", SF.SCRIPT_VERSION)
 R = {}
 # ---------------------------------------------------------------- the sample, step by step (stage3_sample's own screens, in order)
 raw = pd.read_excel(SVE.F_CONTRACT_XLSX)
@@ -90,11 +92,17 @@ for nm, ex in (("own premium below replacement", [T * below]), ("premium x forec
                                  d_aic=f["aic"] - M3["aic"], d_bic=f["bic"] - M3["bic"], coef=[float(x) for x in f["b"]], sigma=f["sigma"])
 for nm, x in (("average over the contract", A), ("average x chance of playing", AP)):
     f = fit(x, DV(x), T); R["alternatives"][nm] = dict(pack(f, N), d_aic=f["aic"] - M3["aic"], d_bic=f["bic"] - M3["bic"])
+# v1.2: tests with no information criterion (Thomas, 2026-12-29). A form that replaces the forecast is tested by putting the other
+# forecast beside the model's own and testing each coefficient; a jointly significant addition is judged by how far it moves market values.
+for nm, x in (("average over the contract", A), ("average x chance of playing", AP)):
+    f = fit(w, DV(w), T, x); R["alternatives"][nm]["beside"] = dict(added=cell(f, 4), first_season=cell(f, 1), sigma=f["sigma"])
 f = tobit(S.y, S.lo, np.column_stack([S.w, S.D if FLAT else S.D * S.w, S["T"]]), S.nk, S.cens.to_numpy()); R["every season, cap +3%"] = pack(f, N)
 one = R["alternatives"]["own premium below replacement"]; c1 = np.array(one["coef"])
 e3 = lambda b, X, s: (lambda m, l: l * stats.norm.cdf((l - m) / s) + m * stats.norm.sf((l - m) / s) + s * stats.norm.pdf((l - m) / s))(X @ b, 100 * d.floor_pct.to_numpy())
 X3 = np.column_stack([np.ones(len(d)), w, DV(w), T]); p3 = e3(M3["b"], X3, M3["sigma"]); p1 = e3(c1, np.column_stack([X3, T * below]), one["sigma"])
 R["own premium: mean move of a contract"] = float(np.abs(p1 - p3).mean())
+ra = R["alternatives"]["restricted free agents apart"]; p4 = e3(np.array(ra["coef"]), np.column_stack([X3, rfa, rfa * w, rfa * DV(w), rfa * T]), ra["sigma"])
+R["restricted free agents: mean move of a contract"] = dict(restricted=float(np.abs(p4 - p3)[rfa == 1].mean()), others=float(np.abs(p4 - p3)[rfa == 0].mean()), every=float(np.abs(p4 - p3).mean()))
 # ---------------------------------------------------------------- raw patterns
 d["grp"] = pd.cut(d.xwar_signed, [-99, 0, .5, 1, 2, 99], right=False, labels=["below 0", "0 to 0.5", "0.5 to 1", "1 to 2", "2 or more"])
 d["len"] = pd.cut(d.length, [0, 2, 5, 9], labels=["1-2", "3-5", "6-8"]); d["pct"] = 100 * d.cap_pct; d["fit3"] = p3; d["fit2"] = e3(M2["b"], X3[:, :3], M2["sigma"])

@@ -122,6 +122,9 @@ RULES = [
      "\"to\", \"because\", \"now\"."),
     ("not_just", "BAN", r"(?i)\bnot just\b.{0,60}\bbut\b|\bnot only\b.{0,60}\bbut also\b",
      "State it directly."),
+    # v1.5 (2026-12-29; Thomas: "I never learned AIC or BIC"): no information criteria
+    ("information_criteria", "BAN", r"\b(?:AIC|BIC)\b|[Ii]nformation criteri",
+     'Thomas has not learned AIC or BIC: compare with a test of the added terms, or the standard deviation of the error.'),
     # v1.3: sentence length (writing-style 2.2, "One fact per sentence, and rarely more than 30 words")
     # v1.4 (2026-12-29; Thomas: "You didn't say what this percentage is"): a percentage with no "of ..." after it
     ("bare_percent", "LOOK", r"\d%(?! (?:of|level|chance|a year|annual|confidence|discount|per|to \d)\b)",
