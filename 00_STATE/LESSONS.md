@@ -451,6 +451,14 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   ("Circular definition"), a cutoff stated before the problem it solves ("Abrupt"), a measure without its source, five paragraphs to
   check two settings ("This is extremely long"), and a rule explained by a phrase only its author understands ("Just awful
   explanation"). The review checked facts and banned words more closely than whether a first-time reader could follow each sentence.
+- **Don't hand over a section whose review was of its facts; read it from the first sentence as he will.** Section 2 of "Valuing Players" went to
+  Thomas as "ready to read" and he stopped two sentences in: "man you can do better" (2026-12-29). Its second sentence gave the units ("the two must be stated
+  in the same unit") as the reason for the section, the reason he had rejected in the same chapter's opening a day before ("This shit makes no sense"). It also
+  reported a check before the regression it checks, put contract length in the regression with no expectation, and set three robustness paragraphs between the
+  result and its use. Before saying a section is ready, search it for each reason and phrase his recorded notes on that document already rejected.
+- **Don't offer an explanation the model's own regressions contradict, or type a figure into a text script.** The same section said cap growth explains why long
+  contracts pay more, while the regression on every season (each on its own cap) leaves the coefficient at 0.87%. "9% to 20%" was typed in from the old
+  pricing. Both came out of the rewrite (2026-12-29); the share is now read from `term_quality_test.csv` (9% to 22% in the first two seasons).
 - **Don't define a term far from the finding that uses it, or load a section's opening with its details.** In the Findings
   (2026-12-23) Thomas replaced the proposed opening sentence with his own, said Section 3's introduction had too much detail (it
   should give the flow, the main player and the variables, and point to the table), and moved the definition of a contract
