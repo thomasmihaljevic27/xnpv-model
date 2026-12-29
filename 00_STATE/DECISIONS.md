@@ -4755,3 +4755,4 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 - DECISION (Thomas: "Yes, explain it"): a restricted free agent dummy is significant (-0.24% of the cap, p = 0.002) and is not adopted,
   because the discount reflects the player's bargaining position and not the worth of his performance. Stated in "Valuing Players"
   Section 2 with its cost (about 0.07% of the cap). No model code or figure changes.
+- 2026-12-29: Valuing Players Section 2 signed off for now (Thomas). Section 3 rewritten as tracked changes on the current model's figures, awaiting his read. No model change.
