@@ -4762,3 +4762,5 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   age term in the goaltender forecast (significant, p = 0.030; not in the model).
 - 2026-12-29: arbitration eligibility from a count of professional games measured against PuckPedia's mark (STANDING_FLAGS). The three
   findings hold; 27 of 646 trade-day player values change. No model change; adopting it is open for Thomas.
+- 2026-12-29: "Valuing Players" final edit in the file as tracked changes (Thomas: "Yes, all of them"). No model change. Tatar at the trade is
+  -5.41% of the cap, not -5.42% (his retained share was rounded). Contract length × forecasted WAR stays out: it moves the average contract by 0.07%.

@@ -27,7 +27,8 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. The opening and Section 1 are signed
    off (2026-12-28). Section 2 (the market value of a season) and Appendix B are in the file as tracked
    changes for him to read, on the final model since 2026-12-29. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
-   rewrite; the flow chart is redrawn last.
+   rewrite; the flow chart is redrawn last. 2026-12-29: the whole chapter is rewritten and its final edit is in the file as tracked changes.
+   Read (Thomas): accept or reject them. The arbitration eligibility paragraph (Section 3) is left to the session that switches the rule.
 4a. Done 2026-12-23: 2012-13 counts as 48 games (Thomas: "just use the correct model"); the goaltender pull is 60%. The new figures
    are tracked changes in Picks, Prospects and Findings. Left:
    - Done 2026-12-27: the star value trend's new paragraph in Valuing Draft Picks, end of Section 2, stays (Thomas: "Keep it").
