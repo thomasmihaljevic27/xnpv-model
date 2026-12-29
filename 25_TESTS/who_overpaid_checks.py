@@ -106,13 +106,17 @@ def main():
             log(f"  {scope:<18}{lab:<46}{f'{m.params[x]:+.2f} ({m.bse[x]:.2f}) p={m.pvalues[x]:.3f}':>26}"
                 f"{f'{m.params["cost"]:+.2f} ({m.bse["cost"]:.2f})':>26}")
             OUT.append({"check": "2", "scope": scope, "model": lab, "perf": m.params[x], "perf_se": m.bse[x], "perf_p": m.pvalues[x],
-                        "cost": m.params["cost"], "cost_se": m.bse["cost"], "n": len(bb)})
+                        "cost": m.params["cost"], "cost_se": m.bse["cost"], "n": len(bb), "r2": m.rsquared})
 
         def tsls(df, inst="perf_del"):
             first = sm.OLS(df["perf"], sm.add_constant(df[[inst, "cost"]])).fit()
             df = df.assign(perf_hat=first.fittedvalues)
             second = sm.OLS(df["price"], sm.add_constant(df[["perf_hat", "cost"]])).fit()
             return float(second.params["perf_hat"]), float(second.params["cost"]), float(first.params[inst]), float(first.tvalues[inst])
+        # R-squared as Stata reports it for two-stage least squares: residuals from the ACTUAL performance value, not the fitted one
+        def tsls_r2(df, inst, b, c_):
+            y, X = df["price"], np.column_stack([df["perf"], df["cost"]]); resid = y - X @ [b, c_]; resid -= resid.mean()
+            return float(1 - (resid ** 2).sum() / ((y - y.mean()) ** 2).sum())
         ids = bb["trade_id"].unique()
         by = {i: g for i, g in bb.groupby("trade_id")}
         # v1.1: also instrumented by the seasons played only, so the instrument shares no re-valuation at 2026-27 with the model
@@ -129,7 +133,7 @@ def main():
             log(f"  {'':<18}{'  resampled se; p against 0; p against a full response':<46}"
                 f"{f'({se[0]:.2f}) p={p0[0]:.4f}; p={p1[0]:.4f}':>26}{f'({se[1]:.2f}) p={p0[1]:.4f}; p={p1[1]:.4f}':>26}")
             OUT.append({"check": "2", "scope": scope, "model": lab, "perf": e[0], "perf_lo": lo[0], "perf_hi": hi[0],
-                        "cost": e[1], "cost_lo": lo[1], "cost_hi": hi[1], "first_stage": e[2], "first_t": e[3], "n": len(bb),
+                        "cost": e[1], "cost_lo": lo[1], "cost_hi": hi[1], "first_stage": e[2], "first_t": e[3], "n": len(bb), "r2": tsls_r2(bb, inst, e[0], e[1]),
                         "perf_se": se[0], "perf_p": p0[0], "perf_p_full": p1[0], "cost_se": se[1], "cost_p": p0[1], "cost_p_full": p1[1]})
     log("  (a price that follows each part in full: +1.00 on performance value, -1.00 on cost)")
     pd.DataFrame(OUT).to_csv(OUTPUT_DIR / "who_overpaid_checks.csv", index=False)
