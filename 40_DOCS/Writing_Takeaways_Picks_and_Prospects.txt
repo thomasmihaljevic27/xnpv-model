@@ -1,0 +1,137 @@
+WRITING TAKEAWAYS FROM THE PICKS AND PROSPECTS CHAT (December 15 to 17, 2026)
+
+Sources: your messages, your comments in the documents, and the edits in the 33 copies of
+Valuing Draft Picks and Valuing Prospects you saved. The chat also covered the first rounds on
+Findings.
+
+
+THE SHORT VERSION
+
+1. Say why before what. This is the correction you made most often.
+2. Shorter. 24 of the 33 copies you saved came back shorter, by about 2,500 words overall.
+3. A review that checks facts and banned words catches neither problem. The automatic check
+   cannot see order, purpose or clutter, so a document can pass it and still be hard to follow.
+
+
+1. THE STYLE YOU WANT
+
+- The reader is led. Each section opens on what is settled and the question that is left, then
+  answers it. You called this "the very structure Karl wanted".
+- A formulaic shape is fine: to find X, we use Y, because Z. "It needs to be really formulaic
+  in the way that it is being said."
+- Reason, then conclusion. On age: older players have had more time to develop, therefore their
+  production is less impressive. The draft had it backwards.
+- Plain sentences, formal words. One fact per sentence. "Selected", "declines" and "obtained
+  from", not "taken", "falls" and "come from".
+- Written by a person. Karl: "You need to write like a human writes not like an AI."
+- One paper. The chapters share terms, symbols and definitions, and follow the flow chart's
+  steps.
+
+
+2. RULES THAT MUST BE FOLLOWED
+
+Order
+- Purpose comes before the method, the data source, and the number.
+- A measure, its data and its figure appear where the model first uses them, not before.
+- The table comes before the verdict. A figure or table sits right after its first mention.
+
+Evidence
+- Every claim is shown. "We claimed higher production meant more NHL games but we never showed
+  that."
+- Every number in the text can be found in a table, including p-values.
+- A model is adopted for the reason a reader can see in the table (highest R-squared, every
+  term significant).
+- Each regression table says which row is adopted and which sample or season it shows. Its
+  rows are numbered with no gaps.
+- Both ends of every date range have a reason. Outside facts are cited where they are stated.
+
+Wording
+- One term for one thing: "draft pick" (never "pick"), "club" (never "team"), "salary cap"
+  (never "cap"), "50th overall", "controlled his rights". Market value, cost, net value and
+  NPV are four different things.
+- One symbol for one thing across all chapters.
+- "This chapter" or "this section", never "this document".
+- No first person. Models, regressions and sections do not act.
+
+
+3. WHAT YOU KEEP HAVING TO CORRECT
+
+a. Starting without the why. Nine of your messages, plus comments in the documents. "Okay, but
+   like, hold on. Why are we getting scoring from Elite Prospects?" The rule was written down
+   on December 16. The next day: "Randomly explaining NHLe before we talk about production is
+   so jarring."
+b. Clunky or excessive text. "Just spewing numbers at you." "This is so excessive." "Really
+   tough reads." "Samey."
+c. Text that grows back. You cut about 1,565 words from Valuing Prospects over 17 saved copies.
+   It ended 265 words longer than it began, because my builds in between added about 1,830.
+d. Asking for a real review. You asked for another pass at least a dozen times, and nine times
+   you pasted in someone else's notes. "It seemed much more critical than you were. I would
+   prefer this level of criticism."
+e. Being asked to sign off too early. "You asked me if section 2 should be signed off on, and
+   like clearly it was nowhere close."
+f. Leftovers after a change: a gap where regression (5) had been, a sentence on (6) that no
+   longer matched the table, "pick" after "draft pick" was agreed, the old salary cap wording
+   in five places.
+g. Unclear definitions. The age passage took three rounds of notes. The version you kept says
+   what the dummy variables group together, and then what age separates.
+
+
+4. CHANGES YOU CONSISTENTLY FAVOUR
+
+You cut:
+- numbers in the text that a table already shows
+- test names, standard errors and formula details (to a table note, or out)
+- answers to objections nobody has raised
+- rejected alternatives, unless a reader would wonder about them
+- second mentions of the same source, method or definition
+- sentences that only announce a table, and conclusions that repeat the chapter
+- tables that repeat another table
+
+You add:
+- an opening sentence that links to the last section and says what comes next
+- the missing noun ("salary cap", "draft pick", "his rights")
+- a short "because" or "therefore" between two facts
+
+You move the reason ahead of the rule, and detail into the appendix or a table note.
+
+
+5. WHERE THE WRITTEN RULES AND YOUR EDITS DISAGREE
+
+This is part of why text grows back: following the writing skill to the letter adds what you
+then cut. Each needs your decision before the skill is changed.
+
+- Tables. The skill says to walk through every column. You said "No, don't walk through table
+  5" and were fine with the Suzuki walkthrough being cut.
+  Suggested rule: say what the reader should take from the table, and no more.
+- Choices. The skill wants a reason, a cost and a check for every choice. You usually keep the
+  reason and cut the rest.
+  Suggested rule: always the reason; the cost or check only if it changes a result.
+- Look-ahead and bias. The skill wants each one argued. You removed them from Valuing
+  Prospects, and accepted one in Findings that explained a result.
+  Suggested rule: keep one only when it explains a result the reader sees.
+- Definitions. The skill says to define every term at first use in each document. You cut what
+  an earlier chapter already covers.
+  Suggested rule: define once in the thesis.
+- Out-of-sample RMSE. The skill allows it beside standard tests. Karl told you to stop using
+  it, and your note on it was "This has to go".
+  Suggested rule: ban it.
+
+Not in the skill as rules yet: "club" for "team"; "draft pick" and "salary cap" in full; one
+symbol across chapters; p-values in the text matching a table; the adopted row and the sample
+named in each table; no numbering gaps; figures placed at first mention; "chapter" for
+"document"; no large blank spaces.
+
+
+6. THE CHECK TO RUN BEFORE YOU SEE A SECTION
+
+Read it from the first sentence, knowing only what came before.
+
+ 1. Does each section and paragraph open on its purpose?
+ 2. Could a first-time reader say why each number, source and variable is there?
+ 3. Is anything used before it is introduced?
+ 4. Is every number and p-value in the text also in a table, and does it match?
+ 5. Which sentences repeat a table, another sentence or an earlier chapter? Cut them.
+ 6. Is it longer than your last copy? If so, what was added, and did you ask for it?
+ 7. Did anything you already cut or rejected come back?
+ 8. Are the old names, numbers and references gone after every change?
+ 9. Only then: the banned-word check, and the facts against the code.
