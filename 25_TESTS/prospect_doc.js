@@ -193,7 +193,8 @@ const {
 // sentences, the intercept test from prospect_intercept_check.py), and his edit to the opening.
 // v1.36 (2026-12-27): the introduction and Section 1 on Karl's comments, signed off by Thomas; D, not D0, for the draft season.
 // v1.35 (2026-12-23): the corrected model's figures (2012-13 on its 48-game schedule); no wording changed.
-const VERSION = "prospect_doc.js v1.38";
+// v1.39 (2026-12-29; Thomas: every regression table carries its observation count): Tables A4-A6 give prospect-seasons by season.
+const VERSION = "prospect_doc.js v1.39";
 const ROOT = path.resolve(__dirname, "..");
 const FIG = path.join(ROOT, "30_OUTPUT", "model_doc");
 const N = JSON.parse(fs.readFileSync(path.join(FIG, "numbers.json"), "utf8"));
@@ -376,6 +377,7 @@ function PANELS(spec) {   // one Table 5-style block per regression: its title a
     PTERMS.forEach(([k, l, d]) => { if (G5.some((g) => m.coefs[g][k])) rows.push([l, ...G5.map((g) => cc(m.coefs[g][k], d, K25))]); });
     rows.push([`R-squared (${f4(m.r2)} over all seasons)`, ...G5.map((g) => f3(m.season_r2[g]))]);
   });
+  rows.push(["Prospect-seasons", ...G5.map((g) => comma(PR.adopted[g].rows))]);   // v1.39: one sample for every panel
   return TABLE(["Term", ...G5.map((g) => SEAS[g])], rows, [2440, 1440, 1440, 1440, 1440, 1440], [1, 2, 3, 4, 5], new Set(), 15, false);   // v1.23: 7.5 pt in the appendix
 }
 const D2SYM = { S: "Star probability (β_{1})", P: "Production (β_{2})", Q: "Production squared (β_{3})", F: "Age − 18", A: "Production × (age − 18) (β_{4})", D: "Defenceman × production (β_{5})", DQ: "Defenceman × production squared" };
