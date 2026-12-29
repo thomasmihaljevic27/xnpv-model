@@ -459,7 +459,8 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 - **Don't drop nouns to make a sentence shorter.** Thomas on Section 2 of "Valuing Players" (2026-12-29), at "defencemen average 4.6% and forwards 2.8%" and
   "7.1%, compared with 2.3%": the writing "just decides that simple grammatical concepts like nouns are useless", and "You didn't say what this percentage is so I'm
   going to have to ... guess". The rule to name each figure's unit was already in the skill and was broken in a draft that had just been cut for length. Now a rule in the skill
-  (2.2) and a listed pattern in `doc_check.py` (bare_percent).
+  (2.2) and a listed pattern in `doc_check.py` (bare_percent). His own edit the same day set the other side: name the unit once a sentence, not beside
+  every figure in it (he cut the repeats from the three-characteristics paragraph).
 - **Don't offer an explanation the model's own regressions contradict, or type a figure into a text script.** The same section said cap growth explains why long
   contracts pay more, while the regression on every season (each on its own cap) leaves the coefficient at 0.87%. "9% to 20%" was typed in from the old
   pricing. Both came out of the rewrite (2026-12-29); the share is now read from `term_quality_test.csv` (9% to 22% in the first two seasons).

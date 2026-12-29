@@ -398,10 +398,11 @@ Do not over-compress prose into telegraphic fragments.
   mechanical check (2.6) lists every sentence over 30 words; each is split or kept on purpose. Never cram a
   decision, a p-value, a sample size, and a bootstrap definition into one comma-spliced sentence: split it, or
   move the technical definition to a table note.
-- **Never drop the noun.** Every percentage says what it is a percentage of, each time (*"the average cap hit is 4.6% of the salary cap
-  for defencemen and 2.8% of the salary cap for forwards"*, never *"defencemen average 4.6% and forwards 2.8%"*). A sentence does not lean on
-  *"it"*, *"them"*, *"the two"*, *"the second"*, *"that of"*, or a bare possessive (*"partway through his"*) where the noun is a sentence away: repeat the noun.
-  Length saved this way is paid for by the reader, who has to guess. A draft is cut by removing a point, never by removing its nouns.
+- **Never drop the noun.** A percentage says what it is a percentage of once in each sentence, and a second figure in the same comparison can then
+  leave it out (*"the average cap hit is 4.6% of the salary cap for defencemen and 2.8% for forwards"*). A sentence with no noun at all for its figures
+  (*"defencemen average 4.6% and forwards 2.8%"*) is wrong. A sentence also does not lean on *"it"*, *"them"*, *"the two"*, *"the second"*, *"that of"*,
+  or a bare possessive (*"partway through his"*) where the noun is a sentence away: repeat the noun. A draft is cut by removing a point, never by removing
+  its nouns.
 - **Do not shorten past clarity.** The goal is a sentence the reader cannot misread, not the shortest one.
 
 ### 2.3 Hard bans and mandatory swaps
