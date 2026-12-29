@@ -562,6 +562,21 @@ quietly tobit cap_hit war_fcst defence term rfa c.rfa#c.war_fcst c.rfa#c.defence
 lrtest adopted .
 ```
 
+A single flat amount for an RFA signing.
+
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + r*rfa + e)`
+
+```stata
+quietly tobit cap_hit war_fcst defence term rfa, ll(league_min)
+lrtest adopted .
+```
+
+The same regression with standard errors clustered by player.
+
+```stata
+tobit cap_hit war_fcst defence term rfa, ll(league_min) vce(cluster player_id)
+```
+
 A defenceman's own price per win beside the flat amount.
 
 Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + k*war_fcst*defence + e)`

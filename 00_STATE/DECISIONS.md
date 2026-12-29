@@ -4749,3 +4749,9 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   a defenceman's trade-day loss is no longer significant (p = 0.066). No rule of the finding test changed.
 - Added to two signed-off chapters on Thomas's "Yes, same pass": R-squared and club sides in Findings Table 6, prospect-seasons in Prospects
   Tables A4 to A6. PROJECT_STATE's findings table updated.
+
+### Change log, 2026-12-29 (no restricted free agent term in the market value regression)
+
+- DECISION (Thomas: "Yes, explain it"): a restricted free agent dummy is significant (-0.24% of the cap, p = 0.002) and is not adopted,
+  because the discount reflects the player's bargaining position and not the worth of his performance. Stated in "Valuing Players"
+  Section 2 with its cost (about 0.07% of the cap). No model code or figure changes.

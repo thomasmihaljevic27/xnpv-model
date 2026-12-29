@@ -295,6 +295,14 @@ estimates store adopted
 quietly tobit cap_hit war_fcst defence term rfa c.rfa#c.war_fcst c.rfa#c.defence c.rfa#c.term, ll(league_min)
 lrtest adopted .
 * Should print: LR chi2(4) = {{S16_RFA_LR}}, {{S16_RFA_P}}
+* A single flat amount for an RFA signing
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + r*rfa + e)
+quietly tobit cap_hit war_fcst defence term rfa, ll(league_min)
+lrtest adopted .
+* Should print: LR chi2(1) = {{S16_RFA1_LR}}, {{S16_RFA1_P}}
+* The same regression with standard errors clustered by player
+tobit cap_hit war_fcst defence term rfa, ll(league_min) vce(cluster player_id)
+* Should print: rfa {{S16_RFA1_B}}, {{S16_RFA1_CP}}
 * A defenceman's own price per win beside the flat amount
 * Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + k*war_fcst*defence + e)
 quietly tobit cap_hit war_fcst defence term c.war_fcst#c.defence, ll(league_min)

@@ -53,6 +53,8 @@ import sys
 import warnings
 from pathlib import Path
 
+import math
+
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -428,6 +430,7 @@ def expected_figures(fits):
     forms = {
         "S16_RFA": ([rfa, rfa * w, rfa * xd, rfa * yrs], ["is_rfa", "c.is_rfa#c.xwar", "c.is_rfa#c.is_d",
                                                            "c.is_rfa#c.term_years"]),
+        "S16_RFA1": ([rfa], ["is_rfa"]),
         "S16_DXW": ([xd * w], ["c.xwar#c.is_d"]),
         "S16_TXW": ([yrs * w], ["c.term_years#c.xwar"]),
         "S16_GRP": ([R["term_x_0to1"], R["term_x_1to2"], R["term_x_2plus"]], ["term_x_0to1", "term_x_1to2", "term_x_2plus"]),
@@ -437,6 +440,10 @@ def expected_figures(fits):
         "S16_LATE": ([late, late * w, late * xd, late * yrs], ["start_2022_on", "c.start_2022_on#c.xwar",
                                                               "c.start_2022_on#c.is_d", "c.start_2022_on#c.term_years"]),
     }
+    # the single RFA term with the clustered standard error the chapter quotes (2026-12-29)
+    t1 = tob(base_cols + [rfa], base_names + ["is_rfa"], cluster=R["player_num"])
+    E.add("S16_RFA1_B", t1.coef("is_rfa"), "{:.4f}")
+    E.p("S16_RFA1_CP", math.erfc(abs(t1.coef("is_rfa") / t1.sei("is_rfa")) / math.sqrt(2)))
     fitted = {}
     for key, (cols, names) in forms.items():
         t = tob(base_cols + cols, base_names + names)

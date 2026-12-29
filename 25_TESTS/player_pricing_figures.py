@@ -1,5 +1,6 @@
-"""player_pricing_figures.py v1.3 (2026-12-29)
+"""player_pricing_figures.py v1.4 (2026-12-29)
 v1.3: R-squared for every regression and form.
+v1.4: the single restricted free agent dummy, and how far it would move market values.
 player_pricing_figures.py v1.2 (2026-12-29)
 v1.2: adds the tests the document reports in place of AIC and BIC (see the note above them in the code).
 player_pricing_figures.py v1.1 (2026-12-28) -- the figures in Section 2 of "Valuing Players" (the market value of a season).
@@ -31,7 +32,7 @@ import skater_value_engine as SVE
 import xnpv1_price_line as XPL
 
 OUT = Path(os.environ["OUTPUT_DIR"]); DOC = OUT / "player_doc"; DOC.mkdir(exist_ok=True)
-print("player_pricing_figures.py v1.3 (2026-12-29) reads", OUT, "| skater_forecast", SF.SCRIPT_VERSION)
+print("player_pricing_figures.py v1.4 (2026-12-29) reads", OUT, "| skater_forecast", SF.SCRIPT_VERSION)
 R = {}
 # ---------------------------------------------------------------- the sample, step by step (stage3_sample's own screens, in order)
 raw = pd.read_excel(SVE.F_CONTRACT_XLSX)
@@ -88,7 +89,7 @@ assert gap <= SVE.TOL_NEW_COEF, f"GUARD: the adopted regression is not the locke
 below, rfa, late = (w < 0) * 1.0, (d.signing_status.astype(str) == "RFA").to_numpy(float), (d.start_yr >= 2022).to_numpy(float)
 R["alternatives"] = {}
 for nm, ex in (("own premium below replacement", [T * below]), ("premium x forecast", [T * w]), ("squared forecast", [w * w]), ("bend at one win", [np.maximum(w - 1, 0)]),
-               (("price per win for a defenceman", [D * w]) if FLAT else ("defenceman dummy", [D])), ("restricted free agents apart", [rfa, rfa * w, rfa * DV(w), rfa * T]), ("2022-23 on apart", [late, late * w, late * DV(w), late * T])):
+               (("price per win for a defenceman", [D * w]) if FLAT else ("defenceman dummy", [D])), ("restricted free agents apart", [rfa, rfa * w, rfa * DV(w), rfa * T]), ("restricted free agent dummy", [rfa]), ("2022-23 on apart", [late, late * w, late * DV(w), late * T])):
     f = fit(w, DV(w), T, *ex); j = np.arange(4, 4 + len(ex)); b = f["b"][j]; W = float(b @ np.linalg.solve(f["V"][np.ix_(j, j)], b))
     R["alternatives"][nm] = dict(terms=len(ex), added=[cell(f, x) for x in j], wald_p=float(stats.chi2.sf(W, len(ex))), lr=2 * (f["ll"] - M3["ll"]), lr_p=float(stats.chi2.sf(2 * (f["ll"] - M3["ll"]), len(ex))),
                                  d_aic=f["aic"] - M3["aic"], d_bic=f["bic"] - M3["bic"], coef=[float(x) for x in f["b"]], sigma=f["sigma"])
@@ -105,6 +106,10 @@ X3 = np.column_stack([np.ones(len(d)), w, DV(w), T]); p3 = e3(M3["b"], X3, M3["s
 R["own premium: mean move of a contract"] = float(np.abs(p1 - p3).mean())
 ra = R["alternatives"]["restricted free agents apart"]; p4 = e3(np.array(ra["coef"]), np.column_stack([X3, rfa, rfa * w, rfa * DV(w), rfa * T]), ra["sigma"])
 R["restricted free agents: mean move of a contract"] = dict(restricted=float(np.abs(p4 - p3)[rfa == 1].mean()), others=float(np.abs(p4 - p3)[rfa == 0].mean()), every=float(np.abs(p4 - p3).mean()))
+# v1.4 (2026-12-29; Thomas: "Yes, explain it"): the one-term split, quoted in Section 2. "others": how far the market value of a
+# contract not signed by a restricted free agent would rise with the term estimated, the cost of leaving it out.
+rd = R["alternatives"]["restricted free agent dummy"]; p5 = e3(np.array(rd["coef"]), np.column_stack([X3, rfa]), rd["sigma"])
+R["restricted free agent dummy: mean move"] = dict(restricted=float((p5 - p3)[rfa == 1].mean()), others=float((p5 - p3)[rfa == 0].mean()))
 # ---------------------------------------------------------------- raw patterns
 d["grp"] = pd.cut(d.xwar_signed, [-99, 0, .5, 1, 2, 99], right=False, labels=["below 0", "0 to 0.5", "0.5 to 1", "1 to 2", "2 or more"])
 d["len"] = pd.cut(d.length, [0, 2, 5, 9], labels=["1-2", "3-5", "6-8"]); d["pct"] = 100 * d.cap_pct; d["fit3"] = p3; d["fit2"] = e3(M2["b"], X3[:, :3], M2["sigma"])
@@ -120,7 +125,7 @@ R["1 to 2 wins by position"] = {("defence" if k else "forward"): [len(x), float(
 r2 = lambda b, *cols: float(np.corrcoef(d.pct, e3(np.asarray(b), np.column_stack([np.ones(len(d)), *cols[1:]]), cols[0]))[0, 1] ** 2)
 R["r2"] = {"1": r2(M1["b"], M1["sigma"], w), "2": r2(M2["b"], M2["sigma"], w, DV(w)), "3": r2(M3["b"], M3["sigma"], w, DV(w), T)}
 for nm, ex in (("own premium below replacement", [T * below]), ("premium x forecast", [T * w]), ("squared forecast", [w * w]), ("bend at one win", [np.maximum(w - 1, 0)]),
-               (("price per win for a defenceman", [D * w]) if FLAT else ("defenceman dummy", [D])), ("restricted free agents apart", [rfa, rfa * w, rfa * DV(w), rfa * T]), ("2022-23 on apart", [late, late * w, late * DV(w), late * T])):
+               (("price per win for a defenceman", [D * w]) if FLAT else ("defenceman dummy", [D])), ("restricted free agents apart", [rfa, rfa * w, rfa * DV(w), rfa * T]), ("restricted free agent dummy", [rfa]), ("2022-23 on apart", [late, late * w, late * DV(w), late * T])):
     R["r2"][nm] = r2(R["alternatives"][nm]["coef"], R["alternatives"][nm]["sigma"], w, DV(w), T, *ex)
 for nm, x in (("average over the contract", A), ("average x chance of playing", AP)):
     f = fit(x, DV(x), T); R["r2"][nm] = r2(f["b"], f["sigma"], x, DV(x), T)
