@@ -322,6 +322,9 @@ Where a meeting transcript or his own explanation exists, start from it and edit
   adopted term with p above 0.05 needs a stated reason or a test of dropping it.
 - **No claim without its proof.** A claim the document does not show (a figure or a table) is cut or
   shown.
+- **A procedure repeated for another group goes in a table.** When a section applies steps already explained to a second
+  group (goaltenders after skaters), a table sets each step beside the first group's version, and the text covers only the
+  steps that differ and why. The second group uses the first group's names for the same measures (*"trailing WAR"* in both).
 - **Tables and figures.** Bold every tie at the precision shown. Draw cumulative shares as a share of
   the whole group so the never-reached share is visible. Name a table's baseline by its terms in the title,
   the row, and the column, never by a shorthand.

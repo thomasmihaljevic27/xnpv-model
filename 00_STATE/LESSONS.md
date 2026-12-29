@@ -700,6 +700,16 @@ skill instead. Kept verbatim for its history (the skill holds each rule it names
 > The installed skill lives in the claude.ai plugin, so a plugin sync can overwrite the merged version
 > with the old one: after a sync, compare the installed SKILL.md with the repo copy by hash.
 
+- **2026-12-29: goaltenders written as prose, under new names.** The Goaltenders section of "Valuing Players" described each step in about 850
+  words, and called the 50/30/20 average of season WAR "average" where Section 1 calls it trailing WAR. Thomas: "This is so much text that could be
+  explained in tables" and "Why call it average when it isn't for players? Terms need to be consistent". Steps that repeat an earlier section go in a
+  side-by-side table (writing-style skill 1.3); check the earlier section's names before naming a measure.
+- **2026-12-29: a section opening that restates the procedure.** The example section opened "Each step has been applied to Pacioretty in turn, and what
+  remains is to sum his seasons ...". Thomas: "just say we can completely value the two players and compare them". Open on what the reader can now do.
+- **2026-12-29: limitations he cut.** Thomas deleted most of the limitations moved into the text the day before: the release of Bacon's figures, the
+  in-season trade, the thinner record, the low forecast for the best players, the quality behind long contracts, and retirements. Do not add them back; a limitation earns its place
+  only where the reader needs it for the choice in hand.
+
 ## Working with Thomas
 
 *Read before:* putting a question, a decision or a to-do list to Thomas, and before closing a turn.
