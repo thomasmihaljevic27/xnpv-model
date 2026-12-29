@@ -12,6 +12,8 @@ Each item below was checked against the session logs to 2026-12-23. "Item N" poi
 which is kept as written. Deadline: end of December, with Thomas's review, the changes and his sign-off inside it.
 
 **Now, the four chapters.**
+0. 2026-12-29: Picks, Prospects and Findings carry the defenceman re-lock (Findings: three findings). Thomas: send Karl the corrected Draft
+   Picks; answer whether to act on his two new comments in Valuing Players.
 1. Settle, then do (Thomas): send the Findings to Karl. Signed off 2026-12-23, then edited by Thomas (his copy of 11:47). Decide:
    Section 2's new "second source" for the draft picks' shortfall (a pick does not perform itself, its value comes from the
    player): that is how a pick is valued on both measures, so it does not explain a gap between them. Then carry his four edited

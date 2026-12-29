@@ -4742,3 +4742,10 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   significant from D+1 on (t = 3.2, 3.0, 3.5 and 3.2 at D+1, D+2, D+3 and D+4 or later; not at the draft, t = 1.1, as before).
 - CODE: `skater_forward_projection.py`, `rfa_terminal_value.py`, `pick_curve.py` v1.13, `backtest.py` v1.11, `xnpv1_price_line.py` v2.4
   (its re-run gives the lock back, gap 1.6e-10).
+
+### Change log, 2026-12-29 (the three written chapters on the defenceman re-lock)
+
+- Draft Picks, Prospects and Findings carry the figures of the re-locked model (`30_OUTPUT/_model_2026-12-29`). Findings has three findings:
+  a defenceman's trade-day loss is no longer significant (p = 0.066). No rule of the finding test changed.
+- Added to two signed-off chapters on Thomas's "Yes, same pass": R-squared and club sides in Findings Table 6, prospect-seasons in Prospects
+  Tables A4 to A6. PROJECT_STATE's findings table updated.
