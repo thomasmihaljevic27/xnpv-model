@@ -64,7 +64,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "backtest.py v1.10 (2026-12-18)"   # v1.10: contracts read through contracts_2017.contracts_for (a hand-entered contract where no page lists one); v1.9: the stop-at-flip sensitivity (XNPV_STOP_AT_FLIP; unset, no change); v1.8: the clause group from clause_fill.clause_set (the spine, then CapWages); the seller group for just picks and prospects (Thomas); v1.7: the prospect model's defenceman x production (prospect_values v1.13); v1.6: goaltenders on contract_npv v3.4 (own line with term, age term, chance of playing by season ahead); v1.5: the Game Value check (XNPV_OUTCOME_METRIC), wins delivered; v1.4: LTIR relief; v1.3: "UFA no QO" known only after the decision; v1.2: seasons after a buyout; v1.1: the ledger's spelling when the spine's has no WAR rows
+SCRIPT_VERSION = "backtest.py v1.11 (2026-12-29)"   # v1.11: a defenceman priced a flat amount above a forward (Thomas: "Switch it"); v1.10: contracts read through contracts_2017.contracts_for (a hand-entered contract where no page lists one); v1.9: the stop-at-flip sensitivity (XNPV_STOP_AT_FLIP; unset, no change); v1.8: the clause group from clause_fill.clause_set (the spine, then CapWages); the seller group for just picks and prospects (Thomas); v1.7: the prospect model's defenceman x production (prospect_values v1.13); v1.6: goaltenders on contract_npv v3.4 (own line with term, age term, chance of playing by season ahead); v1.5: the Game Value check (XNPV_OUTCOME_METRIC), wins delivered; v1.4: LTIR relief; v1.3: "UFA no QO" known only after the decision; v1.2: seasons after a buyout; v1.1: the ledger's spelling when the spine's has no WAR rows
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contract_npv as CN                                     # noqa: E402  the engine, goalie line and hazard
@@ -115,10 +115,10 @@ def log(s=""):
 
 # ---- prices ----------------------------------------------------------------------------------------------------------
 def line(w, gk, pos, term):
-    """The contract line (cap share): goalies' line, or skaters' with the defence slope and the term premium."""
+    """The contract line (cap share): goalies' line, or skaters' with the flat amount for a defenceman and the term premium."""
     if gk:
         return CN.goalie_line(w, term)                  # v1.6: the goaltender line, with its term (one year here)
-    return ALPHA + (BETA_D if pos == "D" else BETA_F) * w + GAMMA * term
+    return ALPHA + SFP.defence_intercept(pos) + (BETA_D if pos == "D" else BETA_F) * w + GAMMA * term
 
 
 def played_value(w82, gp, y, gk, pos, term):

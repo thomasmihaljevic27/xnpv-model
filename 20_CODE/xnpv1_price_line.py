@@ -14,7 +14,7 @@ v2.0 (2026-10-05, plan of record step 6; 00_STATE/MODEL_DIRECTIVES.md directives
     the start year's page, which for a deal signed before its start reads seasons played after the
     pen moved (30% of this sample in the 2026-09-14 audit).
     DIRECTIVE 4 (details settled 2026-10-05): contract length enters as ONE linear term in years,
-    cap share = alpha + (beta + beta_d_add x defence) x forecast wins + gamma_term x years, the same
+    cap share = alpha + alpha_d_add x defence + beta x forecast wins + gamma_term x years, the same
     left-censored fit; no RFA terms (the RFA/UFA question is the step 7 specification test).
     Four fits on the same rows, so each directive is scored alone and together: start-dated without
     term (v1.x's specification on today's forecast), signing-dated without term (directive 5 alone;
@@ -86,7 +86,7 @@ from scipy import stats
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import skater_value_engine as SVE
 
-SCRIPT_VERSION = "2.3"   # 2.3 (2026-10-19): each contract's first season from contract_source.contract_terms
+SCRIPT_VERSION = "2.4"   # 2.4 (2026-12-29, Thomas: "Switch it"): the defence term is a flat amount (a dummy), not a price per win; 2.3 (2026-10-19): each contract's first season from contract_source.contract_terms
 # The Stage 3 contract sample. v2.2 (2026-10-14, Thomas: "Re-lock"): with the name crosswalk
 # (war_name_crosswalk.py) the sample gains the 29 contracts whose PuckPedia and WAR spellings differ
 # (Dadonov, Beniers, Peterka ...). v2.0-v2.1 recorded 2349, "282f608a7ac9" (the crosswalk-off sample).
@@ -181,27 +181,36 @@ def fit_censored(cap_pct, X, floor_pct):
                 converged=bool(np.max(np.abs(grad)) < 1e-3), grad_max=float(np.max(np.abs(grad))))
 
 
-def design(d, xcol, term):
-    """The columns after the intercept: forecast wins, defence x wins (, years of term)."""
-    cols = [d[xcol].to_numpy(float), d["is_d"].to_numpy(float) * d[xcol].to_numpy(float)]
+def design(d, xcol, term, defence="flat"):
+    """The columns after the intercept: forecast wins, the defence term (, years of term). The defence term is a dummy (v2.4, the
+    model's: a flat amount) or, with defence="per win", the dummy x wins (v1.0 to v2.3, and the engine's Stage 3 form)."""
+    D = d["is_d"].to_numpy(float)
+    cols = [d[xcol].to_numpy(float), D if defence == "flat" else D * d[xcol].to_numpy(float)]
     if term:
         cols.append(d["length"].to_numpy(float))
     return np.column_stack(cols)
 
 
-def as_line(f, term):
+def as_line(f, term, defence="flat"):
     c = f["coef"]
-    out = dict(alpha=float(c[0]), beta=float(c[1]), beta_d_add=float(c[2]), sigma=f["sigma"],
+    flat = defence == "flat"
+    out = dict(alpha=float(c[0]), beta=float(c[1]), beta_d_add=0.0 if flat else float(c[2]), alpha_d_add=float(c[2]) if flat else 0.0, sigma=f["sigma"],
                converged=f["converged"], grad_max=f["grad_max"])
     out["gamma_term"] = float(c[3]) if term else 0.0
     return out
 
 
+def line_mu(line, d, xcol):
+    """The line's market value (cap share) for each row, whichever defence term it carries."""
+    D = d["is_d"].to_numpy(float)
+    return (line["alpha"] + line.get("alpha_d_add", 0.0) * D + (line["beta"] + line["beta_d_add"] * D) * d[xcol].to_numpy(float)
+            + line["gamma_term"] * d["length"].to_numpy(float))
+
+
 def loglik(line, d, xcol):
     """The censored log-likelihood at a line, in cap-share units (comparable across lines on the
     same rows and outcome)."""
-    mu = (line["alpha"] + (line["beta"] + line["beta_d_add"] * d["is_d"].to_numpy(float)) * d[xcol].to_numpy(float)
-          + line["gamma_term"] * d["length"].to_numpy(float))
+    mu = line_mu(line, d, xcol)
     s = line["sigma"]; cap_ = d["cap_pct"].to_numpy(float); fl = d["floor_pct"].to_numpy(float)
     cens = cap_ <= fl + 1e-12
     return float(np.where(cens, stats.norm.logcdf((fl - mu) / s),
@@ -209,8 +218,7 @@ def loglik(line, d, xcol):
 
 
 def expected_cap_line(line, d, xcol):
-    mu = (line["alpha"] + (line["beta"] + line["beta_d_add"] * d["is_d"].to_numpy(float)) * d[xcol].to_numpy(float)
-          + line["gamma_term"] * d["length"].to_numpy(float))
+    mu = line_mu(line, d, xcol)
     s = line["sigma"]; fl = d["floor_pct"].to_numpy(float)
     z = (fl - mu) / s
     return fl * stats.norm.cdf(z) + mu * (1 - stats.norm.cdf(z)) + s * stats.norm.pdf(z)
@@ -263,7 +271,7 @@ def run(sk, fc, cap):
 
     # ---- 3. four fits on the same rows ------------------------------------------------------
     chk = fit_line(d, "xwar_start")
-    mine = as_line(fit_censored(d["cap_pct"], design(d, "xwar_start", False), d["floor_pct"]), False)
+    mine = as_line(fit_censored(d["cap_pct"], design(d, "xwar_start", False, "per win"), d["floor_pct"]), False, "per win")   # the engine's own form
     gap = max(abs(chk[k] - mine[k]) for k in ("alpha", "beta", "beta_d_add"))
     assert gap < 1e-7, f"the general fitter does not reproduce the engine's fit (gap {gap:.1e})"
     log(f"\n[3] four fits, same {len(d):,} contracts (the general fitter reproduces the engine's fit, gap {gap:.1e}):")
@@ -277,7 +285,7 @@ def run(sk, fc, cap):
         fits[name] = ln
         log(f"  {name}")
         log(f"    alpha {ln['alpha']:.10f}  beta_F {ln['beta']:.10f} (${ln['beta'] * cap / 1e6:.3f}M per win)  "
-            f"beta_D_add {ln['beta_d_add']:.10f} (defence ${(ln['beta'] + ln['beta_d_add']) * cap / 1e6:.3f}M per win)")
+            f"alpha_D_add {ln['alpha_d_add']:.10f} (a defenceman ${ln['alpha_d_add'] * cap / 1e6:.3f}M a season above a forward)")
         if term:
             log(f"    gamma_term {ln['gamma_term']:.10f}  (${ln['gamma_term'] * cap / 1e6:.3f}M a season per year of term)")
         log(f"    sigma {ln['sigma']:.8f}  log-likelihood {ln['loglik']:,.1f}  converged {ln['converged']} "
@@ -343,7 +351,7 @@ def main():
 
     # ---- 6. write, and the guard against a lock made by this version --------------------------
     def pack(line):
-        return dict(alpha=line["alpha"], beta=line["beta"], beta_d_add=line["beta_d_add"],
+        return dict(alpha=line["alpha"], beta=line["beta"], beta_d_add=line["beta_d_add"], alpha_d_add=line["alpha_d_add"],
                     gamma_term=line["gamma_term"], sigma=line["sigma"], n=int(len(d)), rows_fingerprint=fp)
     out = dict(model="xNPV 1", skater_forecast_version=SF.SCRIPT_VERSION, script=f"xnpv1_price_line.py v{SCRIPT_VERSION}",
                fit_on="xNPV 1 WAR if he plays, contract's first season, forecast dated at the signing",
@@ -353,7 +361,7 @@ def main():
     if lock is not None and "gamma_term" in lock and lock_free is not None:
         bad = []
         for nm, got, lk in (("term-in", tin, lock), ("term-free", free, lock_free)):
-            gaps = max(abs(got[k] - lk[k]) for k in ("alpha", "beta", "beta_d_add", "gamma_term"))
+            gaps = max(abs(got[k] - lk.get(k, 0.0)) for k in ("alpha", "beta", "beta_d_add", "alpha_d_add", "gamma_term"))
             same = got["converged"] and gaps <= SVE.TOL_NEW_COEF and len(d) == lk["n"] and fp == lk["rows_fingerprint"]
             log(f"\n[guard] {nm} against the lock: n {len(d)} (locked {lk['n']}), fingerprint {fp} "
                 f"(locked {lk['rows_fingerprint']}), largest gap {gaps:.1e}: {'PASS' if same else 'GUARD FAILED'}")
@@ -366,7 +374,7 @@ def main():
             "forecast): not comparable; this run's lines replace it once Thomas locks them.")
     log("\n[6] to lock, in skater_forward_projection.py:")
     for nm, line in (("XNPV1_RATE", tin), ("XNPV1_RATE_TERM_FREE", free)):
-        log(f"    {nm} = dict(alpha={line['alpha']:.10f}, beta={line['beta']:.10f}, beta_d_add={line['beta_d_add']:.10f},")
+        log(f"    {nm} = dict(alpha={line['alpha']:.10f}, beta={line['beta']:.10f}, beta_d_add=0.0, alpha_d_add={line['alpha_d_add']:.10f},")
         log(f"        gamma_term={line['gamma_term']:.10f}, n={len(d)}, sigma={line['sigma']:.8f}, rows_fingerprint=\"{fp}\")")
     (OUTPUT_DIR / "xnpv1_price_line_log.txt").write_text("\n".join(LOG) + "\n", encoding="utf-8")
     log(f"\nwritten: {OUTPUT_DIR / 'xnpv1_price_line_log.txt'} and {OUTPUT_DIR / 'xnpv1_price_line.json'}")

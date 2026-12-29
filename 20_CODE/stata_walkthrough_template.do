@@ -255,88 +255,93 @@ label variable war_fcst_term_avg "Forecast WAR if he plays, averaged over the co
 label variable war_exp_term_avg "war_fcst_term_avg with each season x his chance of playing"
 
 * ---- STEP 13. The skater price line ---------------------------------------------------------------------------------
-* Cap hit (cap_hit) on forecast WAR at the signing (war_fcst), a defenceman's extra per win, and years of term. It is a
+* Cap hit (cap_hit) on forecast WAR at the signing (war_fcst), a flat amount for a defenceman, and years of term. It is a
 * tobit, censored below at the league minimum (league_min): a contract at the minimum says only that his market price was
 * at or below it.
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + e)   (the adopted price line)
-tobit cap_hit war_fcst c.war_fcst#c.defence term, ll(league_min)
-* Should print: war_fcst {{S14_W}} ({{S14_WSE}}); c.war_fcst#c.defence {{S14_D}} ({{S14_DSE}}); term {{S14_T}} ({{S14_TSE}});
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + e)   (the adopted price line)
+tobit cap_hit war_fcst defence term, ll(league_min)
+* Should print: war_fcst {{S14_W}} ({{S14_WSE}}); defence {{S14_D}} ({{S14_DSE}}); term {{S14_T}} ({{S14_TSE}});
 *               _cons {{S14_C}} ({{S14_CSE}}); sigma {{S14_SIG}}; log likelihood {{S14_LL}};
 *               {{S14_N}} observations, {{S14_CENS}} left-censored
 * The same with standard errors clustered by player (the document's table):
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + e)
-tobit cap_hit war_fcst c.war_fcst#c.defence term, ll(league_min) vce(cluster player_id)
-* Should print: s.e. war_fcst {{S14_WCSE}}; c.war_fcst#c.defence {{S14_DCSE}}; term {{S14_TCSE}}; _cons {{S14_CCSE}}
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + e)
+tobit cap_hit war_fcst defence term, ll(league_min) vce(cluster player_id)
+* Should print: s.e. war_fcst {{S14_WCSE}}; defence {{S14_DCSE}}; term {{S14_TCSE}}; _cons {{S14_CCSE}}
 
-* ---- STEP 14. The price line built up: wins, then the defence slope, then term --------------------------------------
+* ---- STEP 14. The price line built up: wins, then the flat amount for a defenceman, then term --------------------------------------
 * Equation: cap_hit = max(league_min, a + b*war_fcst + e)
 quietly tobit cap_hit war_fcst, ll(league_min)
 estimates store wins
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + e)
+quietly tobit cap_hit war_fcst defence, ll(league_min)
 estimates store defence
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + e)
+quietly tobit cap_hit war_fcst defence term, ll(league_min)
 estimates store adopted
 lrtest wins defence
 * Should print: LR chi2(1) = {{S15_DEF_LR}}, {{S15_DEF_P}}
 lrtest defence adopted
 * Should print: LR chi2(1) = {{S15_TERM_LR}}, {{S15_TERM_P}}
 * (log likelihoods: wins {{S15_LLW}}, + defence {{S15_LLWD}}, + term {{S14_LL}})
-* The line without term is the term-free line, the sensitivity: war_fcst {{S15_FW}}, c.war_fcst#c.defence {{S15_FD}}
+* The line without term is the term-free line, the sensitivity: war_fcst {{S15_FW}}, defence {{S15_FD}}
 
 * ---- STEP 15. Other forms of the price line, each against the adopted one ---------------------------------------------
 * Fit the adopted line (not printed) and save it as "adopted": every test below compares with it.
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + e)
+quietly tobit cap_hit war_fcst defence term, ll(league_min)
 estimates store adopted
-* A separate line for restricted free agents (intercept, both slopes and term)
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + r0*rfa + r1*rfa*war_fcst + r2*rfa*war_fcst*defence + r3*rfa*term + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term rfa c.rfa#c.war_fcst c.rfa#c.war_fcst#c.defence c.rfa#c.term, ll(league_min)
+* A separate line for restricted free agents (intercept, price per win, flat amount and term)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + r0*rfa + r1*rfa*war_fcst + r2*rfa*defence + r3*rfa*term + e)
+quietly tobit cap_hit war_fcst defence term rfa c.rfa#c.war_fcst c.rfa#c.defence c.rfa#c.term, ll(league_min)
 lrtest adopted .
 * Should print: LR chi2(4) = {{S16_RFA_LR}}, {{S16_RFA_P}}
+* A defenceman's own price per win beside the flat amount
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + k*war_fcst*defence + e)
+quietly tobit cap_hit war_fcst defence term c.war_fcst#c.defence, ll(league_min)
+lrtest adopted .
+* Should print: LR chi2(1) = {{S16_DXW_LR}}, {{S16_DXW_P}}
 * The term premium times the forecast
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + k*term*war_fcst + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term c.term#c.war_fcst, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + k*term*war_fcst + e)
+quietly tobit cap_hit war_fcst defence term c.term#c.war_fcst, ll(league_min)
 lrtest adopted .
 * Should print: LR chi2(1) = {{S16_TXW_LR}}, {{S16_TXW_P}}
 * A term premium for each forecast group (below 0, 0 to 1, 1 to 2, 2 or more wins)
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + g1*term_war0to1 + g2*term_war1to2 + g3*term_war2plus + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term term_war0to1 term_war1to2 term_war2plus, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + g1*term_war0to1 + g2*term_war1to2 + g3*term_war2plus + e)
+quietly tobit cap_hit war_fcst defence term term_war0to1 term_war1to2 term_war2plus, ll(league_min)
 estimates store groups
 lrtest adopted groups
 * Should print: LR chi2(3) = {{S16_GRP_LR}}, {{S16_GRP_P}}
 * One step: a different premium below replacement level only
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + g0*term_war0plus + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term term_war0plus, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + g0*term_war0plus + e)
+quietly tobit cap_hit war_fcst defence term term_war0plus, ll(league_min)
 estimates store onestep
 lrtest adopted onestep
 * Should print: LR chi2(1) = {{S16_STEP_LR}}, {{S16_STEP_P}}
 lrtest onestep groups
 * Should print: LR chi2(2) = {{S16_GVS_LR}}, {{S16_GVS_P}} (the groups add nothing to the one step)
 * A squared forecast
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + q*war_fcst^2 + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term c.war_fcst#c.war_fcst, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + q*war_fcst^2 + e)
+quietly tobit cap_hit war_fcst defence term c.war_fcst#c.war_fcst, ll(league_min)
 lrtest adopted .
 * Should print: LR chi2(1) = {{S16_SQ_LR}}, {{S16_SQ_P}}
 * A bend at one forecast win (war_fcst_over1 = forecast above one win, zero below)
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + k*war_fcst_over1 + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term war_fcst_over1, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + k*war_fcst_over1 + e)
+quietly tobit cap_hit war_fcst defence term war_fcst_over1, ll(league_min)
 lrtest adopted .
 * Should print: LR chi2(1) = {{S16_BEND_LR}}, {{S16_BEND_P}}
 * A separate line for contracts starting 2022-23 to 2025-26
-* Equation: cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + s0*start_2022plus + s1*start_2022plus*war_fcst + s2*start_2022plus*war_fcst*defence + s3*start_2022plus*term + e)
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term start_2022plus c.start_2022plus#c.war_fcst c.start_2022plus#c.war_fcst#c.defence c.start_2022plus#c.term, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + s0*start_2022plus + s1*start_2022plus*war_fcst + s2*start_2022plus*defence + s3*start_2022plus*term + e)
+quietly tobit cap_hit war_fcst defence term start_2022plus c.start_2022plus#c.war_fcst c.start_2022plus#c.defence c.start_2022plus#c.term, ll(league_min)
 lrtest adopted .
 * Should print: LR chi2(4) = {{S16_LATE_LR}}, {{S16_LATE_P}}
 
 * ---- STEP 16. Pricing on the forecast over the whole term (tested, not adopted) ---------------------------------------
 * Not nested in the adopted line, so compare log likelihoods (higher fits better): adopted {{S14_LL}}
-* Equation: cap_hit = max(league_min, a + b*war_fcst_term_avg + d*war_fcst_term_avg*defence + g*term + e)
-tobit cap_hit war_fcst_term_avg c.war_fcst_term_avg#c.defence term, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_fcst_term_avg + d*defence + g*term + e)
+tobit cap_hit war_fcst_term_avg defence term, ll(league_min)
 * Should print: log likelihood {{S17_AVG}} (term average of WAR if he plays; war_fcst_term_avg {{S17_AVG_W}})
-* Equation: cap_hit = max(league_min, a + b*war_exp_term_avg + d*war_exp_term_avg*defence + g*term + e)
-tobit cap_hit war_exp_term_avg c.war_exp_term_avg#c.defence term, ll(league_min)
+* Equation: cap_hit = max(league_min, a + b*war_exp_term_avg + d*defence + g*term + e)
+tobit cap_hit war_exp_term_avg defence term, ll(league_min)
 * Should print: log likelihood {{S17_EXP}} (term average times the chance of playing; {{S17_EXP_W}})
 
 * ---- STEP 17. The goaltender price line ------------------------------------------------------------------------------
@@ -374,33 +379,36 @@ label variable age_minus27_season "Age in the season forecast - 27.22"
 label variable age_minus27_season_sq "age_minus27_season squared"
 label variable under_contract "1 if a contract signed by July 1 covers that season"
 label variable pre_2018 "1 for seasons before 2018-19, which the contract data cannot see"
-* Built up one term at a time: his trailing games share; + seasons since debut; + age and age squared; + trailing WAR
+* Built up one term at a time: his trailing games share; + age and age squared; + trailing WAR
 * Equation: gp_share = a + b1*gp_share_trail + e
 quietly regress gp_share gp_share_trail if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
 display e(r2)
-* Equation: gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + e
-quietly regress gp_share gp_share_trail seasons_since_debut if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
+* Equation: gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + e
+quietly regress gp_share gp_share_trail age_minus27 age_minus27_sq if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
 display e(r2)
-* Equation: gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + b3*age_minus27 + b4*age_minus27_sq + e
-quietly regress gp_share gp_share_trail seasons_since_debut age_minus27 age_minus27_sq if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
-display e(r2)
-* Equation: gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + b3*age_minus27 + b4*age_minus27_sq + b5*war_trail + e   (the adopted games share)
-regress gp_share gp_share_trail seasons_since_debut age_minus27 age_minus27_sq war_trail if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
+* Equation: gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + b4*war_trail + e   (the adopted games share)
+regress gp_share gp_share_trail age_minus27 age_minus27_sq war_trail if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
 * Should print: R-squared at each step {{S19_BUILD}}; the adopted regression (the last):
-*               gp_share_trail {{S19_TR_GP_SHARE}}; seasons_since_debut {{S19_EXP_SEASONS}}; age_minus27 {{S19_AGE_C}};
+*               gp_share_trail {{S19_TR_GP_SHARE}}; age_minus27 {{S19_AGE_C}};
 *               age_minus27_sq {{S19_AGE_C2}}; war_trail {{S19_TW_WAR}}; _cons {{S19__CONS}}; {{S19_N}} observations; R-squared {{S19_R2}}
 * Each season ahead, 0 to 5 (Appendix A):
 forvalues s = 0/5 {
-    * Equation: gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + b3*age_minus27 + b4*age_minus27_sq + b5*war_trail + e
-    regress gp_share gp_share_trail seasons_since_debut age_minus27 age_minus27_sq war_trail if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
+    * Equation: gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + b4*war_trail + e
+    regress gp_share gp_share_trail age_minus27 age_minus27_sq war_trail if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
 }
 * Should print: R-squared by season ahead {{S19_R2_BY_H}}
 * The defenceman term the model dropped, added back in each season ahead:
 forvalues s = 0/5 {
-    * Equation: gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + b3*age_minus27 + b4*age_minus27_sq + b5*war_trail + b6*defence + e
-    regress gp_share gp_share_trail seasons_since_debut age_minus27 age_minus27_sq war_trail defence if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
+    * Equation: gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + b4*war_trail + b5*defence + e
+    regress gp_share gp_share_trail age_minus27 age_minus27_sq war_trail defence if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
 }
 * Should print: defence p by season ahead {{S19_DEF_P}}
+* Seasons since debut, the other term the model dropped, added back in each season ahead:
+forvalues s = 0/5 {
+    * Equation: gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + b4*war_trail + b5*seasons_since_debut + e
+    regress gp_share gp_share_trail age_minus27 age_minus27_sq war_trail seasons_since_debut if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
+}
+* Should print: seasons_since_debut p by season ahead {{S19_EXP_P}}
 
 * ---- STEP 19. The skater chance of playing, on the 2025-26 page -------------------------------------------------------
 * A logit: did he play one NHL game or more in the season (played)?

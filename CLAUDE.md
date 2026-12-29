@@ -116,9 +116,11 @@ stops the run. Finished tests in `25_TESTS/` that build `NPVEngine` on xNPV 0, o
 `50_REBUILD/`, reproduce their recorded results only from a checkout of 7f91f0e.
 
 xNPV 1's seasons and control years are priced by `skater_forward_projection.price_constants()`. It returns
-`XNPV1_RATE` (the term-in line, re-locked 2026-10-20 on contracts dated one way; `XNPV1_RATE_TERM_FREE` beside it as the sensitivity); set to
+`XNPV1_RATE` (the term-in line, re-locked 2026-12-29; `XNPV1_RATE_TERM_FREE` beside it as the sensitivity). Its alpha is a forward's: a
+defenceman is priced a flat amount above it (`defence_intercept(posgrp)`, Thomas 2026-12-29: "Switch it"), which every place that prices
+a skater season adds, because `price_constants()` does not carry it. Set to
 None, it falls back to Stage 3, and every row's `price_line` column says which line priced it ("provisional"
-means Stage 3). Both come from `python 20_CODE/xnpv1_price_line.py` v2.3: the Stage 3 specification re-fitted
+means Stage 3). Both come from `python 20_CODE/xnpv1_price_line.py` v2.4: the Stage 3 sample re-fitted
 on xNPV 1's forecast dated at each contract's signing (directive 5), with a linear term for contract length
 (directive 4). Each re-run must give the lock back (its reproduction guard). The pick curve (`pick_curve.py`)
 prices delivered wins on `XNPV1_RATE` at one year of term (open decision 3). The D14(c) qualify rates are

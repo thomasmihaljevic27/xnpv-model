@@ -34,7 +34,7 @@ ONE DRAFTED PLAYER'S SURPLUS (classes 2007-2017, every selection, all positions)
   3. VALUE of a season played: the delivered-win price on the contract line,
      max(alpha + beta x WAR + gamma_term x 1, league minimum) as a share of
      that season's cap (skaters: skater_forward_projection.price_constants(),
-     XNPV1_RATE, defence slope for D, every season priced as a one-year deal);
+     XNPV1_RATE, the flat amount for D, every season priced as a one-year deal);
      goalies: max(alpha_G + beta_G x WAR, league minimum) on the goalie line
      (contract_npv, recovered from the goalie spine; no term).
   4. SHORT SEASONS: WAR in 2012-13, 2019-20, 2020-21 scaled to 82 games
@@ -111,7 +111,7 @@ come before it.
     50/30/20 trailing WAR: his last three seasons before it, 50/30/20 with the most recent first,
     over seasons with an NHL game (rescaled over the seasons he has), each season's WAR as delivered
     (short seasons to 82 games), priced on the same line as his value (skaters: the contract line,
-    one year of term, defence slope; goalies: the goalie line), floored at the league minimum.
+    one year of term, the flat amount for a defenceman; goalies: the goalie line), floored at the league minimum.
   * The next qualifying offer is computed on what he was paid (the arbitration price when higher),
     as the CBA computes it on the prior salary. A season with no NHL game pays the qualifying offer.
 
@@ -139,7 +139,7 @@ import pandas as pd
 import statsmodels.api as sm
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_curve.py v1.12 (2026-11-11)"   # v1.12: the rights rule reads the trade ledger carried to March 2026 (trades_extended.db), so a draftee traded after 2022-03-28 is no longer counted as lost for nothing (Thomas: "Yes, switch"); v1.11: goaltenders on their own line at one year of term (contract_npv v3.4); the two Matt Murrays apart; v1.10: later drafts priced for the back-test; v1.9: signed by the drafting club kept; v1.8: CBA age on the calendar
+SCRIPT_VERSION = "pick_curve.py v1.13 (2026-12-29)"   # v1.13: a defenceman priced a flat amount above a forward (Thomas: "Switch it"); v1.12: the rights rule reads the trade ledger carried to March 2026 (trades_extended.db), so a draftee traded after 2022-03-28 is no longer counted as lost for nothing (Thomas: "Yes, switch"); v1.11: goaltenders on their own line at one year of term (contract_npv v3.4); the two Matt Murrays apart; v1.10: later drafts priced for the back-test; v1.9: signed by the drafting club kept; v1.8: CBA age on the calendar
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import skater_forward_projection as sfp          # noqa: E402  skater price line, cap and minimum tables
@@ -339,7 +339,7 @@ def price(row, s, last, signing=True, forecast_arb=True, record=False, state=Non
     n_elc = 3 if age <= 21 else 2 if age <= 23 else 1
     beta = BETA_D if row["position"] == "D" else BETA_F
     # v1.11: a delivered goaltender season on the goaltender line at one year of term, as a skater's on his
-    line = (lambda w: cnpv.goalie_line(w, 1)) if row["is_goalie"] else (lambda w: ALPHA + beta * w + GAMMA * 1)
+    line = (lambda w: cnpv.goalie_line(w, 1)) if row["is_goalie"] else (lambda w: ALPHA + sfp.defence_intercept(row["position"]) + beta * w + GAMMA * 1)
     need = ARB_NEED(age)
     ck = None if (row["is_goalie"] or not forecast_arb) else career_of(row, s)
     prior, tot, war_tot = None, 0.0, 0.0

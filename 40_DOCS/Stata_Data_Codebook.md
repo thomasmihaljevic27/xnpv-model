@@ -483,20 +483,20 @@ import delimited using "price_line_skaters.csv", clear
 
 ### 13. The skater price line
 
-Tobit of cap hit on forecast WAR, a defenceman's extra per forecast win, and years of term; floor at the league minimum.
+Tobit of cap hit on forecast WAR, a flat amount for a defenceman, and years of term; floor at the league minimum.
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + e)` (the adopted price line)
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + e)` (the adopted price line)
 
 ```stata
-tobit cap_hit war_fcst c.war_fcst#c.defence term, ll(league_min)
+tobit cap_hit war_fcst defence term, ll(league_min)
 ```
 
 The same, with standard errors clustered by player.
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + e)`
 
 ```stata
-tobit cap_hit war_fcst c.war_fcst#c.defence term, ll(league_min) vce(cluster player_id)
+tobit cap_hit war_fcst defence term, ll(league_min) vce(cluster player_id)
 ```
 
 ### 14. The price line built up
@@ -510,21 +510,21 @@ quietly tobit cap_hit war_fcst, ll(league_min)
 estimates store wins
 ```
 
-Add a defenceman's extra per win; save as "defence".
+Add the flat amount for a defenceman; save as "defence".
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence, ll(league_min)
+quietly tobit cap_hit war_fcst defence, ll(league_min)
 estimates store defence
 ```
 
 Add years of term (the adopted line); save as "adopted".
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term, ll(league_min)
+quietly tobit cap_hit war_fcst defence term, ll(league_min)
 estimates store adopted
 ```
 
@@ -546,47 +546,56 @@ Each fits the adopted line plus one change, then tests whether the change improv
 
 Fit the adopted line (not printed) and save it as "adopted": every test below compares with it.
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term, ll(league_min)
+quietly tobit cap_hit war_fcst defence term, ll(league_min)
 estimates store adopted
 ```
 
-A separate line for RFA signings: their own intercept, price per win, defence extra and term premium.
+A separate line for RFA signings: their own intercept, price per win, flat amount for a defenceman and term premium.
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + r0*rfa + r1*rfa*war_fcst + r2*rfa*war_fcst*defence + r3*rfa*term + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + r0*rfa + r1*rfa*war_fcst + r2*rfa*defence + r3*rfa*term + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term rfa c.rfa#c.war_fcst c.rfa#c.war_fcst#c.defence c.rfa#c.term, ll(league_min)
+quietly tobit cap_hit war_fcst defence term rfa c.rfa#c.war_fcst c.rfa#c.defence c.rfa#c.term, ll(league_min)
+lrtest adopted .
+```
+
+A defenceman's own price per win beside the flat amount.
+
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + k*war_fcst*defence + e)`
+
+```stata
+quietly tobit cap_hit war_fcst defence term c.war_fcst#c.defence, ll(league_min)
 lrtest adopted .
 ```
 
 A term premium that changes with the forecast (term x forecast WAR).
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + k*term*war_fcst + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + k*term*war_fcst + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term c.term#c.war_fcst, ll(league_min)
+quietly tobit cap_hit war_fcst defence term c.term#c.war_fcst, ll(league_min)
 lrtest adopted .
 ```
 
 A term premium for each forecast group (below 0, 0 to 1, 1 to 2, 2 or more wins); save as "groups".
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + g1*term_war0to1 + g2*term_war1to2 + g3*term_war2plus + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + g1*term_war0to1 + g2*term_war1to2 + g3*term_war2plus + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term term_war0to1 term_war1to2 term_war2plus, ll(league_min)
+quietly tobit cap_hit war_fcst defence term term_war0to1 term_war1to2 term_war2plus, ll(league_min)
 estimates store groups
 lrtest adopted groups
 ```
 
 One premium below replacement level (forecast under 0) and another above; save as "onestep".
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + g0*term_war0plus + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + g0*term_war0plus + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term term_war0plus, ll(league_min)
+quietly tobit cap_hit war_fcst defence term term_war0plus, ll(league_min)
 estimates store onestep
 lrtest adopted onestep
 ```
@@ -599,28 +608,28 @@ lrtest onestep groups
 
 Forecast WAR squared.
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + q*war_fcst^2 + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + q*war_fcst^2 + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term c.war_fcst#c.war_fcst, ll(league_min)
+quietly tobit cap_hit war_fcst defence term c.war_fcst#c.war_fcst, ll(league_min)
 lrtest adopted .
 ```
 
 A different price per win above one forecast win.
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + k*war_fcst_over1 + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + k*war_fcst_over1 + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term war_fcst_over1, ll(league_min)
+quietly tobit cap_hit war_fcst defence term war_fcst_over1, ll(league_min)
 lrtest adopted .
 ```
 
 A separate line for contracts starting 2022-23 to 2025-26.
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst + d*war_fcst*defence + g*term + s0*start_2022plus + s1*start_2022plus*war_fcst + s2*start_2022plus*war_fcst*defence + s3*start_2022plus*term + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst + d*defence + g*term + s0*start_2022plus + s1*start_2022plus*war_fcst + s2*start_2022plus*defence + s3*start_2022plus*term + e)`
 
 ```stata
-quietly tobit cap_hit war_fcst c.war_fcst#c.defence term start_2022plus c.start_2022plus#c.war_fcst c.start_2022plus#c.war_fcst#c.defence c.start_2022plus#c.term, ll(league_min)
+quietly tobit cap_hit war_fcst defence term start_2022plus c.start_2022plus#c.war_fcst c.start_2022plus#c.defence c.start_2022plus#c.term, ll(league_min)
 lrtest adopted .
 ```
 
@@ -630,18 +639,18 @@ Not nested in the adopted line, so compare the log likelihood each prints with t
 
 The price line with forecast WAR averaged over the contract's term in place of the first season's.
 
-Equation: `cap_hit = max(league_min, a + b*war_fcst_term_avg + d*war_fcst_term_avg*defence + g*term + e)`
+Equation: `cap_hit = max(league_min, a + b*war_fcst_term_avg + d*defence + g*term + e)`
 
 ```stata
-tobit cap_hit war_fcst_term_avg c.war_fcst_term_avg#c.defence term, ll(league_min)
+tobit cap_hit war_fcst_term_avg defence term, ll(league_min)
 ```
 
 The same, with each season's forecast times his chance of playing.
 
-Equation: `cap_hit = max(league_min, a + b*war_exp_term_avg + d*war_exp_term_avg*defence + g*term + e)`
+Equation: `cap_hit = max(league_min, a + b*war_exp_term_avg + d*defence + g*term + e)`
 
 ```stata
-tobit cap_hit war_exp_term_avg c.war_exp_term_avg#c.defence term, ll(league_min)
+tobit cap_hit war_exp_term_avg defence term, ll(league_min)
 ```
 
 ### Load: goaltender contracts
@@ -720,49 +729,50 @@ quietly regress gp_share gp_share_trail if seasons_ahead == 0 & season < 2025, v
 display e(r2)
 ```
 
-Add seasons since debut; print R-squared.
-
-Equation: `gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + e`
-
-```stata
-quietly regress gp_share gp_share_trail seasons_since_debut if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
-display e(r2)
-```
-
 Add age and age squared; print R-squared.
 
-Equation: `gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + b3*age_minus27 + b4*age_minus27_sq + e`
+Equation: `gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + e`
 
 ```stata
-quietly regress gp_share gp_share_trail seasons_since_debut age_minus27 age_minus27_sq if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
+quietly regress gp_share gp_share_trail age_minus27 age_minus27_sq if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
 display e(r2)
 ```
 
 Add trailing WAR: the adopted games-share regression.
 
-Equation: `gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + b3*age_minus27 + b4*age_minus27_sq + b5*war_trail + e` (the adopted games share)
+Equation: `gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + b4*war_trail + e` (the adopted games share)
 
 ```stata
-regress gp_share gp_share_trail seasons_since_debut age_minus27 age_minus27_sq war_trail if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
+regress gp_share gp_share_trail age_minus27 age_minus27_sq war_trail if seasons_ahead == 0 & season < 2025, vce(cluster player_id)
 ```
 
 The adopted regression for each season ahead, 0 to 5.
 
-Equation: `gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + b3*age_minus27 + b4*age_minus27_sq + b5*war_trail + e`
+Equation: `gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + b4*war_trail + e`
 
 ```stata
 forvalues s = 0/5 {
-    regress gp_share gp_share_trail seasons_since_debut age_minus27 age_minus27_sq war_trail if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
+    regress gp_share gp_share_trail age_minus27 age_minus27_sq war_trail if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
 }
 ```
 
 The same with the defenceman dummy added, for each season ahead (read defence's p-value; it was dropped).
 
-Equation: `gp_share = a + b1*gp_share_trail + b2*seasons_since_debut + b3*age_minus27 + b4*age_minus27_sq + b5*war_trail + b6*defence + e`
+Equation: `gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + b4*war_trail + b5*defence + e`
 
 ```stata
 forvalues s = 0/5 {
-    regress gp_share gp_share_trail seasons_since_debut age_minus27 age_minus27_sq war_trail defence if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
+    regress gp_share gp_share_trail age_minus27 age_minus27_sq war_trail defence if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
+}
+```
+
+The same with seasons since debut added, for each season ahead (read its p-value; it was dropped).
+
+Equation: `gp_share = a + b1*gp_share_trail + b2*age_minus27 + b3*age_minus27_sq + b4*war_trail + b5*seasons_since_debut + e`
+
+```stata
+forvalues s = 0/5 {
+    regress gp_share gp_share_trail age_minus27 age_minus27_sq war_trail seasons_since_debut if seasons_ahead == `s' & season < 2025, vce(cluster player_id)
 }
 ```
 

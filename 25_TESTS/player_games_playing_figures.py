@@ -1,4 +1,4 @@
-"""player_games_playing_figures.py v1.0 (2026-12-28) -- the figures behind "Games share" and "Chance of playing" (Valuing Players).
+"""player_games_playing_figures.py v1.1 (2026-12-28; seasons since debut dropped, skater_forecast v2.5) -- the figures behind "Games share" and "Chance of playing" (Valuing Players).
 
 WHY. The last part of Section 1 is rewritten on the corrected model (2012-13 counts as 48 games). It shows the raw pattern before
 each regression, builds each regression up by column, and reads its coefficients in games and in chances.
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "20_CODE")); warnin
 import numpy as np, pandas as pd, statsmodels.api as sm
 import forecast_config as C, information_set as ISET, player_season_table as PST, skater_forecast as SF
 OUT = Path(os.environ["OUTPUT_DIR"]); T0 = 2025; R = {}
-print("player_games_playing_figures.py v1.0 reads", OUT)
+print("player_games_playing_figures.py v1.1 reads", OUT)
 with contextlib.redirect_stdout(io.StringIO()):
     bd, _ = PST.birthdate_source(); table = PST.build(birthdate_csv=bd, verbose=False)
     iset = ISET.build(table, ISET.decision_date_for_page(T0), t0=T0)
@@ -24,8 +24,8 @@ R["seasons ahead estimated"] = [int(h) for h in mod.fitted_horizons_]
 # ---- games share
 s = pairs[pairs.h == 0].replace([np.inf, -np.inf], np.nan).dropna(subset=["y_gp_share"] + SF.GP_FEATURES).copy()
 g = pd.factorize(s.career_key)[0]
-COLS = {"1": ["tr_gp_share"], "2": ["tr_gp_share", "exp_seasons"], "3": ["tr_gp_share", "exp_seasons", "age_c", "age_c2"],
-        "4": ["tr_gp_share", "exp_seasons", "age_c", "age_c2", "tw_WAR"]}
+COLS = {"1": ["tr_gp_share"], "2": ["tr_gp_share", "age_c", "age_c2"], "3": ["tr_gp_share", "age_c", "age_c2", "tw_WAR"]}
+assert set(COLS["3"]) == set(SF.GP_FEATURES)
 R["games share"] = {"n": len(s), "players": int(s.career_key.nunique()), "t0": [int(s.t0.min()), int(s.t0.max())], "mean share": float(s.y_gp_share.mean()), "cols": {}}
 for k, c in COLS.items():
     f = sm.OLS(s.y_gp_share, sm.add_constant(s[c])).fit(cov_type="cluster", cov_kwds={"groups": g})
@@ -42,6 +42,12 @@ R["games share"]["raw by trailing WAR"] = {str(k): [int(len(v)), round(float(v.y
 R["games share"]["raw by trailing share"] = {str(k): [int(len(v)), round(float(v.tr_gp_share.mean()), 4), round(float(v.y_gp_share.mean()), 4)] for k, v in s.groupby("gg", observed=True)}
 fit = f.fittedvalues; R["games share"]["fitted above 1"] = int((fit > 1).sum()); R["games share"]["fitted below 0"] = int((fit < 0).sum())
 R["games share"]["sd"] = {c: float(s[c].std()) for c in SF.GP_FEATURES}
+R["games share by season ahead"] = {}                       # Appendix A, Table A1: the model's regression, 0 to 5 seasons ahead
+for h in range(6):
+    x = pairs[pairs.h == h].replace([np.inf, -np.inf], np.nan).dropna(subset=["y_gp_share"] + SF.GP_FEATURES)
+    k = sm.OLS(x.y_gp_share, sm.add_constant(x[SF.GP_FEATURES])).fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(x.career_key)[0]})
+    assert np.max(np.abs(k.params.to_numpy() - mod.gp_coef_[h][1])) < 1e-8, h
+    R["games share by season ahead"][h] = {c: [float(k.params[c]), float(k.bse[c]), float(k.pvalues[c])] for c in k.params.index} | {"R2": float(k.rsquared), "n": len(x)}
 # ---- chance of playing
 part = mod.part_; an = SF._anchors(iset.seasons[iset.seasons.GP >= C.MIN_GP], 3); act = iset.seasons.set_index(["career_key", "syr"])["GP"]
 d = part._rows(an[an.t0 < T0], 0); ix = pd.MultiIndex.from_arrays([d.career_key, d.season])

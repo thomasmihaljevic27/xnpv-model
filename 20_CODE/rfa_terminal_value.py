@@ -203,12 +203,12 @@ CONTROL_TERM = 1
 def price(projected_war, posgrp, ceiling, term_free=False):
     """Value of one control season, in dollars, before the league-minimum
     floor: the term-in line at CONTROL_TERM years, or the term-free line.
-    posgrp is 'F' or 'D' (the defence slope applies to 'D')."""
+    posgrp is 'F' or 'D' (the flat amount for a defenceman applies to 'D')."""
     if term_free:
         beta = BETA_D_TF if str(posgrp).upper().startswith("D") else BETA_F_TF
-        return (ALPHA_TF + beta * projected_war) * ceiling
+        return (ALPHA_TF + _sfp.defence_intercept(posgrp, True) + beta * projected_war) * ceiling
     beta = BETA_D if str(posgrp).upper().startswith("D") else BETA_F
-    return (ALPHA + beta * projected_war + GAMMA_TERM * CONTROL_TERM) * ceiling
+    return (ALPHA + _sfp.defence_intercept(posgrp) + beta * projected_war + GAMMA_TERM * CONTROL_TERM) * ceiling
 
 
 # ---------------------------------------------------------------------------

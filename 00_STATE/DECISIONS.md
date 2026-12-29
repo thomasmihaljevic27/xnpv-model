@@ -4726,3 +4726,19 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 - DECIDED (Thomas: "Signed off"): Section 1 of Valuing Players from its opening to the end of Aging. No model change.
 - PROPOSED, as tracked changes for Thomas: games share and chance of playing. No model change. Open for him: whether seasons since debut stays in
   the games-share regression (tested the same day; WORK_QUEUE 4b).
+
+### Change log, 2026-12-29 (a defenceman priced a flat amount above a forward; one re-lock)
+
+- DECISION (Thomas, 2026-12-29: "Switch it"): the defenceman term of the skater market value regression is a flat amount, not a price per
+  win. Reason: the regression's own tests (`25_TESTS/defence_price_test.py`; AIC and BIC 56.6 lower with the same number of terms; with both
+  terms in, the price per win has p = 0.33). Known when decided: the defenceman finding no longer meets the rule. Protocol amended.
+- DECISION (Thomas, 2026-12-28: "Drop it"): seasons since debut leaves the games-share regression.
+- RE-LOCKED with both: alpha -0.0064272556, beta 0.0192843406, defenceman +0.0060907128 a season, gamma_term 0.0086895453, sigma
+  0.01539985, n 2,336 (term-free 0.0033196334 / 0.0348372732 / +0.0125063982). Replaces the committed lock of 2026-12-23. The lock with seasons
+  since debut dropped and the old defenceman term (2026-12-28) was run but never committed: alpha -0.0042750925, beta 0.0174502478,
+  beta_d_add 0.0040454371, gamma_term 0.0088982329.
+- TOUCHES: directive 4 (its form amended, in MODEL_DIRECTIVES). The goaltender line, the caps, the discount rate, the league-minimum floor and
+  the pick and prospect models' forms are unchanged. The prospect model's defenceman x production term was checked on the new prices: larger and still
+  significant from D+1 on (t = 3.2, 3.0, 3.5 and 3.2 at D+1, D+2, D+3 and D+4 or later; not at the draft, t = 1.1, as before).
+- CODE: `skater_forward_projection.py`, `rfa_terminal_value.py`, `pick_curve.py` v1.13, `backtest.py` v1.11, `xnpv1_price_line.py` v2.4
+  (its re-run gives the lock back, gap 1.6e-10).

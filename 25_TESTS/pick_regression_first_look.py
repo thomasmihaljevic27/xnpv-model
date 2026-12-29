@@ -114,6 +114,7 @@ for k, p in INPUTS.items():
 
 # ---- constants -----------------------------------------------------------
 ALPHA, BETA_F, BETA_D, GAMMA, LINE = sfp.price_constants()
+assert sfp.defence_intercept("D") == 0, "priced on the model before 2026-12-29 (a defenceman's own price per win): run it from git 01ac088"
 TERM = 1                                          # every drafted season priced as a one-year deal
 log(f"  price line: {LINE}: alpha {ALPHA:.10f}, beta F {BETA_F:.10f}, D {BETA_D:.10f}, term {GAMMA:.10f}")
 

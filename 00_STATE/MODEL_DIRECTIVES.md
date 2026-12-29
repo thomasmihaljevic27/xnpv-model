@@ -1474,3 +1474,12 @@ on the others). A reader-facing document states the p-value; it reports held-out
 is inconclusive (not significant at the 5% level, or no test exists because the forms are not nested). Status: decided;
 "Valuing Prospects" v4.3 (sent) predates it and keeps a held-out column; the player document is rewritten on it
 (2026-10-27).
+
+## A defenceman is priced a flat amount above a forward; seasons since debut dropped (Thomas, 2026-12-28 and 2026-12-29)
+
+1. **"Switch it"** (2026-12-29): in the skater market value regression the defenceman term is a dummy variable (a flat amount a season), not a
+   dummy times forecasted wins. Share of the cap = intercept + price per win x forecast + flat amount x defenceman + a fixed share per year of
+   length. This amends directive 4's form and answers the defence-premium question parked 2026-10-02. It applies wherever a skater season
+   is priced: contract seasons, control seasons, drafted players' delivered seasons and the back-test's outcomes.
+   Implemented 2026-12-29 (`skater_forward_projection.defence_intercept`, `xnpv1_price_line.py` v2.4).
+2. **"Drop it"** (2026-12-28): seasons since debut leaves the games-share regression. Implemented (`skater_forecast.py` v2.5).

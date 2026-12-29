@@ -1,4 +1,7 @@
-"""v2.0 (2026-12-23, Thomas: "just use the correct model"): the correction is the model, so the switch is gone. This now runs the
+"""v2.1 (2026-12-28): --folder NAME runs the same chain into OUTPUT_DIR/NAME instead (first use: seasons since debut dropped from the games
+share, into _model_2026-12-28, seeded from _lockout_corrected, which stays as the model before it).
+
+v2.0 (2026-12-23, Thomas: "just use the correct model"): the correction is the model, so the switch is gone. This now runs the
 chain as the model stands into OUTPUT_DIR/_lockout_corrected (argument: corrected; with --restore-clauses the clauses are restored
 between steps 10 and 11). "off" and "on", the two runs described below, reproduce from git ffe3c34.
 
@@ -31,7 +34,7 @@ REPO = Path(__file__).resolve().parents[1]
 which = sys.argv[1]
 assert which == "corrected", "off and on reproduce from git ffe3c34"
 start = int(sys.argv[sys.argv.index("--from") + 1]) if "--from" in sys.argv else 1
-LIVE = REPO / "30_OUTPUT" / f"_lockout_{which}"
+LIVE = REPO / "30_OUTPUT" / (sys.argv[sys.argv.index("--folder") + 1] if "--folder" in sys.argv else f"_lockout_{which}")
 os.environ["OUTPUT_DIR"] = str(LIVE)                 # before findings_refresh reads it; load_dotenv does not override it
 os.environ.pop("XNPV_LOCKOUT_SCHEDULE", None)
 sys.path.insert(0, str(REPO / "20_CODE"))
@@ -92,10 +95,10 @@ def restore_clauses(folder):
 
 
 if __name__ == "__main__":
-    say(f"lockout_sensitivity_run.py v2.0, {which}, from step {start}")
+    say(f"lockout_sensitivity_run.py v2.1, {which}, into {LIVE.name}, from step {start}")
     if start == 1:
         dash = ("contract side", "20_CODE/dashboard_refresh.py", ["--no-open", "--allow-behind"], LIVE, {})
-        if not run(0, dash) or not lane([1]):
+        if not ("--skip-contract" in sys.argv or run(0, dash)) or not lane([1]):   # --skip-contract: step 0 already passed in this folder
             sys.exit(1)
         with ThreadPoolExecutor(2) as ex:
             if not all(list(ex.map(lane, [range(2, 6), range(6, 11)]))):

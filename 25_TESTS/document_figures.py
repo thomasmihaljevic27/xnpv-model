@@ -382,7 +382,7 @@ def b1_price_line():
         XPL.log = quiet
     L = SFP.XNPV1_RATE
     assert fp == L["rows_fingerprint"] and len(d) == L["n"], "not the locked price-line rows"
-    gap = max(abs(tin[k] - L[k]) for k in ("alpha", "beta", "beta_d_add", "gamma_term"))
+    gap = max(abs(tin[k] - L[k]) for k in ("alpha", "beta", "alpha_d_add", "gamma_term"))
     assert gap < 1e-8, f"the term-in refit is not the lock (gap {gap:.1e})"
     log(f"term-in price line: {len(d):,} contracts, fingerprint {fp}; equals the lock (gap {gap:.1e})")
     # standard errors: the numerical Hessian of the censored log-likelihood at the fit, in the fitter's
@@ -396,7 +396,7 @@ def b1_price_line():
         mu, sig = X @ q[:-1], np.exp(q[-1])
         return -(np.where(cens, stats.norm.logcdf((lo - mu) / sig),
                           stats.norm.logpdf((y - mu) / sig) - np.log(sig))).sum()
-    q0 = np.array([L["alpha"], L["beta"], L["beta_d_add"], L["gamma_term"]]) * 100.0
+    q0 = np.array([L["alpha"], L["beta"], L["alpha_d_add"], L["gamma_term"]]) * 100.0
     q0 = np.append(q0, np.log(L["sigma"] * 100.0))
     k = len(q0)
     eps = np.maximum(np.abs(q0) * 1e-4, 1e-5)
@@ -407,9 +407,9 @@ def b1_price_line():
             H[i, j] = (nll(q0 + ei + ej) - nll(q0 + ei - ej) - nll(q0 - ei + ej) + nll(q0 - ei - ej)) / (4 * eps[i] * eps[j])
     se = np.sqrt(np.diag(np.linalg.inv(H)))[:4] / 100.0
     cap = SVE.CAP_CEILING[2025]
-    for nm, b, s in zip(["alpha", "beta (forwards, per forecast win)", "beta_d_add (defence, added)",
+    for nm, b, s in zip(["alpha", "beta (forwards, per forecast win)", "alpha_d_add (defenceman, a season)",
                          "gamma_term (per year of term)"],
-                        [L["alpha"], L["beta"], L["beta_d_add"], L["gamma_term"]], se):
+                        [L["alpha"], L["beta"], L["alpha_d_add"], L["gamma_term"]], se):
         log(f"  {nm:36s} {b * 100:+.3f}% of the cap  (s.e. {s * 100:.3f}%)  ${b * cap / 1e6:+.3f}M at the 2025-26 cap")
     log(f"  sigma {L['sigma'] * 100:.3f}% of the cap")
     log(f"  contracts at the league minimum (censored): {int(cens.sum()):,} of {len(d):,}")
@@ -457,6 +457,7 @@ def b2_worked_contract(eng):
     r0 = c.iloc[0]
     a_, bf, bd, gm, _ = SFP.price_constants()
     slope = bd if str(r0["posgrp"]).startswith("D") else bf
+    a_ += SFP.defence_intercept(str(r0["posgrp"]))          # 2026-12-29: a defenceman's flat amount
     hand = (a_ + slope * r0["projected_war"] + gm * r0["term_years"]) * r0["cap_ceiling_exante"]
     log(f"  first season by hand: ({a_:.6f} + {slope:.6f} x {r0['projected_war']:.4f} + {gm:.6f} x {int(r0['term_years'])}) "
         f"x {r0['cap_ceiling_exante']:,.0f} = {hand:,.0f} (production's point {r0['value_point_estimate']:,.0f}); "

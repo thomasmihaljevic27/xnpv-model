@@ -30,7 +30,7 @@ HS = tuple(range(6))
 
 def main():
     print(SCRIPT_VERSION, f"skater_forecast v{SF.SCRIPT_VERSION}", f"participation_model v{PM.SCRIPT_VERSION}")
-    assert "is_D" not in SF.GP_FEATURES and "age_sq" not in PM.BASE_FEATURES and "exp_seasons" not in PM.BASE_FEATURES
+    assert "is_D" not in SF.GP_FEATURES and "exp_seasons" not in SF.GP_FEATURES and "age_sq" not in PM.BASE_FEATURES and "exp_seasons" not in PM.BASE_FEATURES
     assert C.AGE_CENTRE == 27.22
     bd, _ = PST.birthdate_source()
     table = PST.build(birthdate_csv=bd, verbose=False)

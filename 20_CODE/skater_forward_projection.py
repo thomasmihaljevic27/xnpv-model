@@ -217,10 +217,29 @@ def skater_rate_cap_pct(war, posgrp):
 # schedule in the forecast (forecast_config.PRORATION, SEASON_LEN). Same 2,336 contracts and fingerprint; 1.744% of the cap per
 # forecast win for forwards (was 1.751%). The 2026-10-21 lock (alpha -0.0043092485, beta 0.0175092736, beta_d_add 0.0040764912,
 # gamma_term 0.0089103033; term-free 0.0081682729 / 0.0311829464 / 0.0143706284) is in git at ffe3c34.
-XNPV1_RATE = dict(alpha=-0.0042814257, beta=0.0174410994, beta_d_add=0.0040337623,
-                  gamma_term=0.0089007667, n=2336, sigma=0.01560396, rows_fingerprint="d9d1d82777bf")
-XNPV1_RATE_TERM_FREE = dict(alpha=0.0081673125, beta=0.0310930653, beta_d_add=0.0142852887,
-                            gamma_term=0.0, n=2336, sigma=0.02180818, rows_fingerprint="d9d1d82777bf")
+# RE-LOCKED 2026-12-28 (Thomas: "Drop it"), from the same script on skater_forecast v2.5 (no seasons since debut in the games
+# share). Same 2,336 contracts and fingerprint; 1.745% of the cap per forecast win for forwards (was 1.744%). The 2026-12-23
+# lock (alpha -0.0042814257, beta 0.0174410994, beta_d_add 0.0040337623, gamma_term 0.0089007667; term-free 0.0081673125 /
+# 0.0310930653 / 0.0142852887) is in git at 791c22b.
+# RE-LOCKED 2026-12-29 (Thomas: "Switch it"), from xnpv1_price_line.py v2.4: a defenceman is priced a FLAT AMOUNT above a forward
+# (alpha_d_add, 0.609% of the cap a season) in place of a higher price per win (beta_d_add, now 0). Same 2,336 contracts and
+# fingerprint, same number of terms; AIC and BIC 56.6 lower; with both terms in, the price per win is not significant (p = 0.33;
+# 25_TESTS/defence_price_test.py). 1.928% of the cap per forecast win for every skater (was 1.745% forwards, 2.150% defencemen).
+# The 2026-12-28 lock (alpha -0.0042750925, beta 0.0174502478, beta_d_add 0.0040454371, gamma_term 0.0088982329; term-free
+# 0.0081664671 / 0.0311151195 / 0.0143081732) was never committed; it is recorded here and in DECISIONS.
+XNPV1_RATE = dict(alpha=-0.0064272556, beta=0.0192843406, beta_d_add=0.0, alpha_d_add=0.0060907128,
+                  gamma_term=0.0086895453, n=2336, sigma=0.01539985, rows_fingerprint="d9d1d82777bf")
+XNPV1_RATE_TERM_FREE = dict(alpha=0.0033196334, beta=0.0348372732, beta_d_add=0.0, alpha_d_add=0.0125063982,
+                            gamma_term=0.0, n=2336, sigma=0.02139616, rows_fingerprint="d9d1d82777bf")
+
+
+def defence_intercept(posgrp, term_free=False):
+    """The flat amount (cap share) added to a defenceman's season; 0 for a forward. price_constants() does not carry it, so
+    every place that prices a skater season adds it: this file, rfa_terminal_value.price, pick_curve.price, backtest.line."""
+    r = XNPV1_RATE_TERM_FREE if term_free else XNPV1_RATE
+    if r is None:                                   # Stage 3 fallback: its defence term is a price per win
+        return 0.0
+    return float(r.get("alpha_d_add", 0.0)) if str(posgrp).upper().startswith("D") else 0.0
 
 
 # SENSITIVITY SWITCH (2026-11-12, Thomas: "Yes, run it"; STANDING_FLAGS "The remaining-term rule"). Unset or "remaining":
@@ -244,7 +263,8 @@ def signed_term(r, fallback):
 def price_constants(model=None, term_free=False):
     """(alpha, beta_F, beta_D, gamma_term, label): the price line skater
     seasons are priced on, in cap share (per win; per year of term). The only
-    place the choice is made. term_free=True gives the sensitivity line
+    place the choice is made. alpha is a FORWARD's: add defence_intercept(posgrp)
+    for a defenceman (2026-12-29). term_free=True gives the sensitivity line
     (gamma_term 0). `model` is accepted for callers written when two models
     ran; anything but "xNPV 1" (or None) is refused."""
     assert model in (None, MODEL_NAME), f"unknown skater model {model!r}; only {MODEL_NAME} remains"
@@ -606,6 +626,7 @@ class SkaterProjector:
         _slope = _bd if _posgrp.startswith("D") else _bf
         _af, _bff, _bdf, _gf, _linef = price_constants(MODEL_NAME, term_free=True)
         _slopef = _bdf if _posgrp.startswith("D") else _bff
+        _alpha += defence_intercept(_posgrp); _af += defence_intercept(_posgrp, term_free=True)
         term_years = len(rows)
         out = []
         for k, (_, r) in enumerate(rows.iterrows()):
@@ -728,9 +749,9 @@ def validate():
             wk = float(fc.iloc[int(x["k"])]["war_if_plays"])
             sd_ = war_if_plays_sd(int(x["k"]))
             lm_ = league_min_path(int(x["season_start"]))
-            raw = (a + slope * wk + g * len(pr)) * ceil
+            raw = (a + defence_intercept(posgrp_from_nk(r["nk"])) + slope * wk + g * len(pr)) * ceil
             want = expected_floored_value(raw, slope * sd_ * ceil, lm_)
-            want_f = expected_floored_value((af + slopef * wk) * ceil, slopef * sd_ * ceil, lm_)
+            want_f = expected_floored_value((af + defence_intercept(posgrp_from_nk(r["nk"]), True) + slopef * wk) * ceil, slopef * sd_ * ceil, lm_)
             worst = max(worst, abs(want - x["value_dollars"]), abs(want_f - x["value_dollars_term_free"]))
             assert x["value_dollars"] >= x["league_min"] - 1e-6, "a season valued below the minimum"
             rows_checked += 1

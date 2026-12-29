@@ -88,6 +88,7 @@ assert F["fl_log"].read_text(encoding="utf-8").startswith("pick_regression_first
 
 # ---- pricing constants: identical to pick_regression_first_look.py v1.1 -------------
 ALPHA, BETA_F, BETA_D, GAMMA, LINE = sfp.price_constants()
+assert sfp.defence_intercept("D") == 0, "priced on the model before 2026-12-29 (a defenceman's own price per win): run it from git 01ac088"
 CAP = {2007: 50.3e6, 2008: 56.7e6, 2009: 56.8e6, 2010: 59.4e6, 2011: 64.3e6, 2012: 60.0e6, 2013: 64.3e6,
        2014: 69.0e6, **{y: sfp.CAP_CEILING[y] for y in range(2015, 2026)}}
 LMIN = {2007: 475_000, 2008: 475_000, 2009: 500_000, 2010: 500_000, 2011: 525_000, 2012: 525_000,

@@ -135,8 +135,8 @@ def fit(d, extra):
     """Fit the locked specification plus the columns in `extra` (a dict name -> array). Returns
     (coefficient names, coefficients in cap share, sigma, log-likelihood, standard errors)."""
     import xnpv1_price_line as XPL
-    base = XPL.design(d, "xwar_signed", True)                 # wins, defence x wins, years
-    names = ["alpha", "beta", "beta_d_add", "gamma"] + list(extra)
+    base = XPL.design(d, "xwar_signed", True)                 # wins, the defenceman dummy, years (2026-12-29)
+    names = ["alpha", "beta", "alpha_d_add", "gamma"] + list(extra)
     Xc = np.column_stack([base] + [np.asarray(v, float) for v in extra.values()]) if extra else base
     f = XPL.fit_censored(d["cap_pct"], Xc, d["floor_pct"])
     coef = np.asarray(f["coef"], float)
@@ -181,10 +181,10 @@ def variants(d):
         ONE_STEP: {"years x [0 or more]": yrs * (w >= 0.0)},
         "quadratic in the forecast": {"forecast squared": w * w},
         "bend at one forecast win": {"max(forecast - 1, 0)": np.maximum(w - 1.0, 0.0)},
-        "separate RFA line": {"RFA": rfa, "RFA x forecast": rfa * w, "RFA x defence x forecast": rfa * isd * w,
+        "separate RFA line": {"RFA": rfa, "RFA x forecast": rfa * w, "RFA x defence": rfa * isd,
                               "RFA x years": rfa * yrs},
         "separate 2022-2025 line": {"2022-25": late, "2022-25 x forecast": late * w,
-                                    "2022-25 x defence x forecast": late * isd * w, "2022-25 x years": late * yrs},
+                                    "2022-25 x defence": late * isd, "2022-25 x years": late * yrs},
     }
 
 
@@ -424,7 +424,7 @@ def main():
         XPL.log = quiet
     L = SFP.XNPV1_RATE
     base = fit(d, {})
-    gap = max(abs(base[1][i] - L[k]) for i, k in enumerate(("alpha", "beta", "beta_d_add", "gamma_term")))
+    gap = max(abs(base[1][i] - L[k]) for i, k in enumerate(("alpha", "beta", "alpha_d_add", "gamma_term")))
     log(f"\n0. GUARD: {len(d):,} contracts (locked {L['n']:,}), fingerprint {fp} (locked {L['rows_fingerprint']}), "
         f"largest coefficient gap to the lock {gap:.1e}")
     # v1.2: the lock's own tolerance (skater_value_engine.TOL_NEW_COEF; Thomas kept the lock on 2026-11-24 when the

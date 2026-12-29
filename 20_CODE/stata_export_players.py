@@ -71,7 +71,7 @@ import skater_value_engine as SVE               # noqa: E402
 import stata_expected as SE                     # noqa: E402
 import xnpv1_price_line as XPL                  # noqa: E402
 
-SCRIPT_VERSION = "stata_export_players.py v1.2 (2026-11-24)"   # v1.2: the skater price-line check at the lock's tolerance (Thomas: "Keep the lock"); v1.1: test columns, $M outcome, expected figures
+SCRIPT_VERSION = "stata_export_players.py v1.3 (2026-12-29)"   # v1.3: a defenceman priced a flat amount above a forward, no seasons since debut (Thomas: "Switch it", "Drop it"); v1.2: the skater price-line check at the lock's tolerance (Thomas: "Keep the lock"); v1.1: test columns, $M outcome, expected figures
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 OUT = OUTPUT_DIR / "stata"
 PAGES = range(2010, 2027)                       # 2010-11 to 2026-27, the pages the model values on
@@ -160,17 +160,17 @@ def skater_price_line(fc):
     rows.to_csv(OUT / "price_line_skaters.csv", index=False)
     R = pd.read_csv(OUT / "price_line_skaters.csv")
     for lab, term, lk in (("term in", True, lock), ("term free", False, lock_free)):
-        cols = [R["xwar"].values, R["is_d"].values * R["xwar"].values] + ([R["term_years"].values] if term else [])
+        cols = [R["xwar"].values, R["is_d"].values.astype(float)] + ([R["term_years"].values] if term else [])
         f = XPL.fit_censored(R["cap_share"], np.column_stack(cols), R["min_share"])
         c = f["coef"]
-        got = dict(alpha=c[0], beta=c[1], beta_d_add=c[2], gamma_term=c[3] if term else 0.0)
+        got = dict(alpha=c[0], beta=c[1], alpha_d_add=c[2], gamma_term=c[3] if term else 0.0)
         gap = max(abs(got[k] - lk[k]) for k in got)
         # v1.2 (2026-11-24, Thomas: "Keep the lock"): the lock's own tolerance (xnpv1_price_line's reproduction guard,
         # SVE.TOL_NEW_COEF), not 1e-8: after the Gustafsson row fix (war_rows.py) the refit is 2.4e-06 from the lock, which
         # is kept, so Stata's fit of this CSV prints a coefficient that differs from the model's constant in the 6th decimal
         assert f["converged"] and gap <= SVE.TOL_NEW_COEF, (lab, gap)
         log(f"  check 1, skater price line ({lab}), from price_line_skaters.csv: alpha {c[0]:.10f}, beta {c[1]:.10f}, "
-            f"defence add {c[2]:.10f}" + (f", term {c[3]:.10f}" if term else "") + f", sigma {f['sigma']:.8f}; "
+            f"defenceman +{c[2]:.10f}" + (f", term {c[3]:.10f}" if term else "") + f", sigma {f['sigma']:.8f}; "
             f"{len(R):,} contracts, {int(R['at_minimum'].sum())} at the minimum; = the lock within its tolerance "
             f"(gap {gap:.1e}, tolerance {SVE.TOL_NEW_COEF:g}) (PASS)")
 
@@ -274,7 +274,7 @@ def skater_pairs(fc, contracts):
 
 def skater_pages(fc, contracts, P):
     """Check 3: every page's games share and chance of playing, from the CSV against the model's own fits."""
-    GPF = ["tr_gp_share", "exp_seasons", "age_c", "tw_war", "age_c2"]          # skater_forecast.GP_FEATURES
+    GPF = ["tr_gp_share", "age_c", "tw_war", "age_c2"]          # skater_forecast.GP_FEATURES
     assert [c.lower() for c in SF.GP_FEATURES] == GPF
     PART = {"age": "p_age_c", "level": "tw_war", "gp_share": "tr_gp_share", "is_D": "is_d",
             "under_contract": "under_contract", "contract_unknown": "contract_unknown"}
@@ -390,51 +390,52 @@ def expected_figures(fits):
     E = SE.Expected()
     log("\nEXPECTED FIGURES (Part 3 of the do-file; Stata's conventions; $M at the 2025-26 cap)")
     R = pd.read_csv(OUT / "price_line_skaters.csv")
-    xd = (R["xwar"] * R["is_d"]).to_numpy()
+    xd = R["is_d"].to_numpy(float)                    # v1.3: the defenceman term is a flat amount (a dummy), not a price per win
 
     def tob(cols, names, cluster=None, frame=R):
         X = np.column_stack(cols)
         return SE.Tobit(frame["cap_share"], X, names, frame["min_share"], CAP25_M, cluster=cluster)
 
-    base_cols, base_names = [R["xwar"], xd, R["term_years"]], ["xwar", "c.xwar#c.is_d", "term_years"]
+    base_cols, base_names = [R["xwar"], xd, R["term_years"]], ["xwar", "is_d", "term_years"]
     tin = tob(base_cols, base_names)
     lk = SFP.XNPV1_RATE
     gap = max(abs(tin.share_coef[0] - lk["alpha"]), abs(tin.share_coef[1] - lk["beta"]),
-              abs(tin.share_coef[2] - lk["beta_d_add"]), abs(tin.share_coef[3] - lk["gamma_term"]))
+              abs(tin.share_coef[2] - lk["alpha_d_add"]), abs(tin.share_coef[3] - lk["gamma_term"]))
     assert gap <= SVE.TOL_NEW_COEF, gap            # v1.2: the lock's tolerance, as check 1 (the lock kept, 2026-11-24)
     tcl = tob(base_cols, base_names, cluster=R["player_num"])
-    for k_, nm in (("C", "_cons"), ("W", "xwar"), ("D", "c.xwar#c.is_d"), ("T", "term_years")):
+    for k_, nm in (("C", "_cons"), ("W", "xwar"), ("D", "is_d"), ("T", "term_years")):
         E.add(f"S14_{k_}", tin.coef(nm), "{:.4f}"); E.add(f"S14_{k_}SE", tin.sei(nm), "{:.4f}")
         E.add(f"S14_{k_}CSE", tcl.sei(nm), "{:.4f}")
     E.add("S14_SIG", tin.sigma, "{:.4f}"); E.add("S14_LL", tin.ll, "{:,.2f}")
     E.add("S14_N", f"{tin.n:,}"); E.add("S14_CENS", f"{tin.n_cens:,}")
     log(f"  step 14, the skater price line: intercept {tin.coef('_cons'):.4f}, per forecast win {tin.coef('xwar'):.4f}, "
-        f"defence add {tin.coef('c.xwar#c.is_d'):.4f}, per year of term {tin.coef('term_years'):.4f}, sigma "
+        f"defenceman +{tin.coef('is_d'):.4f}, per year of term {tin.coef('term_years'):.4f}, sigma "
         f"{tin.sigma:.4f}, log-likelihood {tin.ll:,.2f} ({tin.n:,} contracts, {tin.n_cens} at the minimum) = the lock "
         f"within its tolerance (gap {gap:.1e})")
-    log(f"    clustered by player: s.e. {tcl.sei('xwar'):.4f} / {tcl.sei('c.xwar#c.is_d'):.4f} / {tcl.sei('term_years'):.4f}")
+    log(f"    clustered by player: s.e. {tcl.sei('xwar'):.4f} / {tcl.sei('is_d'):.4f} / {tcl.sei('term_years'):.4f}")
 
     t_w = tob([R["xwar"]], ["xwar"])
-    t_wd = tob([R["xwar"], xd], ["xwar", "c.xwar#c.is_d"])
+    t_wd = tob([R["xwar"], xd], ["xwar", "is_d"])
     for key, small, big, df in (("S15_DEF", t_w, t_wd, 1), ("S15_TERM", t_wd, tin, 1)):
         lr, p = SE.lrtest(small, big, df)
         E.add(key + "_LR", lr, "{:.2f}"); E.p(key + "_P", p)
     E.add("S15_LLW", t_w.ll, "{:,.2f}"); E.add("S15_LLWD", t_wd.ll, "{:,.2f}")
-    E.add("S15_FW", t_wd.coef("xwar"), "{:.4f}"); E.add("S15_FD", t_wd.coef("c.xwar#c.is_d"), "{:.4f}")
+    E.add("S15_FW", t_wd.coef("xwar"), "{:.4f}"); E.add("S15_FD", t_wd.coef("is_d"), "{:.4f}")
     log(f"  step 15: log-likelihood wins {t_w.ll:,.2f}, + defence {t_wd.ll:,.2f} (LR {E.v['S15_DEF_LR']}, "
         f"{E.v['S15_DEF_P']}), + term {tin.ll:,.2f} (LR {E.v['S15_TERM_LR']}, {E.v['S15_TERM_P']})")
 
     w, yrs, rfa, late = R["xwar"], R["term_years"], R["is_rfa"], R["start_2022_on"]
     forms = {
-        "S16_RFA": ([rfa, rfa * w, rfa * xd, rfa * yrs], ["is_rfa", "c.is_rfa#c.xwar", "c.is_rfa#c.xwar#c.is_d",
+        "S16_RFA": ([rfa, rfa * w, rfa * xd, rfa * yrs], ["is_rfa", "c.is_rfa#c.xwar", "c.is_rfa#c.is_d",
                                                            "c.is_rfa#c.term_years"]),
+        "S16_DXW": ([xd * w], ["c.xwar#c.is_d"]),
         "S16_TXW": ([yrs * w], ["c.term_years#c.xwar"]),
         "S16_GRP": ([R["term_x_0to1"], R["term_x_1to2"], R["term_x_2plus"]], ["term_x_0to1", "term_x_1to2", "term_x_2plus"]),
         "S16_STEP": ([R["term_x_0plus"]], ["term_x_0plus"]),
         "S16_SQ": ([w * w], ["c.xwar#c.xwar"]),
         "S16_BEND": ([R["xwar_over1"]], ["xwar_over1"]),
         "S16_LATE": ([late, late * w, late * xd, late * yrs], ["start_2022_on", "c.start_2022_on#c.xwar",
-                                                              "c.start_2022_on#c.xwar#c.is_d", "c.start_2022_on#c.term_years"]),
+                                                              "c.start_2022_on#c.is_d", "c.start_2022_on#c.term_years"]),
     }
     fitted = {}
     for key, (cols, names) in forms.items():
@@ -449,7 +450,7 @@ def expected_figures(fits):
 
     if R["xwar_term_avg"].notna().all():
         for key, col in (("S17_AVG", "xwar_term_avg"), ("S17_EXP", "xwar_term_avg_exp")):
-            t = tob([R[col], R[col] * R["is_d"], yrs], [col, f"c.{col}#c.is_d", "term_years"])
+            t = tob([R[col], xd, yrs], [col, "is_d", "term_years"])
             E.add(key, t.ll, "{:,.2f}"); E.add(key + "_W", t.coef(col), "{:.4f}")
         log(f"  step 17, whole-term pricing: log-likelihood first season {tin.ll:,.2f}, term average {E.v['S17_AVG']}, "
             f"term average x chance of playing {E.v['S17_EXP']}")
@@ -474,16 +475,16 @@ def expected_figures(fits):
 
     # ---- the forecast pieces on the 2025-26 page ---------------------------------------------------------------------
     P = pd.read_csv(OUT / "skater_forecast_pairs.csv")
-    GPF = ["tr_gp_share", "exp_seasons", "age_c", "age_c2", "tw_war"]
+    GPF = ["tr_gp_share", "age_c", "age_c2", "tw_war"]
     PPF = ["p_age_c", "tw_war", "tr_gp_share", "is_d", "under_contract", "contract_unknown"]
     used = {r["h"]: r["columns"].split()[1:] for r in fits
             if r["regression"] == "skater chance of playing" and r["page"] == TABLE_PAGE}
-    gs_line, gs_def, pp_sq, pp_exp, pp_r2 = [], [], [], [], []
+    gs_line, gs_def, gs_exp, pp_sq, pp_exp, pp_r2 = [], [], [], [], [], []
     for h in range(6):
         x = P[(P["h"] == h) & (P["season"] < TABLE_PAGE)].dropna(subset=["y_gp_share"] + GPF)
         m = SE.OLS(x["y_gp_share"], x[GPF], GPF, cluster=x["career_num"], const=True)
         mine = next(r for r in fits if r["regression"] == "skater games share" and r["page"] == TABLE_PAGE and r["h"] == h)
-        order = ["_cons", "tr_gp_share", "exp_seasons", "age_c", "tw_war", "age_c2"]          # the model's column order
+        order = ["_cons", "tr_gp_share", "age_c", "tw_war", "age_c2"]          # the model's column order
         assert max(abs(m.coef(c) - mine[f"b{i}"]) for i, c in enumerate(order)) < 1e-9, (h,)
         if h == 0:
             for c in ["_cons"] + GPF:
@@ -491,13 +492,16 @@ def expected_figures(fits):
             E.add("S19_R2", m.r2, "{:.4f}"); E.add("S19_N", f"{m.n:,}")
             # built up one term at a time (the document's table "Games share in the valuation season, built up")
             bu = []
-            for cols in (["tr_gp_share"], ["tr_gp_share", "exp_seasons"], ["tr_gp_share", "exp_seasons", "age_c", "age_c2"]):
+            for cols in (["tr_gp_share"], ["tr_gp_share", "age_c", "age_c2"]):
                 xb = P[(P["h"] == 0) & (P["season"] < TABLE_PAGE)].dropna(subset=["y_gp_share"] + cols)
                 bu.append(SE.OLS(xb["y_gp_share"], xb[cols], cols, cluster=xb["career_num"], const=True).r2)
             E.add("S19_BUILD", ", ".join(f"{r:.4f}" for r in bu + [m.r2]))
         gs_line.append(f"h{h} {m.r2:.3f}")
         md = SE.OLS(x["y_gp_share"], x[GPF + ["is_d"]], GPF + ["is_d"], cluster=x["career_num"], const=True)
         gs_def.append(f"h{h} {md.pval('is_d'):.3f}")
+        xe = x.dropna(subset=["exp_seasons"])                              # dropped 2026-12-28 (skater_forecast v2.5)
+        me = SE.OLS(xe["y_gp_share"], xe[GPF + ["exp_seasons"]], GPF + ["exp_seasons"], cluster=xe["career_num"], const=True)
+        gs_exp.append(f"h{h} {me.pval('exp_seasons'):.3f}")
         # each logit drops the rows missing any of its own variables, as Stata does
         y = P[(P["h"] == h) & (P["season"] < TABLE_PAGE)].dropna(subset=PPF + ["y_played"])
         assert set(used[h]) == set(PPF), (h, used[h])                     # every column carries a coefficient here
@@ -518,7 +522,7 @@ def expected_figures(fits):
         pp_r2.append(f"h{h} {lg.pr2:.3f}")
         pp_sq.append(f"h{h} {lo.pval('p_age_c2'):.3f}")
         pp_exp.append(f"h{h} {lo.pval('exp_seasons'):.3f}")
-    E.add("S19_R2_BY_H", ", ".join(gs_line)); E.add("S19_DEF_P", ", ".join(gs_def))
+    E.add("S19_R2_BY_H", ", ".join(gs_line)); E.add("S19_DEF_P", ", ".join(gs_def)); E.add("S19_EXP_P", ", ".join(gs_exp))
     E.add("S20_SQ_P", ", ".join(pp_sq)); E.add("S20_EXP_P", ", ".join(pp_exp)); E.add("S20_PR2_BY_H", ", ".join(pp_r2))
     log(f"  step 19, the games share (2025-26 page, clustered by player): h=0 R-squared {E.v['S19_R2']}, N {E.v['S19_N']}"
         f"; = the model's fits; R-squared by season ahead {E.v['S19_R2_BY_H']}; defenceman p {E.v['S19_DEF_P']}")

@@ -43,7 +43,7 @@ lock, lock_free = SFP.XNPV1_RATE, SFP.XNPV1_RATE_TERM_FREE
 for lab, sk in (("A locked sample", skA), ("B corrected sample", skB)):
     d, fp, free, tin = PL.run(sk, fc, cap)
     for nm, got, lk in (("term-in", tin, lock), ("term-free", free, lock_free)):
-        gap = {k: got[k] - lk[k] for k in ("alpha", "beta", "beta_d_add", "gamma_term")}
+        gap = {k: got[k] - lk[k] for k in ("alpha", "beta", "alpha_d_add", "gamma_term")}
         print(f"  {lab}, {nm}: n {len(d)} (locked {lk['n']}); fingerprint {fp} (locked {lk['rows_fingerprint']}); "
               + "; ".join(f"{k} {got[k]:.10f} ({gap[k]:+.2e})" for k in gap)
               + f"; at the 2025-26 cap: ${got['beta'] * cap / 1e6:.3f}M a win (locked ${lk['beta'] * cap / 1e6:.3f}M)")

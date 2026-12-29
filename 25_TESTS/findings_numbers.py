@@ -220,7 +220,7 @@ def main():
                    "first": [r.first_stage, r.first_t], "perf_ci": [r.perf_lo, r.perf_hi]}
     s4 = [round(S4[k]["perf"][0], 2) for k in ("forecast", "played", "iv")]                              # GUARD: the chapter's
     # [0.26, 0.18, 0.39] until 2026-12-23, when 2012-13 went on its 48-game schedule in the player model
-    assert s4 == [0.27, 0.19, 0.39], S4
+    assert s4 == [0.28, 0.19, 0.40], S4       # [0.27, 0.19, 0.39] until 2026-12-29, when a defenceman became a flat amount
     N["s4"] = S4
 
     md = json.loads((OUT / "model_doc" / "numbers.json").read_text(encoding="utf-8"))

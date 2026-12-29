@@ -887,3 +887,18 @@ rule changed. The four findings hold. Results: `STANDING_FLAGS.md`, "The lockout
 Made after the results were known. 2012-13 counts as 48 games in the player forecast, which is what it was; the goaltender pull toward
 the league average is re-estimated by its own rule (60%, 65% before); a goaltender's games share uses each season's schedule. No
 group, test, window or rule changed. The corrected run replaces the earlier figures in every chapter. The four findings hold.
+
+## Amendment, 2026-12-29: how the player model prices a defenceman (Thomas: "Switch it")
+
+Made after the results were known, and after a trial run had shown its effect on them. What changed: in the market value regression a
+defenceman is now paid a flat amount above a forward with the same forecast (0.61% of the salary cap a season), in place of a higher
+price per forecasted win. Seasons since debut also leaves the games-share regression (Thomas, 2026-12-28: "Drop it"). No group, test,
+window or rule of this protocol changed.
+
+Why: the regression's own tests, on the 2,336 contracts it is estimated on. The two forms have the same number of terms; the flat amount
+has the lower AIC and BIC (56.6 on each), and with both terms in, the flat amount is significant (p < 0.001) and the price per win is not
+(p = 0.33). The question had been queued since 2026-10-02 and was not raised by the back-test.
+
+What it does to the findings, stated here because it was known before the change was adopted: a defenceman no longer meets the finding rule
+(trade-day xNPV p = 0.021 before, 0.066 after; realized NPV p = 0.001 before, 0.004 after). The other three findings (a contract clause,
+aged 28 to 31, a former top-10 pick) hold. The earlier figures stay in git and in the session log of 2026-12-28.

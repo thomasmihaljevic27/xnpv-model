@@ -120,10 +120,10 @@ def main():
             ln["loglik"] = XPL.loglik(ln, d, xcol)
             fits[(name, term)] = ln
             log(f"  {name:<26}{'with term' if term else 'no term':<10} alpha ${ln['alpha'] * cap / 1e6:6.2f}M  "
-                f"per win: forward ${ln['beta'] * cap / 1e6:5.3f}M, defenceman ${(ln['beta'] + ln['beta_d_add']) * cap / 1e6:5.3f}M"
+                f"per win ${ln['beta'] * cap / 1e6:5.3f}M, a defenceman ${ln['alpha_d_add'] * cap / 1e6:+5.3f}M a season"
                 + (f"  per year of term ${ln['gamma_term'] * cap / 1e6:5.3f}M" if term else " " * 30)
                 + f"  log-likelihood {ln['loglik']:,.1f}  converged {ln['converged']}")
-    g0 = max(abs(fits[("first season (today)", True)][k] - tin[k]) for k in ("alpha", "beta", "beta_d_add", "gamma_term"))
+    g0 = max(abs(fits[("first season (today)", True)][k] - tin[k]) for k in ("alpha", "beta", "alpha_d_add", "gamma_term"))
     assert g0 < 1e-8, g0                                                                                          # GUARD
     log(f"  guard: the first-season version is xnpv1_price_line's term-in line on these rows (gap {g0:.1e}: PASS)")
     b = fits[("first season (today)", True)]["loglik"]
@@ -164,7 +164,7 @@ def main():
         log(f"  {lab:<38}{r_.mean():>8.4f}{m_.mean():>8.4f}{tail:>50}")
         out.append({"version": s[0], "term": s[1], "rmse_M": r_.mean(), "mae_M": m_.mean(),
                     "rmse_beats_first": int((r_ < base_r).sum()), "mae_beats_first": int((m_ < base_m).sum()),
-                    **{k: fits[s][k] for k in ("alpha", "beta", "beta_d_add", "gamma_term", "sigma", "loglik")}})
+                    **{k: fits[s][k] for k in ("alpha", "beta", "alpha_d_add", "gamma_term", "sigma", "loglik")}})
 
     # ---- calibration -----------------------------------------------------------------------------------------------
     log("\nCALIBRATION, with term: mean cap hit observed against each version's expected cap hit ($M at the 2025-26 cap)")

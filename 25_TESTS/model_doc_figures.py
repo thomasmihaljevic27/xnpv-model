@@ -207,7 +207,7 @@ def heavy():
     y = d["cap_pct"].to_numpy(float) * 100.0
     lo_ = d["floor_pct"].to_numpy(float) * 100.0
     war_, isd, term = (d["xwar_signed"].to_numpy(float), d["is_d"].to_numpy(float), d["length"].to_numpy(float))
-    specs = {"wins": [war_], "wins + defence": [war_, isd * war_], "wins + defence + term": [war_, isd * war_, term]}
+    specs = {"wins": [war_], "wins + defence": [war_, isd], "wins + defence + term": [war_, isd, term]}   # 2026-12-29: the defenceman term is a flat amount
     cens = y <= lo_ + 1e-12
     H["price_line"] = {"n": int(len(d)), "players": int(d["nk"].nunique()), "censored": int(cens.sum()),
                        "fits": {}}
@@ -246,7 +246,7 @@ def heavy():
         se = np.sqrt(np.diag(V))[: k - 1] / 100.0
         coef = f["coef"]
         zz = coef / se
-        names = ["intercept", "per forecast win", "defence addition per win", "per year of term"][: k - 1]
+        names = ["intercept", "per forecast win", "defenceman, flat amount", "per year of term"][: k - 1]
         H["price_line"]["fits"][nm] = {
             "terms": {n_: tcell(coef[i], se[i], 2 * stats.norm.sf(abs(zz[i]))) for i, n_ in enumerate(names)},
             "sigma": f["sigma"], "loglik": float(ll_vec(pv, X).sum()), "converged": f["converged"]}
@@ -255,9 +255,9 @@ def heavy():
     lf, li = H["price_line"]["fits"]["wins + defence"]["terms"], H["price_line"]["fits"]["wins + defence + term"]["terms"]
     TF, TI = SFP.XNPV1_RATE_TERM_FREE, SFP.XNPV1_RATE
     gap_f = max(abs(lf["intercept"]["b"] - TF["alpha"]), abs(lf["per forecast win"]["b"] - TF["beta"]),
-                abs(lf["defence addition per win"]["b"] - TF["beta_d_add"]))
+                abs(lf["defenceman, flat amount"]["b"] - TF["alpha_d_add"]))
     gap_i = max(abs(li["intercept"]["b"] - TI["alpha"]), abs(li["per forecast win"]["b"] - TI["beta"]),
-                abs(li["defence addition per win"]["b"] - TI["beta_d_add"]), abs(li["per year of term"]["b"] - TI["gamma_term"]))
+                abs(li["defenceman, flat amount"]["b"] - TI["alpha_d_add"]), abs(li["per year of term"]["b"] - TI["gamma_term"]))
     # The locks were kept on 2026-10-18 (Thomas) after the calendar-age fix moved the refit inside the lock's own
     # tolerance (skater_value_engine.TOL_NEW_COEF): the table reports today's refit, the text the locked line that prices.
     import skater_value_engine as SVE
@@ -265,8 +265,8 @@ def heavy():
           f"(gap {gap_f:.1e}, tolerance {SVE.TOL_NEW_COEF:.0e})")
     guard("price line: wins + defence + term equals XNPV1_RATE within the lock's tolerance", gap_i <= SVE.TOL_NEW_COEF,
           f"(gap {gap_i:.1e}, tolerance {SVE.TOL_NEW_COEF:.0e})")
-    H["price_line"]["locked"] = {"term_in": {k: float(TI[k]) for k in ("alpha", "beta", "beta_d_add", "gamma_term", "n")},
-                                 "term_free": {k: float(TF[k]) for k in ("alpha", "beta", "beta_d_add", "n")},
+    H["price_line"]["locked"] = {"term_in": {k: float(TI[k]) for k in ("alpha", "beta", "beta_d_add", "alpha_d_add", "gamma_term", "n")},
+                                 "term_free": {k: float(TF[k]) for k in ("alpha", "beta", "beta_d_add", "alpha_d_add", "n")},
                                  "gap_term_in": gap_i, "gap_term_free": gap_f, "tolerance": SVE.TOL_NEW_COEF}
     H["price_line"]["signing_log"] = [l.strip() for l in XPL.LOG if "seasons between" in l or "left out" in l
                                       or "start-dated (page" in l or "signing-dated (directive" in l]
@@ -282,10 +282,9 @@ def heavy():
     # ---- 4. the games share and the chance of playing, on the most recent page ------------------------------------
     m25, iset25, p25, a25 = fc.page(TABLE_PAGE)
     pairs = SF.XNPV1()._training_pairs(iset25.seasons, TABLE_PAGE, C.CANDIDATE_HORIZONS)
-    # v4.0: skater_forecast v2.4 (no defenceman term)
+    # v4.0: skater_forecast v2.4 (no defenceman term); 2026-12-28: v2.5 (no seasons since debut)
     gp_specs = {"games share": ["tr_gp_share"],
-                "+ seasons since debut": ["tr_gp_share", "exp_seasons"],
-                "+ age, age squared": ["tr_gp_share", "exp_seasons", "age_c", "age_c2"],
+                "+ age, age squared": ["tr_gp_share", "age_c", "age_c2"],
                 "+ trailing WAR (adopted)": list(SF.GP_FEATURES)}
     H["games_share"] = {"page": TABLE_PAGE, "by_h": {}}
     for hh in range(6):
@@ -904,9 +903,9 @@ for ax, dflag, title in ((axes[0], 0.0, "Forwards"), (axes[1], 1.0, "Defencemen"
     q = pts[pts["is_d"] == dflag]
     ax.scatter(q["xwar_signed"], q["cap_pct"] * 100, s=5, color=MUTED, alpha=0.35, lw=0, zorder=2)
     xs = np.linspace(-1, 3.6, 50)
-    slope = TI_["per forecast win"]["b"] + dflag * TI_["defence addition per win"]["b"]
+    slope, flat = TI_["per forecast win"]["b"], dflag * TI_["defenceman, flat amount"]["b"]
     for yrs, col in ((1, A2), (3, A3), (6, A1)):
-        line = (TI_["intercept"]["b"] + slope * xs + TI_["per year of term"]["b"] * yrs) * 100
+        line = (TI_["intercept"]["b"] + flat + slope * xs + TI_["per year of term"]["b"] * yrs) * 100
         ax.plot(xs, np.maximum(line, 0.775 * SHR), color=col, lw=1.8, zorder=3)
         ax.text(3.65, max(line[-1], 0.775 * SHR), f"{yrs} yr", color=col, fontsize=8, va="center")
     tidy(ax, title)

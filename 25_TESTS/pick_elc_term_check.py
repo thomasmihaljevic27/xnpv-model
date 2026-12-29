@@ -98,7 +98,7 @@ floor = np.array([LMIN[y] / CAP[y] for y in e["season"]])
 
 
 def raw(w, t, g, d):
-    return cnpv.goalie_line(w, t) if g else ALPHA + (BETA_D if d else BETA_F) * w + GAMMA * t
+    return cnpv.goalie_line(w, t) if g else ALPHA + sfp.defence_intercept("D" if d else "F") + (BETA_D if d else BETA_F) * w + GAMMA * t
 
 
 v1 = np.array([max(raw(w, 1, g, d), f) * s for w, g, d, f, s in zip(e["war_82"], gk, dk, floor, e["games_scale"])])

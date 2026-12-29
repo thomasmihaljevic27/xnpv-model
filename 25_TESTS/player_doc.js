@@ -209,7 +209,7 @@ const CH = N2.choices, BASE = CH.base;
 const AU = Object.fromEntries(N.audit.all.map((r) => [r.version, r]));
 const AUC = Object.fromEntries(N.audit.common.map((r) => [r.version, r]));
 const R1 = AU["R1 no games weighting"], R2 = AU["R2 counting season at 5 games"], R3 = AUC["R3 counting season at 20 games"], B0c = AUC.base;
-for (const [k, v] of [["start", 1.1506], ["whole", 1.3569], ["war", 0.8068]]) {
+for (const [k, v] of [["start", 1.1506], ["whole", 1.3569], ["war", 0.8065]]) {
   if (f4(BASE[k]) !== f4(v) || f4(AU.base[k]) !== f4(v)) throw new Error(`the build's ${k} is not ${v}`);
 }
 // p of a comparison: that the adopted model's error is not lower; a dagger marks a version with the lower RMSE, and
@@ -438,7 +438,7 @@ add(P("Now that the player model can forecast wins provided by a player and how 
 add(EQ(["cap share = α + ", ["()", ["β + ", SUB("β", "D"), "D"]], "w + γT"]));
 add(P(`Here w is the player's forecasted WAR in the contract's first season, D is a dummy variable equal to 1 for a defenceman, and T is the contract's length in years, its term. The interaction term β_{D}D gives defencemen their own price per forecasted win. The sample is the ${comma(PL.n)} skater contracts past the entry level that started from 2018-19 to 2025-26, each with a forecast at its signing. They were signed by ${comma(PL.players)} players who had a season of 10 or more games in one of the two before. Of these contracts, ${comma(PL.censored)} are at the league minimum, which is a floor rather than a negotiated price. A player at the minimum might have been worth less, but clubs were not allowed to pay less. They are therefore treated as censored in the regression (a Tobit regression; Tobin 1958). A contract above the minimum tells the regression its exact price; a contract at the minimum tells it only that the player's price was at or below the minimum, and enters through the probability of that. Treating minimum contracts as negotiated prices would pull the price line toward the minimum and understate what clubs pay per win. ${T("pl")} builds the price line up one term at a time.`));
 const plSpecs = Object.keys(PLF);
-const PLROW = [["intercept", "Intercept (α)"], ["per forecast win", "Per forecasted win (β)"], ["defence addition per win", "Added per win for a defenceman (β_{D})"], ["per year of term", "Per year of term (γ)"]];
+const PLROW = [["intercept", "Intercept (α)"], ["per forecast win", "Per forecasted win (β)"], ["defenceman, flat amount", "Flat amount for a defenceman (δ)"], ["per year of term", "Per year of term (γ)"]];
 add(TT("pl", "The price line, built up one term at a time"));
 add(TABLE(["Term", "Forecasted WAR alone", "+ defenceman interaction\n(the term-free\nprice line)", "+ term\n(adopted)"],
   [...PLROW.map(([k, lab]) => [lab, ...plSpecs.map((s) => cc(PLF[s].terms[k], 3, 100))]),

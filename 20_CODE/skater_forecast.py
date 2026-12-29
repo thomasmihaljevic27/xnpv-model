@@ -54,10 +54,11 @@ HOW, step by step (v2.0; MODEL_DIRECTIVES.md entries 1-3 and build rules):
        (imputed_aging_model). No replacement floor is applied to a negative
        start (D12 v3 is superseded for skaters by D33).
     3. THE GAMES SHARE. A fitted line per horizon on the trailing share,
-       experience, age, age squared (v2.2) and the trailing WAR total
+       age, age squared (v2.2) and the trailing WAR total
        (GP_FEATURES; plain 50/30/20), capped at 1.0 and floored at 0 (v2.4;
        was 0.05, which no forecast reached). The total-above-one-win term was
-       dropped in v2.0, the defenceman term in v2.4.
+       dropped in v2.0, the defenceman term in v2.4, seasons since his debut
+       in v2.5.
     4. THE CHANCE OF PLAYING. participation_model.ParticipationModel (its
        level input: the plain 50/30/20 trailing WAR total), reading
        contract status where the vendor export's coverage is complete
@@ -103,7 +104,7 @@ import forecast_config as C
 import information_set as ISET
 from participation_model import ParticipationModel
 
-SCRIPT_VERSION = "2.4"   # 2.4 (2026-10-21, Thomas): no defenceman term in the games share; its floor 0; age centred at 27.22
+SCRIPT_VERSION = "2.5"   # 2.5 (2026-12-28, Thomas: "Drop it"): no seasons since debut in the games share   # 2.4 (2026-10-21, Thomas): no defenceman term in the games share; its floor 0; age centred at 27.22
 MODEL_NAME = "xNPV 1"
 
 # DIRECTIVE 1 (Thomas, 2026-10-04): "We are not using fitted decay." Every
@@ -128,7 +129,10 @@ HMAX = C.MAX_HORIZON     # how far the comparables walk is tabulated
 # v2.4 (Thomas, 2026-10-21, on 25_TESTS/forecast_term_audit.py v1.2): the defenceman term (`is_D`) dropped, not
 # statistically significant in any of 13 seasons ahead (p 0.404 to 0.964) and no change held out (season WAR 0.8064
 # both); the floor is 0 (no forecast share fell below 0.05 on the development pages); age centred at C.AGE_CENTRE.
-GP_FEATURES = ["tr_gp_share", "exp_seasons", "age_c", "tw_WAR", "age_c2"]
+# v2.5 (Thomas, 2026-12-28: "Drop it", on 25_TESTS/games_share_debut_test.py): seasons since his debut (`exp_seasons`)
+# dropped under the 2026-10-21 rule. With 2012-13 at 48 games it was not statistically significant in 10 of 13 seasons
+# ahead, and the forecast is no worse without it (season WAR error 0.8065 without, 0.8068 with).
+GP_FEATURES = ["tr_gp_share", "age_c", "tw_WAR", "age_c2"]
 
 # xNPV 1's own WAR-if-plays misses by season ahead (see the docstring).
 # Re-measured on v2.2 (25_TESTS/floor_spread_measure.py, laptop 2026-10-05, guard on the build's
@@ -137,7 +141,9 @@ GP_FEATURES = ["tr_gp_share", "exp_seasons", "age_c", "tw_WAR", "age_c2"]
 # was {0: 0.6769, 1: 0.7553, 2: 0.8040, 3: 0.8524, 4: 0.8766, 5: 0.8970}.
 # Re-measured 2026-10-21 on v2.4 with the price line's re-lock (floor_spread_measure.py; was 0.6767, 0.7545, 0.8026,
 # 0.8499, 0.8770, 0.8981: no season ahead moved by more than 0.0006).
-WAR_IF_PLAYS_MAE = {0: 0.6766, 1: 0.7545, 2: 0.8023, 3: 0.8494, 4: 0.8765, 5: 0.8975}
+# Re-measured 2026-12-28 on v2.5 (seasons since debut dropped from the games share); it had not been re-measured when 2012-13
+# went to 48 games on 2026-12-23, so this carries both changes. Was 0.6766, 0.7545, 0.8023, 0.8494, 0.8765, 0.8975.
+WAR_IF_PLAYS_MAE = {0: 0.6768, 1: 0.7560, 2: 0.8040, 3: 0.8472, 4: 0.8678, 5: 0.8961}
 MAE_TO_SD = 1.2533       # SD = MAE * sqrt(pi/2) for a normal, production's conversion
 
 MIN_AGE_COVERAGE = 0.99  # the age table must carry the Elite Prospects birthdates
