@@ -265,6 +265,13 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   replies contradicted each other (2026-10-24). Say what each p-value tests against (no discount, or the current model),
   and state the rule a recommendation applies before applying it.
 
+- **2026-12-29, a split ruled out without testing its smallest form.** I told Thomas that separate coefficients for restricted free
+  agents were jointly significant (p = 0.020) with none significant alone, and that leaving them out was fine because they move market
+  values little. He asked: "It doesn't really make a lot of sense to me. Like, is this just a simplicity argument?" It was. One flat
+  term for a restricted free agent is significant on its own (p = 0.002, -0.24% of the cap); four terms had spread one effect.
+  **How to apply:** before saying a group does not need its own terms, fit the one-term form, and give the reason for leaving a
+  significant term out in words about what it measures, not its size alone.
+
 ## Data, runs and files
 
 *Read before:* running the pipeline, trusting an output, pulling data, or diagnosing an input.
