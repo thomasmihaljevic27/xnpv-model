@@ -1,0 +1,118 @@
+PROPOSED CHANGES TO THE WRITING RULES
+December 29, 2026
+
+This combines the five takeaways files. Nothing in the writing skill has been changed.
+Approve all of it, or give the numbers you want changed or dropped.
+
+The five chats agree on the diagnosis. The rules on order, length, units, and names were
+already written down. Drafts still failed because:
+  - some rules ask for text you then cut (Part A);
+  - the reviews checked facts and banned words, but nobody read the page from the top as
+    a reader would (Part C).
+
+
+PART A. RULES TO CHANGE
+
+"Chats" is how many of the five raised it. Rules 2, 3, 5, and 6 were drawn from Karl's
+papers and comments, so each new version keeps the core of what he does.
+
+1. Your edits come first. (New. It follows from all five.)
+   Now:  The seven non-negotiable rules outrank everything except facts, so text you cut
+         could return because a rule asked for it.
+   New:  Thomas's edits and notes outrank every rule except facts. If a rule produces text
+         he cuts, the rule is brought to him to change. A sentence he cut does not return.
+
+2. Modelling choices. (4 chats)
+   Now:  Every choice states what, why, its cost, how it was set, and a check.
+   You:  Keep the reason and usually cut the rest.
+   New:  Always say what and why. Add the cost, how it was set, or the check only when it
+         changes how a result is read, or a reader would stop and ask.
+
+3. Regression tables. (3 chats)
+   Now:  Walk through every column, one at a time.
+   You:  Cut that text for Table 6 of Valuing Players, and refused it for Table 5 of
+         Valuing Prospects.
+   New:  Say what the table is for, explain the adopted column with one worked number, and
+         explain anything surprising. The table shows the rest.
+
+4. Section numbers in the roadmap. (3 chats)
+   Now:  "First (Section 1), ..."
+   You:  Took them out of Findings and Valuing Players. Valuing Draft Picks has none.
+         Valuing Prospects still has them.
+   New:  No section numbers in the roadmap. If you approve, I would also take them out of
+         Valuing Prospects as tracked changes.
+
+5. Look-ahead, selection, and circularity. (1 chat)
+   Now:  Each possible bias is argued in full, including the ideal experiment.
+   You:  Removed these passages from Valuing Prospects. Kept one in Findings that
+         explained a result.
+   New:  State a bias once, in a sentence or two, where it could change a result: what it
+         is, which way it pushes, and the evidence. Drop the ideal experiment.
+   Note: The Picks chat suggested keeping one only when it explains a result. I would not
+         go that far, because Karl weighs these issues above all others.
+
+6. Plain averages before a regression. (1 chat)
+   Now:  Always show the raw pattern first.
+   You:  Cut the table of plain averages from Findings, but kept the average cap hits by
+         forecast in Valuing Players.
+   New:  Optional. One sentence where it helps the reader see the pattern, never a table
+         that repeats the regression.
+
+7. Definitions. (1 chat)
+   Now:  Define every term at first use in each document.
+   You:  Cut what an earlier chapter already covers.
+   New:  Define a term once in the thesis, where the reader first needs it. A later
+         chapter uses it without defining it again.
+   Note: Karl reads the chapters separately, so a chapter sent on its own may need its
+         glossary.
+
+8. Out-of-sample RMSE. (1 chat)
+   Now:  Allowed beside the standard tests.
+   You:  "This has to go." Karl also said to stop using it.
+   New:  Never used. None of the four chapters mentions RMSE now.
+
+9. Sentence length. (1 chat)
+   Now:  One fact per sentence, rarely over 30 words.
+   You:  Often join two short sentences, and call a row of them "choppy." You also approved
+         splitting several long ones on December 28.
+   New:  Split a sentence when it is hard to follow. Join two short ones when the second
+         gives the reason for the first. Length alone decides nothing.
+
+
+PART B. RULES TO ADD
+
+10. Names. "Club," not "team." "Draft pick" and "salary cap" in full. "50th overall."
+    "Controlled his rights." "Net gain" and "net loss." "Chapter," not "document."
+11. One symbol for one thing across all chapters.
+12. Wording covers restricted free agents, not only players under contract.
+13. Do not state the obvious, and do not answer an objection nobody has raised.
+14. Every table names its sample and marks the adopted column or row. Rows and columns are
+    numbered with no gaps.
+15. A figure or table sits right after its first mention, with no large blank spaces.
+16. A result quoted in the text matches its table. A coefficient comes with its p-value and
+    an average with its 95% interval. Standard errors stay in the table.
+17. Table notes stay near 100 words.
+18. After any change, every other place it appears is found and changed too.
+19. No statistic Thomas has not learned. (Now written only for AIC and BIC.)
+
+The automatic check would also flag "team," "pick" and "cap" on their own, and RMSE.
+
+
+PART C. ONE CHECK BEFORE YOU SEE A SECTION
+
+This replaces the five checklists in the takeaways files and the 15-item list at the end of
+the skill. It is done by reading from the first sentence, knowing only what came before. The
+facts and the automatic check come last.
+
+ 1. Do the first sentences of the paragraphs tell the story in order?
+ 2. Does each step say why before what, and say what comes out of it?
+ 3. Is anything used before it is introduced?
+ 4. Can any sentence be cut because it is obvious, repeated, or already in a table?
+ 5. Would a table replace a paragraph?
+ 6. Does every number have its noun and unit?
+ 7. Does each concept keep the name the other chapters use?
+ 8. Is it longer than Thomas's last copy? If so, did he ask for what was added?
+ 9. Has anything he cut or rejected come back?
+10. Do the facts match the code, and does the automatic check come back clean?
+
+If a "no" is found, the section is rewritten and read again from the top, not patched.
