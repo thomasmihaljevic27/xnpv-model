@@ -1,163 +1,149 @@
-WRITING TAKEAWAYS: WHAT THOMAS WANTS, AND WHAT KEEPS GOING WRONG
-December 29, 2026
+WRITING TAKEAWAYS
+29 December 2026
 
-Read from this chat (December 23 to 29): every message, the 48 comments on Valuing
-Players, and every sentence changed or cut in the saved copies. Comments on Draft Picks,
-Prospects, and Findings were used to confirm that a pattern holds across chapters.
+Sources: your messages in this chat, your edits and comments on Findings, and,
+because the slip came after this chat's first day, your edits and comments on
+Valuing Players up to 29 December. Earlier feedback records were used to check
+what repeats.
 
 
 THE SHORT VERSION
 
-1. Say why before what. Most notes are about order or a missing setup.
-2. Say it plainly, once. If a sentence can be cut without the reader missing it, cut it.
-3. Name everything: what a number is a percentage of, who, which measure.
-4. Use the same word for the same thing in every section.
-5. If it is a comparison or a list of steps and numbers, use a table.
-
-The 48 comments, sorted (my own sorting, one group each):
-
-   Order, abrupt openings, no setup            14
-   Unclear, undefined, or unexplained          11
-   Wrong word or inconsistent term             10
-   Too long, repeated, or obvious               8
-   Everything else                              5
+1. The recent problem is order, length and clarity more than banned words.
+   Your saved copies of 29 December hold 26 new comments on Valuing Players.
+   Sorted by hand:
+     6  unclear wording, or a poor or inconsistent name
+     5  order and flow
+     5  too long, or should be cut
+     5  a missing reason or explanation
+     5  other
+2. The automatic check cannot catch this. It found zero banned patterns in the
+   four drafts I tested, and you then marked up all four.
+3. Several of the rules broken were already written down on 23 December: name
+   the unit, use one term per concept, put the problem before the choice, cut
+   repeats, and put groups of figures in a table.
+4. Three written rules work against your own edits. They are at the end and
+   need your decision.
 
 
 1. THE STYLE YOU WANT
 
-- A story that moves in order. Each section opens on what is now known and what is still
-  needed. Your own rewrite of Section 2: "With each player's performance now forecastable,
-  the next step is to determine how the NHL market values that performance."
-
-- Purpose, then data, then method, then result. Your model for a step: "to learn how the
-  market prices performance... we gather a sample... we run a regression..."
-
-- Direct. When a sentence circles its point, your fix starts with "Just say..."
-
-- Formal but plain. "Has the option to," not "can." "Retain," not "keep." "Held constant,"
-  not "carried forward." Formal does not mean compressed or abstract.
-
-- Full sentences that connect. You join short sentences with "while," "because," and
-  "which." You do not want a stack of short statements.
-
-- Short sections. A test that only confirms a setting gets a sentence or two.
+- Plain and direct. When a passage fails, your fix is usually "Just say ..."
+  followed by one ordinary sentence.
+- Led by the question. The reader knows what is settled, what comes next and
+  why, before any method appears.
+- Short, but in complete sentences. Cut whole points, never the nouns.
+- Specific. Each thing has one name, and each figure says what it measures.
+- Formal and impersonal, without sounding like a machine.
+- True to hockey. A claim has to make sense to someone who knows the game.
 
 
 2. RULES THAT MUST BE FOLLOWED
 
 Order
-- Give the problem before the choice that solves it. A cutoff opens on what it prevents.
-- Where cases are treated differently: name the cases, then how a player is sorted into
-  them, then how each one is modelled.
-- Do not use a concept before it has been introduced.
-- Say what each step produces, not only what goes into it.
+- Open each section on what is now settled, then the next step and its aim.
+- Give the problem before the choice, and the reason before the rule.
+- Where groups are treated differently: name the groups, then the rule that
+  sorts them and how it is applied, then each group's calculation.
+- Define a term where the reader needs it. "Contract clause" belongs at the
+  clause finding, not a section earlier.
+- Put results after the table or figure that shows them.
 
-Clarity
-- Every number says what it is: "4.6% of the salary cap for defencemen." Within one
-  sentence, the unit is given once.
-- No circular definitions ("the valuation season, the season in which he is valued").
-- Every weight says what it is a weight on. Every measure says where it comes from.
-- Explain a calculation when it is mentioned; do not only name it.
+Sentences
+- Never drop a noun to save words. Avoid "it", "them" or "the second" when the
+  noun is a sentence away.
+- Say what a percentage is a percentage of, once per sentence.
+- Use one term per concept across all chapters. If it is "trailing WAR" for
+  skaters, it is "trailing WAR" for goaltenders.
+- Name a quantity for what it is: "the chance they qualify the guy", not a
+  "weight".
+- Do not define a term with its own words, or state the obvious.
+- No first person, contractions, em dashes, or model parts that "act" or
+  "know".
 
-Terms
-- One name for each measure across the chapter, goaltenders included.
-- Name a quantity by what it is: the chance a control season happens, not its "weight."
-- Use the standard name when there is one (z-score, betas in equations).
-- Market value is an estimate, so call it one.
-- Wording must also fit restricted free agents, not only the seasons left on a contract.
-
-Regressions
+Evidence
 - Every regression table shows R-squared and the number of observations.
-- No AIC or BIC.
-- Say why standard errors are clustered.
-- A claim based on a separate test needs its table.
-
-Process
-- Edits go in the main document as tracked changes or comments, never in a second copy.
-- Use the current model's numbers, and do not discuss the bug that changed them.
-- The next unwritten section is the next task.
-- Nothing you cut comes back.
+- Write coefficients as betas. Do not use AIC or BIC, or any other statistic
+  you have not learned and would have to defend.
+- Explain any choice a reader would question, such as why standard errors are
+  clustered by player.
+- Check every claim and count against the code. This chat found "8 three-club
+  trades" in the chapter when the true number was 7.
+- Describe the model as it is now, never an earlier version.
 
 
 3. WHAT YOU KEEP HAVING TO POINT OUT
 
-- Abrupt openings. Raised in the introduction, Section 1, Section 2, and Section 3.
-
-- Order. The control seasons cost paragraph took three rounds: "Ordering is bad,"
-  "Ordering and logic is still brutal," then "you just don't get the flow here." The first
-  two fixes changed the wording and kept the order. A note that comes back means the
-  structure is wrong.
-
-- Dropped nouns and units. "7.1%, compared with 2.3%" left you to guess the unit.
-
-- Length. "This is extremely long," "We can shorten this," "This can be condensed," "This
-  is so much text that could be explained in tables."
-
-- The obvious stated as a finding. On "a control season adds value only when its market
-  value exceeds its cost": "No shit."
-
-- The same thing said twice: "Why is this said twice."
-
-- Things that should have been caught before you read it: R-squared missing from the
-  tables, Section 2 skipped, AIC and BIC used without asking. "I shouldn't have to point
-  these things out..."
-
-- Drafts checked for facts but not read as a reader. The numbers held up; you stopped two
-  sentences into Section 2.
+- Order. You corrected the control seasons section twice, and the second time
+  wrote out the steps yourself: "you just don't get the flow here".
+- Length. "This can be condensed." "This is so much text that could be
+  explained in tables."
+- Too much detail in a section's introduction. In Findings, Section 3 needed
+  only the flow, the main player, the variables and a pointer to the table.
+- Missing nouns and units. "You didn't say what this percentage is."
+- Names that change or mislead. "Terms need to be consistent."
+- A missing "why" or "how". "Need to explain the calculation."
+- Weak openings. You replaced my first sentence of Findings because the earlier
+  chapters had already covered what it said.
+- Missing basics, such as a table without R-squared: "I shouldn't have to point
+  these things out."
+- Reviews that are too gentle. You ask for "critical" and bring in an outside
+  review to compare.
+- Patches in place of a rethink. When a comment comes back, the structure is
+  usually wrong, and rewording will not fix it.
 
 
-4. CHANGES YOU CONSISTENTLY MAKE
+4. CHANGES YOU CONSISTENTLY FAVOUR
 
-- Cut limitations and caveats. This is your most common cut: at least ten in this chat,
-  including the forecast running low for the best players, the skaters under 28, and
-  retirements.
-- Cut sentences that announce or repeat a table or figure ("The data show both patterns";
-  the column-by-column walk through Table 6).
-- Cut speculation about causes ("A likely reason is...").
-- Add an opening clause that ties a sentence to the one before ("To account for this,"
-  "While the steps so far apply to skaters,").
-- Join two short sentences into one that shows the reason.
-- Merge or remove small sections: the control season weight, the traded-player rules, and
-  the separate list of limitations.
-- Move material to where the reader needs it: the Pacioretty and Tatar example to the end,
-  the trade rules to Findings.
-- Replace prose with a table when groups or steps are compared.
-
-
-5. WHY THE QUALITY SLIPPED
-
-Partly the drafting, and partly the written rules, which pull against your edits in three
-places:
-
-a. The rules ask every modelling choice to state its cost, its check, and its limits. That
-   produces the caveats you keep cutting.
-   Suggested rule: include a limitation only when it changes how a result should be read,
-   or when Karl would ask about it (look-ahead, selection, circularity).
-
-b. The rules ask for every column of every regression table to be walked through. You cut
-   that walk-through for Table 6.
-   Suggested rule: explain the adopted column and anything surprising. The table shows
-   the rest.
-
-c. The rules flag sentences over 30 words and ask for one fact per sentence. Followed
-   closely, that gives the choppy prose you object to.
-   Suggested rule: split a sentence when it is hard to follow, not because of its length.
-
-These three are suggestions. The rules have not been changed.
+- Openings that hand off from the last section. You wrote this same frame three
+  times:
+    "With each asset valuation model completed, it is now possible to ..."
+    "With each player's performance now forecastable, the next step is to ..."
+    "With a player's forecasted performance, its market value now estimated,
+    what remains is to ..."
+- Cutting over adding. You often remove side explanations, minor caveats,
+  worked asides and answers to objections nobody has raised.
+- Adding the purpose. Your additions usually say what a step is for or who
+  something refers to.
+- The specific phrase over the short one. "Pressure" became "circumstantial
+  pressure surrounding the clubs in the trade or the timing of the trade".
+- Tables for comparisons and for steps repeated for a second group.
+- Careful claims. You changed "would" to "may" where the text was guessing.
+- Your own wording. Where you have written a sentence, build from it.
 
 
-6. CHECK BEFORE YOU SEE A SECTION
+CHECK BEFORE ANYTHING REACHES YOU
 
-Read it once from the first sentence, as a reader who knows hockey but not the model.
+ 1. Read only the first sentence of each paragraph. Do they tell the story in
+    order?
+ 2. Could a first-time reader follow each sentence using only what came before?
+ 3. Does each step say why it is done and what comes out of it?
+ 4. Can any paragraph be cut, or become a table?
+ 5. Does every figure have its noun and unit?
+ 6. Does each concept keep one name, here and in the other chapters?
+ 7. Does every table have R-squared and observations where they apply?
+ 8. Has every number and claim been checked against its source?
+ 9. Does the draft repeat anything you have already cut or rejected?
+10. Only then run the automatic check.
 
-[ ] Does the opening say what is settled and what this section needs to find?
-[ ] Is every step's purpose given before the step?
-[ ] Are the cases named before their rules?
-[ ] Does every number say what it is a number of?
-[ ] Is each measure called what earlier sections call it?
-[ ] Is anything said twice, obvious, or already in a table?
-[ ] Would a table replace any paragraph?
-[ ] Does every caveat change how a result is read?
-[ ] Do all regression tables show R-squared and observations, with no AIC or BIC?
-[ ] Has anything you cut come back?
-[ ] If this answers a repeated note, did the structure change, not only the wording?
+
+THREE RULES THAT NEED YOUR DECISION
+
+These are in the writing-style skill now, and each pulls against your edits.
+
+A. Walking through a regression table.
+   Rule:  discuss every column, one at a time.
+   You:   cut that paragraph for Table 6 of Valuing Players.
+   My suggestion: discuss only the adopted column and any surprise.
+
+B. Defending a modelling choice.
+   Rule:  give all five parts (what, why, cost, how it was set, the check).
+   You:   often cut the cost, the check and small limitations.
+   My suggestion: always give what and why. Add the rest only where a reader
+   would stop and ask.
+
+C. Section numbers in the roadmap.
+   Rule:  put them in, as "First (Section 1), ...".
+   You:   kept them out of Valuing Draft Picks and Valuing Players. Valuing
+   Prospects, which you signed off, still has them.
+   My suggestion: leave them out everywhere.
