@@ -4756,3 +4756,7 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   because the discount reflects the player's bargaining position and not the worth of his performance. Stated in "Valuing Players"
   Section 2 with its cost (about 0.07% of the cap). No model code or figure changes.
 - 2026-12-29: Valuing Players Section 2 signed off for now (Thomas). Section 3 rewritten as tracked changes on the current model's figures, awaiting his read. No model change.
+- 2026-12-29: "Valuing Players" rest of document rewritten as tracked changes (control seasons condensed, goaltenders
+  rewritten with standard regressions, limitations moved to where each choice is made, goaltender table and glossary added).
+  No model change. Open for Thomas: eligibility from a games count instead of PuckPedia's mark (STANDING_FLAGS), and a squared
+  age term in the goaltender forecast (significant, p = 0.030; not in the model).

@@ -1568,3 +1568,14 @@ seasons and what the correction does to the other models; the run below has both
 - Market value regressions re-estimated: skaters 1.751% to 1.744% of the cap a win; goaltenders 2.138% to 2.157%. The goaltender pull
   toward the league average would be re-estimated at 60%; 65% was held, so adopting the correction carries that decision too.
 - 365 of the Findings file's 818 decimal figures differ at two decimals.
+
+## PuckPedia's arbitration eligibility mark appears to follow the contract's outcome (found 2026-12-29; open for Thomas)
+
+The model takes eligibility from PuckPedia's mark on each contract (1 = every control season, 0 = from the second).
+`25_TESTS/arb_eligibility_check.py` counts professional seasons from NHL games and the AHL and ECHL cache and compares, on
+skater contracts ending 2018-19 to 2025-26 (1,969 of 2,585 can be counted). Where the club qualified the player, count and
+mark agree on 90.2% of 1,640. Where it did not, they agree on 26.1% of 329: most had enough seasons and are marked not
+eligible. So a valuation dated before the expiry reads something recorded after it, and the first control season of a player
+later let go is costed at the qualifying offer alone, which is too cheap. A count would use only what was known at the trade.
+Not changed: a model change is Thomas's call, and the size of the effect on trade values has not been measured.
+"Valuing Players" Section 3 states the problem and its direction.

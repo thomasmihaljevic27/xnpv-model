@@ -29,6 +29,10 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Reading what the code does
 
+- **A code comment saying data are missing is not evidence that they are.** On 2026-12-29 I wrote into "Valuing Players" that
+  minor-league games count toward arbitration eligibility "and the data used here do not include them", from an old comment in
+  `rfa_terminal_value.py`. The AHL and ECHL seasons were scraped in September and sit in `30_OUTPUT/ep_out`. Thomas: "we have
+  the ages of the players and the AHL data and the puckpedia tags". Look for the files before writing what the data lack.
 - **Don't describe a parked item from its old wording; read whether the code still does it.** A parked entry from
   2026-10-04 ("the goalie exit hazard on seasons before each valuation, still 2018-2024") was put to Thomas on 2026-11-24 as a
   look-ahead in goaltender values, and he chose to state it as a limitation. The table is still built but no value has read
