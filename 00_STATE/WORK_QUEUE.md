@@ -24,7 +24,7 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
 4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);
    the plan is `40_DOCS/Valuing_Players_Rewrite_Plan.md`. The opening and Section 1 are signed
    off (2026-12-28). Section 2 (the market value of a season) and Appendix B are in the file as tracked
-   changes for him to read (2026-12-28), on the model as locked; item 4c changes a few of its sentences. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
+   changes for him to read, on the final model since 2026-12-29. The rewrite replaces the text the tracked "market value" changes sit in. Game Value leaves this chapter with the
    rewrite; the flow chart is redrawn last.
 4a. Done 2026-12-23: 2012-13 counts as 48 games (Thomas: "just use the correct model"); the goaltender pull is 60%. The new figures
    are tracked changes in Picks, Prospects and Findings. Left:
@@ -37,11 +37,10 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
      two goaltender tests on the old season lengths (`goalie_play_spec.py`, `goalie_review.py`) re-run if their figures stay.
 
 **Decide (Thomas).**
-4b. Decided 2026-12-28 (Thomas: "Drop it"): seasons since debut leaves the games-share regression. The rebuild into
-   `30_OUTPUT/_model_2026-12-28` is done (the four Findings hold within $0.01M); carry the changed figures into Picks, Prospects and Findings once 4c is decided.
-4c. Whether defencemen are paid a flat amount more (an intercept) or more per win (as locked). `25_TESTS/defence_price_test.py`: the intercept fits
-   better by every standard test with the same number of terms. Adopting it means one re-lock and one more rebuild, and a dated amendment to
-   the back-test protocol. The full-chain trial is done (Thomas: "lets see what switching does sure"): three findings hold and the defenceman no longer meets the rule (trade day p 0.021 to 0.066); star value $17.12M to $18.26M. Thomas decides. This is the test parked on 2026-10-02 ("where does the defence premium come from?").
+4b, 4c. Decided and in the code (Thomas, 2026-12-28 and 2026-12-29: "Drop it", "Switch it"): seasons since debut is out of the games share; a defenceman is priced a
+   flat amount above a forward. One re-lock, one rebuild into `30_OUTPUT/_model_2026-12-29`. Left, in this order: check the rebuild against the trial;
+   `chapter_figures_run.py _model_2026-12-29`; the figures into Picks, Prospects and Findings once, as tracked changes (Findings goes from four findings to three;
+   Thomas re-reads the passages that named defencemen); the Stata refresh. The four-document Stata codebook (item 7) still has the old form.
 5. Whether to count AHL games toward arbitration eligibility in the pick curve, as his reply to Karl offered to look into. Sized
    2026-12-21 (`25_TESTS/arb_ahl_sizing.py`): 614 of the 1,170 seasons charged at the qualifying offer would be
    arbitration-eligible, and the star value would fall about 3.5% (19.14% to 18.46% of the cap, a rough figure). Adopting it moves
