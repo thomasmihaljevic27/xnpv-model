@@ -441,6 +441,12 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Structure and flow
 
+- **Open a section by laying out where its quantities come from, not the running order of what follows.** Section 3 of
+  "Valuing Players" opened on what had been settled, the two kinds of season, and then the order they would be valued in.
+  Thomas: "I just think the flow and ordering is strange here. It really should just layout the two places where
+  performance and cost are derived from (contract years and control years)" (2026-12-29). Name the sources side by side,
+  say what is the same in both and what differs, and stop.
+
 - **Don't write a chapter's opening from a list of what it must contain; write it from the openings already signed off.** The
   first opening of "Valuing Players" (2026-12-23) followed a paragraph list and met it: definition, eligibility rule, scale, cap
   example, steps, trade. Thomas: "Something when I read it is very off. It doesn't feel like there's a flow and it doesn't do as
