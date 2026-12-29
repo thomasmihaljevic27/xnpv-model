@@ -164,7 +164,9 @@ A regression that only checks settings the model already uses is kept short: the
 sample in a sentence or two, the table, one paragraph on what is supported, and one on what is not and the caveat. Counts and
 the clustering go in the table note.
 
-Each table has a note saying what it shows and how to read it, so a reader who turns to it knows what to
+Every regression table carries, under its coefficients, R-squared and the number of observations (for a Tobit, the squared correlation
+between actual and predicted values; for a logit, McFadden's pseudo R-squared). Before a chapter is handed over, each of its tables is read for
+this, not only the tables that changed. Each table has a note saying what it shows and how to read it, so a reader who turns to it knows what to
 look for. A variable the reader would expect but does not find is named and its absence explained. A
 calculation of several steps is laid out as numbered steps, then shown on one real case. Each robustness
 check gets its own short paragraph: what changed, why it might matter, what it costs (fewer observations,

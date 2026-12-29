@@ -1,4 +1,6 @@
-"""player_pricing_figures.py v1.2 (2026-12-29)
+"""player_pricing_figures.py v1.3 (2026-12-29)
+v1.3: R-squared for every regression and form.
+player_pricing_figures.py v1.2 (2026-12-29)
 v1.2: adds the tests the document reports in place of AIC and BIC (see the note above them in the code).
 player_pricing_figures.py v1.1 (2026-12-28) -- the figures in Section 2 of "Valuing Players" (the market value of a season).
 
@@ -29,7 +31,7 @@ import skater_value_engine as SVE
 import xnpv1_price_line as XPL
 
 OUT = Path(os.environ["OUTPUT_DIR"]); DOC = OUT / "player_doc"; DOC.mkdir(exist_ok=True)
-print("player_pricing_figures.py v1.2 (2026-12-29) reads", OUT, "| skater_forecast", SF.SCRIPT_VERSION)
+print("player_pricing_figures.py v1.3 (2026-12-29) reads", OUT, "| skater_forecast", SF.SCRIPT_VERSION)
 R = {}
 # ---------------------------------------------------------------- the sample, step by step (stage3_sample's own screens, in order)
 raw = pd.read_excel(SVE.F_CONTRACT_XLSX)
@@ -111,6 +113,18 @@ R["by forecast and length"] = {f"{g} | {l}": [len(x), float(x.pct.mean())] for (
 R["by length"] = {int(t): [len(x), float(x.pct.mean()), float(x.fit2.mean()), float(x.fit3.mean()), float(x.xwar_signed.mean())] for t, x in d.groupby("length")}
 R["by forecast and position"] = {f"{g} | {'defence' if k else 'forward'}": [len(x), float(x.pct.mean()), float(x.length.mean())] for (g, k), x in d.groupby(["grp", "is_d"], observed=True)}
 R["1 to 2 wins by position"] = {("defence" if k else "forward"): [len(x), float(x.pct.mean())] for k, x in d[d.grp == "1 to 2"].groupby("is_d")}
+# ---------------------------------------------------------------- R-squared (v1.3; Thomas, 2026-12-29: "there's no R^2")
+# For a Tobit: the squared correlation between each contract's cap hit and the cap hit the regression expects, allowing for the
+# league minimum (Wooldridge's measure; the same definition the Findings chapter uses). Every regression and form is measured on
+# the same contracts.
+r2 = lambda b, *cols: float(np.corrcoef(d.pct, e3(np.asarray(b), np.column_stack([np.ones(len(d)), *cols[1:]]), cols[0]))[0, 1] ** 2)
+R["r2"] = {"1": r2(M1["b"], M1["sigma"], w), "2": r2(M2["b"], M2["sigma"], w, DV(w)), "3": r2(M3["b"], M3["sigma"], w, DV(w), T)}
+for nm, ex in (("own premium below replacement", [T * below]), ("premium x forecast", [T * w]), ("squared forecast", [w * w]), ("bend at one win", [np.maximum(w - 1, 0)]),
+               (("price per win for a defenceman", [D * w]) if FLAT else ("defenceman dummy", [D])), ("restricted free agents apart", [rfa, rfa * w, rfa * DV(w), rfa * T]), ("2022-23 on apart", [late, late * w, late * DV(w), late * T])):
+    R["r2"][nm] = r2(R["alternatives"][nm]["coef"], R["alternatives"][nm]["sigma"], w, DV(w), T, *ex)
+for nm, x in (("average over the contract", A), ("average x chance of playing", AP)):
+    f = fit(x, DV(x), T); R["r2"][nm] = r2(f["b"], f["sigma"], x, DV(x), T)
+assert abs(R["r2"]["3"] - np.corrcoef(d.pct, d.fit3)[0, 1] ** 2) < 1e-12, "GUARD: R-squared"
 # ---------------------------------------------------------------- Pacioretty at the trade (1.24 WAR, one season left, 2018-19)
 m, iset, p, a = fc.page(2018); ck = [k for k in a.index if str(k).startswith("max pacioretty")][0]; x = float(p.loc[(ck, 0), "war_if_plays"])
 rt = SFP.XNPV1_RATE; mu = 100 * (rt["alpha"] + rt["beta"] * x + rt["gamma_term"]); cap = SFP.CAP_CEILING[2018]; lo = 100 * SVE.LEAGUE_MIN_SALARY[2018] / cap; sd = 100 * rt["beta"] * SF.war_if_plays_sd(0)

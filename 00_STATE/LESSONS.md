@@ -456,6 +456,8 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   in the same unit") as the reason for the section, the reason he had rejected in the same chapter's opening a day before ("This shit makes no sense"). It also
   reported a check before the regression it checks, put contract length in the regression with no expectation, and set three robustness paragraphs between the
   result and its use. Before saying a section is ready, search it for each reason and phrase his recorded notes on that document already rejected.
+- **Don't hand over a regression table without R-squared and its observation count.** On Table 6 of "Valuing Players" (2026-12-29): "im also noticing there's no R^2... I shouldn't have to point these things out..." Table 6, the chapter's central regression, had neither. Its earlier reviews
+  checked the rows that were there, not what a table should carry. A rule in the writing-style skill (N3) and a check in `doc_check.py` (regression_table). When he reports one missing item, audit every table in every chapter for the whole list, the same turn.
 - **Don't report a statistic Thomas has not learned.** On Table 6 and Table B1 of "Valuing Players" (2026-12-29): "I never learned AIC or BIC so these need to be removed." They had been put in as "the profession's own model comparisons" in answer to Karl's
   comment on out-of-sample RMSE, without asking whether Thomas knew them; he has to defend every figure. Removed. A choice that rested on them now rests on a test of the added terms, the size of the change in market value, or the standard deviation of the error.
   A rule in the writing-style skill (N3) and a banned pattern in `doc_check.py`.

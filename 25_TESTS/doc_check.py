@@ -32,7 +32,7 @@ import re
 import sys
 import zipfile
 
-SCRIPT_VERSION = "doc_check v1.4"
+SCRIPT_VERSION = "doc_check v1.6"
 
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 
@@ -147,6 +147,25 @@ def paragraphs_docx(path):
     return out
 
 
+# v1.6 (2026-12-29; Thomas: "im also noticing there's no R^2... I shouldn't have to point these things out"): every regression
+# table (a first column with an intercept or a beta) carries R-squared and a row counting the observations.
+def regression_tables(path):
+    with zipfile.ZipFile(path) as z:
+        xml = z.read("word/document.xml").decode("utf-8")
+    text = lambda x: html.unescape("".join(re.findall(r"<w:t(?: [^>]*)?>(.*?)</w:t>", x, flags=re.S))).strip()
+    hits = []
+    for n, table in enumerate(re.findall(r"<w:tbl>.*?</w:tbl>", xml, flags=re.S), 1):
+        rows = re.findall(r"<w:tr[ >].*?</w:tr>", table, flags=re.S)
+        first = [text((re.findall(r"<w:tc>.*?</w:tc>", row, flags=re.S) or [""])[0]) for row in rows]
+        if not any(f.startswith("Intercept") or "(β" in f or "(α)" in f for f in first):
+            continue
+        missing = [name for name, pat in (("R-squared", r"R-squared"), ("number of observations", r"^(?:Observations|Player-seasons|Prospect-seasons|Contracts|Trades|Club sides)"))
+                   if not any(re.search(pat, f) for f in first)]
+        if missing:
+            hits.append((n, f"table {n}, starting [[{' | '.join(first[1:4])}]]: no row for {' or '.join(missing)}"))
+    return hits
+
+
 def paragraphs_text(path):
     with open(path, encoding="utf-8") as f:
         return [p.strip() for p in re.split(r"\n\s*\n", f.read()) if p.strip()]
@@ -164,7 +183,7 @@ def main():
     print(SCRIPT_VERSION)
     paras = paragraphs_docx(a.file) if a.file.lower().endswith(".docx") else paragraphs_text(a.file)
     only = {x.strip() for x in a.only.split(",") if x.strip()}
-    unknown = only - {r[0] for r in RULES}
+    unknown = only - {r[0] for r in RULES} - {"regression_table"}
     if unknown:
         sys.exit(f"unknown rule(s): {sorted(unknown)}")
     rules = [r for r in RULES if not only or r[0] in only]
@@ -182,6 +201,12 @@ def main():
         if hits:
             full.append(f"\n{kind} {name} ({len(hits)}): {fix}")
             full += [f"  para {i}: {ctx}" for i, ctx in hits]
+    if a.file.lower().endswith(".docx") and (not only or "regression_table" in only):
+        hits = regression_tables(a.file)
+        counts.append(("regression_table", "BAN", len(hits)))
+        if hits:
+            full.append(f"\nBAN regression_table ({len(hits)}): Every regression table carries R-squared and the number of observations.")
+            full += [f"  {ctx}" for _, ctx in hits]
     if not a.quiet:
         print("\n".join(full))
     if a.out:
