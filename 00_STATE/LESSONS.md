@@ -441,6 +441,13 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Structure and flow
 
+- **Introduce the cases before the rule that applies to each.** Control seasons opened the cost with arbitration and put who
+  is eligible, and how the model knows, three paragraphs later. Thomas: "Ordering is bad. We should explain that players are
+  either arb eligible or not first, explain how we model that, then explain how that cost is modelled" (2026-12-29).
+- **Name a quantity by what it is, and do not state the obvious.** The product of the qualifying rate and the playing rate
+  was called a "weight" ("extremely unintuitive. It's the chance they qualify the guy"), and a sentence said a control
+  season adds value only when its value exceeds its cost ("No shit") (2026-12-29).
+
 - **State a modelling rule as the rule and its reason in one sentence, and check its boundary against the code.** Section 3
   of "Valuing Players" said contracts signed "on or before the trade date" are valued, while its own trade rules (and the
   code) leave out a contract signed that day. Thomas: "incorrect". The sentence on the chance of playing argued from the
