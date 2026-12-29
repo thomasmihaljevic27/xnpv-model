@@ -1579,3 +1579,13 @@ eligible. So a valuation dated before the expiry reads something recorded after 
 later let go is costed at the qualifying offer alone, which is too cheap. A count would use only what was known at the trade.
 Not changed: a model change is Thomas's call, and the size of the effect on trade values has not been measured.
 "Valuing Players" Section 3 states the problem and its direction.
+
+**Measured 2026-12-29 (Thomas: "Measure it"); the model is unchanged and the choice is his.** `25_TESTS/arb_count_run.py` runs the trade chain
+and the back-tests with eligibility counted from professional games (NHL, AHL and ECHL) known at the valuation; run with the mark instead, it
+gives the model's five extended outputs back exactly. `arb_count_compare.py --findings` compares.
+- Trades to March 2022: 27 of 646 players' values change (24 down, 3 up; median change 0.21% of the cap, largest 2.57%, Ryan Hartman 2018).
+  5 of 567 trades change which club is ahead. Players later not qualified fall 0.13% of the cap on average, those qualified 0.03%.
+- All trades to March 2026: 41 of 1,242 values change; 6 of 1,085 trades change which club is ahead.
+- Findings: the same three characteristics meet the rule (trade-day xNPV and realized NPV, % of the cap): contract clause -1.77 and -2.79
+  become -1.74 and -2.75; age 28 to 31 -1.22 and -1.85 become -1.16 and -1.78; former top-10 pick -2.03 and -2.51 become -1.99 and -2.36.
+  Age 28 to 31 is still the only one that holds in both measures after March 2022. No coefficient moves by more than 0.23 of its standard error.

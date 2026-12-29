@@ -4760,3 +4760,5 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   rewritten with standard regressions, limitations moved to where each choice is made, goaltender table and glossary added).
   No model change. Open for Thomas: eligibility from a games count instead of PuckPedia's mark (STANDING_FLAGS), and a squared
   age term in the goaltender forecast (significant, p = 0.030; not in the model).
+- 2026-12-29: arbitration eligibility from a count of professional games measured against PuckPedia's mark (STANDING_FLAGS). The three
+  findings hold; 27 of 646 trade-day player values change. No model change; adopting it is open for Thomas.
