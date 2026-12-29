@@ -66,6 +66,8 @@ the next. Every part of this rule serves that chain.
   section says the same thing about material the reader has not yet met, so it is cut. The frame recurs at
   each section join by design, because it is what makes the chain visible; vary its wording, not its job.
 - **The whole before the parts.** A multi-part procedure is laid out in outline before any part is detailed.
+- **Cases before their rules.** Where a quantity is set differently for different groups, name the groups first, then
+  give the rule that sorts them and how the data apply it, then each group's calculation in turn.
 - **Each paragraph names its kind first.** The opening sentence says what kind of paragraph follows and how
   it connects to the one before: a contrast (*"Conversely, ..."*), a limitation (*"Gaps in the data prevent
   ..."*), a set of choices (*"The way prospects develop forces two modelling choices. First, ... Second,

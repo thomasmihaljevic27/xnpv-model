@@ -441,6 +441,12 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Structure and flow
 
+- **Where two kinds of case are treated differently: the kinds, then the sorting rule and how it is applied, then each
+  calculation.** A second reorder of the control season cost still mixed eligibility, the data and the costs, and named no
+  calculation. Thomas: "1. explain the two types of RFA 2. explain the rules and how we determine them 3. explain each case
+  and the rules for each case or how we model the process"; "I'm actually gonna stop editing because you just don't get the
+  flow here" (2026-12-29). Written into the writing-style skill, N1.
+
 - **Introduce the cases before the rule that applies to each.** Control seasons opened the cost with arbitration and put who
   is eligible, and how the model knows, three paragraphs later. Thomas: "Ordering is bad. We should explain that players are
   either arb eligible or not first, explain how we model that, then explain how that cost is modelled" (2026-12-29).
