@@ -629,6 +629,9 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 - **Don't call the work a thesis in the documents.** "Valuing Players" named "the thesis's main sample". Thomas: "This is importantly not a thesis" (2026-12-29).
   Name the thing itself (the main sample, the trades studied). The word was in no other chapter.
 
+- **Don't define a concept twice across the chapters.** They will be one document, in the order players, draft picks, prospects, findings. Thomas: "ensure that the
+  concepts are only ever defined when they first appear" (2026-12-29). Before defining a term, look for it in the chapters before; use its name there.
+
 ### Equations, tables and evidence
 
 - **Don't report a redraw count beside the p-value it makes.** "Lower in 1,997 of 2,000 redraws (p = 0.0015)" says one
