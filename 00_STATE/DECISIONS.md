@@ -4802,3 +4802,5 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   explanation. The finding rule and the three findings are unchanged.
 - The same day, Thomas ("Make the swap"): Findings' regression carries the main player's WAR in his most recent season in place of trailing WAR and trailing WAR above the forecast (22 variables).
   The three findings and the finding rule are unchanged; amendment in `40_DOCS/Backtest_Protocol.md`.
+- The same day, Thomas signed Findings off. The scripts and the Stata export now carry the 22-variable regression (`one_regression.py` v2.6, `stata_export_findings.py` v2.0, which holds only what the
+  chapter reports). No finding or figure in the chapter changed.

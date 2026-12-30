@@ -42,7 +42,7 @@ from dotenv import load_dotenv
 load_dotenv()
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 EXT = OUTPUT_DIR / "_extended_run"
-SCRIPT_VERSION = "one_regression.py v2.5 (2026-12-18)"   # v2.5: the former top-10 pick in place of the former top-15 pick, both rules (Thomas: "Upgrade"); v2.4: one row a trade, robust (HC1) standard errors, coefficients unchanged (Thomas: "Yes, switch"); v2.3: two rows a trade, standard errors clustered by trade, coefficients unchanged (Thomas); v2.2: a goalie indicator beside the defenceman one; missing positions filled; v2.1: the rows built in frame() (results unchanged); v2.0: missing player facts filled (facts_fill.py); v1.2: logs the clubs with two or more players (log only); v1.1: the former top-15 pick below the average dropped (Thomas)
+SCRIPT_VERSION = "one_regression.py v2.6 (2026-12-30)"   # v2.6: main player rule, WAR in the most recent season (last_war) in place of trailing WAR and trailing WAR above the forecast, so 22 variables (Thomas: "Make the swap"; protocol amendment 2026-12-30); the any player rule, no longer reported, keeps its terms; v2.5: the former top-10 pick in place of the former top-15 pick, both rules (Thomas: "Upgrade"); v2.4: one row a trade, robust (HC1) standard errors, coefficients unchanged (Thomas: "Yes, switch"); v2.3: two rows a trade, standard errors clustered by trade, coefficients unchanged (Thomas); v2.2: a goalie indicator beside the defenceman one; missing positions filled; v2.1: the rows built in frame() (results unchanged); v2.0: missing player facts filled (facts_fill.py); v1.2: logs the clubs with two or more players (log only); v1.1: the former top-15 pick below the average dropped (Thomas)
 BELOW = {"main player rule": "m_top15", "any player rule": "t_top15"}     # the below-average top-15 term, by rule
 DECLARED_END = "2022-03-28"
 YS = [("trade-day grade", "net_M"), ("realized value, WAR", "out_net_M"), ("realized value, Game Value", "gv_net_M"),
@@ -56,8 +56,8 @@ P5 = {"main player rule": ["t_futures", "t_deadline_buyer", "t_other_buyer", "t_
 # the player characteristics each rule enters (who_overpaid_any v1.4's names)
 # v2.5 (Thomas, 2026-12-18: "Upgrade, no sentence"): the former top-10 pick replaces the former top-15 pick under both rules
 # (the supervisor's suggestion at the 2026-11-23 meeting; tested 2026-11-24 by top10_swap.py, which this now is)
-PC = {"main player rule": ["age28", "age32", "defence", "main_clause", "ufa", "left2", "left3", "top10", "trailing_war",
-                           "rep_gap", "gp_share_last", "goalie"],
+PC = {"main player rule": ["age28", "age32", "defence", "main_clause", "ufa", "left2", "left3", "top10", "last_war",
+                           "gp_share_last", "goalie"],
       "any player rule": ["any_age28", "any_age32", "any_defence", "any_clause", "any_ufa", "any_left2", "any_left3",
                           "any_top10", "avg_war", "avg_gap", "avg_gs", "any_goalie"]}   # v2.2: goalie (Thomas)
 DUP = {"main player rule": {"t_age28": "age28", "t_age32": "age32", "t_def": "defence", "m_clause": "main_clause"},
@@ -70,10 +70,12 @@ NAME = {"t_futures": "sold a player for picks and prospects", "t_deadline_buyer"
         "m_rfa": "restricted free agent, final season", "a_rfa": "restricted free agent, final season",
         "t_late": "only picks in rounds 6 and 7", "recv": "received a player"}
 for r in PC:
-    for k, lab in zip(PC[r], ["aged 28 to 31", "aged 32 or over", "defenceman", "clause", "signed as a free agent",
+    _war = ["production, each WAR", "record above the forecast, each WAR"] if r.startswith("any") else ["WAR in the most recent season, each WAR"]
+    _labs = ["aged 28 to 31", "aged 32 or over", "defenceman", "clause", "signed as a free agent",
                               "two seasons left", "three or more seasons left", "former top-10 pick",
-                              "production, each WAR", "record above the forecast, each WAR", "games share, all against none",
-                              "goalie"]):
+                              *_war, "games share, all against none", "goalie"]
+    assert len(_labs) == len(PC[r]), r
+    for k, lab in zip(PC[r], _labs):
         NAME[k] = lab
 
 
@@ -226,7 +228,7 @@ def main():
     for rule in P5:
         # v1.1 (Thomas: "Drop the below average one"): the below-average top-15 term left out; the former top-15 pick stays
         cols = [c for c in P5[rule] if c not in DUP[rule] and c != BELOW[rule]] + PC[rule] + ["recv"]
-        fl = set(cols) - {"trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
+        fl = set(cols) - {"last_war", "trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
         res[rule] = joint(A, B, cols, fl)
     log("\nONE REGRESSION, declared window ($M a club, positive = the club gained; one row a trade, robust standard errors)")
     log("  F = a finding (trade-day grade and realized WAR both p < 0.05, same sign); checks: g = Game Value p < 0.05 same sign,"

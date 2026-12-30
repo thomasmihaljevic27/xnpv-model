@@ -31,7 +31,7 @@ load_dotenv()
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 EXT = OUTPUT_DIR / "_extended_run"
 ROOT = Path(__file__).resolve().parent.parent
-FILL_VERSION = "facts_fill.py v1.3 (2026-12-23)"   # v1.3: a birthdate no file holds, entered by hand (Adam Chapie); v1.2: missing positions filled, a goalie flag; v1.1: games share by recovered NHL id; goalies from the goalie table
+FILL_VERSION = "facts_fill.py v1.4 (2026-12-30)"   # v1.4: last_war, the main player's WAR in the season before the page (0 if none); v1.3: a birthdate no file holds, entered by hand (Adam Chapie); v1.2: missing positions filled, a goalie flag; v1.1: games share by recovered NHL id; goalies from the goalie table
 
 
 # v1.3: birthdates no source file holds, keyed by PV.norm of the name. Used last, only where the files give none (guarded
@@ -145,13 +145,16 @@ def fill(t, f, WO, CC, log):
     p["age28"], p["age32"] = a28, a32
 
     # ---- recent WAR, games share ----
-    tw, gps = [], []
+    tw, gps, lw = [], [], []
     for r, pg in zip(p.itertuples(), page):
         s = BT.seasons_for(r.spell, bool(r.gk), r.a_name)
         tw.append(BT.trailing_total(s, pg))
+        # v1.4: the season before the page is the last one completed before the trade; the season total, no games minimum
+        lw.append(float(s.loc[pg - 1, "WAR"]) if (pg - 1) in s.index else 0.0)
         n = float(s.loc[pg - 1, "GP"]) if (pg - 1) in s.index else 0.0
         gps.append(min(n / WO.SEASON_GAMES.get(pg - 1, 82), 1.0))
     tw, gps = pd.Series(tw, index=p.index), pd.Series(gps, index=p.index)
+    p["last_war"] = lw
     known_tw = p["a_trailing_war"].notna()
     assert np.allclose(tw[known_tw], p.loc[known_tw, "a_trailing_war"], equal_nan=False), "recent WAR rule"
     log(f"  fill check: the back-test's recent-WAR rule reproduces all {int(known_tw.sum())} known values (PASS)")
@@ -228,6 +231,8 @@ def fill(t, f, WO, CC, log):
     lmiss = has & t["left"].isna() & mid.map(no_row.set_axis(p["asset_id"])).fillna(False).astype(bool)
     t.loc[lmiss, "left2"] = pick("left2")[lmiss].astype(float)
     t.loc[lmiss, "left3"] = pick("left3")[lmiss].astype(float)
+    t["last_war"] = np.where(has, pick("last_war"), np.nan)                 # v1.4: every main player has one
+    assert t.loc[t["name"].notna(), "last_war"].notna().all(), "last season's WAR"
     global LAST
     LAST = p                                                               # the filled player table, for checks
     pmiss = has & t["pos"].isna()

@@ -115,7 +115,7 @@ def main():
     YS = [("trade-day grade", "net_M"), ("realized value, WAR", "out_net_M"), ("seasons played", "real_net_M")]
     for rule in OR.P5:
         cols = [c for c in OR.P5[rule] if c not in OR.DUP[rule] and c != OR.BELOW[rule]] + OR.PC[rule] + ["recv"]
-        flg = set(cols) - {"trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
+        flg = set(cols) - {"last_war", "trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
         fits = {lab: OR.joint(Ai, Bi, cols, flg) for lab, (Ai, Bi) in versions.items()}
         # GUARD 3: the document's fit reproduces one_regression.csv
         fs, keep = fits["document"]

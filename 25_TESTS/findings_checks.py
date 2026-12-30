@@ -36,7 +36,7 @@ from statsmodels.stats.multitest import multipletests
 load_dotenv()
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 SCRIPT_VERSION = "findings_checks.py v1.1 (2026-11-21)"   # v1.1: on one_regression v2.4 (one row a trade); trades = nobs
-CONT = {"trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}   # the continuous terms (as one_regression)
+CONT = {"last_war", "trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}   # the continuous terms (as one_regression)
 LOG, OUT = [], []
 
 

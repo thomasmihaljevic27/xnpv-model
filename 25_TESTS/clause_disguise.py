@@ -156,7 +156,7 @@ def main():
     for rule in OR.P5:
         tag = "m_" if rule.startswith("main") else "a_"
         base = [c for c in OR.P5[rule] if c not in OR.DUP[rule] and c != OR.BELOW[rule]] + OR.PC[rule] + ["recv"]
-        cont = {"trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
+        cont = {"last_war", "trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
         clause_c = OR.PC[rule][3]
         age_c = OR.PC[rule][0]
         log(f"\n2-4. {rule}: coefficient (robust se) p, trade-day grade | realized WAR")

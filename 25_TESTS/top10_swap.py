@@ -86,7 +86,7 @@ def main():
     YS = OR.YS
     for rule in OR.P5:
         cols = [c for c in OR.P5[rule] if c not in OR.DUP[rule] and c != OR.BELOW[rule]] + OR.PC[rule] + ["recv"]
-        fl = set(cols) - {"trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
+        fl = set(cols) - {"last_war", "trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
         doc, keep = OR.joint(A, B, cols, fl)
         new, keep10 = OR.joint(A10, B10, cols, fl)
         assert keep == keep10, (keep, keep10)

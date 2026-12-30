@@ -282,7 +282,7 @@ def main():
     R2 = {}
     for rule in P5:
         cols = [c for c in P5[rule] if c not in DUP[rule] and c != BELOW[rule]] + OR.PC[rule] + ["recv"]
-        fl = set(cols) - {"trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
+        fl = set(cols) - {"last_war", "trailing_war", "rep_gap", "gp_share_last", "avg_war", "avg_gap", "avg_gs"}
         fs, keep = OR.joint(A, B, cols, fl)
         for o, y in (("trade-day grade", "net_M"), ("realized value, WAR", "out_net_M"), ("realized value, seasons played", "real_net_M")):
             c0 = {"main player rule": "main_clause", "any player rule": "any_clause"}[rule]

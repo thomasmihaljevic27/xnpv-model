@@ -227,8 +227,8 @@ runner stops if a guide command is missing from the do-file. A new regression or
 owns its data, the template and the guide together.
 
 The findings document's data for Stata (2026-11-19): `python 20_CODE/stata_export_findings.py`, after the back-test and
-the findings scripts, writes `30_OUTPUT/stata/findings_data.csv` (one row a club side, every section's sample a yes/no
-column) and `findings_walkthrough.do`; the guide is `40_DOCS/Stata_Findings_Codebook.md`. It stops if the CSV, read
+the findings scripts, writes `stata/findings_data.csv` in OUTPUT_DIR (one row a club side, every section's sample a yes/no
+column; since v2.0, 2026-12-30, only what the chapter reports, in percent of the cap) and `findings_walkthrough.do`; the guide is `40_DOCS/Stata_Findings_Codebook.md`. It stops if the CSV, read
 back, does not give the model's figures.
 
 The combined thesis draft (2026-11-29): `NODE_PATH=<folder with docx> node 25_TESTS/thesis_doc.js` writes

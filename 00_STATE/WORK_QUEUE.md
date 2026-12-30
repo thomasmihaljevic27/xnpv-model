@@ -12,12 +12,9 @@ Each item below was checked against the session logs to 2026-12-23. "Item N" poi
 which is kept as written. Deadline: end of December, with Thomas's review, the changes and his sign-off inside it.
 
 **Now, the four chapters.**
-00. 2026-12-30, Findings on Karl's comments: every edit is in `40_DOCS/Findings.docx` as tracked changes. Read (Thomas): accept or reject, then sign off. Then do: put the agreed
-   changes into Karl's copy (`Desktop/Findings - Karls Comments.docx`); Thomas writes the replies, and tells Karl the rebuilt model leaves three findings, not four.
+00. 2026-12-30, Findings signed off (Thomas). Do (Thomas): read the eight comments in `40_DOCS/Supervisor_Drafts/Findings - for Karl 2026-12-30.docx`, edit them, and send it to Karl.
    For the thesis conclusion, cut from the chapter: both values price performance at the same market value; 9.5% of realized NPV is re-valued; assets are valued at market value, not at their worth to one club; only completed
-   trades are observed. Behind the chapter: `findings_doc.js`, the Stata findings guide and `numbers.json` (Section 5 is out, the thirds are in).
-   Do: carry the 22-variable regression (`last_season_war.py`) into `one_regression.py`, `one_regression_replication.py`, `stata_export_findings.py` and
-   `findings_numbers.py`; until then the Stata commands print the 23-variable figures, not the chapter's.
+   trades are observed. Behind the chapter: `findings_doc.js` and what only it reads in `numbers.json`. Do before the merge (0b): build from the Word file, not from `findings_doc.js`.
 0. 2026-12-29: Picks, Prospects and Findings carry the defenceman re-lock (Findings: three findings). Thomas: send Karl the corrected Draft
    Picks; answer whether to act on his two new comments in Valuing Players.
 0b. Wait for Thomas's go-ahead, then do: merge the four chapters into one document, in the order players, draft picks, prospects, findings. Each is a
