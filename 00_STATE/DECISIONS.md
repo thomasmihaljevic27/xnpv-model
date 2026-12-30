@@ -4793,3 +4793,9 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 - DECISION (Thomas: "keep goalie prospects as is"): goaltender prospects keep the shared star value. Evidence at the decision: D+1 goaltenders' remaining NPV averaged 1.59% of the salary cap
   compared with 0.47% implied (goaltender x star probability p = 0.0012); 15 traded goaltenders are worth 2.14% in total, 9.27% with their own star value.
 - KEPT (Thomas, twice, for the simpler form): no age discount on squared production (joint p = 0.004; mean change 0.04% of the salary cap for a traded prospect, largest 0.68%).
+
+### 2026-12-30: Findings revised to Karl's comments
+
+- Thomas: "Just add what needs to be added to respond to his comments." Section 5 (how fully clubs price a contract) and the chapter's conclusion are out of Findings, on Karl's
+  comments; the favoured-club result is shown by thirds of the predicted gap, with no protocol amendment and no exploratory label (Thomas). No model code, rule or finding changed.
+

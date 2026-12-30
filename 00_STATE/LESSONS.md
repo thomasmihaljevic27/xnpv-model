@@ -419,6 +419,9 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Reviews and sign-off
 
+- **Answering a supervisor's comment is not a new test to declare.** On 2026-12-30 Claude proposed a dated protocol note and an "exploratory" label for a simple split of a reported
+  result (the favoured club by the size of the predicted gap). Thomas: "No, it doesn't. Just add what needs to be added to respond to his comments." Make the edit; add no process.
+
 - **Don't move to the next section until Thomas signs off on this one.** In the section-by-section edit of "Valuing Draft
   Picks", Section 1's fixes were built and Section 2's shortfalls listed in the same reply. Thomas: "let's not get ahead of
   ourselves. wait to move on until I sign off. I have to make my own notes too" (2026-12-15). After a section's edits are
