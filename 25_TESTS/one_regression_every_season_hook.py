@@ -11,7 +11,10 @@ season with the 2025-26 ones while keeping that season's own aging. It refuses a
 RESULT, against _model_2026-12-29b. Contracts: 2,460 of 3,196 change, +$0.14M on average, correlation 0.990; +$0.57M for 2018-19 valuations
 and under $0.03M from 2023-24. The cause is the chance of playing: contract records begin in 2018-19, so an early valuation's own regression
 has no contract status. Star value 19.12 -> 18.98% of the salary cap. Trades: slope 0.751 -> 0.751, favoured club 58.8 -> 57.9%, R-squared
-0.309 -> 0.305. The same three findings, and the same one holds in both measures after March 2022. NOT ADOPTED: Thomas's decision.
+0.309 -> 0.305. The three findings stay (clause -1.74 -> -1.64 on trade day,
+aged 28 to 31 -1.16 -> -1.12, top-10 pick -1.99 -> -2.01), and TWO MORE characteristics narrowly pass the finding rule: receiving a defenceman
+(trade day p = 0.0525 -> 0.049) and receiving any player (0.0501 -> 0.038). The defenceman loss does not recur after March 2022 (trade day
++0.38 $M, p = 0.20), where age 28 to 31 is still the only one of the three holding in both measures. NOT ADOPTED: Thomas's decision.
 """
 import sys, os
 if os.environ.get("ONE_REG_TEST") == "1":
