@@ -247,6 +247,7 @@ from skater_forward_projection import (SkaterProjector, cap_path,
                                        CAP_GROWTH, CAP_CEILING,
                                        contract_chain, check_as_of,
                                        chain_rows, contract_spans_at)
+import arb_count  # noqa: E402
 from rfa_terminal_value import (TerminalValuer, qualifying_offer, ARB_NEED,  # noqa: E402
                                 arb_eligible, signing_year, cba_age)
 from exit_hazard import (build_transitions, build_hazard_table, bucket,
@@ -267,7 +268,7 @@ F_GOALIE_SPINE = OUTPUT_DIR / "goalie_value_spine_v2.csv"
 F_SEASON_SPINE = OUTPUT_DIR / "contract_season_spine.csv"
 OUT_SPINE = OUTPUT_DIR / "contract_npv_spine.csv"
 OUT_LOG = OUTPUT_DIR / "contract_npv_run_log.txt"
-SCRIPT_VERSION = "3.4"   # 3.4 (Thomas, 2026-10-21): goaltenders priced on their own locked line (pulled forecast, censored, term), an age term, a chance of playing by season ahead; 3.3: goalie ages from the NHL's birthdates (goalie_birthdates.py), PuckPedia's beside; 3.2: "UFA no QO" read only once known (rfa_terminal_value.expiry_known); 3.1: a trade's season left and retained share; 3.0: PuckPedia's cap hit, the chain as known on the date. Printed first in the run log (25_TESTS/xnpv0_removal_check.py reads it)
+SCRIPT_VERSION = "3.5"   # 3.5 (Thomas, 2026-12-29: "Yes, switch it"): arbitration eligibility counted from professional games (arb_count.py); 3.4 (Thomas, 2026-10-21): goaltenders priced on their own locked line (pulled forecast, censored, term), an age term, a chance of playing by season ahead; 3.3: goalie ages from the NHL's birthdates (goalie_birthdates.py), PuckPedia's beside; 3.2: "UFA no QO" read only once known (rfa_terminal_value.expiry_known); 3.1: a trade's season left and retained share; 3.0: PuckPedia's cap hit, the chain as known on the date. Printed first in the run log (25_TESTS/xnpv0_removal_check.py reads it)
 
 # ---- the goaltender price line (v3.4; Thomas, 2026-10-21, on 25_TESTS/goalie_review.py v1.0) ----------------------
 # Cap share = alpha + beta x his track-record forecast WAR (kept 40%, pulled toward the league average, before the age
@@ -895,6 +896,7 @@ class NPVEngine:
                     w_k = fc[k][1]
                     val = max(goalie_line(w_k, 1, term_free) * ceil, lm)      # a control season: one year of term
                     elig = (arb_eligible(season, t0, need, obs_gp) if flag is None else flag == 1 or j >= 2)
+                    elig = arb_count.eligible(lrows.iloc[0].get("nhl_id"), season, t0, elig)     # v3.5: the count decides
                     tw = self.g_proj.arbitration_war(nname, t0, season, pw) if elig else None
                     if tw is not None and src != "stale_anchor":
                         tw += self.g_proj.age_term(nname, t0, season)        # v3.4: the forecast's own age term

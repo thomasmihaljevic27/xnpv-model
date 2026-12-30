@@ -1,6 +1,10 @@
 """
 =============================================================================
- rfa_terminal_value.py   v2.9                       Phase 1c
+ rfa_terminal_value.py   v2.10                      Phase 1c
+
+ v2.10 (2026-12-29, Thomas: "Yes, switch it"): arbitration eligibility is counted from his professional games known at the
+ valuation (arb_count.py, CBA 12.1(a), NHL + AHL + ECHL). PuckPedia's mark (v2.4 below) stands only for a player who
+ cannot be counted: it is made when the contract ends and appears to follow what the club then did with him.
 
  v2.9 (2026-10-20, Thomas: "Fix the QO look ahead"): PuckPedia's expiry "UFA no QO" records the club's decision not to
  qualify, made at the qualifying-offer deadline after the contract's last season. A valuation dated before free agency
@@ -181,6 +185,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import arb_count
 import skater_forward_projection as _sfp
 from skater_forward_projection import (SkaterProjector, cap_path,
                                        league_min_path, contract_chain,
@@ -628,7 +633,8 @@ class TerminalValuer:
             lm = league_min_path(season)
             val = max(price(pw, posgrp, ceil), lm)             # D10 floor
             w_year = self.control_weight(pw)
-            # ELIGIBILITY. Flag 1: from the first control season. Flag 0: from the second
+            # ELIGIBILITY, v2.10: his professional seasons counted from games (arb_count). What follows is the fallback
+            # for a player who cannot be counted. Flag 1: from the first control season. Flag 0: from the second
             # (PuckPedia: of 225 flag-0 expiries followed by a one-year RFA deal, 92.4% were
             # eligible at its end; once eligible, 99.5% stay so). No flag: the CBA count, with
             # seasons from the valuation season on counted as played.
@@ -636,6 +642,7 @@ class TerminalValuer:
                 elig = arb_eligible(season, valuation_season, need, obs_gp)
             else:
                 elig = flag == 1 or j >= 2
+            elig = arb_count.eligible(crows.iloc[0].get("nhl_id"), season, valuation_season, elig)    # v2.10: the count decides
             # v2.5: the arbitration price's WAR is the forecast's own start rebuilt at this season
             # (reading (a)); None when the page has no anchor for him
             r_arb = (sp.forecaster.arbitration_war(ck, valuation_season, season)

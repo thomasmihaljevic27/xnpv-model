@@ -48,9 +48,10 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "rights_values.py v1.7 (2026-12-18)"   # v1.7: contracts read through contracts_2017.contracts_for; v1.6: goaltenders on contract_npv v3.4 (own line, age term); v1.5: "UFA no QO" only once known at the trade; v1.4: the season left; v1.3: CBA age on the calendar
+SCRIPT_VERSION = "rights_values.py v1.8 (2026-12-29)"   # v1.8 (Thomas: "Yes, switch it"): eligibility counted from professional games (arb_count.py); v1.7: contracts read through contracts_2017.contracts_for; v1.6: goaltenders on contract_npv v3.4 (own line, age term); v1.5: "UFA no QO" only once known at the trade; v1.4: the season left; v1.3: CBA age on the calendar
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arb_count                                                  # noqa: E402
 import contract_npv as CN                                         # noqa: E402
 import contracts_2017 as K                                        # noqa: E402
 import prospect_values as PV                                      # noqa: E402
@@ -100,6 +101,7 @@ def goalie_rights(eng, pid, t0, crows, as_of, share=1.0):
         lm = league_min_path(season)
         val = max(goalie_line(fc[k][1], 1) * ceil, lm)       # a control season: one year of term
         elig = arb_eligible(season, t0, need, obs_gp) if flag is None else (flag == 1 or j >= 2)
+        elig = arb_count.eligible(crows.iloc[0].get("nhl_id"), season, t0, elig)       # v1.8: the count decides
         tw = eng.g_proj.arbitration_war(nname, t0, season, pw) if elig else None
         if tw is not None and src != "stale_anchor":
             tw += eng.g_proj.age_term(nname, t0, season)

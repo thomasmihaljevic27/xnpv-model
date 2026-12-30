@@ -199,7 +199,7 @@ overwriting it (`XNPV_TRADES_DB` set, `OUTPUT_DIR` on `_extended_run`). Then `py
 
 The lockout season (corrected 2026-12-23): 2012-13 counts as 48 games everywhere, the goaltender pull is 60%, and there is no switch.
 `python 25_TESTS/lockout_sensitivity_run.py corrected --restore-clauses` rebuilt the whole chain into `30_OUTPUT/_lockout_corrected`, which
-held this desktop's corrected outputs until 2026-12-29; since the defenceman re-lock of that day they are in `30_OUTPUT/_model_2026-12-29` (the live `30_OUTPUT` is the old model); then `python 25_TESTS/chapter_figures_run.py
+held this desktop's corrected outputs until 2026-12-29; since the defenceman re-lock of that day they are in `30_OUTPUT/_model_2026-12-29b` (`_model_2026-12-29` until arbitration eligibility was counted from games, `arb_count.py`, later that day; the live `30_OUTPUT` is the old model); then `python 25_TESTS/chapter_figures_run.py
 _lockout_corrected` rebuilds the figures behind Picks and Prospects. Result: `STANDING_FLAGS.md`, "The lockout season". The desktop lacks five CapWages pages the laptop has (`capwages_2017/`: Hossa, Berglund,
 Schlemko, Cole Schneider, Oleksy), so a Findings run there misreads two clauses.
 

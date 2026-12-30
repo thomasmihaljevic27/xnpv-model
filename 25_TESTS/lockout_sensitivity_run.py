@@ -1,4 +1,6 @@
-"""v2.1 (2026-12-28): --folder NAME runs the same chain into OUTPUT_DIR/NAME instead (first use: seasons since debut dropped from the games
+"""v2.2 (2026-12-29): the four back-tests (steps 4, 5, 9, 10) run at the same time, after both trade chains.
+
+v2.1 (2026-12-28): --folder NAME runs the same chain into OUTPUT_DIR/NAME instead (first use: seasons since debut dropped from the games
 share, into _model_2026-12-28, seeded from _lockout_corrected, which stays as the model before it).
 
 v2.0 (2026-12-23, Thomas: "just use the correct model"): the correction is the model, so the switch is gone. This now runs the
@@ -95,13 +97,16 @@ def restore_clauses(folder):
 
 
 if __name__ == "__main__":
-    say(f"lockout_sensitivity_run.py v2.1, {which}, into {LIVE.name}, from step {start}")
+    say(f"lockout_sensitivity_run.py v2.2, {which}, into {LIVE.name}, from step {start}")
     if start == 1:
         dash = ("contract side", "20_CODE/dashboard_refresh.py", ["--no-open", "--allow-behind"], LIVE, {})
         if not ("--skip-contract" in sys.argv or run(0, dash)) or not lane([1]):   # --skip-contract: step 0 already passed in this folder
             sys.exit(1)
         with ThreadPoolExecutor(2) as ex:
-            if not all(list(ex.map(lane, [range(2, 6), range(6, 11)]))):
+            if not all(list(ex.map(lane, [(2, 3), (6, 7, 8)]))):
+                sys.exit(1)
+        with ThreadPoolExecutor(4) as ex:                 # each writes its own suffix or folder and reads none of the others
+            if not all(list(ex.map(lane, [(4,), (5,), (9,), (10,)]))):
                 sys.exit(1)
         if "--restore-clauses" in sys.argv:
             for fo in (LIVE, LIVE / "_extended_run"):

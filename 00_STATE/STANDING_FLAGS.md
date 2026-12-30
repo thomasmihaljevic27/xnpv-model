@@ -1569,7 +1569,7 @@ seasons and what the correction does to the other models; the run below has both
   toward the league average would be re-estimated at 60%; 65% was held, so adopting the correction carries that decision too.
 - 365 of the Findings file's 818 decimal figures differ at two decimals.
 
-## PuckPedia's arbitration eligibility mark appears to follow the contract's outcome (found 2026-12-29; open for Thomas)
+## PuckPedia's arbitration eligibility mark appears to follow the contract's outcome (found 2026-12-29; RESOLVED the same day: the model counts eligibility from games)
 
 The model takes eligibility from PuckPedia's mark on each contract (1 = every control season, 0 = from the second).
 `25_TESTS/arb_eligibility_check.py` counts professional seasons from NHL games and the AHL and ECHL cache and compares, on
@@ -1578,9 +1578,13 @@ mark agree on 90.2% of 1,640. Where it did not, they agree on 26.1% of 329: most
 eligible. So a valuation dated before the expiry reads something recorded after it, and the first control season of a player
 later let go is costed at the qualifying offer alone, which is too cheap. A count would use only what was known at the trade.
 Not changed: a model change is Thomas's call, and the size of the effect on trade values has not been measured.
-"Valuing Players" Section 3 states the problem and its direction.
 
-**Measured 2026-12-29 (Thomas: "Measure it"); the model is unchanged and the choice is his.** `25_TESTS/arb_count_run.py` runs the trade chain
+**Resolved (Thomas, 2026-12-29: "Yes, switch it").** `20_CODE/arb_count.py` counts his professional seasons known at the valuation; the skater
+and goaltender control seasons, the rights and the back-test's outcomes all read it. The mark stands only for a player who cannot be counted
+(25 of the 596 readings behind the back-test to March 2022). The model on it is `30_OUTPUT/_model_2026-12-29b`. The 2026-10-13 reason for accepting the
+mark (a count without AHL games came too late) no longer applies. What is left: the pick curve still counts NHL games alone (WORK_QUEUE 5).
+
+**Measured 2026-12-29 (Thomas: "Measure it"), before the switch.** `25_TESTS/arb_count_run.py` runs the trade chain
 and the back-tests with eligibility counted from professional games (NHL, AHL and ECHL) known at the valuation; run with the mark instead, it
 gives the model's five extended outputs back exactly. `arb_count_compare.py --findings` compares.
 - Trades to March 2022: 27 of 646 players' values change (24 down, 3 up; median change 0.21% of the cap, largest 2.57%, Ryan Hartman 2018).

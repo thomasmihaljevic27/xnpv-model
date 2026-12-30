@@ -4766,3 +4766,14 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   -5.41% of the cap, not -5.42% (his retained share was rounded). Contract length × forecasted WAR stays out: it moves the average contract by 0.07%.
 - 2026-12-29: 25 finished files moved from `40_DOCS/` to `90_ARCHIVE/2026-12-29/40_DOCS/` (Thomas: "delete or archive anything that's redundent or no
   longer needed"). No model change; no script reads any of them.
+
+### Change log, 2026-12-29 (arbitration eligibility counted from professional games)
+
+- DECISION (Thomas: "Yes, switch it"): a player's eligibility is counted from his NHL, AHL and ECHL seasons known at the valuation (CBA 12.1(a)),
+  not read from PuckPedia's mark, which appears to follow what the club did with him when the contract ended. This revisits his 2026-10-13 choice of the mark
+  ("I say use PuckPedia's flag"), made when no AHL games were in the project. The mark stands only for a player who cannot be counted.
+- TOUCHES: the control-season cost of directives 4 and 6 (players only). The arbitration price, the control weights, D13 and D14(c), the market value
+  regressions, the pick curve and the prospect model are unchanged; the rebuild's pick and prospect values equal the model before it.
+- CODE: `arb_count.py` v1.0; `rfa_terminal_value.py` v2.10, `contract_npv.py` v3.5, `rights_values.py` v1.8, `backtest.py` v1.12.
+- RESULT (`30_OUTPUT/_model_2026-12-29b`, 24 steps passed in 74 minutes, equal to the trial in every value): 97 of 3,196 contract values change; the three findings hold,
+  each slightly smaller. "Received any player", a control, no longer meets the finding rule (trade-day p = 0.0501, 0.037 before).

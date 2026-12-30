@@ -64,9 +64,10 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "backtest.py v1.11 (2026-12-29)"   # v1.11: a defenceman priced a flat amount above a forward (Thomas: "Switch it"); v1.10: contracts read through contracts_2017.contracts_for (a hand-entered contract where no page lists one); v1.9: the stop-at-flip sensitivity (XNPV_STOP_AT_FLIP; unset, no change); v1.8: the clause group from clause_fill.clause_set (the spine, then CapWages); the seller group for just picks and prospects (Thomas); v1.7: the prospect model's defenceman x production (prospect_values v1.13); v1.6: goaltenders on contract_npv v3.4 (own line with term, age term, chance of playing by season ahead); v1.5: the Game Value check (XNPV_OUTCOME_METRIC), wins delivered; v1.4: LTIR relief; v1.3: "UFA no QO" known only after the decision; v1.2: seasons after a buyout; v1.1: the ledger's spelling when the spine's has no WAR rows
+SCRIPT_VERSION = "backtest.py v1.12 (2026-12-29)"   # v1.12 (Thomas: "Yes, switch it"): eligibility counted from professional games (arb_count.py); v1.11: a defenceman priced a flat amount above a forward (Thomas: "Switch it"); v1.10: contracts read through contracts_2017.contracts_for (a hand-entered contract where no page lists one); v1.9: the stop-at-flip sensitivity (XNPV_STOP_AT_FLIP; unset, no change); v1.8: the clause group from clause_fill.clause_set (the spine, then CapWages); the seller group for just picks and prospects (Thomas); v1.7: the prospect model's defenceman x production (prospect_values v1.13); v1.6: goaltenders on contract_npv v3.4 (own line with term, age term, chance of playing by season ahead); v1.5: the Game Value check (XNPV_OUTCOME_METRIC), wins delivered; v1.4: LTIR relief; v1.3: "UFA no QO" known only after the decision; v1.2: seasons after a buyout; v1.1: the ledger's spelling when the spine's has no WAR rows
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arb_count                                              # noqa: E402  v1.12: arbitration eligibility from games
 import contract_npv as CN                                     # noqa: E402  the engine, goalie line and hazard
 import skater_forward_projection as SFP                       # noqa: E402  price line, caps, minimums
 from skater_forward_projection import cap_path, league_min_path, page_date, chain_rows, expected_floored_value  # noqa: E402
@@ -492,6 +493,7 @@ def main():
                     elig = need is not None and pro >= need
                 else:
                     elig = flag == 1 or j >= 2
+                elig = arb_count.eligible(nhl_id, z, z, elig)            # v1.12: the count decides
                 tw = None
                 if elig and gp > 0:
                     if gk:
@@ -536,6 +538,7 @@ def main():
                 w, p = float(fc.iloc[h]["war_if_plays"]), float(fc.iloc[h]["p_play"])
                 elig = (flag == 1 or j >= 2) if flag is not None else (
                     need is not None and RTV.arb_eligible(z, NOW, need, obs))
+                elig = arb_count.eligible(nhl_id, z, NOW, elig)          # v1.12: the count decides
                 tw = None
                 if elig:
                     if gk:

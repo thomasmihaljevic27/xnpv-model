@@ -45,7 +45,8 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    flat amount above a forward. One re-lock, one rebuild into `30_OUTPUT/_model_2026-12-29`. Left, in this order: check the rebuild against the trial;
    `chapter_figures_run.py _model_2026-12-29`; the figures into Picks, Prospects and Findings once, as tracked changes (Findings goes from four findings to three;
    Thomas re-reads the passages that named defencemen); the Stata refresh. The four-document Stata codebook (item 7) still has the old form.
-5. Whether to count AHL games toward arbitration eligibility in the pick curve, as his reply to Karl offered to look into. Sized
+5. Whether to count AHL games toward arbitration eligibility in the pick curve, as his reply to Karl offered to look into. Since 2026-12-29 the
+   player model counts them (`arb_count.py`) and the pick curve does not, so a drafted player becomes eligible later as a pick than as a player. Sized
    2026-12-21 (`25_TESTS/arb_ahl_sizing.py`): 614 of the 1,170 seasons charged at the qualifying offer would be
    arbitration-eligible, and the star value would fall about 3.5% (19.14% to 18.46% of the cap, a rough figure). Adopting it moves
    the pick curve, the prospect model, the traded picks, the back-test and the Findings; a sensitivity run would move none.

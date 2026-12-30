@@ -902,3 +902,15 @@ has the lower AIC and BIC (56.6 on each), and with both terms in, the flat amoun
 What it does to the findings, stated here because it was known before the change was adopted: a defenceman no longer meets the finding rule
 (trade-day xNPV p = 0.021 before, 0.066 after; realized NPV p = 0.001 before, 0.004 after). The other three findings (a contract clause,
 aged 28 to 31, a former top-10 pick) hold. The earlier figures stay in git and in the session log of 2026-12-28.
+
+## Amendment, 2026-12-29: arbitration eligibility counted from games (Thomas: "Yes, switch it")
+
+Made after the results were known, and after a trial run had shown its effect on them. What changed: a player's eligibility for salary
+arbitration is counted from his professional games (NHL, AHL and ECHL) under CBA 12.1(a), in the forecast and in the outcome alike, in place of
+PuckPedia's mark. The forecast counts only seasons before the valuation. No group, test, window or rule of this protocol changed.
+
+Why: the mark appears to follow what the club did with the player when his contract ended (count and mark agree on 90.2% of players later
+qualified and 26.1% of those not), so a trade-day value could read something recorded after the trade.
+
+What it does to the findings, stated here because it was known before the change was adopted: the same three characteristics meet the finding
+rule, each slightly smaller. One control, a club that received any player, no longer does (trade-day xNPV p = 0.037 before, 0.0501 after).

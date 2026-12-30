@@ -1,6 +1,7 @@
 """arb_count_run.py v1.0 (2026-12-29) -- runs one script of the trade chain with arbitration eligibility counted from games.
 
-SENSITIVITY ONLY; the model is not changed (Thomas, 2026-12-29: "Measure it"). PuckPedia's eligibility mark appears to follow
+ADOPTED the same day (Thomas: "Yes, switch it"): the count is 20_CODE/arb_count.py. This runner reproduces its trial, and "tag" the old model,
+only from git 2db1f30. SENSITIVITY ONLY; the model is not changed (Thomas, 2026-12-29: "Measure it"). PuckPedia's eligibility mark appears to follow
 what the club later did with the player (arb_eligibility_check.py), so it may let a trade-day value see the outcome. This
 runner leaves 20_CODE as it is: it loads the four files that read the mark, adds one line after each place it is read, and
 runs the script named on the command line on them.

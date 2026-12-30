@@ -66,6 +66,11 @@ win, and was re-locked. The findings below, and the Findings, Draft Picks and Pr
 `30_OUTPUT/_model_2026-12-29` and its `_extended_run/` on this desktop. Findings has three findings, not four. The chapter rows below are as of
 2026-12-23; the session log of 2026-12-29 has what has happened since.
 
+**Second update 2026-12-29 (Thomas: "Yes, switch it").** Arbitration eligibility is counted from a player's professional games known at the
+valuation (`arb_count.py` v1.0; `rfa_terminal_value.py` v2.10, `contract_npv.py` v3.5, `rights_values.py` v1.8, `backtest.py` v1.12), not read
+from PuckPedia's mark. The model in force is `30_OUTPUT/_model_2026-12-29b`. The findings below carry its figures; Findings and Valuing
+Players carry them as tracked changes. Draft Picks and Prospects are unchanged: the pick curve keeps its own count, on NHL games alone.
+
 | Pillar | State | Code |
 |---|---|---|
 | Skater contracts | 2012-13 on 48 games and the rate re-locked 2026-12-23; otherwise as the 2026-10-21 re-lock (xNPV 1, D33; the term left at the valuation date) | `skater_forecast.py` v2.4, `participation_model.py` v2.0, `skater_forward_projection.py`, `rfa_terminal_value.py` v2.9, `contract_npv.py` v3.4 |
@@ -92,16 +97,16 @@ with the same sign in both regressions.
 
 | Received, as the main player | Trade-day xNPV | Realized NPV | After March 2022 (357 trades) |
 |---|---|---|---|
-| A contract clause | -1.77% (p = 0.001) | -2.79% (p = 0.001) | trade day only: -2.01% (0.003), -0.45% (0.522) |
-| Aged 28 to 31 | -1.22% (p = 0.002) | -1.85% (p = 0.005) | both: -0.82% (0.024), -0.91% (0.029) |
-| (A defenceman, no longer a finding) | -0.64% (p = 0.066) | -1.40% (p = 0.004) | neither: +0.40% (0.186), -0.21% (0.568) |
-| A former top-10 pick | -2.03% (p = 0.021) | -2.51% (p = 0.014) | realized only: -1.27% (0.068), -1.84% (0.022) |
+| A contract clause | -1.74% (p = 0.001) | -2.75% (p = 0.001) | trade day only: -2.10% (0.003), -0.48% (0.515) |
+| Aged 28 to 31 | -1.16% (p = 0.005) | -1.78% (p = 0.008) | both: -0.85% (0.026), -0.96% (0.029) |
+| (A defenceman, no longer a finding) | -0.67% (p = 0.052) | -1.48% (p = 0.003) | neither: +0.40% (0.206), -0.22% (0.565) |
+| A former top-10 pick | -1.99% (p = 0.024) | -2.36% (p = 0.024) | realized only: -1.36% (0.062), -1.93% (0.022) |
 
-- **The clause and the cap hit.** With the cap hit held constant the clause's trade-day loss is no longer significant (-0.78%,
-  p = 0.090) and its realized loss remains (-2.29%, p = 0.011).
-- The whole window: slope of realized on trade-day value 0.747 [0.548, 0.898]; the favoured club ahead in 58.3% of trades
-  [54.2, 62.3]; picks delivered 0.16% of the cap less than forecast each [-0.30, -0.01].
-- The contract price: clubs pay 0.40 per $1 of contract value (two-stage, p = 0.058, [-0.02, 0.76], 888 club sides), well below 1.
+- **The clause and the cap hit.** With the cap hit held constant the clause's trade-day loss is no longer significant (-0.75%,
+  p = 0.108) and its realized loss remains (-2.24%, p = 0.015).
+- The whole window: slope of realized on trade-day value 0.751 [0.547, 0.904]; the favoured club ahead in 58.8% of trades
+  [54.6, 62.9]; picks delivered 0.16% of the cap less than forecast each [-0.30, -0.01].
+- The contract price: clubs pay 0.40 per $1 of contract value (two-stage, p = 0.058, [-0.01, 0.76], 888 club sides), well below 1.
 - Decided on what the chapter says: Game Value out (2026-12-17); the any player rule out (2026-12-18); the former top-10 pick a
   regular finding (2026-12-18); circularity and the star value's look-ahead not raised unless Karl asks (2026-12-21); the
   "Clubs selling players" and "Cap dumps" passages cut (2026-12-21).
