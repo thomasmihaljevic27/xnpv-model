@@ -64,7 +64,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "backtest.py v1.12 (2026-12-29)"   # v1.12 (Thomas: "Yes, switch it"): eligibility counted from professional games (arb_count.py); v1.11: a defenceman priced a flat amount above a forward (Thomas: "Switch it"); v1.10: contracts read through contracts_2017.contracts_for (a hand-entered contract where no page lists one); v1.9: the stop-at-flip sensitivity (XNPV_STOP_AT_FLIP; unset, no change); v1.8: the clause group from clause_fill.clause_set (the spine, then CapWages); the seller group for just picks and prospects (Thomas); v1.7: the prospect model's defenceman x production (prospect_values v1.13); v1.6: goaltenders on contract_npv v3.4 (own line with term, age term, chance of playing by season ahead); v1.5: the Game Value check (XNPV_OUTCOME_METRIC), wins delivered; v1.4: LTIR relief; v1.3: "UFA no QO" known only after the decision; v1.2: seasons after a buyout; v1.1: the ledger's spelling when the spine's has no WAR rows
+SCRIPT_VERSION = "backtest.py v1.13 (2026-12-29)"   # v1.13: the drafted players' chains count AHL and ECHL games, as pick_curve v1.14; v1.12 (Thomas: "Yes, switch it"): eligibility counted from professional games (arb_count.py); v1.11: a defenceman priced a flat amount above a forward (Thomas: "Switch it"); v1.10: contracts read through contracts_2017.contracts_for (a hand-entered contract where no page lists one); v1.9: the stop-at-flip sensitivity (XNPV_STOP_AT_FLIP; unset, no change); v1.8: the clause group from clause_fill.clause_set (the spine, then CapWages); the seller group for just picks and prospects (Thomas); v1.7: the prospect model's defenceman x production (prospect_values v1.13); v1.6: goaltenders on contract_npv v3.4 (own line with term, age term, chance of playing by season ahead); v1.5: the Game Value check (XNPV_OUTCOME_METRIC), wins delivered; v1.4: LTIR relief; v1.3: "UFA no QO" known only after the decision; v1.2: seasons after a buyout; v1.1: the ledger's spelling when the spine's has no WAR rows
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arb_count                                              # noqa: E402  v1.12: arbitration eligibility from games
@@ -933,7 +933,7 @@ def main():
         fr["p_star"] = p_star
         return float(sum(fits.at[g, cc] * fr[cc].iloc[0] for cc in cols))
 
-    def draftee_rest(*, gk, pos, base_year, window_end, played, birth, ep, p_star, k_now, name, state, war_names, is_d):
+    def draftee_rest(*, gk, pos, base_year, window_end, played, birth, ep, p_star, k_now, name, state, war_names, is_d, nid, signed):
         """Seasons 2026-27 to the end of club control. A prospect at 2026: the prospect model. An NHL player: xNPV 1
         (goalies the goalie forecast) at page 2026, value x chance of playing minus the rule's cost when he plays."""
         if window_end - 1 < NOW:
@@ -956,7 +956,7 @@ def main():
         first, n_elc, need = int(state["first"]), int(state["n_elc"]), int(state["need"])
         prior = state.get("prior")
         prior = None if prior is None or pd.isna(prior) else float(prior)
-        pro = sum(1 for z, g in gpby.items() if z < NOW and g >= ARB_GP.get(z, 10))
+        pro = arb_count.drafted_seasons(gpby, NOW, nid, birth, signed)          # v1.13
         tot = 0.0
         for z in range(NOW, window_end):
             h = z - NOW
@@ -990,7 +990,7 @@ def main():
     elc = pd.read_csv(OUTPUT_DIR / "elc_signing_dates.csv").dropna(subset=["draftYear", "signing_year"])
     SIGNED = {(int(a), int(b)): int(c) for a, b, c in zip(elc["draftYear"], elc["pick"], elc["signing_year"])}
 
-    def chain_state(dy, pk, gk, pos, birth, played, war_names):
+    def chain_state(dy, pk, gk, pos, birth, played, war_names, nid):
         """pick_curve.price's adopted chain through 2025-26: (state, {season: cost_$}) from his played seasons."""
         if not len(played):
             return {"first": np.nan}, {}
@@ -1007,7 +1007,7 @@ def main():
         for z in range(dy, LAST + 1):
             if z >= first + n_elc:
                 qo = RTV.qualifying_offer(prior or ELC_MAX[dy], prior or ELC_MAX[dy], z, False)
-                pro = sum(1 for q, g in gp_of.items() if q < z and g >= ARB_GP.get(q, 10))
+                pro = arb_count.drafted_seasons(gp_of, z, nid, birth, sy)      # v1.13
                 tw = None
                 if z in gp_of.index and gp_of[z] > 0 and pro >= need:
                     if gk:
@@ -1059,7 +1059,7 @@ def main():
             state = {"first": pl["chain_first"], "n_elc": pl["chain_n_elc"], "need": pl["chain_need"],
                      "prior": pl["chain_prior"]}
         elif pd.notna(birth):
-            state, costs = chain_state(dy, pk, gk, pos, birth, played, lk["war_names"])
+            state, costs = chain_state(dy, pk, gk, pos, birth, played, lk["war_names"], lk["playerId"])
             # GUARD: the copy reproduces the pick curve's adopted cost in every season he played
             for z, cst in costs.items():
                 assert abs(float(played.at[z, "cost_$"]) / float(played.at[z, "games_scale"]) - cst) < 1.0, (dy, pk, z)
@@ -1094,7 +1094,7 @@ def main():
             ep = EPD.get((dy, pk))
             rest, how = draftee_rest(gk=gk, pos=pos, base_year=dy, window_end=wend, played=played, birth=birth, ep=ep,
                                      p_star=float(bacon[pk]), k_now=NOW - dy, name=name, state=state, war_names=wn,
-                                     is_d=draft_is_d(dy, pk, pos))
+                                     is_d=draft_is_d(dy, pk, pos), nid=link.at[(dy, pk), "playerId"], signed=SIGNED.get((dy, pk)))
             if st is not None:
                 AFTER[int(aid)] += rest
                 rest = 0.0
@@ -1142,7 +1142,8 @@ def main():
             rest, how = draftee_rest(gk=gk, pos=pos, base_year=min(fe, 2026), window_end=wend,
                                      played=pl, birth=birth, ep=ep, p_star=0.0, k_now=NOW - fe, name=name, state=state,
                                      war_names=name,
-                                     is_d=float(r["is_d_model"]) if pd.notna(r.get("is_d_model")) else 0.0)
+                                     is_d=float(r["is_d_model"]) if pd.notna(r.get("is_d_model")) else 0.0,
+                                     nid=nid, signed=RTV.signing_year(nid))
             if st is not None:
                 aft_u, rest = aft_u + rest, 0.0
             AFTER[int(aid)] = aft_u
@@ -1177,7 +1178,8 @@ def main():
         wins_p = float(played.loc[span, "war_82"].sum())
         rest, how = draftee_rest(gk=gk, pos=pos, base_year=dy, window_end=wend, played=played, birth=birth,
                                  ep=EPD.get((dy, pk)), p_star=float(bacon[pk]), k_now=NOW - dy, name=name, state=state,
-                                 war_names=wn, is_d=draft_is_d(dy, pk, pos))
+                                 war_names=wn, is_d=draft_is_d(dy, pk, pos), nid=link.at[(dy, pk), "playerId"],
+                                 signed=SIGNED.get((dy, pk)))
         if st is not None:
             AFTER[aid] += rest
             rest = 0.0

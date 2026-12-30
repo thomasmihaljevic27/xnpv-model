@@ -104,9 +104,9 @@ come before it.
     under a contract (20+). 12.1(b): only restricted free agents (here: every control season after
     the entry-level deal). 12.1(c): age is as of September 15 of the year he first signs.
     PROXIES (ours): signing age = his age on September 15 of his first NHL season (as for the
-    entry-level length); a year of experience = a season of 10+ NHL games, pro-rated in the short
-    seasons (6 in 2012-13, 9 in 2019-20, 7 in 2020-21), because the data has no AHL games, so
-    eligibility comes later here than in fact (the cost is understated, not overstated).
+    entry-level length); a year of experience is counted from professional games since v1.14 (arb_count.drafted_seasons:
+    NHL games at 18 and 19, NHL, AHL and ECHL games from the season he is 20), 10+ a season, pro-rated in
+    the short seasons (6 in 2012-13, 9 in 2019-20, 7 in 2020-21).
   * COST of an eligible control season = the higher of the qualifying offer and the MARKET PRICE of his
     50/30/20 trailing WAR: his last three seasons before it, 50/30/20 with the most recent first,
     over seasons with an NHL game (rescaled over the seasons he has), each season's WAR as delivered
@@ -139,9 +139,10 @@ import pandas as pd
 import statsmodels.api as sm
 from dotenv import load_dotenv
 
-SCRIPT_VERSION = "pick_curve.py v1.13 (2026-12-29)"   # v1.13: a defenceman priced a flat amount above a forward (Thomas: "Switch it"); v1.12: the rights rule reads the trade ledger carried to March 2026 (trades_extended.db), so a draftee traded after 2022-03-28 is no longer counted as lost for nothing (Thomas: "Yes, switch"); v1.11: goaltenders on their own line at one year of term (contract_npv v3.4); the two Matt Murrays apart; v1.10: later drafts priced for the back-test; v1.9: signed by the drafting club kept; v1.8: CBA age on the calendar
+SCRIPT_VERSION = "pick_curve.py v1.14 (2026-12-29)"   # v1.14 (Thomas: "The pics should have been adjusted"): arbitration eligibility counts AHL and ECHL games too (arb_count.drafted_seasons), as the player model does; v1.13: a defenceman priced a flat amount above a forward (Thomas: "Switch it"); v1.12: the rights rule reads the trade ledger carried to March 2026 (trades_extended.db), so a draftee traded after 2022-03-28 is no longer counted as lost for nothing (Thomas: "Yes, switch"); v1.11: goaltenders on their own line at one year of term (contract_npv v3.4); the two Matt Murrays apart; v1.10: later drafts priced for the back-test; v1.9: signed by the drafting club kept; v1.8: CBA age on the calendar
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arb_count                                 # noqa: E402  v1.14: arbitration eligibility from professional games
 import skater_forward_projection as sfp          # noqa: E402  skater price line, cap and minimum tables
 import rfa_terminal_value as rtv                 # noqa: E402  qualifying-offer formula
 import contract_npv as cnpv                      # noqa: E402  goalie price line (recovered on import)
@@ -353,8 +354,9 @@ def price(row, s, last, signing=True, forecast_arb=True, record=False, state=Non
                                          y, False)
             qo_a = rtv.qualifying_offer(prior_a or ELC_MAX[row["draftYear"]], prior_a or ELC_MAX[row["draftYear"]],
                                         y, False)
-            # ARBITRATION: eligible once his seasons of 10+ NHL games before y reach the CBA 12.1(a) need
-            pro = sum(1 for z, g in s["GP"].items() if z < y and g >= ARB_GP.get(z, 10))
+            # ARBITRATION: eligible once his seasons of 10+ professional games before y reach the CBA 12.1(a) need. v1.14: NHL, AHL and
+            # ECHL games from his signing year (NHL alone where no signing year is held, and in the signing=False comparisons)
+            pro = arb_count.drafted_seasons(s["GP"], y, row["playerId"], row["birthDate"], sy)
             if gp > 0 and pro >= need:
                 if forecast_arb:
                     m_war = market_war(row, s, y, ck)

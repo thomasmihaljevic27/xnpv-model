@@ -638,3 +638,4 @@ utc,runner,kind,keys,reserved_keys,reason
 2026-12-29T16:35:37Z,forecast_term_audit.py,pages,2015 2016 2017 2018 2019 2020 2021,,terms not statistically significant; games weighting; counting threshold (Thomas 2026-10-21)
 2026-12-29T19:25:15Z,forecast_harness,forecast page,2015 2016 2017 2018 2019 2020 2021,,
 2026-12-30T01:11:06Z,games_one_step_check.py,forecast page,2015 2016 2017 2018 2019 2020 2021,,one-step games forecast (Thomas 2026-12-29)
+2026-12-30T04:10:28Z,forecast_term_audit.py,pages,2015 2016 2017 2018 2019 2020 2021,,terms not statistically significant; games weighting; counting threshold (Thomas 2026-10-21)

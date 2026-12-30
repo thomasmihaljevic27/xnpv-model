@@ -4777,3 +4777,19 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 - CODE: `arb_count.py` v1.0; `rfa_terminal_value.py` v2.10, `contract_npv.py` v3.5, `rights_values.py` v1.8, `backtest.py` v1.12.
 - RESULT (`30_OUTPUT/_model_2026-12-29b`, 24 steps passed in 74 minutes, equal to the trial in every value): 97 of 3,196 contract values change; the three findings hold,
   each slightly smaller. "Received any player", a control, no longer meets the finding rule (trade-day p = 0.0501, 0.037 before).
+
+### 2026-12-29 (later): drafted players' arbitration eligibility counted from professional games
+
+- DECISION (Thomas: "I believe this was an omission on your part. The pics should have been adjusted."): the pick model, and the back-test's seasons of drafted players,
+  count AHL and ECHL games towards salary arbitration as the player model has since earlier that day. NHL games count at 18 and 19; NHL, AHL and ECHL games from the season he is 20.
+- TOUCHES: the control-season cost of directive 6, so the star value, every pick and prospect value, and realized value. Contract values are unchanged.
+- CODE: `arb_count.py` v1.1 (`drafted_seasons`), `pick_curve.py` v1.14, `backtest.py` v1.13. `25_TESTS/prospect_age_discount_look.py`: the search range of a rejected
+  alternative widened (its best value reached the edge); the adopted model does not read it.
+- RESULT (`30_OUTPUT/_model_2026-12-29c`): 550 more seasons after the entry-level contract eligible (2,034 of 2,656; 1,484 before), none lost; star value 19.12 to 18.44% of the
+  salary cap; draft picks' shortfall -0.16 to -0.24% a pick (p = 0.041 to 0.001), most of it in control seasons still ahead, which now cost close to their market value;
+  favoured club 58.8 to 57.5%; slope 0.751 to 0.725. The three findings hold: contract clause -1.73 / -2.63, aged 28 to 31 -1.14 / -1.69, former top-10 pick -1.96 / -2.12
+  (% of the salary cap, trade-day / realized). "Received any player", the control, meets the rule again (p = 0.036 and 0.024), and does not recur after March 2022 (0.830, 0.965).
+- DECISION (Thomas: "Keep them separate"): the games-share and chance-of-playing regressions stay estimated separately for each valuation season.
+- DECISION (Thomas: "keep goalie prospects as is"): goaltender prospects keep the shared star value. Evidence at the decision: D+1 goaltenders' remaining NPV averaged 1.59% of the salary cap
+  compared with 0.47% implied (goaltender x star probability p = 0.0012); 15 traded goaltenders are worth 2.14% in total, 9.27% with their own star value.
+- KEPT (Thomas, twice, for the simpler form): no age discount on squared production (joint p = 0.004; mean change 0.04% of the salary cap for a traded prospect, largest 0.68%).

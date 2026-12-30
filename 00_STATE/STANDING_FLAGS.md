@@ -1581,7 +1581,7 @@ Not changed: a model change is Thomas's call, and the size of the effect on trad
 
 **Resolved (Thomas, 2026-12-29: "Yes, switch it").** `20_CODE/arb_count.py` counts his professional seasons known at the valuation; the skater
 and goaltender control seasons, the rights and the back-test's outcomes all read it. The mark stands only for a player who cannot be counted
-(25 of the 596 readings behind the back-test to March 2022). The model on it is `30_OUTPUT/_model_2026-12-29b`. The 2026-10-13 reason for accepting the
+(25 of the 596 readings behind the back-test to March 2022). The model on it was `30_OUTPUT/_model_2026-12-29b`; `_model_2026-12-29c` since the drafted players are counted the same way. The 2026-10-13 reason for accepting the
 mark (a count without AHL games came too late) no longer applies. What is left: the pick curve still counts NHL games alone (WORK_QUEUE 5).
 
 **Measured 2026-12-29 (Thomas: "Measure it"), before the switch.** `25_TESTS/arb_count_run.py` runs the trade chain

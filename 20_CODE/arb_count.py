@@ -1,4 +1,4 @@
-"""arb_count.py -- salary arbitration eligibility counted from a player's professional games (CBA 2013, Section 12.1(a)).
+"""arb_count.py v1.1 -- salary arbitration eligibility counted from a player's professional games (CBA 2013, Section 12.1(a)).
 
 ADOPTED (Thomas, 2026-12-29: "Yes, switch it"), in place of PuckPedia's `arbitration_eligible` mark. The mark is made when the
 contract ends and appears to follow what the club then did with the player (STANDING_FLAGS, "PuckPedia's arbitration eligibility
@@ -12,7 +12,9 @@ valuation season `t0`?
            alone at 18 and 19; NHL + AHL + ECHL games together from the season he is 20 by December 31
   ahead    every season from t0 up to the control season counts as played, as arb_eligible() has it
 WHO CALLS IT: rfa_terminal_value (skaters' control seasons), contract_npv (goaltenders'), rights_values (goaltenders' rights) and
-backtest (realized control seasons, where t0 is the season itself). pick_curve.py keeps its own count, on NHL games only.
+backtest (realized control seasons, where t0 is the season itself). Since v1.1 pick_curve.py and backtest's copies of its cost chain
+call drafted_seasons(), the same count on the seasons those scripts carry (Thomas, 2026-12-29: "I believe this was an omission on
+your part. The pics should have been adjusted."); until then they counted NHL games only.
 ASSUMPTIONS. European loans are not counted. Where he has no signing year, birthdate or Elite Prospects id, the caller's rule from
 the mark stands (`mark_rule`): 25 of the 596 readings behind the trades to March 2022.
 DATA: NHL games from SOURCE_DIR/nhl_gamelogs.sqlite by NHL id from 2017-18 (its first season), before it the games column of the WAR
@@ -27,7 +29,7 @@ from pathlib import Path
 
 import pandas as pd
 
-SCRIPT_VERSION = "arb_count.py v1.0 (2026-12-29)"
+SCRIPT_VERSION = "arb_count.py v1.1 (2026-12-29)"
 FIRST_LOG_SEASON = 2017
 _D = None
 
@@ -98,6 +100,26 @@ def pro_seasons(nhl_id, season, t0):
     have = sum(1 for z in range(sy, t0)
                if nhl.get(z, 0) + (minor.get(z, 0) if z - bd.year >= 20 else 0) >= ARB_GP.get(z, 10))
     return ARB_NEED(cba_age(bd, sy)), have + max(0, season - t0)
+
+
+def drafted_seasons(gp_by_season, before, nhl_id, birth, signed):
+    """v1.1: a drafted (or undrafted) player's professional seasons before season `before`, for the pick curve's cost chain.
+    gp_by_season: {start year: NHL games} as the caller holds them (the WAR files). The rule is pro_seasons': AHL and ECHL games are
+    added from the year he signed, in seasons he is 20 or older by December 31. Without a signing year, birthdate or Elite Prospects
+    id his NHL games alone are counted, as before v1.1."""
+    global _D
+    from rfa_terminal_value import ARB_GP
+    minor = {}
+    if not any(x is None or pd.isna(x) for x in (nhl_id, birth, signed)):
+        if _D is None:
+            _D = _load()
+        ep = _D["ep"].get(int(nhl_id))
+        if ep is not None:
+            by = pd.Timestamp(birth).year
+            minor = {z: g for z, g in _D["minor"].get(ep, {}).items() if z >= int(signed) and z - by >= 20}
+    nhl = {int(z): float(g) for z, g in dict(gp_by_season).items()}
+    return sum(1 for z in set(nhl) | set(minor)
+               if z < before and nhl.get(z, 0) + minor.get(z, 0) >= ARB_GP.get(z, 10))
 
 
 def eligible(nhl_id, season, t0, mark_rule):

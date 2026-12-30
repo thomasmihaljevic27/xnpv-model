@@ -29,6 +29,10 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
 
 ### Reading what the code does
 
+- **When a rule changes in one model, change it in every model that copies it, or ask at once.** On 2026-12-29 the player model began counting AHL and
+  ECHL games towards arbitration eligibility. The pick model kept NHL games alone, and I wrote the difference into "Valuing Draft Picks" as a caveat
+  and queued it as an open question. Thomas: "I believe this was an omission on your part. The pics should have been adjusted." A caveat that exists only
+  because one model was left behind is a fix to make, not a sentence to write.
 - **A code comment saying data are missing is not evidence that they are.** On 2026-12-29 I wrote into "Valuing Players" that
   minor-league games count toward arbitration eligibility "and the data used here do not include them", from an old comment in
   `rfa_terminal_value.py`. The AHL and ECHL seasons were scraped in September and sit in `30_OUTPUT/ep_out`. Thomas: "we have

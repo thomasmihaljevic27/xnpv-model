@@ -914,3 +914,14 @@ qualified and 26.1% of those not), so a trade-day value could read something rec
 
 What it does to the findings, stated here because it was known before the change was adopted: the same three characteristics meet the finding
 rule, each slightly smaller. One control, a club that received any player, no longer does (trade-day xNPV p = 0.037 before, 0.0501 after).
+
+## Amendment, 2026-12-29 (later): drafted players' eligibility counted from professional games
+
+Made after the results were known (Thomas: "The pics should have been adjusted"). What changed: the cost of a drafted player's control seasons, on the trade date
+(through the star value) and in realized value, counts AHL and ECHL games towards arbitration eligibility, the rule the amendment above gave signed players.
+No group, test, window or rule of this protocol changed.
+
+Why: one rule for one CBA article. Leaving drafted players on NHL games alone made their control seasons too cheap.
+
+What it does to the findings: the same three characteristics meet the finding rule, each slightly smaller. The control for receiving any player meets it
+again (p = 0.036 and 0.024); it does not recur on the trades after March 2022 (p = 0.830 and 0.965). Draft picks' shortfall grows from 0.16 to 0.24% of the salary cap a pick.

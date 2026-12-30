@@ -110,7 +110,7 @@ N_REDRAW, SEED = 2000, 20261014        # as prospect_age_look.py
 EARLY = ("0", "1", "2")                # the star chance enters in D+1 to D+3 only (decided 2026-10-14)
 AGE_GROUPS = ("0", "1", "2", "3")      # every age term applies in D+1 to D+4 only (decided 2026-10-14)
 LABEL = {"0": "D+1", "1": "D+2", "2": "D+3", "3": "D+4", "4+": "D+5 on"}
-GRID = np.linspace(-1.5, 1.5, 1501)    # d, or log y, in steps of 0.002 (y from 0.22 to 4.48)
+GRID = np.linspace(-3.0, 3.0, 3001)    # d, or log y, in steps of 0.002 (y from 0.05 to 20); -1.5 to 1.5 until 2026-12-29, when a best value on the corrected pick model reached the edge
 ARMS = {"no_age": "no age",
         "adopted": "production x age (adopted)",
         "age_alone": "age alone, in place",

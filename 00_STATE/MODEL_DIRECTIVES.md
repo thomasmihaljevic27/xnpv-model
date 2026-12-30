@@ -756,7 +756,10 @@ Thomas the same day. Each item may change only by Thomas's decision.
   eligible); the one-year term, the weights and the D13 walk-away stand.
   **AMENDED (Thomas, 2026-12-29): "Yes, switch it".** Players' eligibility is counted from their professional games (NHL, AHL and ECHL) known
   at the valuation, under CBA 12.1(a) (`arb_count.py`), in place of PuckPedia's flag, which appears to follow what the club did with the
-  player afterwards. The flag stands only for a player whose seasons cannot be counted. Drafted players keep the count on NHL games alone.
+  player afterwards. The flag stands only for a player whose seasons cannot be counted. Drafted players kept the count on
+  NHL games alone until later that day: Thomas, 2026-12-29, "The pics should have been adjusted". The pick model and the back-test's drafted
+  players now count AHL and ECHL games by the same rule (`arb_count.drafted_seasons`; `pick_curve.py` v1.14, `backtest.py` v1.13). Star value 18.44%
+  of the salary cap (19.12% before).
 - *Ages follow the CBA everywhere (Thomas, 2026-10-14):* "We should move it so that all age checks are
   consistent." The performance age (aging curve, chance of playing, games share, goalie exit risk; February 1 of
   the season's ending year until now) moves to September 15 of the season's starting year (Thomas, 2026-10-14:
