@@ -4798,4 +4798,6 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 
 - Thomas: "Just add what needs to be added to respond to his comments." Section 5 (how fully clubs price a contract) and the chapter's conclusion are out of Findings, on Karl's
   comments; the favoured-club result is shown by thirds of the predicted gap, with no protocol amendment and no exploratory label (Thomas). No model code, rule or finding changed.
+- The same day, Thomas: the regression with the main player's cap hit added is no longer reported in Findings or used to judge a finding. The cap hit is part of xNPV's cost, so it is not a separate
+  explanation. The finding rule and the three findings are unchanged.
 

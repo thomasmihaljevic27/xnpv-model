@@ -280,6 +280,10 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   **How to apply:** before saying a group does not need its own terms, fit the one-term form, and give the reason for leaving a
   significant term out in words about what it measures, not its size alone.
 
+- **Don't hold constant a part of the dependent variable and call it a test of the finding.** On 2026-12-30 Claude wrote into Findings that two findings "no longer meet the rule" with the
+  main player's cap hit added to the regression. The cap hit is part of the cost in xNPV, and Thomas questioned it: "you're removing most information about the dependent variable". Before adding a
+  control, ask whether it is a separate explanation or a piece of the outcome.
+
 ## Data, runs and files
 
 *Read before:* running the pipeline, trusting an output, pulling data, or diagnosing an input.
