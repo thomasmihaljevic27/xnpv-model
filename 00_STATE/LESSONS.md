@@ -626,6 +626,9 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   to market value" (2026-12-21). The regression is "the market value regression", what it gives "the market value"; the verb in
   "the market prices assets correctly" stays. Code names keep "price_line".
 
+- **Don't call the work a thesis in the documents.** "Valuing Players" named "the thesis's main sample". Thomas: "This is importantly not a thesis" (2026-12-29).
+  Name the thing itself (the main sample, the trades studied). The word was in no other chapter.
+
 ### Equations, tables and evidence
 
 - **Don't report a redraw count beside the p-value it makes.** "Lower in 1,997 of 2,000 redraws (p = 0.0015)" says one
