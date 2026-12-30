@@ -50,7 +50,8 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    `chapter_figures_run.py _model_2026-12-29`; the figures into Picks, Prospects and Findings once, as tracked changes (Findings goes from four findings to three;
    Thomas re-reads the passages that named defencemen); the Stata refresh. The four-document Stata codebook (item 7) still has the old form.
 5. Done 2026-12-29 (Thomas: "The pics should have been adjusted"): the pick model and the back-test's drafted players count AHL and ECHL games towards
-   arbitration. The model is `30_OUTPUT/_model_2026-12-29c`; its figures are tracked changes in Picks, Prospects and Findings. Left: Read (Thomas): accept or reject.
+   arbitration. The model is `30_OUTPUT/_model_2026-12-29c`; its figures are in Picks, Prospects and Findings; Thomas accepted every
+   change in all four chapters (2026-12-30). The merge into one document (0b) still waits: "Not yet".
    Later: the full Stata refresh on this model; the laptop needs `ep_out` and this commit. One gap found on the way: the realized seasons of traded undrafted
    prospects are charged the qualifying offer only.
 
