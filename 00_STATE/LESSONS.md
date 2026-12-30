@@ -772,3 +772,6 @@ skill instead. Kept verbatim for its history (the skill holds each rule it names
   and Sections 3 to 5 were reviewed instead. Thomas: "my bad man we need to start section 2. surprised you didn't catch that". The next unwritten section is
   the next task. When a decision affects part of it, draft it on the model as locked, keep the affected sentences separable, and say so; if Thomas asks for
   something further ahead, say what is next before starting it.
+- **2026-12-29: comments left aside.** Thomas had said to act only on his model questions "at this time". After his next review the writing comments were still
+  held back and listed as open. Thomas: "No, I wanted you to go through all the comments I left so far, since where I left off is about halfway through the
+  document." A limit on one round ends with that round: when he saves a new review, work through every open comment in the file.
