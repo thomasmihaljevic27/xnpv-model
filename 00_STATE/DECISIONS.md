@@ -4813,3 +4813,5 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   rows 8d80df4545f9; term-free 0.0015667728 / 0.0352009581 / +0.0126047213. Replaces the 2026-12-29 lock (in git at bb546a0).
 - RESULT (`30_OUTPUT/_model_2026-12-30`, the trial's folder renamed; now the model in force): the three findings hold; star value $17.61M to $16.66M; favoured club ahead 57.5 to 57.3%; slope 0.725 to 0.719.
 - DECISION (Thomas: it "would just adding a variable to the regression for the sake of it"): no defenceman x contract length term, although significant (+0.110% of the cap a year, p = 0.019).
+- The same day: Draft Picks, Prospects, Findings and Karl's copy of Findings carry this model. The restricted free agent dummy stays out of the market value regression because any discount reflects
+  the player's bargaining position (Thomas's wording in Valuing Players).

@@ -44,7 +44,7 @@ These columns pick the rows for each test:
 
 | Variable | 1 for |
 |---|---|
-| `in_table1` | The 517 trades in Table 1 |
+| `in_table1` | The 515 trades in Table 1 |
 | `in_main_regression` | The 560 two-club trades in Tables 4 and A1 |
 | `in_regression_after_2022` | The 357 two-club trades in Table 5 |
 | `one_row_per_trade` | The first club alphabetically in a two-club trade, the row the regressions read |

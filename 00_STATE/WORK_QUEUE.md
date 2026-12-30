@@ -12,13 +12,14 @@ Each item below was checked against the session logs to 2026-12-23. "Item N" poi
 which is kept as written. Deadline: end of December, with Thomas's review, the changes and his sign-off inside it.
 
 **Now, the four chapters.**
-00. 2026-12-30, Findings signed off (Thomas). Do (Thomas): read the eight comments in `40_DOCS/Findings - for Karl 2026-12-30.docx`, edit them, and send it to Karl.
+00. 2026-12-30, Findings signed off (Thomas). Do (Thomas): read the six comments in `40_DOCS/Findings - for Karl 2026-12-30.docx`, edit them, and send it to Karl.
    For the thesis conclusion, cut from the chapter: both values price performance at the same market value; 9.5% of realized NPV is re-valued; assets are valued at market value, not at their worth to one club; only completed
    trades are observed. Behind the chapter: `findings_doc.js` and what only it reads in `numbers.json`. Do before the merge (0b): build from the Word file, not from `findings_doc.js`.
 0. 2026-12-29: Picks, Prospects and Findings carry the defenceman re-lock (Findings: three findings). Thomas: send Karl the corrected Draft
    Picks; answer whether to act on his two new comments in Valuing Players.
-0a. 2026-12-30, Valuing Players carries the new model (every signing status in the market value regression). Do (Thomas), due 2026-12-31: review the tracked changes, then send it.
-0a-2. Do: carry `30_OUTPUT/_model_2026-12-30` into Draft Picks, Prospects, Findings, `Findings - for Karl 2026-12-30.docx` and the Stata files. Until then those four disagree with Valuing Players (star value $17.61M there, $16.66M in the model).
+0a. Do (Thomas), due 2026-12-31: read the tracked changes in Valuing Players (Table B1's free agent row and one sentence), accept them, and send it to Karl.
+0a-2. Do (Thomas): accept the tracked changes in Draft Picks, Prospects and Findings (2026-12-30; all four chapters now carry `_model_2026-12-30`), then send Karl the updated Draft Picks and Prospects and `Findings - for Karl 2026-12-30.docx`.
+0a-3. Do (Claude): finish the Stata rebuild on `_model_2026-12-30`. The pick, prospect, player and Findings files are done; the back-test file waits for the Game Value back-test (running 2026-12-30, 18:28).
 0b. Wait for Thomas's go-ahead, then do: merge the four chapters into one document, in the order players, draft picks, prospects, findings. Each is a
    chapter with sections numbered under it (Valuing Players is probably chapter 3, so 3.1, 3.2); the appendices, one glossary and one reference list
    go at the very end (Thomas, 2026-12-29). Since that day each term is defined once, in the chapter where it first appears in that order, and has

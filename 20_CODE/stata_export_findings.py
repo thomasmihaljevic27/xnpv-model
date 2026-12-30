@@ -7,7 +7,7 @@ checks on the clause, the group averages, the sellers, the price regressions and
 ROWS: one per club side of every complete trade, 2017-07-01 to 2026-03-13 (the extended run's backtest_sides.csv).
 UNITS: every value is a share of the 2025-26 salary cap, in percent ($M / 95.5 x 100), so the commands print the chapter's figures.
 SAMPLES, each a yes/no column:
-  in_table1                 both clubs' rows (three in a three-club trade) of the 517 trades to 2022-03-28 with neither gap exactly zero
+  in_table1                 both clubs' rows (three in a three-club trade) of the 515 trades to 2022-03-28 with neither gap exactly zero
                             (favoured_by_gap.py's rule); gap_third 1 to 3, equal thirds by the favoured club's trade-day xNPV
   in_main_regression        the 560 two-club trades of Tables 4 and A1; in_regression_after_2022 the 357 of Table 5
   one_row_per_trade         1 on the row the regressions read: the first club alphabetically
