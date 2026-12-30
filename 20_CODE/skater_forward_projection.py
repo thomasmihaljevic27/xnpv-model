@@ -227,10 +227,15 @@ def skater_rate_cap_pct(war, posgrp):
 # 25_TESTS/defence_price_test.py). 1.928% of the cap per forecast win for every skater (was 1.745% forwards, 2.150% defencemen).
 # The 2026-12-28 lock (alpha -0.0042750925, beta 0.0174502478, beta_d_add 0.0040454371, gamma_term 0.0088982329; term-free
 # 0.0081664671 / 0.0311151195 / 0.0143081732) was never committed; it is recorded here and in DECISIONS.
-XNPV1_RATE = dict(alpha=-0.0064272556, beta=0.0192843406, beta_d_add=0.0, alpha_d_add=0.0060907128,
-                  gamma_term=0.0086895453, n=2336, sigma=0.01539985, rows_fingerprint="d9d1d82777bf")
-XNPV1_RATE_TERM_FREE = dict(alpha=0.0033196334, beta=0.0348372732, beta_d_add=0.0, alpha_d_add=0.0125063982,
-                            gamma_term=0.0, n=2336, sigma=0.02139616, rows_fingerprint="d9d1d82777bf")
+# RE-LOCKED 2026-12-30 (Thomas: "I would rather include the contracts"), from xnpv1_price_line.py v2.5: the sample keeps every signing
+# status, not only UFA and RFA (241 more contracts: 204 by players not given a qualifying offer, 35 Group 6 free agents, 2 with no label).
+# n 2,577; 1.909% of the cap per forecast win (was 1.928%), 0.597% for a defenceman (0.609%), 0.897% a year of length (0.869%).
+# The 2026-12-29 lock (alpha -0.0064272556, beta 0.0192843406, alpha_d_add 0.0060907128, gamma_term 0.0086895453, sigma 0.01539985,
+# n 2336, rows d9d1d82777bf; term-free 0.0033196334 / 0.0348372732 / +0.0125063982) is in git at bb546a0.
+XNPV1_RATE = dict(alpha=-0.0076870406, beta=0.0190907153, beta_d_add=0.0, alpha_d_add=0.0059653605,
+    gamma_term=0.0089663956, n=2577, sigma=0.01525335, rows_fingerprint="8d80df4545f9")
+XNPV1_RATE_TERM_FREE = dict(alpha=0.0015667728, beta=0.0352009581, beta_d_add=0.0, alpha_d_add=0.0126047213,
+    gamma_term=0.0000000000, n=2577, sigma=0.02153188, rows_fingerprint="8d80df4545f9")
 
 
 def defence_intercept(posgrp, term_free=False):

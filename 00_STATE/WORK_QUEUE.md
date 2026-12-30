@@ -17,7 +17,8 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    trades are observed. Behind the chapter: `findings_doc.js` and what only it reads in `numbers.json`. Do before the merge (0b): build from the Word file, not from `findings_doc.js`.
 0. 2026-12-29: Picks, Prospects and Findings carry the defenceman re-lock (Findings: three findings). Thomas: send Karl the corrected Draft
    Picks; answer whether to act on his two new comments in Valuing Players.
-0a. 2026-12-30, Valuing Players reviewed before it goes to Karl (session 2026-12-30). The fixes are in as tracked changes and Thomas has edited them. Decide (Thomas): whether the market value regression includes the 437 contracts left out by signing status. The trial (`30_OUTPUT/_trial_all_contracts`) keeps the three findings, lowers the star value 5.4%, and would change the figures in all four chapters. Then review the last tracked changes.
+0a. 2026-12-30, Valuing Players carries the new model (every signing status in the market value regression). Do (Thomas), due 2026-12-31: review the tracked changes, then send it.
+0a-2. Do: carry `30_OUTPUT/_model_2026-12-30` into Draft Picks, Prospects, Findings, `Findings - for Karl 2026-12-30.docx` and the Stata files. Until then those four disagree with Valuing Players (star value $17.61M there, $16.66M in the model).
 0b. Wait for Thomas's go-ahead, then do: merge the four chapters into one document, in the order players, draft picks, prospects, findings. Each is a
    chapter with sections numbered under it (Valuing Players is probably chapter 3, so 3.1, 3.2); the appendices, one glossary and one reference list
    go at the very end (Thomas, 2026-12-29). Since that day each term is defined once, in the chapter where it first appears in that order, and has

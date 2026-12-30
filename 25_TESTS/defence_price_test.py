@@ -19,7 +19,7 @@ from scipy import stats
 import skater_forecast as SF, skater_forward_projection as SFP, skater_value_engine as SVE, xnpv1_price_line as XPL
 OUT = Path(os.environ["OUTPUT_DIR"]); print("defence_price_test.py v1.0 (2026-12-28) reads", OUT)
 src = (Path(__file__).parent / "player_pricing_figures.py").read_text(encoding="utf-8"); exec(src[src.index("def tobit("):src.index("cell = lambda")])
-d = pd.read_csv(OUT / "player_doc" / "pricing_rows.csv"); assert len(d) == 2336
+d = pd.read_csv(OUT / "player_doc" / "pricing_rows.csv"); assert len(d) == SFP.XNPV1_RATE["n"]
 w, D, T = d.xwar_signed.to_numpy(), d.is_d.to_numpy(float), d.length.to_numpy(float)
 for lab, tt in (("with contract length (the model's form)", [T]), ("without contract length", [])):
     print("\n" + lab); base = None

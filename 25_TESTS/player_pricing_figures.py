@@ -41,7 +41,7 @@ raw["start_yr"] = CS.contract_terms(raw)["first_yr"]; raw["posgrp"] = raw["posit
 steps = [("every contract in the export", len(raw))]
 q = raw[raw["start_yr"].between(2018, 2025)]; steps.append(("first season 2018-19 to 2025-26", len(q)))
 q = q[q["posgrp"].notna() & (q["posgrp"] != "G")]; steps.append(("skaters", len(q)))
-q = q[(q["contract_level"] == "standard_level") & q["signing_status"].astype(str).isin(["UFA", "RFA"])]; steps.append(("past the entry level", len(q)))
+q = q[(q["contract_level"] == "standard_level")]; steps.append(("past the entry level", len(q)))
 sk = XPL.stage3_sample(); steps.append(("a season of 10+ games in one of the two before", len(sk)))
 with contextlib.redirect_stdout(io.StringIO()):
     fc = SF.ContractForecaster(); d, fp, free, tin = XPL.run(sk, fc, SFP.CAP_CEILING[2025])

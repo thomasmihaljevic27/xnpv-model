@@ -116,11 +116,11 @@ stops the run. Finished tests in `25_TESTS/` that build `NPVEngine` on xNPV 0, o
 `50_REBUILD/`, reproduce their recorded results only from a checkout of 7f91f0e.
 
 xNPV 1's seasons and control years are priced by `skater_forward_projection.price_constants()`. It returns
-`XNPV1_RATE` (the term-in line, re-locked 2026-12-29; `XNPV1_RATE_TERM_FREE` beside it as the sensitivity). Its alpha is a forward's: a
+`XNPV1_RATE` (the term-in line, re-locked 2026-12-30; `XNPV1_RATE_TERM_FREE` beside it as the sensitivity). Its alpha is a forward's: a
 defenceman is priced a flat amount above it (`defence_intercept(posgrp)`, Thomas 2026-12-29: "Switch it"), which every place that prices
 a skater season adds, because `price_constants()` does not carry it. Set to
 None, it falls back to Stage 3, and every row's `price_line` column says which line priced it ("provisional"
-means Stage 3). Both come from `python 20_CODE/xnpv1_price_line.py` v2.4: the Stage 3 sample re-fitted
+means Stage 3). Both come from `python 20_CODE/xnpv1_price_line.py` v2.5: the Stage 3 sample, every signing status since 2026-12-30, re-fitted
 on xNPV 1's forecast dated at each contract's signing (directive 5), with a linear term for contract length
 (directive 4). Each re-run must give the lock back (its reproduction guard). The pick curve (`pick_curve.py`)
 prices delivered wins on `XNPV1_RATE` at one year of term (open decision 3). The D14(c) qualify rates are
@@ -199,7 +199,7 @@ overwriting it (`XNPV_TRADES_DB` set, `OUTPUT_DIR` on `_extended_run`). Then `py
 
 The lockout season (corrected 2026-12-23): 2012-13 counts as 48 games everywhere, the goaltender pull is 60%, and there is no switch.
 `python 25_TESTS/lockout_sensitivity_run.py corrected --restore-clauses` rebuilt the whole chain into `30_OUTPUT/_lockout_corrected`, which
-held this desktop's corrected outputs until 2026-12-29; since the defenceman re-lock of that day they are in `30_OUTPUT/_model_2026-12-29c` (`_model_2026-12-29` until arbitration eligibility was counted from games, `arb_count.py`, later that day, and `_model_2026-12-29b` until the drafted players' was too; the live `30_OUTPUT` is the old model); then `python 25_TESTS/chapter_figures_run.py
+held this desktop's corrected outputs until 2026-12-29; since 2026-12-30 they are in `30_OUTPUT/_model_2026-12-30` (every signing status in the market value regression); before that, from the defenceman re-lock of 2026-12-29, in `30_OUTPUT/_model_2026-12-29c` (`_model_2026-12-29` until arbitration eligibility was counted from games, `arb_count.py`, later that day, and `_model_2026-12-29b` until the drafted players' was too; the live `30_OUTPUT` is the old model); then `python 25_TESTS/chapter_figures_run.py
 _lockout_corrected` rebuilds the figures behind Picks and Prospects. Result: `STANDING_FLAGS.md`, "The lockout season". The desktop lacks five CapWages pages the laptop has (`capwages_2017/`: Hossa, Berglund,
 Schlemko, Cole Schneider, Oleksy), so a Findings run there misreads two clauses.
 

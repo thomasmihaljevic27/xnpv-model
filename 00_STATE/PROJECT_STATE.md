@@ -69,7 +69,7 @@ win, and was re-locked. The findings below, and the Findings, Draft Picks and Pr
 **Second update 2026-12-29 (Thomas: "Yes, switch it").** Arbitration eligibility is counted from a player's professional games known at the
 valuation (`arb_count.py` v1.0; `rfa_terminal_value.py` v2.10, `contract_npv.py` v3.5, `rights_values.py` v1.8, `backtest.py` v1.12), not read
 from PuckPedia's mark. Drafted players are counted the same way since later that day
-(`arb_count.py` v1.1, `pick_curve.py` v1.14, `backtest.py` v1.13; Thomas: "The pics should have been adjusted"). The model in force is `30_OUTPUT/_model_2026-12-29c`. The findings below carry its figures; Findings and Valuing
+(`arb_count.py` v1.1, `pick_curve.py` v1.14, `backtest.py` v1.13; Thomas: "The pics should have been adjusted"). **Since 2026-12-30 the model in force is `30_OUTPUT/_model_2026-12-30`** (the market value regression includes every signing status, n 2,577; DECISIONS 2026-12-30, later). Valuing Players carries it; Draft Picks, Prospects, Findings and the Stata files still carry `_model_2026-12-29c`. The findings below carry its figures; Findings and Valuing
 Players carry them as tracked changes. Draft Picks and Prospects are unchanged: the pick curve keeps its own count, on NHL games alone.
 
 | Pillar | State | Code |

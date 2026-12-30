@@ -4804,3 +4804,12 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   The three findings and the finding rule are unchanged; amendment in `40_DOCS/Backtest_Protocol.md`.
 - The same day, Thomas signed Findings off. The scripts and the Stata export now carry the 22-variable regression (`one_regression.py` v2.6, `stata_export_findings.py` v2.0, which holds only what the
   chapter reports). No finding or figure in the chapter changed.
+
+### 2026-12-30 (later): the market value regression includes every signing status
+
+- DECISION (Thomas: "I would rather include the contracts"): players not given a qualifying offer (204), Group 6 free agents (35) and 2 contracts with no label enter the sample. No reason for
+  leaving them out was ever recorded.
+- LOCK (`skater_forward_projection.XNPV1_RATE`, `xnpv1_price_line.py` v2.5): alpha -0.0076870406, beta 0.0190907153, alpha_d_add 0.0059653605, gamma_term 0.0089663956, sigma 0.01525335, n 2,577,
+  rows 8d80df4545f9; term-free 0.0015667728 / 0.0352009581 / +0.0126047213. Replaces the 2026-12-29 lock (in git at bb546a0).
+- RESULT (`30_OUTPUT/_model_2026-12-30`, the trial's folder renamed; now the model in force): the three findings hold; star value $17.61M to $16.66M; favoured club ahead 57.5 to 57.3%; slope 0.725 to 0.719.
+- DECISION (Thomas: it "would just adding a variable to the regression for the sake of it"): no defenceman x contract length term, although significant (+0.110% of the cap a year, p = 0.019).

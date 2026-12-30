@@ -86,14 +86,15 @@ from scipy import stats
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import skater_value_engine as SVE
 
-SCRIPT_VERSION = "2.4"   # 2.4 (2026-12-29, Thomas: "Switch it"): the defence term is a flat amount (a dummy), not a price per win; 2.3 (2026-10-19): each contract's first season from contract_source.contract_terms
+SCRIPT_VERSION = "2.5"   # 2.5 (2026-12-30, Thomas: "I would rather include the contracts"): every signing status, not only UFA and RFA; 2.4 (2026-12-29, Thomas: "Switch it"): the defence term is a flat amount (a dummy), not a price per win; 2.3 (2026-10-19): each contract's first season from contract_source.contract_terms
 # The Stage 3 contract sample. v2.2 (2026-10-14, Thomas: "Re-lock"): with the name crosswalk
 # (war_name_crosswalk.py) the sample gains the 29 contracts whose PuckPedia and WAR spellings differ
 # (Dadonov, Beniers, Peterka ...). v2.0-v2.1 recorded 2349, "282f608a7ac9" (the crosswalk-off sample).
 # v2.3 (2026-10-19, Thomas: "Everywhere, re-lock"): a bought-out deal's first season is its own, not its cut-back end
 # less its full length (contract_source.contract_terms). 14 such deals now sit in the sample at their real first season
 # (Vlasic, Ekman-Larsson, Skinner, Schmidt ...): n 2,388. v2.2 recorded 2378, "e8c9d5a76cc1".
-SAMPLE_N, SAMPLE_FINGERPRINT = 2388, "12490b6ee630"
+# v2.5 (2026-12-30): every signing status enters; v2.4 kept only UFA and RFA and recorded 2388, "12490b6ee630".
+SAMPLE_N, SAMPLE_FINGERPRINT = 2634, "1ae53cf4f731"
 OUTPUT_DIR = Path(os.environ["OUTPUT_DIR"])
 LOG = []
 
@@ -120,10 +121,8 @@ def stage3_sample() -> pd.DataFrame:
     lut_raw = SVE.build_skater_war_lookup(exclude_merged=False, prorate=False)
     raw["recent"] = [SVE.has_recent_season(k, s, lut_raw) for k, s in zip(raw["nk"], raw["start_yr"])]
     raw["cap_pct"] = raw["aav"] / raw["start_yr"].map(SVE.CAP_CEILING)
-    ss = raw["signing_status"].astype(str)
     samp = raw[(raw["start_yr"].between(2015, 2025))
                & (raw["contract_level"] == "standard_level")
-               & ss.isin(["UFA", "RFA"])
                & raw["recent"] & raw["cap_pct"].notna()].copy()
     sk = samp[(samp["posgrp"] != "G") & (samp["start_yr"] >= 2018)].copy()
     sk["is_d"] = (sk["posgrp"] == "D").astype(float)
