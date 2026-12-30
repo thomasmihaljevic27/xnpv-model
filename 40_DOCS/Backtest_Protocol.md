@@ -925,3 +925,14 @@ Why: one rule for one CBA article. Leaving drafted players on NHL games alone ma
 
 What it does to the findings: the same three characteristics meet the finding rule, each slightly smaller. The control for receiving any player meets it
 again (p = 0.036 and 0.024); it does not recur on the trades after March 2022 (p = 0.830 and 0.965). Draft picks' shortfall grows from 0.16 to 0.24% of the salary cap a pick.
+
+## Amendment, 2026-12-30: the most recent season's WAR in place of the two trailing WAR variables
+
+Made after the results were known (Thomas: "Make the swap"). What changed: in the one regression, the main player's WAR in the last season completed before the
+trade (0 if he did not play) replaces trailing WAR (50/30/20) and trailing WAR above the forecast, so 22 variables, not 23. The rows, the finding rule and
+the other terms are unchanged. Script: `25_TESTS/last_season_war.py`.
+
+Why: the question is whether clubs overpay for recent performance, and one season's WAR asks it directly. The removed variable is built from the models' own forecast.
+
+What it does to the findings: the same three characteristics meet the rule (clause -1.80 / -2.66% of the cap, aged 28 to 31 -1.13 / -1.66, former top-10 pick -1.94 / -2.10),
+and after March 2022 age is again the only one in both measures. The control for receiving any player no longer meets it (p = 0.067 and 0.031).

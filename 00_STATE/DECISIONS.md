@@ -4800,4 +4800,5 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   comments; the favoured-club result is shown by thirds of the predicted gap, with no protocol amendment and no exploratory label (Thomas). No model code, rule or finding changed.
 - The same day, Thomas: the regression with the main player's cap hit added is no longer reported in Findings or used to judge a finding. The cap hit is part of xNPV's cost, so it is not a separate
   explanation. The finding rule and the three findings are unchanged.
-
+- The same day, Thomas ("Make the swap"): Findings' regression carries the main player's WAR in his most recent season in place of trailing WAR and trailing WAR above the forecast (22 variables).
+  The three findings and the finding rule are unchanged; amendment in `40_DOCS/Backtest_Protocol.md`.
