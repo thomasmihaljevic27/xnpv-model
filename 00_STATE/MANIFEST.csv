@@ -48,16 +48,11 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 25_TESTS,uncertainty_correction.py,skat,hashable,2026-09-30k,138805bb1db78da0a7456989fbe9e39afa2ee4d2,15702,2026-09-30,yes,git,git-tracked; audited via `git status`; moved 2026-09-30j
 25_TESTS,uncertainty_correction_v2.py,skat,hashable,2026-09-30k,8ea7341442d79cd99fd16f7f0db2f243aab1b35e,9864,2026-09-30,yes,git,git-tracked; audited via `git status`; moved 2026-09-30j
 20_CODE,xg_model.py,xg,hashable,2026-09-09a,b2368ed3374fe7c615587261bc57c7b773dbf04d,29334,2026-09-09,yes,git,git-tracked; audited via `git status`
-40_DOCS,Explainer_Document_Plan.docx,doc,rendition,2026-09-13,c273ffb9172511b9162b2a0231802b47d3edc224,25688,2026-09-13,yes,git,git-tracked; audited via `git status`
-40_DOCS,Model_Review_Resolution_July_2026.md,state,hashable,2026-09-09a,3a8d1183ed3e175b3bbd962c02ff877914088143,25350,2026-09-09,yes,git,Confirmed by Thomas to belong in 40_DOCS. Filename typo corrected from Mode-Review_. Byte size differs from the project copy (25225) by the same line-ending change
 40_DOCS,NHL_Trade_Market_Efficiency__Research_Brief.pdf,doc,rendition,2026-09-09a,1c288c0b7aab990e871c9e44f839293dedcb0209,243860,2026-09-09,yes,git,CANONICAL. 10 pages. The project copy is a page-image rendition; never hash-compare
-40_DOCS,Project_Status_Report_July_2026_UPDATED.docx,doc,rendition,2026-09-09a,0b7369efb46f21496889123c0ae3a3ba884e10b6,2585951,2026-09-09,yes,git,git-tracked; audited via `git status`
 40_DOCS,Relevant_Links.docx,doc,rendition,2026-09-09a,a28865489ec7b7a6b4060fc34044fa95acc9082a,7159,2026-09-09,yes,git,git-tracked; audited via `git status`
-40_DOCS,WAR_AAV_Regression_Report_v2.pdf,doc,rendition,2026-09-09a,d5eb99b95814cb06213f7c712045beaa5fc75286,1388629,2026-09-09,yes,git,"16 pages, 4229 words; identical to the project rendition"
 40_DOCS/assets,NPV_Hockey.png,doc,binary,2026-09-09a,9b4bb1058c16396d1585e3a48bd62898c7d16117,194245,2026-09-09,yes,git,git-tracked; audited via `git status`
 40_DOCS/assets,NPV_Net.png,doc,binary,2026-09-09a,0e580c3500cc8d4e67a4362c4aa95ef63d16be89,841817,2026-09-09,yes,git,git-tracked; audited via `git status`
 40_DOCS/assets,banner.png,doc,binary,2026-09-09a,ad020534bc223762f8816706c79b6f34f5f41676,278973,2026-09-09,yes,git,git-tracked; audited via `git status`
-40_DOCS,player_model_review.md,state,hashable,2026-09-09a,16a223b4b18feac3071c0f0698e93d3e5f4cad57,60531,2026-09-09,yes,git,"Confirmed by Thomas to belong in 40_DOCS. Byte size differs from the project copy (60251) by a line-ending change from the upload round trip, not content"
 30_OUTPUT,skater_value_spine.csv,skat,hashable,2026-09-09a,LOCAL_RUN,2235390,2026-09-09,yes,dropbox,Layer 1 skater Value_t/Cost_t/Surplus_t
 30_OUTPUT,goalie_value_spine.csv,goal,hashable,2026-09-09a,LOCAL_RUN,316767,2026-09-09,yes,dropbox,LOCKED v1 parity oracle; Stage P gates on this; do not touch
 30_OUTPUT,goalie_value_spine_v2.csv,goal,hashable,2026-09-09a,LOCAL_RUN,319712,2026-09-09,yes,dropbox,post stale-anchor fix; reproduced byte-identical 2026-09-09 (MD5 55c935dd)
@@ -70,7 +65,6 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 30_OUTPUT,contract_level_spine.csv,clause,hashable,2026-09-09a,LOCAL_RUN,926512,2026-09-09,yes,dropbox,"6,851 rows; 1/0 clause booleans. NOT regenerated 2026-09-09 (dated 2026-07-01)"
 30_OUTPUT,WAR_with_age.csv,age,hashable,2026-09-09a,LOCAL_RUN,3763307,2026-09-09,yes,dropbox,age_join.py output; ID pollution flag: 23 IDs / 217 rows / 47 players
 10_SOURCE,nhl_gamelogs.sqlite,xg,binary,2026-09-09a,LOCAL_RUN,2319740928,2026-09-09,yes,dropbox,2.3 GB. Dropbox-only (over GitHub's 100 MB cap). 2026-07-14 copy is canonical per Thomas; holds gv_adjusted + player_game_value_repl
-40_DOCS,Repository_Review_and_Doc_1_Edits.md,doc,hashable,2026-09-30k,849e181335b202cdee4c6b07e0ea105d09bfbac5,19454,2026-09-30,yes,git,Source-linked repository review and proposed Doc 1 edits; no model changes
 00_STATE/sessions,2026-09-09f.md,state,hashable,2026-09-09f,04d65ae182496210fc28698dc37764441729005b,5289,2026-09-09,yes,git,Docs 2-5 rewrite and code-audit record; no model changes
 .,AGENTS.md,state,hashable,2026-09-30k,85c44b3ad2bd1cfa0a1c9f30128ad253d5f0d84c,178,2026-09-30,yes,git,pointer to CLAUDE.md (2026-09-30k)
 00_STATE/sessions,2026-09-09g.md,state,hashable,2026-09-09g,ce6f1e72226edf4bc6b2ccdf5158d35064bb0a99,5437,2026-09-09,yes,git,Supervisor-detail correction and QO timing review; no model changes
@@ -189,8 +183,6 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 00_STATE/sessions,2026-09-25b.md,state,hashable,2026-09-25,1fd811c801ccccddd92e9eadead334132cd5f0b4,5261,2026-09-25,yes,git,git-tracked; added by the 2026-09-25c audit
 25_TESTS,aging_comp_weight_audit.py,age,hashable,2026-09-30k,7b46854d8a1d2a97955bf6c43afab490bbc08bef,8552,2026-09-30,yes,git,git-tracked; added by the 2026-09-25c audit; moved 2026-09-30j
 25_TESTS,aging_elite_shrinkage_test.py,age,hashable,2026-09-30k,3f90a95cd779c1346e85f9a3a031bd777999639b,23104,2026-09-30,yes,git,git-tracked; added by the 2026-09-25c audit; moved 2026-09-30j
-40_DOCS,Project_Overview_Plain_Language.docx,doc,rendition,2026-09-24,5ac2d0a86053fc3f7866a79c9fbda07e85b7d752,19559,2026-09-24,yes,git,git-tracked; added by the 2026-09-25c audit
-40_DOCS,Project_Overview_Plain_Language.pdf,doc,rendition,2026-09-24,4e8d21abd77590447049c6d5cc5cff6ea8a6fe23,84746,2026-09-24,yes,git,git-tracked; added by the 2026-09-25c audit
 40_DOCS/Supervisor_Drafts,Circularity and Game Value.docx,doc,rendition,2026-10-04c,d2b85edfae72cd5a38eeb5735e910af262256229,17749,2026-10-05,yes,git,git-tracked; results updated 2026-10-05 with investigation F (previous version in git at c76b32b)
 40_DOCS/Supervisor_Drafts,Validation and the Price of a Delivered Win.docx,doc,rendition,2026-10-04c,6201110fbe194d68d41da5a655497d679e41218b,14166,2026-10-05,yes,git,"one-page summary: 2022-2025 revalidation, price-line tests, delivered-win currency"
 40_DOCS/Supervisor_Drafts,"Data, Production, and Aging.docx",doc,rendition,2026-10-04c,b8ec6dcbf301dd20942a7bad575f026c8bc04815,26664,2026-10-05,yes,git,git-tracked; updated 2026-10-05 for directives 1-5 and open decisions 1-2 (previous version in git at cbea68d)
@@ -309,7 +301,6 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 25_TESTS,xnpv0_removal_check.py,player,hashable,2026-10-02k,49130927295d238c6705784770d093f357821e73,5999,2026-10-02,no,git,laptop check that archiving xNPV 0 moved no xNPV 1 value
 00_STATE/sessions,2026-09-28c.md,state,hashable,2026-10-03c,4a493f93f91fd01dfd357e378fb1057071396eed,5631,2026-10-03,yes,git,git-tracked; audited via `git status`
 00_STATE/sessions,2026-10-03.md,state,hashable,2026-10-03d,cdd96579aaf9229d6fd2f0beb9617a5335cf4626,3534,2026-10-03,yes,git,git-tracked; audited via `git status`
-40_DOCS,Aging_Review_Meeting_Followups.md,doc,hashable,2026-10-04b,b6c9a718646e4f2c2027fd073da11832b2f453a8,17748,2026-10-04,yes,git,"supervisor questions and requests from the aging review meeting, checked against code; working note"
 00_STATE/sessions,2026-10-03b.md,state,hashable,2026-10-03e,5d294fad7ea7f91040de4c0a7409ade248f2d25e,3353,2026-10-03,yes,git,git-tracked; audited via `git status`
 00_STATE/sessions,2026-10-04.md,state,hashable,2026-10-04,eac49bd36b8f31292c4d598f38c9b07330fda080,14948,2026-10-04,yes,git,git-tracked; audited via `git status`
 25_TESTS,late_signing_status_check.py,player,hashable,2026-10-04,d566a23cf265fc7c267e7d0d17f4fd61ad3311a5,4689,2026-10-04,yes,git,laptop check: chance of playing read at July 1 against at the signing
@@ -414,8 +405,6 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 25_TESTS,goalie_review.py,goal,hashable,2026-10-21,bfed5cbbe199d8e48635cebf4d11ade1f49f63e8,29959,2026-10-21,yes,git,the goaltender model's choices tested again (report only; 2026-10-21)
 25_TESTS,goalie_play_spec.py,player,hashable,2026-10-21,a98163de04e13e9be06ef475b5f09c628d93c65c,6789,2026-10-21,yes,git,the goaltender chance of playing's terms under the rule (report only; 2026-10-21)
 25_TESTS,goalie_line_check.py,player,hashable,2026-10-21,8d2c13c20b04900ce50e677c72c61be37707903a,4539,2026-10-21,yes,git,the goaltender line on the forecast with and without its age term (report only; 2026-10-21)
-40_DOCS/Model_Explanation_Review,Review of the New Draft.docx,doc,rendition,2026-10-22c,,43172,2026-10-22,yes,git,Independent review/rewrite; Word-rendered and visually inspected; no Dropbox hash assigned
-40_DOCS/Model_Explanation_Review,"Valuing Players, Draft Picks, and Prospects - Independent Rewrite.docx",doc,rendition,2026-10-22c,,160874,2026-10-22,yes,git,Independent review/rewrite; Word-rendered and visually inspected; no Dropbox hash assigned
 20_CODE,stata_export.py,model,hashable,2026-11-08,6bf246a7b027e23fee293a5aed90084bb4b4b75d,34535,2026-11-08,yes,git,v1.2: the tests' variables as columns; expected figures for the do-file
 40_DOCS,Stata_Data_Codebook.md,model,hashable,2026-11-15h,810539be79386a11d31627d9131267653d388fc7,45989,2026-11-15,yes,git,"the commands by pillar in the new names, each with a plain-English line and its equation"
 20_CODE,stata_export_players.py,model,hashable,2026-11-08,5c0d6cef15a209db5fbc11c74aa53d084eabc5d7,37764,2026-11-08,yes,git,"v1.1: $M outcome, the price line's other forms and the whole-term columns, cluster ids; expected figures"
@@ -602,14 +591,8 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 25_TESTS,stata_pack.py,docs,hashable,2026-11-26,f1fc9dd42d521df559955571525d46a9a36cc45f,5425,2026-11-26,yes,git,refresh 2026-12-23: current blob
 25_TESTS,thesis_doc.js,docs,hashable,2026-12-16,636a3ceed7f39b394ab7671c187d47922820a014,18601,2026-12-16,yes,git,refresh 2026-12-23: current blob
 25_TESTS,trend_both.py,backtest,hashable,2026-12-18,84236f5f4d56088ecc9ed0901155175bd7fb1ab2,4388,2026-12-18,yes,git,refresh 2026-12-23: current blob
-40_DOCS,1. rewrite stratedy.txt,docs,hashable,2026-12-15,513129c254bb654c1cccd9ca1fe65f88a4bfb35a,246,2026-12-15,yes,git,refresh 2026-12-23: new since the last row
 40_DOCS,Backtest_Protocol.md,backtest,hashable,2026-12-23,a164791632f34d528e100f419209cc2ef2480f67,83923,2026-12-23,yes,git,refresh 2026-12-23: current blob
 40_DOCS,Figures and Regression Results.docx,docs,rendition,2026-11-26,037893f44f72404c38ebf24dc589a088fbb70fc4,706121,2026-11-26,yes,git,refresh 2026-12-23: current blob
-40_DOCS,Findings - suggested edits 2.docx,docs,rendition,2026-12-17,fbb9ed408020c75f0a0d4e771941a7dfd7670bd9,55166,2026-12-17,yes,git,refresh 2026-12-23: new since the last row
-40_DOCS,Findings - suggested edits 3.docx,docs,rendition,2026-12-17,2dac65546e3c254099b9ad973610388c7a694a75,36108,2026-12-17,yes,git,refresh 2026-12-23: new since the last row
-40_DOCS,Findings - suggested edits 4.docx,docs,rendition,2026-12-18,5344aa55d709319531ea9d9044a6ccafe9e9191b,54930,2026-12-18,yes,git,refresh 2026-12-23: new since the last row
-40_DOCS,Findings - suggested edits 5.docx,docs,rendition,2026-12-18,c7b198f216f58fa8d0fef835ec6b458bd74c7fa9,54661,2026-12-18,yes,git,refresh 2026-12-23: new since the last row
-40_DOCS,Findings - suggested edits.docx,docs,rendition,2026-12-17,4767dba8337b994c9c8fec46c996cb8cf03e18a2,56738,2026-12-17,yes,git,refresh 2026-12-23: new since the last row
 40_DOCS,Findings.docx,docs,rendition,2026-12-23,b5699e3c7c4d5690df00f589cf45dd4c8d11c08c,43618,2026-12-23,yes,git,refresh 2026-12-23: current blob
 40_DOCS,Stata_Data_Codebook.md,model,hashable,2026-11-18,06bd2fd986cbd7b12db2ded026ee7f10657f5fd4,44867,2026-11-18,yes,git,refresh 2026-12-23: current blob
 40_DOCS,Stata_Findings_Codebook.md,docs,hashable,2026-12-23,9b4c16024656008a5c881f43ba27e500ca0a9a88,20844,2026-12-23,yes,git,refresh 2026-12-23: current blob
@@ -619,7 +602,6 @@ path,filename,pillar,class,session_id,dbx_content_hash,size_bytes,handoff_date,v
 40_DOCS,Valuing Prospects.docx,docs,rendition,2026-12-21,3aeef2b7e5b5cd3d732b289e98bf9e320d8d27d5,395426,2026-12-21,yes,git,refresh 2026-12-23: current blob
 40_DOCS,Valuing_Draft_Picks_Feedback.md,docs,hashable,2026-12-16,ae5264c4a340efe2b69834de5f0a52b1a9b97af2,9743,2026-12-16,yes,git,refresh 2026-12-23: new since the last row
 40_DOCS,Valuing_Draft_Picks_Reproduction.md,doc,hashable,2026-10-13,6b645cdfc982bcba26469aea3b6172882218f191,7106,2026-10-13,yes,git,refresh 2026-12-23: current blob
-40_DOCS,Valuing_Draft_Picks_Rewrite_Review.md,docs,hashable,2026-12-15,3cc257498e1698ec416f0c90e8f6b45d7a5f9258,19582,2026-12-15,yes,git,refresh 2026-12-23: new since the last row
 40_DOCS,Valuing_Players_Feedback.md,doc,hashable,2026-10-21,895cb3c917824ad1f5ffb7a909ba8145065fd9c0,19775,2026-10-21,yes,git,refresh 2026-12-23: current blob
 40_DOCS,Valuing_Prospects_Feedback.md,docs,hashable,2026-10-16,d300f49e4f035dc71e4b839aed9808c3a4d1f46e,13334,2026-10-16,yes,git,refresh 2026-12-23: new since the last row
 25_TESTS,forecast_standard_regressions.py,players,hashable,2026-12-23,f1cb5d38be3317961f1fc0b49a006b54d32eab9c,11088,2026-12-23,yes,git,new

@@ -21,6 +21,7 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    WAR and best season held constant the realized loss remains (-2.27% of the cap, p = 0.010); no sentence needed.
 2. Wait: Karl's reply on Valuing Draft Picks (sent 2026-12-21).
 3. Send (Thomas): Valuing Prospects back to Karl. The chapter is signed off on his comments (2026-12-28).
+   (2026-12-29: that Changes document is archived; its figures predate the rebuilt model. Make a new one from the current chapter before sending.)
    `40_DOCS/Valuing Prospects - Changes.docx` tracks this round's changes from Thomas's copy before the round, not from the copy Karl
    commented on, so the lockout figures are already in it and unmarked. Thomas writes the comments himself.
 4. Do, together: Valuing Players. The five-section structure, the keep-and-cut list and the take-aways are agreed (Thomas, 2026-12-23);

@@ -4764,3 +4764,5 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   findings hold; 27 of 646 trade-day player values change. No model change; adopting it is open for Thomas.
 - 2026-12-29: "Valuing Players" final edit in the file as tracked changes (Thomas: "Yes, all of them"). No model change. Tatar at the trade is
   -5.41% of the cap, not -5.42% (his retained share was rounded). Contract length × forecasted WAR stays out: it moves the average contract by 0.07%.
+- 2026-12-29: 25 finished files moved from `40_DOCS/` to `90_ARCHIVE/2026-12-29/40_DOCS/` (Thomas: "delete or archive anything that's redundent or no
+  longer needed"). No model change; no script reads any of them.
