@@ -557,6 +557,12 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   every reader-facing document as if it stood on its own, explaining how the model works, not
   as a reply to a conversation the reader was already in.
 
+- **Apply the road-mapping rule to the whole document, not only the section under review.** Section 2 of "Valuing Players" opened with a long summary that never
+  said what order the section follows, and its sample paragraph began with the data source before saying what a contract had to show. Thomas: "It's important
+  that the writing is consistent throughout the whole document in terms of explaining setups and explanations for why things are happening, or that the road
+  mapping procedures are being followed" (2026-12-29). Each section says what is settled, what question is left and in what order it is answered; each paragraph
+  says why its topic comes up before giving the detail; and when one section falls short, every later one is checked for the same fault.
+
 ### Terms and wording
 
 - **Don't sharpen vague wording into a claim the code doesn't support.** Tightening is an edit
