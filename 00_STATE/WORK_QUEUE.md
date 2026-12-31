@@ -12,15 +12,24 @@ Each item was checked against the session logs to 2026-12-30. "Old item N" point
 
 **Now, the four chapters (all on the model in force, `30_OUTPUT/_model_2026-12-30`).**
 1. Do (Thomas), due 2026-12-31: send `Valuing Players.docx` to Karl (every change accepted 2026-12-31). All four chapters were checked line by line on 2026-12-31; nothing is left open in them.
-   Before that: Do (Thomas), due 2026-12-31: finish cutting Valuing Players, accept the three tracked fixes (two in Section 1, one in Appendix A), and send it to Karl. His to settle as he cuts: "seasons of club
-   control" includes the contract seasons in one place and not in another; "unrestricted free agent" is no longer explained at first use.
+   Karl (email, 2026-12-29) counts this one as the major rewrite still owed to him.
 2. Send (Thomas): the current Valuing Draft Picks and Valuing Prospects, and `40_DOCS/Findings.docx` (six comments in his name). The Draft Picks
    copy Karl has carries older figures.
-3. Wait: Karl's replies.
+3. Wait: Karl's replies. He has said he still needs to review Thomas's responses on Draft Picks and Prospects (email, 2026-12-29).
 4. Wait for Thomas's go-ahead ("Not yet"), then do: merge the chapters into one document, in the order players, draft picks, prospects, findings. Each is a chapter with
    its sections numbered under it; the appendices, one glossary and one reference list go at the end (Thomas, 2026-12-29). Each term is already defined once, with one
    glossary entry. Build from the Word files, not from the four builders, which are behind them. For the thesis conclusion, cut from Findings: both values price performance
    at the same market value; 9.4% of realized NPV is re-valued; assets are valued at market value, not at their worth to one club; only completed trades are observed.
+
+**Karl's next steps for the one document (his emails of 2026-12-29; Thomas: "Agreed on the structure", and "will do" on the literature review).** Karl: "You need to start
+thinking about putting these into one large document." The merge is item 4 and still waits for Thomas's go-ahead; these are the parts Karl asked for around it.
+4a. Do: the literature review. Karl's brief: put the thesis "in the context of other similar work": whether other academics have tried to quantify trades in any major
+   sport, how they did it, and how this approach fits in. It is not a review of the NHL's rules. Start from the source list in `40_DOCS/Thesis_Outline.md`, Section 1.2; every citation there
+   still has to be checked against the paper, and the list covers drafts, salaries and market efficiency but names no academic study of trades, so search for those first.
+4b. Do: the introduction. The literature review may sit inside it or stand alone, "it depends on the length" (Karl), which answers the outline's third "Decide first" item: decide
+   once the review is drafted. Thomas asked how long the review should be and Karl did not say.
+4c. Do: the overall conclusion (the points kept for it are in item 4).
+4d. Do, with the merge: align the chapters "in terms of figure names and such" (Karl): one numbering for tables and figures, and matching titles.
 
 **The model's outputs.**
 5. Do, before any run on the laptop: copy `30_OUTPUT/_model_2026-12-30` over by hand, or pull and re-run the chain there (it needs this desktop's `30_OUTPUT/ep_out`). Its outputs are older.

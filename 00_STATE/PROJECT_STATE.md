@@ -59,7 +59,8 @@ Put all three trade-asset classes — rostered players, draft picks, non-roster 
 Written from the code that runs, the outputs in `30_OUTPUT/_model_2026-12-30` and the session logs 2026-12-23 to 2026-12-30. The
 sections as they stood at the 2026-12-23 refresh are in History, as written.
 The model is built. **The model in force is `30_OUTPUT/_model_2026-12-30`** (its extended trades in `_extended_run/`), on this desktop only.
-The work is the write-up for Karl: Valuing Players is due 2026-12-31.
+The work is the write-up for Karl. As of 2026-12-31 every tracked change in the four chapters is accepted and they are ready for Thomas to send; Valuing Players is due that day.
+Next, at Karl's request (emails of 2026-12-29): one document with an introduction, a literature review, an overall conclusion and aligned figure names (WORK_QUEUE 4 to 4d).
 
 | Pillar | State | Code |
 |---|---|---|
@@ -80,7 +81,7 @@ The work is the write-up for Karl: Valuing Players is due 2026-12-31.
 | Valuing Draft Picks | Karl's 15 comments answered; every change accepted 2026-12-30. The copy Karl has (2026-12-21) carries older figures. Checked line by line 2026-12-31, every change accepted | Thomas sends it |
 | Valuing Prospects | Signed off on Karl's 13 comments 2026-12-28; every change accepted 2026-12-30. Checked line by line 2026-12-31, every change accepted | Thomas sends it |
 | Findings | Signed off 2026-12-30 on Karl's comments; the new figures accepted the same day. Checked line by line 2026-12-31, every change accepted | Thomas sends `40_DOCS/Findings.docx`, which carries his six comments to Karl |
-| Thesis Draft, the companion, the flow chart | Built 2026-11-26 to 2026-11-29, before the rewrites | Nothing until the merge (WORK_QUEUE 4) |
+| Thesis Draft, the companion, the flow chart | Built 2026-11-26 to 2026-11-29, before the rewrites | Nothing until the merge (WORK_QUEUE 4 to 4d) |
 
 **The findings (the chapter; % of the 2025-26 cap a club, trade-day xNPV then realized NPV).** A finding is significant at 5%
 with the same sign in both regressions.

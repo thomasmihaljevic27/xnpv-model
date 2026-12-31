@@ -4830,3 +4830,7 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 
 - No model change and no decision touched. Every printed figure matched to a rerun or a refit on `_model_2026-12-30`; wording, terms and format fixes are tracked in the four Word files.
 - State files: PROJECT_STATE (the chapter table), WORK_QUEUE item 1, `sessions/2026-12-31.md`.
+- Later the same day, at session close: Thomas's answers are in and every tracked change is accepted; `Valuing Players.docx` and `Findings.docx` are the only copies of those chapters (the potential draft and
+  the "for Karl" copy are deleted, both in git).
+- WORK_QUEUE items 4a to 4d added from Karl's emails of 2026-12-29: the literature review (other academic work that values trades in any major sport), the introduction, the conclusion, aligned figure names.
+  PROJECT_STATE's current state and CLAUDE.md's current-state paragraph brought up to date. No model code, rule or figure changed.
