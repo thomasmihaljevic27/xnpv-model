@@ -4825,3 +4825,8 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 - STANDING_FLAGS: restricted free agents in the market value regression, with the tested figures.
 - CLAUDE.md: its current-state paragraph brought to this refresh.
 - No model code, rule or figure changed.
+
+### 2026-12-31: the four chapters checked line by line
+
+- No model change and no decision touched. Every printed figure matched to a rerun or a refit on `_model_2026-12-30`; wording, terms and format fixes are tracked in the four Word files.
+- State files: PROJECT_STATE (the chapter table), WORK_QUEUE item 1, `sessions/2026-12-31.md`.
