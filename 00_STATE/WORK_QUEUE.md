@@ -11,7 +11,8 @@
 Each item was checked against the session logs to 2026-12-30. "Old item N" points at the 2026-12-23 list that follows, kept as written.
 
 **Now, the four chapters (all on the model in force, `30_OUTPUT/_model_2026-12-30`).**
-1. Do (Thomas), due 2026-12-31: finish cutting Valuing Players, accept the three tracked fixes (two in Section 1, one in Appendix A), and send it to Karl. His to settle as he cuts: "seasons of club
+1. Do (Thomas), due 2026-12-31: read the tracked changes in `Valuing Players - Potential Draft.docx` (2026-12-31), say whether it replaces `Valuing Players.docx`, and send the chapter to Karl.
+   Before that: Do (Thomas), due 2026-12-31: finish cutting Valuing Players, accept the three tracked fixes (two in Section 1, one in Appendix A), and send it to Karl. His to settle as he cuts: "seasons of club
    control" includes the contract seasons in one place and not in another; "unrestricted free agent" is no longer explained at first use.
 2. Send (Thomas): the current Valuing Draft Picks and Valuing Prospects, and `40_DOCS/Findings - for Karl 2026-12-30.docx` (six comments in his name). The Draft Picks
    copy Karl has carries older figures.
