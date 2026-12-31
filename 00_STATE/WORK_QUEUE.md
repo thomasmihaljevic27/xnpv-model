@@ -19,7 +19,6 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    Picks; answer whether to act on his two new comments in Valuing Players.
 0a. Do (Thomas), due 2026-12-31: read the tracked changes in Valuing Players (Table B1's free agent row and one sentence), accept them, and send it to Karl.
 0a-2. Do (Thomas): accept the tracked changes in Draft Picks, Prospects and Findings (2026-12-30; all four chapters now carry `_model_2026-12-30`), then send Karl the updated Draft Picks and Prospects and `Findings - for Karl 2026-12-30.docx`.
-0a-3. Do (Claude): finish the Stata rebuild on `_model_2026-12-30`. The pick, prospect, player and Findings files are done; the back-test file waits for the Game Value back-test (running 2026-12-30, 18:28).
 0b. Wait for Thomas's go-ahead, then do: merge the four chapters into one document, in the order players, draft picks, prospects, findings. Each is a
    chapter with sections numbered under it (Valuing Players is probably chapter 3, so 3.1, 3.2); the appendices, one glossary and one reference list
    go at the very end (Thomas, 2026-12-29). Since that day each term is defined once, in the chapter where it first appears in that order, and has
