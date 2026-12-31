@@ -2,6 +2,35 @@
 
 Researched 2026-12-31 for WORK_QUEUE item 4a. Nothing here is review text; the writing starts in a new session.
 
+## Start here: Thomas's action items (read these to him when the session opens)
+
+1. **Do (Thomas):** get the full text of Pinheiro and Szymanski through the university library (doi 10.1515/jqas-2024-0063).
+2. **Do (Thomas):** run the EconLit and ProQuest searches below, and save whatever looks like a study that values trades.
+3. **Decide (Thomas):** whether to ask Karl if a Master's thesis can be cited. Until he says otherwise, nothing that is not peer-reviewed is cited: Tulsky, Hockey Graphs, Rosternomics,
+   PuckQL and Murto are out (Thomas, 2026-12-31: "I could ask Karl but I feel like I know the answer").
+4. **Decide (Thomas):** the four take-aways under "Proposed shape", and whether the five pages include the reference list.
+5. **Do (Claude), before drafting:** confirm Scully (1974), read the abstract of Idson and Kahane (2000), and confirm the year of Pinheiro and Szymanski.
+
+Because work that is not peer-reviewed does exist, the claim in the review has to read "no **peer-reviewed** study was found that ...".
+
+## Search terms
+
+The same strings work in both databases. In EconLit, search abstracts (AB) as well as titles; in ProQuest, use "Anywhere except full text", and include Dissertations & Theses. A thesis that already
+does this matters to the claim even if it is not cited.
+
+1. Trades in any major sport (the main search):
+   `("player trades" OR "traded players" OR "trade deadline" OR "trading players" OR "draft pick trades" OR "trading draft picks") AND (hockey OR NHL OR baseball OR MLB OR basketball OR NBA OR football OR NFL OR "professional sports")`
+2. Hockey only, wider:
+   `("National Hockey League" OR NHL) AND (trade OR trades OR traded OR trading) AND (valu* OR surplus OR efficien* OR mispric* OR overpa*)`
+3. Pricing draft picks:
+   `("draft pick*" OR "entry draft" OR "amateur draft") AND ("surplus value" OR "market efficiency" OR overvalu* OR "loser's curse" OR "pick value")`
+4. Contract clauses:
+   `("no-trade clause*" OR "no-movement clause*" OR "no-move clause*") AND (hockey OR baseball OR basketball OR sport*)`
+5. If search 1 returns too much in EconLit, add the subject codes for sports economics: `AND (Z22 OR Z23 OR L83)`.
+6. In Google Scholar, open "Cited by" under Massey and Thaler (2013), tick "Search within citing articles" and search `hockey trade`; then read everything that cites Pinheiro and Szymanski.
+
+## The brief
+
 - **Length:** five pages at most (Thomas, 2026-12-31). Taken here to mean the text without its reference list; confirm with Thomas.
 - **Karl's brief (2026-12-29):** set the thesis beside similar work: have other academics tried to quantify trades in any major sport, how did they do it,
   and how does this approach fit in. Not the NHL's rules.
@@ -13,7 +42,7 @@ soccer clubs bargain over players. No academic study found here values the playe
 against what the assets delivered. The closest attempts at that are on two websites, one for baseball and one for the NHL, and neither is peer-reviewed.
 
 **How far that claim can go.** It rests on Crossref, OpenAlex and web searches on 2026-12-31, in English. Google Scholar, EconLit and ProQuest (theses) were not
-searched. Write "no study was found that ...", never "no study exists". Do before it is final: one search of EconLit and ProQuest through the university library.
+searched. Write "no peer-reviewed study was found that ...", never "no study exists". Do before it is final: one search of EconLit and ProQuest through the university library.
 
 ## Proposed shape: four take-aways, about four and a half pages
 
@@ -23,8 +52,8 @@ Agree these with Thomas before drafting.
    markets. Most of that work is on salaries and drafts. (About half a page: Kahn; Rosen and Sanderson; Hakes and Sauer.)
 2. **Where trades have been valued, one kind of asset was valued at a time.** Players in baseball, draft picks in the NFL. (About a page and a half: Pinheiro and
    Szymanski; Massey and Thaler; Brill and Wyner; Hobbs and Singh.)
-3. **In hockey the parts exist, but not the whole.** Draft pick values, salary studies, and one thesis on how clubs bargain. (About a page: Tulsky; Schuckers and Argeris;
-   Moreau, Perera and Swartz; Jones and Walsh; Idson and Kahane; Murto.)
+3. **In hockey the parts exist, but not the whole.** Draft pick values and salary studies. (About a page: Schuckers and Argeris;
+   Moreau, Perera and Swartz; Jones and Walsh; Idson and Kahane; Hobbs and Singh, whose sample includes the NHL.)
 4. **This thesis puts the three assets on one scale and checks the result twice.** Each trade is valued on the day it was made and again on what was delivered, so a
    mispricing must show in both. (About a page and a half, with one small table: study, sport, assets, how valued, checked against outcomes.)
 
@@ -45,7 +74,7 @@ Agree these with Thomas before drafting.
 
 | Source | What it did and found | Use | Checked |
 |---|---|---|---|
-| Murto, I. (2010), "Bargaining for Players: Player Trade in the National Hockey League," Master's thesis, Turku School of Economics | Applies Nash and Rubinstein bargaining to NHL trades, with counts of trades from 2000 to 2008. **Its conclusion asks for later work on how to value players and on comparing their value before and after a trade**, which is what this thesis does. | The only academic work found on NHL trades as such, and a direct lead-in to the gap. | Abstract, contents and first two chapters (12 of 69 pages) |
+| Murto, I. (2010), "Bargaining for Players: Player Trade in the National Hockey League," Master's thesis, Turku School of Economics | Applies Nash and Rubinstein bargaining to NHL trades, with counts of trades from 2000 to 2008. **Its abstract asks for later work on how to value players and on comparing their value before and after a trade**, which is what this thesis does. | The only academic work found on NHL trades as such. **Left out unless Karl allows a Master's thesis.** | Abstract, contents and first two chapters (12 of 69 pages) |
 | Marburger, D. (2009), "Why Do Player Trades Dominate Sales?" *Journal of Sports Economics* 10(4), 335-350. doi 10.1177/1527002508329865 | Explains why clubs swap players instead of selling them: with equally risk-averse owners, more trades than sales are acceptable to both sides. | One sentence: a trade has no price, so its value has to be estimated. | Abstract |
 | Carmichael, F., and D. Thomas (1993), "Bargaining in the Transfer Market: Theory and Evidence," *Applied Economics* 25(12), 1467-1476. doi 10.1080/00036849300000150 | English soccer transfer fees, 1990-91, fit a Nash bargaining model. | The contrast: soccer clubs pay cash, so the price is seen. In the NHL it is not. | Abstract |
 
@@ -69,7 +98,7 @@ Agree these with Thomas before drafting.
 
 ## Practitioner work: the nearest attempts at the whole question
 
-Not peer-reviewed, so cite it as practitioner work. Leaving it out would be a gap a hockey reader would notice.
+Not peer-reviewed, so **not cited** (Thomas, 2026-12-31) unless Karl says otherwise. Kept here as background, and because it limits what the claim can say.
 
 - **Tulsky, E. (2013), "NHL draft: What does it cost to trade up?"** (Broad Street Hockey, https://broadstreethockey.com/post/nhl-draft-pick-value-trading-up). The market price of NHL picks, fitted to 46 pick-only trades from
   2006 to 2012; it left out trades with players because their value would have to be estimated first, which is the step this thesis takes. Zou, Kervin and Schuckers (2026) cite it as the seminal trade-based NHL chart.
@@ -102,8 +131,16 @@ Not peer-reviewed, so cite it as practitioner work. Leaving it out would be a ga
 
 ## Do not use
 
-- Four studies cited in a Hockey Writers article on the trade deadline, on midseason acquisitions, roster turnover and NHL trades. The two DOIs it gives (10.1515/jqas-2019-0134 and
-  10.1177/1527002518815719) do not exist in Crossref or OpenAlex, and title searches for the others found nothing. They look invented.
+Four studies cited in The Hockey Writers, "Does Being a Buyer at the Trade Deadline Really Help Teams?" (March 2, 2023,
+https://thehockeywriters.com/does-being-a-buyer-at-the-trade-deadline-really-help-teams). Checked 2026-12-31 in Crossref against each journal issue: none is in the issue cited, and
+other papers fill those pages. Neither DOI exists.
+
+| Cited as | What the journal printed there |
+|---|---|
+| Kahane, L. H., and S. Shmanske (2018), "Do trades help sports teams improve? The impact of midseason player acquisitions on performance in the National Hockey League," *Journal of Sports Economics* 19(8), 1118-1140 | Roach on NFL position groups (1093-1121); Dagaev and Sonin, "Winning by Losing" (1122-1146) |
+| Maxwell, J. P., and J. R. Steele (2015), "Roster turnover and team performance in the National Hockey League: a longitudinal investigation," *International Journal of Sports Science and Coaching* 10(2-3), 411-426 | Breiger and others on young athletes (395-411); Thomas and Wilson on rugby union (413-423); Anderson and Campbell on rowing (425-437) |
+| Ma, J., and J. B. Taylor (2020), "In-season player acquisitions and team performance in the National Hockey League," *Journal of Quantitative Analysis in Sports* 16(3), 115-132, doi 10.1515/jqas-2019-0134 | The issue runs from page 183 to 269, so pages 115-132 are not in it |
+| Dobson, S., and J. Goddard (2019), "The impact of trades on individual National Hockey League player performance," *Journal of Sports Economics* 20(8), 1042-1056, doi 10.1177/1527002518815719 | Duvinage and Jost on referees (1014-1050); Thrane on Norwegian soccer pay (1051-1065) |
 
 ## Corrections to our own older notes
 

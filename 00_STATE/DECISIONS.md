@@ -4834,4 +4834,4 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
   the "for Karl" copy are deleted, both in git).
 - WORK_QUEUE items 4a to 4d added from Karl's emails of 2026-12-29: the literature review (other academic work that values trades in any major sport), the introduction, the conclusion, aligned figure names.
   PROJECT_STATE's current state and CLAUDE.md's current-state paragraph brought up to date. No model code, rule or figure changed.
-- Later: the literature review is five pages at most (Thomas); its sources are in `40_DOCS/Literature_Review_Sources.md`; WORK_QUEUE 4a and 4b updated.
+- Later: the literature review is five pages at most (Thomas); its sources are in `40_DOCS/Literature_Review_Sources.md`; WORK_QUEUE 4a and 4b updated. Only peer-reviewed work is cited in it unless Karl says otherwise.
