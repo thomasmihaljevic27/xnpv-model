@@ -24,10 +24,11 @@ Each item was checked against the session logs to 2026-12-30. "Old item N" point
 **Karl's next steps for the one document (his emails of 2026-12-29; Thomas: "Agreed on the structure", and "will do" on the literature review).** Karl: "You need to start
 thinking about putting these into one large document." The merge is item 4 and still waits for Thomas's go-ahead; these are the parts Karl asked for around it.
 4a. Do: the literature review. Karl's brief: put the thesis "in the context of other similar work": whether other academics have tried to quantify trades in any major
-   sport, how they did it, and how this approach fits in. It is not a review of the NHL's rules. Start from the source list in `40_DOCS/Thesis_Outline.md`, Section 1.2; every citation there
-   still has to be checked against the paper, and the list covers drafts, salaries and market efficiency but names no academic study of trades, so search for those first.
+   sport, how they did it, and how this approach fits in. It is not a review of the NHL's rules. **Five pages at most** (Thomas, 2026-12-31).
+   The search is done: `40_DOCS/Literature_Review_Sources.md` has the sources, what was read of each, how the thesis differs, a proposed shape and what not to cite. Next, in a new session: agree the
+   four take-aways in it with Thomas, then draft. Before the claim that no study was found is final: the full text of Pinheiro and Szymanski, and a search of EconLit and ProQuest (Thomas, university library).
 4b. Do: the introduction. The literature review may sit inside it or stand alone, "it depends on the length" (Karl), which answers the outline's third "Decide first" item: decide
-   once the review is drafted. Thomas asked how long the review should be and Karl did not say.
+   once the review is drafted. Karl gave no length; Thomas set five pages at most for the review (2026-12-31).
 4c. Do: the overall conclusion (the points kept for it are in item 4).
 4d. Do, with the merge: align the chapters "in terms of figure names and such" (Karl): one numbering for tables and figures, and matching titles.
 
