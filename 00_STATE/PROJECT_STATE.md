@@ -76,7 +76,7 @@ The work is the write-up for Karl: Valuing Players is due 2026-12-31.
 
 | Chapter | Where it stands | Next |
 |---|---|---|
-| Valuing Players | Rewritten in five sections; the opening and Section 1 as far as the comparable players cut by Thomas 2026-12-30 (4695b17); his shorter version is `Valuing Players - Potential Draft.docx` (2026-12-31), checked line by line with tracked changes to settle | Thomas settles the changes, says whether it replaces the main file, and sends it, due 2026-12-31 |
+| Valuing Players | Rewritten in five sections; the opening and Section 1 as far as the comparable players cut by Thomas 2026-12-30 (4695b17); his shorter version moved into `Valuing Players.docx` 2026-12-31, checked line by line with tracked changes to settle | Thomas settles the changes and sends it, due 2026-12-31 |
 | Valuing Draft Picks | Karl's 15 comments answered; every change accepted 2026-12-30. The copy Karl has (2026-12-21) carries older figures. Checked line by line 2026-12-31, tracked | Thomas settles the changes and sends it |
 | Valuing Prospects | Signed off on Karl's 13 comments 2026-12-28; every change accepted 2026-12-30. Checked line by line 2026-12-31, tracked | Thomas settles the changes and sends it |
 | Findings | Signed off 2026-12-30 on Karl's comments; the new figures accepted the same day. Checked line by line 2026-12-31, tracked | Thomas settles the changes; `40_DOCS/Findings - for Karl 2026-12-30.docx` (six comments in his name) has the same figures without the 2026-12-31 wording |

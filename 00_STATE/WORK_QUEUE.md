@@ -11,7 +11,7 @@
 Each item was checked against the session logs to 2026-12-30. "Old item N" points at the 2026-12-23 list that follows, kept as written.
 
 **Now, the four chapters (all on the model in force, `30_OUTPUT/_model_2026-12-30`).**
-1. Do (Thomas), due 2026-12-31: read the tracked changes in `Valuing Players - Potential Draft.docx` (2026-12-31), say whether it replaces `Valuing Players.docx`, and send the chapter to Karl. All four chapters were checked line by line on 2026-12-31 and
+1. Do (Thomas), due 2026-12-31: settle the tracked changes in `Valuing Players.docx` (the potential draft moved into it 2026-12-31) and send the chapter to Karl. All four chapters were checked line by line on 2026-12-31 and
    carry tracked changes to settle; what was left for him to decide is in `sessions/2026-12-31.md`, last section.
    Before that: Do (Thomas), due 2026-12-31: finish cutting Valuing Players, accept the three tracked fixes (two in Section 1, one in Appendix A), and send it to Karl. His to settle as he cuts: "seasons of club
    control" includes the contract seasons in one place and not in another; "unrestricted free agent" is no longer explained at first use.
