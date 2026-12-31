@@ -337,6 +337,11 @@ put the rule in the writing-style skill (repo copy and installed copy, same hash
   desktop is missing data you need, why not just let me transfer data first?" (2026-10-23). When a machine is missing an
   input, stop, list the exact files and the version line each should show, and wait for him to copy them.
 
+- **2026-12-31, a leftover file written over Thomas's draft.** An edit script did not exist, so its output was an old scratch file of the same name (a
+  Findings copy); the check printed "reject all equals original: False", nothing stopped, and it was committed and pushed over the Valuing Players draft
+  for a few minutes. His copy had been committed just before, so nothing was lost. Rule: a document is written to a new, empty folder, and copied over his
+  file only when the undo check says True and the changed-paragraph count is the one expected, in one chain that stops at the first failure.
+
 ## Windows laptop and git
 
 *Read before:* handing Thomas a command, or saying a file, commit or branch exists.
