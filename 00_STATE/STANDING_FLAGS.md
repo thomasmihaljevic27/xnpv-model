@@ -1593,3 +1593,11 @@ gives the model's five extended outputs back exactly. `arb_count_compare.py --fi
 - Findings: the same three characteristics meet the rule (trade-day xNPV and realized NPV, % of the cap): contract clause -1.77 and -2.79
   become -1.74 and -2.75; age 28 to 31 -1.22 and -1.85 become -1.16 and -1.78; former top-10 pick -2.03 and -2.51 become -1.99 and -2.36.
   Age 28 to 31 is still the only one that holds in both measures after March 2022. No coefficient moves by more than 0.23 of its standard error.
+
+## Restricted free agents may be priced differently in the market value regression (tested 2026-12-30; left out by decision)
+
+One set of coefficients prices every contract. On the 2,577 contracts a dummy for restricted free agents alone is not significant (p = 0.221), because players let go by
+their clubs before unrestricted free agency are paid less and sit in the comparison group. With a dummy for each group (`25_TESTS/player_chapter_checks.py` v1.0) restricted free agents are paid 0.235% of
+the cap less a season (p = 0.003), early unrestricted free agents 1.108% less (p < 0.001), and the other players' market values are 0.111% low.
+**Decision (Thomas, 2026-12-30):** not added, "because of bargaining power dynamics". Valuing Players says so in one short paragraph;
+do not lengthen it. If Karl asks, these are the figures.

@@ -1,12 +1,41 @@
 # WORK QUEUE — NHL Trade Market Efficiency
 
 <!-- The list of yet-to-do work. Changes almost every session. The live list is the first section;
-     audited 2026-12-23; before that 2026-10-14 (session 2026-10-14): each earlier entry was checked against the session logs and
+     audited 2026-12-30; before that 2026-12-23 and 2026-10-14 (session 2026-10-14): each earlier entry was checked against the session logs and
      the state files, and the overtaken ones moved, unchanged, under "Earlier entries" below. The draft and
      prospect specification lives in MODEL_DIRECTIVES.md directive 6 (the old sequence docs were archived
      2026-10-09). -->
 
-## Live (audited 2026-12-23)
+## Live (audited 2026-12-30)
+
+Each item was checked against the session logs to 2026-12-30. "Old item N" points at the 2026-12-23 list that follows, kept as written.
+
+**Now, the four chapters (all on the model in force, `30_OUTPUT/_model_2026-12-30`).**
+1. Do (Thomas), due 2026-12-31: finish cutting Valuing Players, accept the two tracked fixes in Section 1, and send it to Karl. His to settle as he cuts: "seasons of club
+   control" includes the contract seasons in one place and not in another; "unrestricted free agent" is no longer explained at first use; Appendix A still says later
+   seasons "were set aside to check the finished forecast", a check he cut from the text.
+2. Send (Thomas): the current Valuing Draft Picks and Valuing Prospects, and `40_DOCS/Findings - for Karl 2026-12-30.docx` (six comments in his name). The Draft Picks
+   copy Karl has carries older figures.
+3. Wait: Karl's replies.
+4. Wait for Thomas's go-ahead ("Not yet"), then do: merge the chapters into one document, in the order players, draft picks, prospects, findings. Each is a chapter with
+   its sections numbered under it; the appendices, one glossary and one reference list go at the end (Thomas, 2026-12-29). Each term is already defined once, with one
+   glossary entry. Build from the Word files, not from the four builders, which are behind them. For the thesis conclusion, cut from Findings: both values price performance
+   at the same market value; 9.4% of realized NPV is re-valued; assets are valued at market value, not at their worth to one club; only completed trades are observed.
+
+**The model's outputs.**
+5. Do, before any run on the laptop: copy `30_OUTPUT/_model_2026-12-30` over by hand, or pull and re-run the chain there (it needs this desktop's `30_OUTPUT/ep_out`). Its outputs are older.
+6. Do (Thomas): run the Stata guides' remaining commands; the files are in `30_OUTPUT/_model_2026-12-30/stata`.
+7. Small: `chapter_figures_run.py` should also call `prospect_intercept_check.py`; the realized control seasons of traded undrafted prospects are charged the qualifying offer only.
+
+**After the merge.**
+8. Decide the outline's "Decide first" items and the parts still to write (`40_DOCS/Thesis_Outline.md`; old list, item 0k). Rebuild what still describes the November chapters: the
+   companion (`Figures and Regression Results.docx`), the four-document Stata codebook (`Stata_Codebook.md`) and the flow chart.
+9. For the final paper: the cap-floor note in the discussion; the limitations; the trade on one scale as its own section; clubs valuing a win differently (parked until
+   Karl's feedback).
+10. Decide (Thomas): three rules in the writing-style skill ask for things he removes (raised 2026-12-29): section numbers in the roadmap, the full
+   reason-cost-setting-check for every choice, and plain averages before a regression.
+
+## Earlier live list (audited 2026-12-23, items to 2026-12-30), kept as written
 
 Each item below was checked against the session logs to 2026-12-23. "Item N" points at the earlier live list that follows,
 which is kept as written. Deadline: end of December, with Thomas's review, the changes and his sign-off inside it.

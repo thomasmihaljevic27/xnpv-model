@@ -32,11 +32,10 @@ As of the 2026-10-14 refresh (PROJECT_STATE v3.4, "Current state" and "Model as 
 contracts are priced on xNPV 1 with the five player directives built; the draft pick curve and the traded-pick
 values are built, with the arbitration cost for control seasons adopted on both sides (2026-10-13); the
 prospect model is built (2026-10-14: slot, production adjusted to NHL terms and age, undrafted players on NHL
-contracts with the slot at zero, `prospect_values.py`), each addition Thomas's. As of the 2026-12-23 refresh (PROJECT_STATE
-v3.8): the model is built, its one change since 2026-11-24 being the lockout correction (2026-12-23, below); the work is the write-up in four chapters for the end-of-December
-deadline. Findings is signed off (2026-12-23), Valuing Draft Picks is with Karl (2026-12-21), Valuing Prospects is signed off
-but not yet sent,
-and Valuing Players is still to be rewritten to his comments; each chapter's status is in PROJECT_STATE's "Current state" and
+contracts with the slot at zero, `prospect_values.py`), each addition Thomas's. As of the 2026-12-30 refresh (PROJECT_STATE
+v3.9): the model in force is `30_OUTPUT/_model_2026-12-30` on the desktop, and all four chapters carry it. The work is the write-up for Karl.
+Findings, Valuing Draft Picks and Valuing Prospects are signed off and their changes accepted; Thomas is cutting Valuing Players, due 2026-12-31.
+The Word files are the chapters: edit them, not the builders, which are behind. Each chapter's status is in PROJECT_STATE's "Current state" and
 what to do next in WORK_QUEUE's top block. `Thesis Draft.docx` waits until the chapters are signed off (Thomas, 2026-12-23).
 Built 2026-10-15: drafted players who died before reaching the NHL are left out of every fit (`deceased_draftees.py`), and
 the prospect model has no age-removed version (age centred at 18; `prospect_values.py` v1.7).

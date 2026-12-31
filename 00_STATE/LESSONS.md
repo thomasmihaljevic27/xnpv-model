@@ -732,6 +732,8 @@ skill instead. Kept verbatim for its history (the skill holds each rule it names
 - **2026-12-29: limitations he cut.** Thomas deleted most of the limitations moved into the text the day before: the release of Bacon's figures, the
   in-season trade, the thinner record, the low forecast for the best players, the quality behind long contracts, and retirements. Do not add them back; a limitation earns its place
   only where the reader needs it for the choice in hand.
+- **2026-12-30, a choice explained past the point (Valuing Players, restricted free agents).** I rewrote the paragraph for three groups of contracts, with a test for each. Thomas rejected most of it: "it goes way too into the
+  weeds. The important thing is that RFAs may be priced differently, but we choose to not because of bargaining power dynamics." State what might differ, the choice and its reason; the group-by-group tests stay in the records.
 
 ## Working with Thomas
 

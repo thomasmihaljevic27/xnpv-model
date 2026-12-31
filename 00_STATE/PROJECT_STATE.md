@@ -6,10 +6,10 @@
      This file holds: objective, model spec, current build state, the data/scripts inventory,
      locked regression results, per-pillar status, and the file-management protocol. -->
 
-**Generated:** 2026-12-23
-**Refresh due:** 2026-12-30 (7-day cadence)
+**Generated:** 2026-12-30
+**Refresh due:** 2027-01-06 (7-day cadence)
 **Maintained by:** Claude, at session close (see the DECISIONS.md change log)
-**File version:** 3.8 (v3.8 refresh 2026-12-23: the current state, the changes to the model as built, the figures in force and the inventory rewritten from the code, `numbers.json` (560 trades) and `clause_disguise.csv`; the write-up's status by chapter added; the 2026-11-24 sections moved to History unchanged; session logs 2026-11-24 to 2026-12-23 read; see DECISIONS 2026-12-23b. v3.7 refresh 2026-11-24: the current state, the model as built, the figures in force and the inventory rewritten from the code and the runs of 2026-11-17 to 2026-11-24; the findings, the write-up plan and the checks added; the 2026-11-15 sections moved to History unchanged; session logs 2026-11-17 to 2026-11-24 read; see DECISIONS 2026-11-24. v3.6 refresh 2026-11-15: the current state, the model as built, the figures in force and the inventory rewritten from the code and the runs of 2026-11-11 to 2026-11-15; the back-test's findings added; the 2026-10-22 sections moved to History unchanged; session logs 2026-10-23 to 2026-11-15 read; see DECISIONS 2026-11-15e. v3.5 refresh 2026-10-22: the current state, the model as built, the figures in force and the inventory rewritten from the code and the 2026-10-21 runs; the 2026-10-14 sections moved to History unchanged; session logs 2026-10-14 to 2026-10-21 read; see DECISIONS 2026-10-22. v3.4 refresh 2026-10-14: the current state, the model as built and the figures in force rewritten from the code; the inventory replaced; the dated entries, the old model spec, the old inventory, the retired-rebuild section and the old regression record moved to History unchanged. Session logs 2026-09-28 to 2026-10-14 checked against the dated entries: each has one. See the DECISIONS.md 2026-10-14b entry. v3.3: v3.3 refresh 2026-09-28: every session log since 2026-09-08 checked as referenced in the state files; inventory and pending list reconciled; see the DECISIONS.md 2026-09-28k entry. v3.2 restructure 2026-09-09: PROJECT_STATE.md split into four state files + a per-session log; see DECISIONS.md change log. Not a weekly refresh — Generated / Refresh-due unchanged.)
+**File version:** 3.9 (v3.9 refresh 2026-12-30: the current state, the changes to the model as built, the figures in force and the inventory rewritten from the code and `_model_2026-12-30`; the 2026-12-23 sections moved to History unchanged; session logs 2026-12-23 to 2026-12-30 read; see DECISIONS 2026-12-30b. v3.8 refresh 2026-12-23: the current state, the changes to the model as built, the figures in force and the inventory rewritten from the code, `numbers.json` (560 trades) and `clause_disguise.csv`; the write-up's status by chapter added; the 2026-11-24 sections moved to History unchanged; session logs 2026-11-24 to 2026-12-23 read; see DECISIONS 2026-12-23b. v3.7 refresh 2026-11-24: the current state, the model as built, the figures in force and the inventory rewritten from the code and the runs of 2026-11-17 to 2026-11-24; the findings, the write-up plan and the checks added; the 2026-11-15 sections moved to History unchanged; session logs 2026-11-17 to 2026-11-24 read; see DECISIONS 2026-11-24. v3.6 refresh 2026-11-15: the current state, the model as built, the figures in force and the inventory rewritten from the code and the runs of 2026-11-11 to 2026-11-15; the back-test's findings added; the 2026-10-22 sections moved to History unchanged; session logs 2026-10-23 to 2026-11-15 read; see DECISIONS 2026-11-15e. v3.5 refresh 2026-10-22: the current state, the model as built, the figures in force and the inventory rewritten from the code and the 2026-10-21 runs; the 2026-10-14 sections moved to History unchanged; session logs 2026-10-14 to 2026-10-21 read; see DECISIONS 2026-10-22. v3.4 refresh 2026-10-14: the current state, the model as built and the figures in force rewritten from the code; the inventory replaced; the dated entries, the old model spec, the old inventory, the retired-rebuild section and the old regression record moved to History unchanged. Session logs 2026-09-28 to 2026-10-14 checked against the dated entries: each has one. See the DECISIONS.md 2026-10-14b entry. v3.3: v3.3 refresh 2026-09-28: every session log since 2026-09-08 checked as referenced in the state files; inventory and pending list reconciled; see the DECISIONS.md 2026-09-28k entry. v3.2 restructure 2026-09-09: PROJECT_STATE.md split into four state files + a per-session log; see DECISIONS.md change log. Not a weekly refresh — Generated / Refresh-due unchanged.)
 
 > **Refresh note (2026-09-08).** The previous snapshot was v2.9, generated 2026-07-29 and due
 > 2026-08-05. It ran six weeks stale. Two sessions in that window went unrecorded on every
@@ -54,110 +54,94 @@ This is a soft trigger: it works only because this file sits in context each cha
 Put all three trade-asset classes — rostered players, draft picks, non-roster prospects — on one common scale: projected surplus value in dollars over a defined horizon, risk- and time-adjusted. Then back-test historical trades against realized outcomes to find categories of systematic mispricing. The cross-asset integration is the central contribution. Audience: economics faculty (supervisor **Karl**, econometrics) and sports-analytics practitioners. Karl weighs identification (circularity, look-ahead, selection) most heavily.
 
 ---
-## Current state (refresh 2026-12-23)
+## Current state (refresh 2026-12-30)
 
-Written from the code that runs (versions as each script prints them), the laptop's runs of 2026-12-18 to 2026-12-23 and the
-session logs 2026-11-24 to 2026-12-23. The sections as they stood at the 2026-11-24 refresh are in History, as written.
-The model is built. Its one change since 2026-11-24: on 2026-12-23 the 2012-13 lockout season went on its 48-game schedule in the player
-forecast, and the goaltender pull to 60% with it (STANDING_FLAGS, "The lockout season"). Figures below marked "corrected" are from that run. The work is the write-up for Karl (deadline end of December).
-
-**Update 2026-12-29 (Thomas: "Switch it").** The skater market value regression prices a defenceman a flat amount above a forward, not a price per
-win, and was re-locked. The findings below, and the Findings, Draft Picks and Prospects chapters, carry the figures of that model, from
-`30_OUTPUT/_model_2026-12-29` and its `_extended_run/` on this desktop. Findings has three findings, not four. The chapter rows below are as of
-2026-12-23; the session log of 2026-12-29 has what has happened since.
-
-**Second update 2026-12-29 (Thomas: "Yes, switch it").** Arbitration eligibility is counted from a player's professional games known at the
-valuation (`arb_count.py` v1.0; `rfa_terminal_value.py` v2.10, `contract_npv.py` v3.5, `rights_values.py` v1.8, `backtest.py` v1.12), not read
-from PuckPedia's mark. Drafted players are counted the same way since later that day
-(`arb_count.py` v1.1, `pick_curve.py` v1.14, `backtest.py` v1.13; Thomas: "The pics should have been adjusted"). **Since 2026-12-30 the model in force is `30_OUTPUT/_model_2026-12-30`** (the market value regression includes every signing status, n 2,577; DECISIONS 2026-12-30, later). All four chapters, Karl's copy of Findings (tracked changes, except in Karl's copy) and the Stata files carry it. The findings below carry its figures; Findings and Valuing
-Players carry them as tracked changes. Draft Picks and Prospects are unchanged: the pick curve keeps its own count, on NHL games alone.
+Written from the code that runs, the outputs in `30_OUTPUT/_model_2026-12-30` and the session logs 2026-12-23 to 2026-12-30. The
+sections as they stood at the 2026-12-23 refresh are in History, as written.
+The model is built. **The model in force is `30_OUTPUT/_model_2026-12-30`** (its extended trades in `_extended_run/`), on this desktop only.
+The work is the write-up for Karl: Valuing Players is due 2026-12-31.
 
 | Pillar | State | Code |
 |---|---|---|
-| Skater contracts | 2012-13 on 48 games and the rate re-locked 2026-12-23; otherwise as the 2026-10-21 re-lock (xNPV 1, D33; the term left at the valuation date) | `skater_forecast.py` v2.4, `participation_model.py` v2.0, `skater_forward_projection.py`, `rfa_terminal_value.py` v2.9, `contract_npv.py` v3.4 |
-| Goalie contracts | Pull 60% (65% before), rate re-locked, games share on each season's schedule (2026-12-23); priced on their own chance of playing | `contract_npv.py` v3.4, `goalie_value_engine.py` |
-| Draft picks | The curve unchanged since 2026-11-11. One traded pick whose selection the ledger did not have now takes it from the NHL's draft records (2026-12-18) | `pick_curve.py` v1.12, `traded_pick_values.py` v1.3 |
-| Prospects | Unchanged since 2026-10-24 | `prospect_values.py` v1.13 |
-| Trades | All 567 trades of the declared window are valued (2026-12-18; 563 before): the four left out had a missing pick selection, player id, position or contract | `traded_player_values.py` v1.7, `contracts_2017.py` v1.3, `page_2017_values.py` v1.10, `rights_values.py` v1.7, `clause_fill.py` v1.1, `trade_ledger_extend.py` v1.0, `trade_refresh.py` v1.1 |
-| Back-test | Re-run on the laptop 2026-12-18 on the 567 trades | `backtest.py` v1.10, `trade_sides.py` v1.0, `findings_refresh.py` v1.2 |
-| Findings | Signed off 2026-12-23: one regression, 23 variables, 560 two-club trades (the 7 three-club trades left out), the main player rule, robust standard errors; four findings | `one_regression.py` v2.5, `facts_fill.py` v1.3, `clause_disguise.py` v1.2, `findings_numbers.py` v1.5, `findings_doc.js` v6.17 |
-| Stata | The findings export and its guide match the chapter (560 trades). The four-document codebook and the pillar exports date from 2026-11-27 or earlier and do not carry the rewritten chapters | `stata_export_findings.py` v1.5, `stata_refresh.py` v1.3 |
+| Skater contracts | Changed since 2026-12-23: a defenceman is priced a flat amount above a forward, not more per win; seasons since debut out of the games share (2026-12-29); arbitration eligibility counted from professional games (2026-12-29); every signing status in the market value regression, n 2,577 (2026-12-30) | `skater_forecast.py` v2.5, `participation_model.py` v2.0, `xnpv1_price_line.py` v2.5, `arb_count.py` v1.1, `rfa_terminal_value.py` v2.10, `contract_npv.py` v3.5 |
+| Goalie contracts | Unchanged since 2026-12-23 | `contract_npv.py` v3.5, `goalie_value_engine.py` |
+| Draft picks | Drafted players' arbitration eligibility counted from professional games (2026-12-29); the star value moves with the market value regression | `pick_curve.py` v1.14, `traded_pick_values.py` v1.3 |
+| Prospects | The specification is unchanged since 2026-10-24; no intercept kept, the test reported in the chapter (2026-12-27) | `prospect_values.py` v1.13, `prospect_intercept_check.py` v1.1 |
+| Trades | All 567 trades of the declared window valued | `traded_player_values.py` v1.7, `contracts_2017.py` v1.3, `page_2017_values.py` v1.10, `rights_values.py` v1.8, `clause_fill.py` v1.1, `trade_ledger_extend.py` v1.0, `trade_refresh.py` v1.1 |
+| Back-test | Run on this model, on WAR and both Game Value measures (2026-12-30) | `backtest.py` v1.13, `trade_sides.py` v1.0, `findings_refresh.py` v1.2 |
+| Findings | One regression, 22 variables (2026-12-30: the most recent season's WAR in place of the two trailing WAR variables; the cap hit is no longer added as a check), 560 two-club trades; three findings | `one_regression.py` v2.6, `facts_fill.py` v1.4, `favoured_by_gap.py` v1.1, `findings_numbers.py` |
+| Stata | Every export and both do-files on this model, their checks passed (2026-12-30); not run in Stata. The four-document codebook (`40_DOCS/Stata_Codebook.md`) still describes the November chapters | `stata_refresh.py` v1.3, `stata_export_findings.py` v2.0 |
 
-**The write-up, by chapter.**
+**The write-up, by chapter.** All four carry the model in force. The Word files are the chapters; the builders are behind them.
 
 | Chapter | Where it stands | Next |
 |---|---|---|
-| Findings (`40_DOCS/Findings.docx`) | Signed off 2026-12-23; edited by Thomas since (his copy of 11:47, committed); the corrected figures in as tracked changes. `findings_doc.js` v6.18 is behind it in 4 paragraphs | 2026-12-30: Karl's comments answered as tracked changes (Section 5 and the conclusion out); the regression has 22 variables, with the most recent season's WAR in place of the two trailing WAR variables (`one_regression.py` v2.6); signed off by Thomas 2026-12-30; the copy for Karl is in `40_DOCS/Supervisor_Drafts/` (WORK_QUEUE 00) |
-| Valuing Draft Picks | Signed off and sent to Karl 2026-12-21, his 15 comments answered as tracked changes; the corrected figures in as tracked changes since, which Karl does not have; `pick_doc.js` v1.53 | The star value trend's new paragraph agreed (Thomas, 2026-12-27); Thomas sends Karl the corrected copy |
-| Valuing Prospects | Signed off 2026-12-16 and edited since; the corrected figures accepted. Back from Karl 2026-12-26 with 13 comments, on the 2026-12-17 copy. The whole chapter signed off on his comments 2026-12-28 (`prospect_doc.js` v1.38 matches); the Changes document for Karl was archived 2026-12-29, because its figures predate that day's rebuilt model | Thomas sends the chapter to Karl (WORK_QUEUE 3); no new Changes document (Thomas, 2026-12-29: "not needed") |
-| Valuing Players | Being rewritten to Karl's 49 comments on v1.5: structure, keep-and-cut list and take-aways agreed 2026-12-23 (`40_DOCS/Valuing_Players_Rewrite_Plan.md`); the opening signed off 2026-12-28; Section 1 signed off to the end of Aging (2026-12-28); Section 1 and Section 2 (market value) since signed off, Section 2 "for now" (2026-12-29); every section since rewritten and Thomas's copy saved with all changes accepted (49df37f). The final edit (his review list and an outside review's, merged) is in the file as tracked changes, 2026-12-29 | Thomas accepts or rejects the final edit; the arbitration eligibility paragraph in Section 3 follows the rebuild |
-| Thesis Draft, the companion, the flow chart | Built 2026-11-26 to 2026-11-29, before the rewrites | Nothing until the chapters are signed off (Thomas, 2026-12-23) |
+| Valuing Players | Rewritten in five sections; the opening and Section 1 as far as the comparable players cut by Thomas 2026-12-30 (4695b17); two fixes in Section 1 tracked (bf6336f) | Thomas finishes cutting on the laptop and sends it, due 2026-12-31 |
+| Valuing Draft Picks | Karl's 15 comments answered; every change accepted 2026-12-30. The copy Karl has (2026-12-21) carries older figures | Thomas sends the current copy |
+| Valuing Prospects | Signed off on Karl's 13 comments 2026-12-28; every change accepted 2026-12-30 | Thomas sends it |
+| Findings | Signed off 2026-12-30 on Karl's comments; the new figures accepted the same day | Thomas sends `40_DOCS/Findings - for Karl 2026-12-30.docx`, which has the same text and six comments in his name |
+| Thesis Draft, the companion, the flow chart | Built 2026-11-26 to 2026-11-29, before the rewrites | Nothing until the merge (WORK_QUEUE 4) |
 
 **The findings (the chapter; % of the 2025-26 cap a club, trade-day xNPV then realized NPV).** A finding is significant at 5%
 with the same sign in both regressions.
 
 | Received, as the main player | Trade-day xNPV | Realized NPV | After March 2022 (357 trades) |
 |---|---|---|---|
-| A contract clause | -1.74% (p = 0.001) | -2.75% (p = 0.001) | trade day only: -2.10% (0.003), -0.48% (0.515) |
-| Aged 28 to 31 | -1.16% (p = 0.005) | -1.78% (p = 0.008) | both: -0.85% (0.026), -0.96% (0.029) |
-| (A defenceman, no longer a finding) | -0.67% (p = 0.052) | -1.48% (p = 0.003) | neither: +0.40% (0.206), -0.22% (0.565) |
-| A former top-10 pick | -1.99% (p = 0.024) | -2.36% (p = 0.024) | realized only: -1.36% (0.062), -1.93% (0.022) |
+| A contract clause | -1.79% (p = 0.001) | -2.66% (p = 0.001) | trade day only: -2.14% (0.002), -0.58% (0.400) |
+| Aged 28 to 31 | -1.12% (p = 0.006) | -1.62% (p = 0.013) | both: -0.92% (0.014), -0.96% (0.020) |
+| A former top-10 pick | -1.92% (p = 0.025) | -2.09% (p = 0.035) | realized only: -1.23% (0.083), -1.71% (0.031) |
+| (A defenceman, not a finding since 2026-12-29) | -0.52% (p = 0.125) | -1.42% (p = 0.002) | neither: +0.40% (0.200), -0.26% (0.476) |
 
-- **The clause and the cap hit.** With the cap hit held constant the clause's trade-day loss is no longer significant (-0.75%,
-  p = 0.108) and its realized loss remains (-2.24%, p = 0.015).
-- The whole window: slope of realized on trade-day value 0.751 [0.547, 0.904]; the favoured club ahead in 58.8% of trades
-  [54.6, 62.9]; picks delivered 0.16% of the cap less than forecast each [-0.30, -0.01].
-- The contract price: clubs pay 0.40 per $1 of contract value (two-stage, p = 0.058, [-0.01, 0.76], 888 club sides), well below 1.
-- Decided on what the chapter says: Game Value out (2026-12-17); the any player rule out (2026-12-18); the former top-10 pick a
-  regular finding (2026-12-18); circularity and the star value's look-ahead not raised unless Karl asks (2026-12-21); the
-  "Clubs selling players" and "Cap dumps" passages cut (2026-12-21).
+- Nine other variables are significant in one of the two regressions only; two seasons left on the contract is the closest to the line (trade day, p = 0.0498).
+- Trade-day value against outcome, leaving out the 52 trades with a gap of exactly zero (515 left): the favoured club gained in 62.3%; by thirds of the
+  predicted gap 52.9%, 57.3% and 76.7%; slope 0.721.
+- Picks delivered 0.26% of the cap less than forecast each [-0.39, -0.12]; players and prospects did not differ significantly.
+- Measured in Game Value, the back-test's results: 11 hold, 1 is not confirmed. In the regression the former top-10 pick's realized loss is -1.20% (p = 0.191). The chapter does not report Game Value (Thomas, 2026-12-17).
+- Decided on what the chapters say: circularity and the star value's look-ahead not raised unless Karl asks (2026-12-21); the cap-hit test cut (2026-12-30);
+  Findings' Section 5 and conclusion out (2026-12-30); restricted free agents may be priced differently, but are not, because the discount reflects bargaining power (2026-12-30).
 
-## Model as built (2026-12-23)
+## Model as built (2026-12-30)
 
-As in the 2026-11-24 and 2026-11-15 sections (History). No valuation rule has changed since; what has:
-- **Missing records filled by hand or from the league, not by rule (2026-12-18 and 2026-12-23).** A pick's selection from the
-  NHL's draft records; a player's NHL id by full name where only one matches; Adam Chapie's position and birthdate; Greg
-  McKegg's 2017-18 contract. Each is logged, and the protocol amended before its run.
-- **The regression's draft variable** is the former top-10 pick in place of the former top-15 (Backtest_Protocol, 2026-12-18).
-- **A traded player's season** stays split by games played, not Game Value (Thomas, 2026-12-21: "Keep games played").
+As in the 2026-12-23 section (History), with these valuation rules changed since, each Thomas's decision (DECISIONS 2026-12-29 and 2026-12-30):
+- **Defencemen:** a flat amount a season above a forward ("Switch it"), in every place that prices a skater season (`defence_intercept`).
+- **Games share:** seasons since debut dropped ("Drop it").
+- **Arbitration eligibility:** counted from the professional games known at the valuation, for contracts and drafted players ("Yes, switch it"), not PuckPedia's mark.
+- **Market value regression:** every signing status ("I would rather include the contracts"); no defenceman x contract length term and no restricted free agent term.
+- **Kept after a look:** the league minimum adjustment; the games share and chance of playing estimated separately for each season; goaltender prospects on the
+  shared star value; no intercept in the prospect regressions.
 
-## Figures in force (the corrected model, 2026-12-23; from the code and `_lockout_corrected`)
+## Figures in force (2026-12-30; from the code and `_model_2026-12-30`)
 
 | What | Value | Where |
 |---|---|---|
-| Skater line, term-in (`XNPV1_RATE`, re-locked 2026-12-23) | alpha -0.0042814257; beta 0.0174410994; defence +0.0040337623; gamma_term 0.0089007667; n 2,336 | `skater_forward_projection.py` |
-| At the 2025-26 cap | $1.666M per forecast win (forwards), $2.051M (defence), +$0.850M a season per year of term | same |
-| Goaltender line (`GOALIE_RATE`, re-locked 2026-12-23, pull 60%) | alpha -0.0259379714; beta 0.0188725795; gamma_term 0.0079997357 | `contract_npv.py` |
-| Star value | $17.10M (17.0955), 17.90% of the 2025-26 cap | `pick_curve.py` v1.12 |
-| Back-test, declared window | 567 trades; slope 0.750 [0.550, 0.900], R-squared 0.313; favoured club ahead 56.9% [52.8, 61.0], p = 0.003; picks -$0.155M an asset [-0.295, -0.010] | `numbers.json` |
-| Fully realized trades | 200; slope 0.531 [-0.020, 1.016] | same |
-| The regression (2026-12-23) | 560 trades; R-squared 0.420 trade day, 0.161 realized, 0.159 on seasons played | same |
-| Contract price regression | value 0.393 [-0.007, 0.747], p = 0.053; cap cost -0.369, p = 0.025; first stage 0.477, t = 21.6; 888 club sides | same |
+| Skater line, term-in (`XNPV1_RATE`, re-locked 2026-12-30) | alpha -0.0076870406; beta 0.0190907153; defence, flat +0.0059653605; gamma_term 0.0089663956; n 2,577 | `skater_forward_projection.py` |
+| At the 2025-26 cap | $1.823M per forecast win; a defenceman +$0.570M a season; +$0.856M a season per year of term | same |
+| Goaltender line (`GOALIE_RATE`, 2026-12-23, pull 60%) | alpha -0.0259379714; beta 0.0188725795; gamma_term 0.0079997357; n 333 | `contract_npv.py` |
+| Star value | $16.66M (se 1.82), 17.44% of the 2025-26 cap | `pick_curve.py` v1.14 |
+| Back-test, declared window | 567 trades; slope 0.719 [0.515, 0.870], R-squared 0.298; favoured club ahead 57.3% [53.1, 61.3], p = 0.002; picks -$0.247M an asset [-0.375, -0.112] | `backtest_results.csv` |
+| Back-test, all trades | 931 trades; slope 0.616 [0.460, 0.759]; favoured club ahead 60.1% [57.1, 63.3] | `_extended_run/backtest_results.csv` |
+| Traded assets' total value | 1,648 at -$372.20M; 3,238 at -$669.32M (2025-26 cap) | `trade_asset_values.csv`, both ledgers |
+| The regression | 560 trades; R-squared 0.417 trade day, 0.152 realized, 0.157 on seasons played | `numbers.json` |
+| Contract price regression (no longer in the chapter) | value 0.390 [-0.008, 0.729], p = 0.058; cap cost -0.372, p = 0.025; first stage 0.476, t = 21.8; 888 club sides | same |
 | Discount and cap growth | 3% each | D11, D17 |
-| NOT READ since the 2026-12-18 re-run | the traded assets' totals (were 1,645 at -$264.74M; 3,234 at -$472.09M) and the all-trades back-test (was 927 trades, slope 0.633, favoured 60.7%): on the laptop only | `trade_asset_values.csv`, `_extended_run/` |
 
-## Data and scripts (2026-12-23)
+## Data and scripts (2026-12-30)
 
-**Source data (`10_SOURCE/`).** As 2026-11-24, plus the NHL's draft records for the picks selected after the ledger's archive.
+**Source data (`10_SOURCE/`).** As 2026-12-23.
 
-**Live code (`20_CODE/`, 62 scripts).** New since 2026-11-24: `findings_refresh.py` v1.2, the 24 steps behind the Findings
-figures in one command (`--from N` resumes, `--list` prints them). Changed: `backtest.py` v1.10, `traded_pick_values.py` v1.3,
-`traded_player_values.py` v1.7, `contracts_2017.py` v1.3, `page_2017_values.py` v1.10, `rights_values.py` v1.7,
-`clause_fill.py` v1.1, `stata_export_findings.py` v1.5.
+**Live code (`20_CODE/`, 63 scripts).** New since 2026-12-23: `arb_count.py`. Changed: the versions in the table above.
 
-**Findings and checks (`25_TESTS/`).** `one_regression.py` v2.5, `one_regression_replication.py` v1.3, `facts_fill.py` v1.3,
-`clause_disguise.py` v1.2, `groups_any.py` v1.6, `trend_both.py` v1.2, `backtest_cuts.py` v1.7, `who_overpaid.py` v1.1,
-`who_overpaid_checks.py` v1.3, `played_out_trades.py` v1.0, `defence_checks.py` v1.1, `findings_numbers.py` v1.5. Sizing only,
-no model change: `arb_ahl_sizing.py` v1.0.
+**New checks (`25_TESTS/`).** Findings: `favoured_by_gap.py`, `last_season_war.py`. Chapter figures: `chapter_figures_run.py`, `player_section1_figures.py`,
+`player_games_playing_figures.py`, `player_pricing_figures.py`, `player_example_table.py`, `player_chapter_checks.py`, `goalie_chapter_figures.py`,
+`goalie_weight_table.py`. Model questions tested: `defence_price_test.py`, `price_line_all_statuses.py` (its guard holds only on bb546a0), `arb_count_run.py`,
+`arb_count_compare.py`, `arb_eligibility_check.py`, `games_share_debut_test.py`, `games_one_step_check.py`, `forecast_later_seasons.py`,
+`forecast_weights_before_window.py`, `prospect_intercept_check.py`, `lockout_own_share_check.py`.
 
-**The documents.** Builders `findings_doc.js` v6.18, `pick_doc.js` v1.53, `prospect_doc.js` v1.35, `player_doc.js` v1.7,
-`companion_doc.js` v1.1, `thesis_doc.js` v1.0; `doc_check.py` v1.3 runs on the builds; `reviewer_copy_port.py` carries agreed
-changes into a commented copy. Karl's number questions on Valuing Players: `40_DOCS/Stata_Karl_Comments.md`.
+**The documents.** Edit the Word files; the four builders and `numbers.json`'s extra figures are behind them (WORK_QUEUE 4). `doc_check.py` runs on any Word file.
 
-**Which machine has what.** The laptop (`thoma`) has `_extended_run/` and every current run, so regressions are re-run there.
-Its live outputs are the old model until it pulls and re-runs (WORK_QUEUE 4a).
-This desktop has the corrected model's outputs in `30_OUTPUT/_lockout_corrected`; its live `30_OUTPUT` is the old model and older, and `findings_doc.js` cannot build here until the
-`fflate` module is added to `C:/Users/Thomas/node_docx`.
+**Which machine has what.** This desktop (`Thomas`) has the model in force in `30_OUTPUT/_model_2026-12-30`; its live `30_OUTPUT` is the old model, so set
+`OUTPUT_DIR` to that folder. It lacks five CapWages pages the laptop has, so a rebuild here fills two clauses by hand (`--restore-clauses`), and the back-tests must
+be rerun after that step, before `stata_refresh.py`. The laptop (`thoma`) has older outputs until the folder is copied or the chain is re-run (WORK_QUEUE 5).
 
 ## Pointers
 
@@ -416,6 +400,113 @@ file changed and no locked decision was reopened.
 ---
 
 ## History (kept as written)
+
+### The sections as of the 2026-12-23 refresh (updated to 2026-12-30), superseded 2026-12-30
+
+#### Current state (refresh 2026-12-23)
+
+Written from the code that runs (versions as each script prints them), the laptop's runs of 2026-12-18 to 2026-12-23 and the
+session logs 2026-11-24 to 2026-12-23. The sections as they stood at the 2026-11-24 refresh are in History, as written.
+The model is built. Its one change since 2026-11-24: on 2026-12-23 the 2012-13 lockout season went on its 48-game schedule in the player
+forecast, and the goaltender pull to 60% with it (STANDING_FLAGS, "The lockout season"). Figures below marked "corrected" are from that run. The work is the write-up for Karl (deadline end of December).
+
+**Update 2026-12-29 (Thomas: "Switch it").** The skater market value regression prices a defenceman a flat amount above a forward, not a price per
+win, and was re-locked. The findings below, and the Findings, Draft Picks and Prospects chapters, carry the figures of that model, from
+`30_OUTPUT/_model_2026-12-29` and its `_extended_run/` on this desktop. Findings has three findings, not four. The chapter rows below are as of
+2026-12-23; the session log of 2026-12-29 has what has happened since.
+
+**Second update 2026-12-29 (Thomas: "Yes, switch it").** Arbitration eligibility is counted from a player's professional games known at the
+valuation (`arb_count.py` v1.0; `rfa_terminal_value.py` v2.10, `contract_npv.py` v3.5, `rights_values.py` v1.8, `backtest.py` v1.12), not read
+from PuckPedia's mark. Drafted players are counted the same way since later that day
+(`arb_count.py` v1.1, `pick_curve.py` v1.14, `backtest.py` v1.13; Thomas: "The pics should have been adjusted"). **Since 2026-12-30 the model in force is `30_OUTPUT/_model_2026-12-30`** (the market value regression includes every signing status, n 2,577; DECISIONS 2026-12-30, later). All four chapters, Karl's copy of Findings (tracked changes, except in Karl's copy) and the Stata files carry it. The findings below carry its figures; Findings and Valuing
+Players carry them as tracked changes. Draft Picks and Prospects are unchanged: the pick curve keeps its own count, on NHL games alone.
+
+| Pillar | State | Code |
+|---|---|---|
+| Skater contracts | 2012-13 on 48 games and the rate re-locked 2026-12-23; otherwise as the 2026-10-21 re-lock (xNPV 1, D33; the term left at the valuation date) | `skater_forecast.py` v2.4, `participation_model.py` v2.0, `skater_forward_projection.py`, `rfa_terminal_value.py` v2.9, `contract_npv.py` v3.4 |
+| Goalie contracts | Pull 60% (65% before), rate re-locked, games share on each season's schedule (2026-12-23); priced on their own chance of playing | `contract_npv.py` v3.4, `goalie_value_engine.py` |
+| Draft picks | The curve unchanged since 2026-11-11. One traded pick whose selection the ledger did not have now takes it from the NHL's draft records (2026-12-18) | `pick_curve.py` v1.12, `traded_pick_values.py` v1.3 |
+| Prospects | Unchanged since 2026-10-24 | `prospect_values.py` v1.13 |
+| Trades | All 567 trades of the declared window are valued (2026-12-18; 563 before): the four left out had a missing pick selection, player id, position or contract | `traded_player_values.py` v1.7, `contracts_2017.py` v1.3, `page_2017_values.py` v1.10, `rights_values.py` v1.7, `clause_fill.py` v1.1, `trade_ledger_extend.py` v1.0, `trade_refresh.py` v1.1 |
+| Back-test | Re-run on the laptop 2026-12-18 on the 567 trades | `backtest.py` v1.10, `trade_sides.py` v1.0, `findings_refresh.py` v1.2 |
+| Findings | Signed off 2026-12-23: one regression, 23 variables, 560 two-club trades (the 7 three-club trades left out), the main player rule, robust standard errors; four findings | `one_regression.py` v2.5, `facts_fill.py` v1.3, `clause_disguise.py` v1.2, `findings_numbers.py` v1.5, `findings_doc.js` v6.17 |
+| Stata | The findings export and its guide match the chapter (560 trades). The four-document codebook and the pillar exports date from 2026-11-27 or earlier and do not carry the rewritten chapters | `stata_export_findings.py` v1.5, `stata_refresh.py` v1.3 |
+
+**The write-up, by chapter.**
+
+| Chapter | Where it stands | Next |
+|---|---|---|
+| Findings (`40_DOCS/Findings.docx`) | Signed off 2026-12-23; edited by Thomas since (his copy of 11:47, committed); the corrected figures in as tracked changes. `findings_doc.js` v6.18 is behind it in 4 paragraphs | 2026-12-30: Karl's comments answered as tracked changes (Section 5 and the conclusion out); the regression has 22 variables, with the most recent season's WAR in place of the two trailing WAR variables (`one_regression.py` v2.6); signed off by Thomas 2026-12-30; the copy for Karl is in `40_DOCS/Supervisor_Drafts/` (WORK_QUEUE 00) |
+| Valuing Draft Picks | Signed off and sent to Karl 2026-12-21, his 15 comments answered as tracked changes; the corrected figures in as tracked changes since, which Karl does not have; `pick_doc.js` v1.53 | The star value trend's new paragraph agreed (Thomas, 2026-12-27); Thomas sends Karl the corrected copy |
+| Valuing Prospects | Signed off 2026-12-16 and edited since; the corrected figures accepted. Back from Karl 2026-12-26 with 13 comments, on the 2026-12-17 copy. The whole chapter signed off on his comments 2026-12-28 (`prospect_doc.js` v1.38 matches); the Changes document for Karl was archived 2026-12-29, because its figures predate that day's rebuilt model | Thomas sends the chapter to Karl (WORK_QUEUE 3); no new Changes document (Thomas, 2026-12-29: "not needed") |
+| Valuing Players | Being rewritten to Karl's 49 comments on v1.5: structure, keep-and-cut list and take-aways agreed 2026-12-23 (`40_DOCS/Valuing_Players_Rewrite_Plan.md`); the opening signed off 2026-12-28; Section 1 signed off to the end of Aging (2026-12-28); Section 1 and Section 2 (market value) since signed off, Section 2 "for now" (2026-12-29); every section since rewritten and Thomas's copy saved with all changes accepted (49df37f). The final edit (his review list and an outside review's, merged) is in the file as tracked changes, 2026-12-29 | Thomas accepts or rejects the final edit; the arbitration eligibility paragraph in Section 3 follows the rebuild |
+| Thesis Draft, the companion, the flow chart | Built 2026-11-26 to 2026-11-29, before the rewrites | Nothing until the chapters are signed off (Thomas, 2026-12-23) |
+
+**The findings (the chapter; % of the 2025-26 cap a club, trade-day xNPV then realized NPV).** A finding is significant at 5%
+with the same sign in both regressions.
+
+| Received, as the main player | Trade-day xNPV | Realized NPV | After March 2022 (357 trades) |
+|---|---|---|---|
+| A contract clause | -1.74% (p = 0.001) | -2.75% (p = 0.001) | trade day only: -2.10% (0.003), -0.48% (0.515) |
+| Aged 28 to 31 | -1.16% (p = 0.005) | -1.78% (p = 0.008) | both: -0.85% (0.026), -0.96% (0.029) |
+| (A defenceman, no longer a finding) | -0.67% (p = 0.052) | -1.48% (p = 0.003) | neither: +0.40% (0.206), -0.22% (0.565) |
+| A former top-10 pick | -1.99% (p = 0.024) | -2.36% (p = 0.024) | realized only: -1.36% (0.062), -1.93% (0.022) |
+
+- **The clause and the cap hit.** With the cap hit held constant the clause's trade-day loss is no longer significant (-0.75%,
+  p = 0.108) and its realized loss remains (-2.24%, p = 0.015).
+- The whole window: slope of realized on trade-day value 0.751 [0.547, 0.904]; the favoured club ahead in 58.8% of trades
+  [54.6, 62.9]; picks delivered 0.16% of the cap less than forecast each [-0.30, -0.01].
+- The contract price: clubs pay 0.40 per $1 of contract value (two-stage, p = 0.058, [-0.01, 0.76], 888 club sides), well below 1.
+- Decided on what the chapter says: Game Value out (2026-12-17); the any player rule out (2026-12-18); the former top-10 pick a
+  regular finding (2026-12-18); circularity and the star value's look-ahead not raised unless Karl asks (2026-12-21); the
+  "Clubs selling players" and "Cap dumps" passages cut (2026-12-21).
+
+#### Model as built (2026-12-23)
+
+As in the 2026-11-24 and 2026-11-15 sections (History). No valuation rule has changed since; what has:
+- **Missing records filled by hand or from the league, not by rule (2026-12-18 and 2026-12-23).** A pick's selection from the
+  NHL's draft records; a player's NHL id by full name where only one matches; Adam Chapie's position and birthdate; Greg
+  McKegg's 2017-18 contract. Each is logged, and the protocol amended before its run.
+- **The regression's draft variable** is the former top-10 pick in place of the former top-15 (Backtest_Protocol, 2026-12-18).
+- **A traded player's season** stays split by games played, not Game Value (Thomas, 2026-12-21: "Keep games played").
+
+#### Figures in force (the corrected model, 2026-12-23; from the code and `_lockout_corrected`)
+
+| What | Value | Where |
+|---|---|---|
+| Skater line, term-in (`XNPV1_RATE`, re-locked 2026-12-23) | alpha -0.0042814257; beta 0.0174410994; defence +0.0040337623; gamma_term 0.0089007667; n 2,336 | `skater_forward_projection.py` |
+| At the 2025-26 cap | $1.666M per forecast win (forwards), $2.051M (defence), +$0.850M a season per year of term | same |
+| Goaltender line (`GOALIE_RATE`, re-locked 2026-12-23, pull 60%) | alpha -0.0259379714; beta 0.0188725795; gamma_term 0.0079997357 | `contract_npv.py` |
+| Star value | $17.10M (17.0955), 17.90% of the 2025-26 cap | `pick_curve.py` v1.12 |
+| Back-test, declared window | 567 trades; slope 0.750 [0.550, 0.900], R-squared 0.313; favoured club ahead 56.9% [52.8, 61.0], p = 0.003; picks -$0.155M an asset [-0.295, -0.010] | `numbers.json` |
+| Fully realized trades | 200; slope 0.531 [-0.020, 1.016] | same |
+| The regression (2026-12-23) | 560 trades; R-squared 0.420 trade day, 0.161 realized, 0.159 on seasons played | same |
+| Contract price regression | value 0.393 [-0.007, 0.747], p = 0.053; cap cost -0.369, p = 0.025; first stage 0.477, t = 21.6; 888 club sides | same |
+| Discount and cap growth | 3% each | D11, D17 |
+| NOT READ since the 2026-12-18 re-run | the traded assets' totals (were 1,645 at -$264.74M; 3,234 at -$472.09M) and the all-trades back-test (was 927 trades, slope 0.633, favoured 60.7%): on the laptop only | `trade_asset_values.csv`, `_extended_run/` |
+
+#### Data and scripts (2026-12-23)
+
+**Source data (`10_SOURCE/`).** As 2026-11-24, plus the NHL's draft records for the picks selected after the ledger's archive.
+
+**Live code (`20_CODE/`, 62 scripts).** New since 2026-11-24: `findings_refresh.py` v1.2, the 24 steps behind the Findings
+figures in one command (`--from N` resumes, `--list` prints them). Changed: `backtest.py` v1.10, `traded_pick_values.py` v1.3,
+`traded_player_values.py` v1.7, `contracts_2017.py` v1.3, `page_2017_values.py` v1.10, `rights_values.py` v1.7,
+`clause_fill.py` v1.1, `stata_export_findings.py` v1.5.
+
+**Findings and checks (`25_TESTS/`).** `one_regression.py` v2.5, `one_regression_replication.py` v1.3, `facts_fill.py` v1.3,
+`clause_disguise.py` v1.2, `groups_any.py` v1.6, `trend_both.py` v1.2, `backtest_cuts.py` v1.7, `who_overpaid.py` v1.1,
+`who_overpaid_checks.py` v1.3, `played_out_trades.py` v1.0, `defence_checks.py` v1.1, `findings_numbers.py` v1.5. Sizing only,
+no model change: `arb_ahl_sizing.py` v1.0.
+
+**The documents.** Builders `findings_doc.js` v6.18, `pick_doc.js` v1.53, `prospect_doc.js` v1.35, `player_doc.js` v1.7,
+`companion_doc.js` v1.1, `thesis_doc.js` v1.0; `doc_check.py` v1.3 runs on the builds; `reviewer_copy_port.py` carries agreed
+changes into a commented copy. Karl's number questions on Valuing Players: `40_DOCS/Stata_Karl_Comments.md`.
+
+**Which machine has what.** The laptop (`thoma`) has `_extended_run/` and every current run, so regressions are re-run there.
+Its live outputs are the old model until it pulls and re-runs (WORK_QUEUE 4a).
+This desktop has the corrected model's outputs in `30_OUTPUT/_lockout_corrected`; its live `30_OUTPUT` is the old model and older, and `findings_doc.js` cannot build here until the
+`fflate` module is added to `C:/Users/Thomas/node_docx`.
 
 ### The sections as of the 2026-11-24 refresh (Findings row and script versions updated to 2026-12-23), superseded 2026-12-23
 

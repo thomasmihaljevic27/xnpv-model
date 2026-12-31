@@ -4815,3 +4815,13 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 - DECISION (Thomas: it "would just adding a variable to the regression for the sake of it"): no defenceman x contract length term, although significant (+0.110% of the cap a year, p = 0.019).
 - The same day: Draft Picks, Prospects, Findings and Karl's copy of Findings carry this model. The restricted free agent dummy stays out of the market value regression because any discount reflects
   the player's bargaining position (Thomas's wording in Valuing Players).
+
+### Change log, 2026-12-30b (PROJECT_STATE refresh, v3.9; session close)
+
+- REFRESH (Thomas: "you should do a projects state and session closing procedures too"): PROJECT_STATE v3.9, next due 2027-01-06. Session logs 2026-12-23 to 2026-12-30 read.
+  Current state, model as built, figures in force and inventory rewritten; the 2026-12-23 sections in History unchanged.
+- WORK_QUEUE: live list re-audited to ten items, the 2026-12-23 list kept as written below it. Closed: old item 1's question on a "second source" for the picks' shortfall (not in the
+  signed-off Findings), old items 0, 4b, 4c and 5 (done on the model in force).
+- STANDING_FLAGS: restricted free agents in the market value regression, with the tested figures.
+- CLAUDE.md: its current-state paragraph brought to this refresh.
+- No model code, rule or figure changed.
