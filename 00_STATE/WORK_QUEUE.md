@@ -17,8 +17,8 @@ which is kept as written. Deadline: end of December, with Thomas's review, the c
    trades are observed. Behind the chapter: `findings_doc.js` and what only it reads in `numbers.json`. Do before the merge (0b): build from the Word file, not from `findings_doc.js`.
 0. 2026-12-29: Picks, Prospects and Findings carry the defenceman re-lock (Findings: three findings). Thomas: send Karl the corrected Draft
    Picks; answer whether to act on his two new comments in Valuing Players.
-0a. Do (Thomas), due 2026-12-31: read the tracked changes in Valuing Players (Table B1's free agent row and one sentence), accept them, and send it to Karl.
-0a-2. Do (Thomas): accept the tracked changes in Draft Picks, Prospects and Findings (2026-12-30; all four chapters now carry `_model_2026-12-30`), then send Karl the updated Draft Picks and Prospects and `Findings - for Karl 2026-12-30.docx`.
+0a. Do (Thomas), due 2026-12-31: finish cutting Valuing Players (on the laptop; the opening and Section 1 as far as the comparable players are cut), accept the tracked fixes in Section 1, then send it to Karl.
+0a-2. Do (Thomas): send Karl the updated Draft Picks and Prospects and `Findings - for Karl 2026-12-30.docx`. All tracked changes in the three chapters are accepted (2026-12-30); all four chapters carry `_model_2026-12-30`.
 0b. Wait for Thomas's go-ahead, then do: merge the four chapters into one document, in the order players, draft picks, prospects, findings. Each is a
    chapter with sections numbered under it (Valuing Players is probably chapter 3, so 3.1, 3.2); the appendices, one glossary and one reference list
    go at the very end (Thomas, 2026-12-29). Since that day each term is defined once, in the chapter where it first appears in that order, and has
