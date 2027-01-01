@@ -1,15 +1,17 @@
 # Literature review: sources and a proposed shape
 
-Researched 2026-12-31 for WORK_QUEUE item 4a. Nothing here is review text; the writing starts in a new session.
+Researched 2026-12-31 for WORK_QUEUE item 4a. Nothing here is review text. Updated 2027-01-01: three checks done, an earlier version of the closest
+paper read, and five papers added from a "cited by" search.
 
 ## Start here: Thomas's action items (read these to him when the session opens)
 
-1. **Do (Thomas):** get the full text of Pinheiro and Szymanski through the university library (doi 10.1515/jqas-2024-0063).
+1. **Do (Thomas):** get the full text of two papers through the university library: Pinheiro and Szymanski (doi 10.1515/jqas-2024-0063), and Hobbs, Schaupp and Singh
+   (doi 10.1080/00036846.2026.2625437), the only peer-reviewed study found that checks NHL trades against outcomes. A third if it is easy: Chandrakumaran (doi 10.1111/1759-3441.12314).
 2. **Do (Thomas):** run the EconLit and ProQuest searches below, and save whatever looks like a study that values trades.
 3. **Decide (Thomas):** whether to ask Karl if a Master's thesis can be cited. Until he says otherwise, nothing that is not peer-reviewed is cited: Tulsky, Hockey Graphs, Rosternomics,
-   PuckQL and Murto are out (Thomas, 2026-12-31: "I could ask Karl but I feel like I know the answer").
+   PuckQL, Murto and Pinheiro's dissertation are out (Thomas, 2026-12-31: "I could ask Karl but I feel like I know the answer").
 4. **Decide (Thomas):** the four take-aways under "Proposed shape", and whether the five pages include the reference list.
-5. **Do (Claude), before drafting:** confirm Scully (1974), read the abstract of Idson and Kahane (2000), and confirm the year of Pinheiro and Szymanski.
+5. **Done 2027-01-01 (Claude):** Scully (1974) is confirmed, the abstract of Idson and Kahane (2000) is read, and Pinheiro and Szymanski is dated 2025 (volume 21(1), print March 2025; online December 2024).
 
 Because work that is not peer-reviewed does exist, the claim in the review has to read "no **peer-reviewed** study was found that ...".
 
@@ -27,7 +29,8 @@ does this matters to the claim even if it is not cited.
 4. Contract clauses:
    `("no-trade clause*" OR "no-movement clause*" OR "no-move clause*") AND (hockey OR baseball OR basketball OR sport*)`
 5. If search 1 returns too much in EconLit, add the subject codes for sports economics: `AND (Z22 OR Z23 OR L83)`.
-6. In Google Scholar, open "Cited by" under Massey and Thaler (2013), tick "Search within citing articles" and search `hockey trade`; then read everything that cites Pinheiro and Szymanski.
+6. "Cited by": done in OpenAlex on 2027-01-01 for Massey and Thaler (207 citing works, filtered on trade, trading, hockey or NHL in the title or abstract), Brill and Wyner (1), Hobbs and
+   Singh (8), and Pinheiro and Szymanski (none). Google Scholar lists more; repeat it there only if there is time.
 
 ## The brief
 
@@ -37,23 +40,27 @@ does this matters to the claim even if it is not cited.
 
 ## The answer to Karl's question
 
-Yes, but in pieces. Academics have tested whether trades of baseball players are efficient, whether trades of NFL draft picks are priced correctly, and how NHL and
-soccer clubs bargain over players. No academic study found here values the players, draft picks and prospects in the same trades on one scale and then checks those values
+Yes, but in pieces. Academics have tested whether traded baseball hitters went to the club where they add more runs, whether trades of NFL draft picks are priced correctly,
+whether NFL and NHL clubs that trade up in the draft come out ahead, and how NHL and soccer clubs bargain over players. One Australian football study proposes a way to value
+picks and players together. No academic study found here values the players, draft picks and prospects in the same trades on one scale and then checks those values
 against what the assets delivered. The closest attempts at that are on two websites, one for baseball and one for the NHL, and neither is peer-reviewed.
 
-**How far that claim can go.** It rests on Crossref, OpenAlex and web searches on 2026-12-31, in English. Google Scholar, EconLit and ProQuest (theses) were not
+**How far that claim can go.** It rests on Crossref, OpenAlex and web searches on 2026-12-31 and 2027-01-01, in English. **Do not write that no study values players and picks
+together, or that no study checks NHL trades against outcomes: both exist.** What was not found is a study that does both, for all three kinds of asset, net of cost. Google Scholar, EconLit and ProQuest (theses) were not
 searched. Write "no peer-reviewed study was found that ...", never "no study exists". Do before it is final: one search of EconLit and ProQuest through the university library.
 
 ## Proposed shape: four take-aways, about four and a half pages
+
+(Revised 2027-01-01: the second and third now allow for the two papers that weaken the first wording.)
 
 Agree these with Thomas before drafting.
 
 1. **Trades are a test of whether clubs price assets correctly, and few have used them.** Sports give observable performance and pay, so economists use them to test
    markets. Most of that work is on salaries and drafts. (About half a page: Kahn; Rosen and Sanderson; Hakes and Sauer.)
-2. **Where trades have been valued, one kind of asset was valued at a time.** Players in baseball, draft picks in the NFL. (About a page and a half: Pinheiro and
-   Szymanski; Massey and Thaler; Brill and Wyner; Hobbs and Singh.)
-3. **In hockey the parts exist, but not the whole.** Draft pick values and salary studies. (About a page: Schuckers and Argeris;
-   Moreau, Perera and Swartz; Jones and Walsh; Idson and Kahane; Hobbs and Singh, whose sample includes the NHL.)
+2. **Where trades have been valued, it was nearly always one kind of asset at a time.** Draft picks in the NFL, hitters in baseball; the exception, in Australian football, values
+   picks and players together. (About a page and a half: Massey and Thaler; Brill and Wyner; Pinheiro and Szymanski; Chandrakumaran.)
+3. **In hockey the parts exist, but not the whole.** Draft pick trades checked on performance, draft pick values and salary studies. (About a page: Hobbs, Schaupp and Singh;
+   Hobbs and Singh; Schuckers and Argeris; Moreau, Perera and Swartz; Jones and Walsh.)
 4. **This thesis puts the three assets on one scale and checks the result twice.** Each trade is valued on the day it was made and again on what was delivered, so a
    mispricing must show in both. (About a page and a half, with one small table: study, sport, assets, how valued, checked against outcomes.)
 
@@ -65,7 +72,9 @@ Agree these with Thomas before drafting.
 
 | Source | What it did and found | How this thesis differs | Checked |
 |---|---|---|---|
-| Pinheiro, R., and S. Szymanski, "On the efficiency of trading intangible fixed assets in Major League Baseball," *Journal of Quantitative Analysis in Sports* 21(1), 23-36. doi 10.1515/jqas-2024-0063 | Treats an MLB team as a portfolio of players, each with an expected run contribution and a variance, and tests trades from 1995 to 2021 on values known before the trade. Trades became more efficient over time, which it links to data-driven front offices. **The closest academic study.** | Players only, no draft picks, prospects or contract cost in the abstract. The thesis finds no change in the size of the gap from 2017-18 to 2021-22, a much shorter period. | Abstract, both versions. **Get the full text through the library before drafting.** Online 2024; volume 21 is probably dated 2025, so check the year |
+| Pinheiro, R., and S. Szymanski, "On the efficiency of trading intangible fixed assets in Major League Baseball," *Journal of Quantitative Analysis in Sports* 21(1), 23-36. doi 10.1515/jqas-2024-0063 | Treats an MLB team as a portfolio of players, each with an expected run contribution and a variance, and tests trades from 1995 to 2021 on values known before the trade. Trades became more efficient over time, which it links to data-driven front offices. | **It does not value a trade as an exchange.** In the dissertation version a trade is efficient if the hitter adds more runs to the club that gets him than he took from the club that gave him up. What came back, pay, pitchers, offseason trades and later seasons are left out. Its "efficient" means the player went where he was worth more; the thesis's means the price was right. So its improvement over time and the thesis's unchanged gap are not the same test: do not set them against each other. | Abstract of the article (dated 2025). Dissertation version (Pinheiro 2022, Michigan, chapter 3, https://hdl.handle.net/2027.42/172610): introduction, literature review, trade section and conclusions read, Sections 3.3 and 3.4 not. There: 364 midseason trades of hitters, 1994 to 2016, 50.5% efficient, 57.9% from 2010 on. **Those figures are not the article's: get its full text before stating a method detail or a number** |
+| Hobbs, J., C. Schaupp, and V. Singh (2026), "Is 'trading up' in the NFL and NHL drafts a winning strategy?" *Applied Economics*, online February 4, 2026, 1-14. doi 10.1080/00036846.2026.2625437 | NFL clubs that trade lower picks for a higher one lose in player performance; NHL clubs break even, though the picks' positions alone predicted a loss in 69% of NHL trades. It reads the difference as skill in scouting and development. **The only peer-reviewed study found that checks NHL trades against outcomes.** | Draft pick trades only, and the abstract speaks of performance, with no mention of cost. Findings has draft picks delivering less than their trade-day value, a different question. | Abstract. **Get the full text.** No volume or page numbers yet |
+| Chandrakumaran, J. (2021), "An Experimental Method in Juxtaposing Draft Picks and Active Players," *Economic Papers* 41(1), 68-77. doi 10.1111/1759-3441.12314 | Proposes values for draft picks from survival analysis and extends them to players already in the league, so trades with both can be evaluated. **The closest to one scale.** | A method for two of the three assets; the abstract mentions no prospects, no cost and no test on outcomes. | Abstract, which does not name the league (his other papers are on Australian football: confirm). Online April 2021; volume 41(1) is probably dated 2022, so check the year |
 | Massey, C., and R. Thaler (2013), "The Loser's Curse: Decision Making and Market Efficiency in the National Football League Draft," *Management Science* 59(7), 1479-1495. doi 10.1287/mnsc.1120.1657 | Estimates the price of NFL draft picks from trades (407, of which 313 involve current-year picks only) and compares it with each pick's surplus value: performance priced from the veteran labour market, less pay. Top picks are overvalued. Clubs discount next year's picks at 136% a year. Clubs whose pick trades gained surplus later won more games, which the authors say may only reflect good management. **The closest method.** | Draft picks only, NFL. The thesis uses the same idea of value (performance at the market's price, less cost) for all three assets, and tests which characteristics are mispriced. | Main sections and the trade appendix |
 | Brill, R., and A. Wyner, "The Loser's Curse and the Critical Role of the Utility Function," *The American Statistician* 80(1), 15-30. doi 10.1080/00031305.2025.2505512 | Argues that Massey and Thaler's result depends on assuming clubs maximize expected surplus value. If clubs want a chance at an elite player, the same trades look rational. **The main objection to this kind of study, including this one.** | xNPV is also an expected value, so the objection applies. The star value in Valuing Draft Picks puts part of the answer in the price; the rest is a limitation. | Abstract and introduction. The outline lists it as a 2024 working paper: it is now published |
 | Hobbs, J., and V. Singh (2022), "The endowment effect and the trading of draft picks in major professional U.S. sports," *Economic Inquiry* 60(4), 1929-1942. doi 10.1111/ecin.13102 | Studies draft pick trades in the NBA, NFL **and NHL**. Clubs trade their own picks less readily than picks they acquired. | About which picks are traded, not whether the price was right. | Abstract |
@@ -82,7 +91,7 @@ Agree these with Thomas before drafting.
 
 | Source | What it did and found | Use | Checked |
 |---|---|---|---|
-| Hakes, J., and R. Sauer (2006), "An Economic Evaluation of the Moneyball Hypothesis," *Journal of Economic Perspectives* 20(3), 173-185. doi 10.1257/jep.20.3.173 | Some baseball skills were underpaid from 1999 to 2004, and the gap closed as the knowledge spread. | A mispricing can be found and can disappear. Compare with no change over time in Findings. | Abstract |
+| Hakes, J., and R. Sauer (2006), "An Economic Evaluation of the Moneyball Hypothesis," *Journal of Economic Perspectives* 20(3), 173-185. doi 10.1257/jep.20.3.173 | Some baseball skills were underpaid from 1999 to 2004, and the gap closed as the knowledge spread. | A mispricing can be found and can disappear. Compare with no change over time in Findings. **Contested:** Pinheiro and Szymanski (2022), "All Runs Are Created Equal," *JSE* 23(8), 1046-1075, doi 10.1177/15270025221085712, find free agents' pay matched their run value before and after Moneyball. Cite both. | Abstracts |
 | Pedace, R., and C. Hall (2012), "Home Safe: No-Trade Clauses and Player Salaries in Major League Baseball," *Industrial Relations* 51(3), 627-644. doi 10.1111/j.1468-232x.2012.00693.x | Players give up some salary for a no-trade clause, 2003 to 2008, though some obtain both a clause and higher pay. | Beside the contract clause finding. It is about the price of the clause at signing; Findings is about the club that later acquires the player. | Abstract |
 | Kahn, L. (2000), "The Sports Business as a Labor Market Laboratory," *Journal of Economic Perspectives* 14(3), 75-94. doi 10.1257/jep.14.3.75 | Survey: why sports are useful for testing labour economics. | Opening. | Citation |
 | Rosen, S., and A. Sanderson (2001), "Labour Markets in Professional Sports," *The Economic Journal* 111(469), F47-F68. doi 10.1111/1468-0297.00598 | Survey of pay, drafts and league rules. | Opening. | Citation |
@@ -94,7 +103,7 @@ Agree these with Thomas before drafting.
 | Schuckers, M., and S. Argeris (2015), "You Can Beat the 'Market': Estimating the Return on Investment for NHL Team Scouting Using a Draft Value Pick Chart for the NHL," *Journal of Sports Analytics* 1(2), 111-119 (arXiv 1411.5754) | Values NHL picks on games played, ice time and goals versus threshold over seven seasons (1998 to 2002 drafts). Clubs' scouting beats the league's own rankings; no club beats the others. | Pick value from performance, before cost. | Abstract and introduction |
 | Moreau, Perera and Swartz (2025), "Valuation of NHL draft picks using functional data analysis," *Journal of Sports Analytics* 11. doi 10.1177/22150218251324875 | A falling value curve by pick number; salary predicts best out of sample. | The current NHL pick curve. | Abstract |
 | Jones, J. C. H., and W. Walsh (1988), "Salary Determination in the National Hockey League," *ILR Review* 41(4), 592-604. doi 10.1177/001979398804100408 | Skill is the main determinant of NHL pay, 1977-78. | What clubs pay for. | Abstract |
-| Idson, T., and L. Kahane (2000), "Team Effects on Compensation," *Economic Inquiry* 38(2), 345-357 | NHL pay and teammates. | One clause, or leave out. | Citation: read the abstract first |
+| Idson, T., and L. Kahane (2000), "Team Effects on Compensation," *Economic Inquiry* 38(2), 345-357. doi 10.1111/j.1465-7295.2000.tb00022.x | Teammates' productivity affects a player's NHL pay, directly and by changing how his own production is paid. | Leave out: it is about pay, not trades. | Abstract |
 
 ## Practitioner work: the nearest attempts at the whole question
 
@@ -127,7 +136,10 @@ Not peer-reviewed, so **not cited** (Thomas, 2026-12-31) unless Karl says otherw
 - Haugen (2006), *JSE* 7(3), 309-318: a theoretical model of player trade and competitive balance. Abstract read.
 - Citations confirmed, content not read: Romer (2006), *JPE* 114(2), 340-365 (abstract read); Rottenberg (1956), *JPE* 64(3), 242-258; Kahane (2005), *Review of Industrial Organization* 27(1), 47-71; Kahane
   (2024), *Economics Letters* 241, 111831; Schuckers (2011), *JQAS* 7(2); Staw and Hoang (1995), *ASQ* 40(3), 474.
-- Scully (1974), "Pay and Performance in Major League Baseball": **not confirmed**, the search did not return it. Check before citing.
+- Scully (1974), "Pay and Performance in Major League Baseball," *American Economic Review* 64(6), 915-930: citation confirmed in RePEc 2027-01-01, content not read.
+- Added 2027-01-01, abstracts read: Hobbs, Schaupp and Singh (2026), "Now for later," *Applied Economics*, doi 10.1080/00036846.2026.2632716 (138 NFL trades of picks across years, a 165% discount rate); Hersch and
+  Pelkowski (2016), *Applied Economics Letters* 23(7), 516-519 (NFL players drafted after a trade up do better than their position predicts); Chandrakumaran (2021), *JSE* 22(1), 75-84 (the same question in
+  Australian football: no difference); Tingling, Masri and Chu (2019), *Sport, Business and Management* 9(3), 301-312 (NHL clubs protected players with ties to management in the expansion draft).
 
 ## Do not use
 
