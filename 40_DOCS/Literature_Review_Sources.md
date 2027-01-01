@@ -7,7 +7,8 @@ paper read, and five papers added from a "cited by" search; then ProQuest search
 
 1. **Done 2027-01-01 (Claude, in Thomas's Chrome):** the ProQuest searches, and the full texts of Hobbs, Schaupp and Singh and of Chandrakumaran, both through Lakehead.
 2. **Do (Thomas):** fetch Berri and Brook (1999), chapter 10 of *Sports Economics: Current Research* (Praeger; doi 10.5040/9798216017806.ch-010). Check whether pay is subtracted, the seasons covered, and how a trade is judged. The draft's largest open gap.
-   Then, by interlibrary loan (Lakehead does not hold it), the published Pinheiro and Szymanski (doi 10.1515/jqas-2024-0063): the preprint is read, but the article covers later seasons.
+   Thomas is asking people he knows for it (2027-01-01). The published Pinheiro and Szymanski (doi 10.1515/jqas-2024-0063) is no longer needed: Lakehead's EBSCO has only Business Source Elite, which does not
+   hold it, and the library catalogue offers it only from another library. The review uses its abstract for the finding and the preprint for the test, and quotes none of the preprint's figures.
 3. **Decide (Thomas):** whether to ask Karl if a Master's thesis can be cited. Until he says otherwise, nothing that is not peer-reviewed is cited: Tulsky, Hockey Graphs, Rosternomics,
    PuckQL, Murto and Pinheiro's dissertation are out (Thomas, 2026-12-31: "I could ask Karl but I feel like I know the answer").
 4. **Settled 2027-01-01:** "Overall the structure seems fine" (Thomas), and the review should come in under five pages.
@@ -182,6 +183,9 @@ not read: "Testing the Probabilistic Calibration of NBA Trade Markets" (Pennsylv
 (1999 book chapter, doi 10.5040/9798216017806.ch-010).
 
 ## The first draft, reviewed (2027-01-01)
+
+**Done the same day:** the changes below are made in `40_DOCS/Literature Review.docx`, and the prose is rewritten to match the finished chapters. Item 5 is settled: the WAR reason was not Thomas's, so it is cut. Berri and Brook
+is now used in one passage and one table row only; two claims that rested on it in Section 4 are removed until the chapter is read.
 
 `Literature Review.docx` came from another session (Thomas's Downloads folder; about 2,000 words before its reference list). Its structure stands. To change before it is his chapter:
 
