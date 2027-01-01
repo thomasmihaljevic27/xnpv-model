@@ -27,7 +27,7 @@ thinking about putting these into one large document." The merge is item 4 and s
    sport, how they did it, and how this approach fits in. It is not a review of the NHL's rules. **Five pages at most** (Thomas, 2026-12-31).
    **When this session opens, read Thomas the list under "Start here" in `40_DOCS/Literature_Review_Sources.md`** (he asked to be reminded). The search is done; that file has the search terms for EconLit and ProQuest, the sources, what was read of each, how the thesis differs, a proposed shape and what not to cite. Next, in a new session: agree the
    four take-aways in it with Thomas, then draft. Done 2027-01-01: ProQuest searched, Hobbs, Schaupp and Singh (2026) and Chandrakumaran (2022) read in full; the claim stands. EconLit is not available at Lakehead. Pinheiro and Szymanski needs an interlibrary loan (Thomas, only if a detail of it is wanted).
-   Started 2027-01-01: Claude's checks are done and the take-aways revised for two papers found that day; **waiting for Thomas to agree them**.
+   **Now (2027-01-01):** the structure is agreed (Thomas) and a first draft exists (`Literature Review.docx`, Thomas's Downloads folder). Next: his go-ahead to make the changes listed in `Literature_Review_Sources.md`, "The first draft, reviewed"; Berri and Brook (1999) from him.
 4b. Do: the introduction. The literature review may sit inside it or stand alone, "it depends on the length" (Karl), which answers the outline's third "Decide first" item: decide
    once the review is drafted. Karl gave no length; Thomas set five pages at most for the review (2026-12-31).
 4c. Do: the overall conclusion (the points kept for it are in item 4).

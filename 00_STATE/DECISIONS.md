@@ -4840,3 +4840,4 @@ Thomas: "just use the correct model we're in the middle of writing the paper ...
 
 - Two papers found and the closest study corrected in `40_DOCS/Literature_Review_Sources.md`; the claim and two take-aways narrowed, for Thomas to agree. WORK_QUEUE 4a updated. No model code, rule or figure changed.
 - Later the same day: ProQuest searched through Lakehead and three papers read (Hobbs, Schaupp and Singh 2026; Chandrakumaran, dated 2022; Chan, Cho and Novati 2012, new). The claim stands as worded. EconLit not available at Lakehead. No decision changed.
+- Later: Thomas agreed the review's structure; a first draft from another session reviewed and its sources merged into `40_DOCS/Literature_Review_Sources.md`; WORK_QUEUE 4a updated.
