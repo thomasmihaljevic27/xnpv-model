@@ -17,7 +17,11 @@ Because work that is not peer-reviewed does exist, the claim in the review has t
 
 ## Search terms
 
-The same strings work in both databases. In EconLit, search abstracts (AB) as well as titles; in ProQuest, use "Anywhere except full text", and include Dissertations & Theses. A thesis that already
+**Corrected 2027-01-01:** pasted as they are, these strings search full text in ProQuest and returned about 291,000 results (Thomas). In ProQuest put `TI,AB` in front of each bracket, which searches
+titles and abstracts only, and keep scholarly journals, dissertations, conference and working papers. Search 2 becomes:
+`TI,AB("National Hockey League" OR NHL) AND TI,AB(trade OR trades OR traded OR trading) AND TI,AB(valu* OR surplus OR efficien* OR mispric* OR overpa* OR "draft pick*")`
+
+In EconLit, search abstracts (AB) as well as titles. Include Dissertations & Theses. A thesis that already
 does this matters to the claim even if it is not cited.
 
 1. Trades in any major sport (the main search):
@@ -134,12 +138,34 @@ Not peer-reviewed, so **not cited** (Thomas, 2026-12-31) unless Karl says otherw
 - Tingling, Masri and Martell (2011), *Sport, Business and Management* 1(2), 155-171: after about the first 100 NHL picks, order stops mattering. Abstract read.
 - Lapré and Palazzolo (2024), *JSE*, doi 10.1177/15270025241264238: draft picks held after trades, not before, predict NFL playoff berths. Abstract read.
 - Haugen (2006), *JSE* 7(3), 309-318: a theoretical model of player trade and competitive balance. Abstract read.
+- Hersch and Pelkowski (2014), *JSE* 15(6), 601-616: ties between general managers raise trading between two MLB clubs, by a small amount. Abstract read. Who trades with whom, not price.
 - Citations confirmed, content not read: Romer (2006), *JPE* 114(2), 340-365 (abstract read); Rottenberg (1956), *JPE* 64(3), 242-258; Kahane (2005), *Review of Industrial Organization* 27(1), 47-71; Kahane
   (2024), *Economics Letters* 241, 111831; Schuckers (2011), *JQAS* 7(2); Staw and Hoang (1995), *ASQ* 40(3), 474.
 - Scully (1974), "Pay and Performance in Major League Baseball," *American Economic Review* 64(6), 915-930: citation confirmed in RePEc 2027-01-01, content not read.
 - Added 2027-01-01, abstracts read: Hobbs, Schaupp and Singh (2026), "Now for later," *Applied Economics*, doi 10.1080/00036846.2026.2632716 (138 NFL trades of picks across years, a 165% discount rate); Hersch and
   Pelkowski (2016), *Applied Economics Letters* 23(7), 516-519 (NFL players drafted after a trade up do better than their position predicts); Chandrakumaran (2021), *JSE* 22(1), 75-84 (the same question in
   Australian football: no difference); Tingling, Masri and Chu (2019), *Sport, Business and Management* 9(3), 301-312 (NHL clubs protected players with ties to management in the expansion draft).
+
+## The outline Thomas pasted on 2027-01-01, checked
+
+Four parts: draft pick trades; player trades and bargaining; mispricing in sports labour markets; practitioner benchmarks. Checked in Crossref and OpenAlex (abstracts). Its first three parts fit the take-aways
+above. Its fourth part is not peer-reviewed, so Thomas's rule of 2026-12-31 leaves it out. Corrections before any of it is used:
+
+- Brill and Wyner is published (*The American Statistician* 80(1)), not a working paper.
+- "These papers only price pick-for-pick swaps" is wrong for Schuckers, Schuckers and Argeris, and Moreau, Perera and Swartz: they value picks from what drafted players did, not from trades.
+- "Existing academic work values a single asset class in isolation" is too strong: Chandrakumaran (2021) and Tuck and Richards (2019) put players and picks together.
+- Bryson, Frick and Simmons (2013), *JSE* 14(6), 606-628, is about salaries for two-footed players, not transfer fees. Neri and others, *ESMQ* 23(4), 942-962, is about clubs managing their earnings through player
+  sales, not overvaluation. Neither supports the sentence they were given for.
+- The 2023 English player paper is Bell, Brooks and Brooks, "Are English football players overvalued?" *Applied Economics* 56(21), 2568-2584: a value premium of about 40%, which the paper says is partly justified.
+- Feess, Frick and Muehlheusser (2007): not found. The nearest is a 2004 working paper on German buyout fees. Do not cite.
+- Schuckers (2011) is two papers: the NHL pick chart is an unpublished paper; *JQAS* 7(2) is about the NFL.
+- Both Keefer papers (*Journal of Labor Research* 36(4), 409-426, 2015; *JSE* 18(3), 282-297) are on the NFL. Second-round and first-round picks near the cutoff are equally productive, but the first-rounders are
+  paid more and start more games. **Worth citing beside the former top-10 draft pick finding.** Camerer and Weber (1999), *JEBO* 39(1), 59-82, is the NBA counterpart.
+- Confirmed as described: Pope and Schweitzer (2011), *AER* 101(1), 129-157 (golf); Nandakumar and Jensen (2019), *Annual Review of Statistics* 6, 19-36; Nong and Huang; Marburger; Hersch and Pelkowski.
+
+Searches on titles and abstracts in OpenAlex the same day: NHL trades (39 works), player trades in any major sport (58), contract clauses (4). None values players, picks and prospects together. Leads not peer-reviewed or
+not read: "Testing the Probabilistic Calibration of NBA Trade Markets" (Pennsylvania, 2026); a 2016 Texas thesis on midseason NBA trades; "Trading Players in the National Basketball Association: For Better or Worse?"
+(1999 book chapter, doi 10.5040/9798216017806.ch-010).
 
 ## Do not use
 
